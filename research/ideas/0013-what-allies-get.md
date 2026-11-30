@@ -1,9 +1,9 @@
 ---
 id: "0013"
 title: "What do allied towns get? The instrument and the declared use of deputies' amendment money"
-status: exploring
+status: promising
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-30
 datasets:
   - amendments_panel
   - amendments_objects
@@ -127,10 +127,11 @@ campaign 0015's first step (owner PR #470; dry-run on 2026-11-22).
 - 2026-11-22: proposed (Gabriel's brief, 2026-11-22).
 - 2026-11-22: exploring. Campaign 0015 (`research/campaigns/0015-amendment-objects/`)
   starts when this pull request merges.
+- 2026-11-30: promising, the recommendation of campaign 0015's close-out report (`research/campaigns/0015-amendment-objects/report.md`); Gabriel accepts it by approving this pull request. The gate survived; the main run was killed by a non-finite estimate in one descriptive line; fork f1 dropped that line and survived, with Pix minus tied at b 1.04 (Holm p 0.0458) on the exploration half.
 
 ## Variants tried
 
-None yet.
+- f1 (parent step s5, spec): the descriptive no_plan line is fitted by the linear fit only, and its three Poisson fits are not run. Verdict: survived (fork), 1 of 1 tried at s5.
 
 ## Log
 

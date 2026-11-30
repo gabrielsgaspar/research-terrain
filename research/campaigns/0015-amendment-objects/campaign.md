@@ -1,7 +1,7 @@
 ---
 id: "0015"
 title: "What allied towns get: amendment money by instrument and by the declared use of Pix"
-status: active
+status: done
 idea: "0013"
 owner: gabrielsgaspar
 created: 2026-11-22
