@@ -63,3 +63,12 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-11-30: campaign 0017 (Why did the incumbency curse reverse in 2020? Rivals to amendment money (race type, the pandemic cohort, the campaign fund) and a like-for-like Klasnja-Titiunik check)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-11-30: a review that could not run (found by hand, not by the tick)
+
+Not in campaign 0015's close-out section above: the tick posted no block for it, which is the fault.
+
+| Campaign and step | What stopped | Category | Hours lost | Fixed by |
+| --- | --- | --- | --- | --- |
+| 0015 s6 (#482, #513) | CI passed on #513, but every Agent review run stopped in its guard: GitHub's activity log for `agent/issue-482` still held the deletion of #483's branch. The guard posts nothing on the PR, so the step showed "in review" and nothing was "Waiting on you". | plumbing | 149 | #522 (review stall block; fresh build branch names) |
+| 0015 close-out (#520) | Three tests from #515 pinned main's notes, Scoreboard and failure log as they were before any close-out, so the close-out's build failed them twice. | plumbing | 1.3 | #523 (the tests check the rules, not main's old state) |
