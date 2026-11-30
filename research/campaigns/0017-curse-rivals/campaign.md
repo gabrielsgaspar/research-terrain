@@ -347,9 +347,18 @@ Closest paper: not asked, for the reason under "Read before this runs".
 Builds dry-run: `mayor_finance_panel` could not be dry-run whole before
 this PR, because its raw input is acquired by s3 and the session has no
 GCS access. Its receipts reading was dry-run on 2026-11-30 on TSE's real
-national receipts members (see the PR); the rest of the build is the
-incumbency panel's own code, which has met the real files (run
-44766227487). The fallback is the repair (`self_repair: true`).
+national receipts members, fetched from cdn.tse.jus.br, with the build's
+own `read_receipts`, `parse_receipts` and `candidacy_money` (counts
+printed only). 2020: 2,339,086 rows read, 260,820 mayoral receipt rows
+(8,102 of round 2, 641 no-receipt rows), 19,517 mayoral candidacies with
+accounts; 2024: 2,041,161, 297,291 (16,801, 344), 15,623. Every source
+pair was in the table, every value was read, no sum was below 0 and the
+sources added up: every check passed. The joins to the candidacies with
+votes and the coverage check need the bucket and were not run; the
+incumbency panel counts 18,110 (2020) and 14,766 (2024) such
+candidacies. The rest of the build is the incumbency panel's own code,
+which has met the real files (run 44766227487). The fallback is the
+repair (`self_repair: true`).
 
 Not looked at: no outcome at e+4, no receipt value and no estimate of
 this campaign. Only counts, codes and labels from the TSE files, the key
