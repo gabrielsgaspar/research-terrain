@@ -38,6 +38,13 @@ registered. It receives a `RunContext` and returns numbers only (see
 differs. The context gives out confirmation-half outcomes only after the
 analysis has taken its treatment through `RunContext.assign`, and the run
 fails if the analysis never calls it.
+
+National ideas (decision 0011): an analysis registered with `national=True` runs on
+the union of the two confirmation halves, the Legal Amazon's (`split.csv`, hash
+`confirm/split.sha256`) and the rest of the country's (`split_non_amazon.csv`, hash
+`confirm/split_non_amazon.sha256`). Each file must match its own committed hash, and
+a municipality in both stops the run. Every other analysis keeps reading `split.csv`
+only (decision 0011, point 7).
 """
 
 from __future__ import annotations
@@ -63,6 +70,7 @@ import yaml
 from terrain.storage import Store
 
 SPLIT_PATH = "sealed/split/split.csv"
+SPLIT_PATH_NON_AMAZON = "sealed/split/split_non_amazon.csv"  # decision 0011
 SEALED_PREFIX = "sealed/"
 SEALED_OUTCOMES = "sealed/outcomes/"
 PAP_DIR = "confirm/pap/"
@@ -254,24 +262,42 @@ def check_pap_commit(repo: Path, commit: str) -> None:
 # --- the two halves ---------------------------------------------------------
 
 
-def confirmation_municipalities(store: Store, split_sha256: str) -> frozenset[str]:
-    """IBGE codes of the confirmation half, from the sealed split.
-
-    The split's bytes must hash to the committed `confirm/split.sha256`.
-    """
+def _confirm_codes(store: Store, path: str, split_sha256: str, hash_file: str) -> frozenset[str]:
+    """IBGE codes of one sealed split's confirmation half; its bytes must match `hash_file`."""
     expected = split_sha256.strip()
     if not re.fullmatch(r"[0-9a-f]{64}", expected):
-        raise ConfirmError("the committed split hash is not one SHA-256")
-    data = store.read_bytes(SPLIT_PATH)
+        raise ConfirmError(f"the committed {hash_file} is not one SHA-256")
+    data = store.read_bytes(path)
     if hashlib.sha256(data).hexdigest() != expected:
-        raise ConfirmError(f"{SPLIT_PATH} does not match confirm/split.sha256")
+        raise ConfirmError(f"{path} does not match {hash_file}")
     reader = csv.DictReader(io.StringIO(data.decode("utf-8")))
     if reader.fieldnames != ["code_ibge", "half"]:
-        raise ConfirmError(f"{SPLIT_PATH} must have columns code_ibge and half")
+        raise ConfirmError(f"{path} must have columns code_ibge and half")
     codes = frozenset(row["code_ibge"] for row in reader if row["half"] == "confirm")
     if not codes:
-        raise ConfirmError(f"{SPLIT_PATH} has no confirmation municipality")
+        raise ConfirmError(f"{path} has no confirmation municipality")
     return codes
+
+
+def confirmation_municipalities(
+    store: Store, split_sha256: str, non_amazon_sha256: str | None = None
+) -> frozenset[str]:
+    """IBGE codes of the confirmation half, from the sealed split.
+
+    The split's bytes must hash to the committed `confirm/split.sha256`. With
+    `non_amazon_sha256` (a national idea, decision 0011), the confirmation half of
+    `split_non_amazon.csv` is added; its bytes must hash to
+    `confirm/split_non_amazon.sha256`, and a code in both files stops the run.
+    """
+    codes = _confirm_codes(store, SPLIT_PATH, split_sha256, "confirm/split.sha256")
+    if non_amazon_sha256 is None:
+        return codes
+    rest = _confirm_codes(
+        store, SPLIT_PATH_NON_AMAZON, non_amazon_sha256, "confirm/split_non_amazon.sha256"
+    )
+    if codes & rest:
+        raise ConfirmError(f"{len(codes & rest)} codes are in both confirmation halves")
+    return codes | rest
 
 
 # --- the treatment ----------------------------------------------------------
@@ -319,6 +345,7 @@ class RunContext:
     spec: Mapping[str, Any]
     municipalities: frozenset[str]
     seed: int
+    national: bool = False  # both confirmation halves (decision 0011)
     assigned: bool = False
     pairs: int = 0
     pairs_flipped: int = 0
@@ -376,10 +403,14 @@ class RunContext:
 
 Analysis = Callable[[RunContext], dict[str, Any]]
 ANALYSES: dict[str, Analysis] = {}
+NATIONAL: set[str] = set()  # analyses of a national idea (decision 0011)
 
 
-def register(name: str) -> Callable[[Analysis], Analysis]:
-    """Register an analysis under `name` (used by `analysis:` in a spec)."""
+def register(name: str, national: bool = False) -> Callable[[Analysis], Analysis]:
+    """Register an analysis under `name` (used by `analysis:` in a spec).
+
+    `national=True` runs it on both confirmation halves (decision 0011).
+    """
     if not _NAME.fullmatch(name):
         raise ConfirmError(f"analysis names look like 0001_direct, not {name!r}")
 
@@ -387,6 +418,10 @@ def register(name: str) -> Callable[[Analysis], Analysis]:
         if name in ANALYSES and ANALYSES[name] is not fn:
             raise ConfirmError(f"analysis {name!r} is registered twice")
         ANALYSES[name] = fn
+        if national:
+            NATIONAL.add(name)
+        else:
+            NATIONAL.discard(name)
         return fn
 
     return wrap
@@ -523,19 +558,32 @@ def run(
     mode: str,
     split_sha256: str,
     environ: Mapping[str, str],
+    non_amazon_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """Run a registered specification on the confirmation half."""
+    """Run a registered specification on the confirmation half.
+
+    A national analysis (`register(..., national=True)`) needs `non_amazon_sha256`,
+    the committed `confirm/split_non_amazon.sha256`, and runs on both halves.
+    """
     check_workflow(mode, environ)
     analysis = ANALYSES.get(spec.analysis)
     if analysis is None:
         raise ConfirmError(f"no analysis is registered as {spec.analysis!r}")
+    national = spec.analysis in NATIONAL
+    if national and non_amazon_sha256 is None:
+        raise ConfirmError(
+            f"{spec.analysis} is national: the run needs confirm/split_non_amazon.sha256"
+        )
     ctx = RunContext(
         store=store,
         mode=mode,
         params=spec.params,
         spec=spec.raw,
-        municipalities=confirmation_municipalities(store, split_sha256),
+        municipalities=confirmation_municipalities(
+            store, split_sha256, non_amazon_sha256 if national else None
+        ),
         seed=shuffle_seed(spec.sha256),
+        national=national,
     )
     raw = analysis(ctx)
     if not ctx.assigned:
@@ -550,6 +598,9 @@ def run(
         "pairs": ctx.pairs,
         "results": results,
     }
+    if national:
+        output["split_non_amazon_sha256"] = str(non_amazon_sha256).strip()
+        output["municipalities"] = len(ctx.municipalities)
     if mode == SHUFFLED:
         output["shuffle_seed"] = ctx.seed
         output["pairs_flipped"] = ctx.pairs_flipped

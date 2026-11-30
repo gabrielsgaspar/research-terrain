@@ -230,6 +230,70 @@ def test_confirmation_municipalities_needs_the_committed_hash():
         confirm.confirmation_municipalities(store, "0" * 64)
 
 
+def add_non_amazon(store, municipalities: int = 30, start: int = 3_000_001):
+    """A second sealed split (decision 0011): alternate halves, codes not in the first."""
+    codes = [str(start + i) for i in range(municipalities)]
+    half = {c: ("confirm" if i % 2 else "explore") for i, c in enumerate(codes)}
+    split = ("code_ibge,half\n" + "".join(f"{c},{half[c]}\n" for c in codes)).encode()
+    store.create(confirm.SPLIT_PATH_NON_AMAZON, split)
+    return hashlib.sha256(split).hexdigest(), frozenset(c for c in codes if half[c] == "confirm")
+
+
+def test_a_national_half_is_the_union_of_both_splits_each_checked_by_its_own_hash():
+    store, split_hash, amazon = make_world()
+    rest_hash, rest = add_non_amazon(store)
+    got = confirm.confirmation_municipalities(store, split_hash, rest_hash + "\n")
+    assert got == amazon | rest and len(rest) == 15
+    assert confirm.confirmation_municipalities(store, split_hash) == amazon
+    with pytest.raises(ConfirmError, match="split_non_amazon.csv does not match"):
+        confirm.confirmation_municipalities(store, split_hash, "0" * 64)
+    with pytest.raises(ConfirmError, match="split.csv does not match"):
+        confirm.confirmation_municipalities(store, "0" * 64, rest_hash)
+
+
+def test_a_code_in_both_confirmation_halves_stops_the_run():
+    store, split_hash, _ = make_world()
+    rest_hash, _ = add_non_amazon(store, start=1_000_001)  # the same codes as the first split
+    with pytest.raises(ConfirmError, match="in both confirmation halves"):
+        confirm.confirmation_municipalities(store, split_hash, rest_hash)
+
+
+def test_only_a_national_analysis_reads_both_halves(registered):
+    seen = {}
+
+    def look(ctx):
+        seen[ctx.national] = set(ctx.municipalities)
+        ctx.assign(pl.DataFrame({"k": ["a"]}), key=("k",), side_columns=(), negate=())
+        return {"estimates": [{"name": "x", "estimate": 0.0, "p_value": 1.0, "confirmatory": True}]}
+
+    store, split_hash, amazon = make_world()
+    rest_hash, rest = add_non_amazon(store)
+    registered("test_amazon", look)
+    confirm.register("test_national", national=True)(look)
+    try:
+        env = ENV[confirm.SHUFFLED]
+        out = confirm.run(
+            confirm.load_spec(spec_bytes(analysis="test_amazon")),
+            store,
+            confirm.SHUFFLED,
+            split_hash,
+            env,
+            rest_hash,
+        )
+        assert seen[False] == amazon and "split_non_amazon_sha256" not in out
+        spec = confirm.load_spec(spec_bytes(analysis="test_national"))
+        with pytest.raises(ConfirmError, match="is national"):
+            confirm.run(spec, store, confirm.SHUFFLED, split_hash, env)
+        out = confirm.run(spec, store, confirm.SHUFFLED, split_hash, env, rest_hash)
+        assert seen[True] == amazon | rest
+        assert out["split_non_amazon_sha256"] == rest_hash
+        assert out["municipalities"] == len(amazon | rest)
+    finally:
+        confirm.ANALYSES.pop("test_national", None)
+        confirm.NATIONAL.discard("test_national")
+    assert "test_national" not in confirm.NATIONAL
+
+
 def test_flips_depend_on_the_pair_not_on_row_order():
     keys = [(f"p{i}",) for i in range(2000)]
     flips = confirm.flips_for(keys, seed=5)

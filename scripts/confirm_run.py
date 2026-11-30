@@ -26,6 +26,7 @@ from terrain import confirm
 REPO = Path(__file__).resolve().parents[1]
 LEDGER = REPO / "confirm" / "ledger"
 SPLIT_HASH = REPO / "confirm" / "split.sha256"
+SPLIT_HASH_NON_AMAZON = REPO / "confirm" / "split_non_amazon.sha256"  # decision 0011
 
 
 def _label(spec: confirm.Spec, mode: str, accept: bool) -> str:
@@ -66,6 +67,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.mode,
                 SPLIT_HASH.read_text(encoding="utf-8"),
                 os.environ,
+                SPLIT_HASH_NON_AMAZON.read_text(encoding="utf-8"),
             )
             print(confirm.write_output(args.out_dir, output))
             return 0
