@@ -33,6 +33,9 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N006] (builder) Before a pipeline build is merged, run it on every fixture year and on the messiest real-file shape the issue describes, because s5 failed all four of its runs. From: campaign 0009, s5 had 4 runs, all failure. Added 2026-11-18.
 - [N007] (design) When one build gates several later steps, split it into smaller builds, so one failure does not leave s7, s8 and s9 waiting. From: campaign 0009, s5 blocked and s7 to s9 waiting. Added 2026-11-18.
 - [N008] (planner) Name in the plan every input the first task needs, with its path, so the build has no reason to stop and wait for a person. From: campaign 0013, s1 stopped for a person, 7.7 hours. Added 2026-11-23.
+- [N014] (builder) When a task stops, post the one input a person must give, so the first stop is not followed by a second plan. From: campaign 0015, s6 stopped for a person for 22.4 hours. Added 2026-11-30.
+- [N015] (planner) For a task whose first plan was not usable, name in the second plan what changed from the first, so the build starts from one clear list. From: campaign 0015, s6 had 2 plans. Added 2026-11-30.
+- [N016] (design) Before a run step, check that every cell a fit needs has rows in the data; an empty cell gives a non-finite value and ends the step. From: campaign 0015, s5 ended on one empty cell (no_plan, cycle C). Added 2026-11-30.
 
 ## Scoreboard
 
@@ -46,3 +49,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0012 | 12 | 0 | 0 | 0 | 0.5 | 0 | 0 | 0 |
 | 0013 | 12 | 3 | 0 | 0 | 32.0 | 3 | 3 | 2 |
 | 0014 | 6 | 3 | 0 | 0 | 30.1 | 3 | 3 | 3 |
+| 0015 | 7 | 2 | 0 | 0 | 187.2 | 3 | 2 | 1 |

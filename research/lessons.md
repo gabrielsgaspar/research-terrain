@@ -16,6 +16,27 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-11-30: What allied towns get: the main run is killed by one empty cell, a fork survives (idea 0013, issue #472)
+- Tried: campaign 0015 ran a gate
+  (`research/explore-runs/0013/45058610219.md`), a main run
+  (`research/explore-runs/0013/45061701322.md`) and one fork of the main run
+  (`research/explore-runs/0013/46428349852.md`), on the exploration half, at
+  h = 7.5%.
+- Result: the gate passed every rule (Pix first stage F 43.4; classifier
+  macro-F1 0.802 against a limit of 0.8). The main run was killed because one
+  value was not finite: the no_plan Poisson fit in cycle C had 0 rows. The
+  fork fitted that line by the linear fit only and passed: Pix minus tied b
+  1.04 (se 0.427, Holm p 0.0458); visible minus fungible b -0.805 (se 1.13,
+  Holm p 0.474). Only the visible group has a Pix first stage with F of at
+  least 10 (41.5).
+- Why: a descriptive line with an empty cell stopped a run whose declared
+  estimates were finite. The services and fungible groups are thin, so their
+  Poisson fits are wide.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0015-amendment-objects/report.md`) recommends
+  `promising`: the idea as first written met its kill criterion, and the
+  surviving variant is f1.
+
 ## 2026-11-23: Did the incumbency curse lift in 2020: the gate, the main run and one fork all survive (idea 0012, issue #455)
 - Tried: campaign 0014 ran a gate on the exploration half
   (`research/explore-runs/0012/45246860634.md`), a main run

@@ -47,3 +47,11 @@ report (`research/campaigns/NNNN-*/report.md`), where it shows them.
 | 0009 s5 | Data edge cases broke the build twice. | agent | - | decision 0016 (#434: the repair sees the failure; bounded data rules) |
 | 0010, 0012 | Design choices killed the campaigns. | design | - | none needed |
 | 0011 | Fork proposals were refused for citing only a contract. | spec | - | #435 (fork evidence files) |
+
+## 2026-11-30: campaign 0015 (What allied towns get: amendment money by instrument and by the declared use of Pix)
+
+Written by the campaign tick from the close-out's categorised friction facts. 1 plumbing stop, 13.2 hours lost.
+
+| Step | Stop | Cause | Hours lost |
+| --- | --- | --- | --- |
+| s6 | block | a pull request was closed without merging: PR #483 was closed without merging | 13.2 |
