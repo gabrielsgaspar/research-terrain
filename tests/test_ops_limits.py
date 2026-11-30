@@ -3,7 +3,7 @@
 This file is owned in `.github/CODEOWNERS`: only Gabriel changes it. It checks
 the lane's two files against the bounds the decision sets:
 
-- `ops/limits.yaml` has exactly the eight keys, each a whole number inside its
+- `ops/limits.yaml` has exactly the nine keys, each a whole number inside its
   bound, and `ops/` holds no other file (point 2 (a) and point 3);
 - `tests/conftest.py`, if it exists, names none of the words point 2 (b) bans,
   and its `pytest_configure` only registers markers; it is the only
@@ -27,7 +27,7 @@ from terrain.campaigns import limits
 
 REPO = Path(__file__).resolve().parents[1]
 
-# Decision 0020, point 3 (the last key amended 2026-11-24): key -> (minimum, maximum).
+# Decision 0020, point 3 (amended 2026-11-24 and 2026-11-30): key -> (minimum, maximum).
 # Written here as well as in terrain.campaigns.limits, so a change to either one fails.
 BOUNDS = {
     "plan_timeout_hours": (1, 6),
@@ -38,6 +38,7 @@ BOUNDS = {
     "fork_plan_timeout_hours": (2, 12),
     "max_auto_retries": (0, 3),
     "max_auto_build_restarts_per_step": (0, 2),
+    "review_timeout_hours": (1, 6),
 }
 
 # Decision 0020, point 2 (b): names that never appear in tests/conftest.py.
@@ -127,10 +128,10 @@ def test_the_bounds_match_the_code():
     assert limits.BOUNDS == BOUNDS
 
 
-def test_the_limits_file_has_exactly_the_eight_keys_inside_their_bounds():
+def test_the_limits_file_has_exactly_the_nine_keys_inside_their_bounds():
     data = yaml.safe_load((REPO / "ops" / "limits.yaml").read_text(encoding="utf-8"))
     assert isinstance(data, dict)
-    assert sorted(data) == sorted(BOUNDS) and len(data) == 8
+    assert sorted(data) == sorted(BOUNDS) and len(data) == 9
     for key, (low, high) in BOUNDS.items():
         value = data[key]
         assert type(value) is int, f"{key} is {value!r}, not a whole number"

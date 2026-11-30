@@ -36,6 +36,26 @@ plan review. They fall into five groups:
 Expect the rate to fall: each first use of a capability (first build, first
 deletion, first big task) has now happened once.
 
+## 2026-11-30: A review that could not run held campaign 0015 for six days, and nobody was told (#482, #513)
+- Tried: #483, the first build of 0015's step s6, was closed unmerged on 23
+  November and its branch `agent/issue-482` deleted, as the tick's block asked.
+  A new plan came, the tick restarted the build, and agent-build pushed a new
+  `agent/issue-482` and opened #513 on 24 November.
+- Result: CI passed, but every Agent review run stopped in its guard: "Someone
+  other than terrain-agent[bot] pushed to agent/issue-482, or it was
+  force-pushed." The guard posts nothing on the pull request, so the tick read
+  the step as "in review" and the status page said nothing was waiting on
+  Gabriel. It waited six days, until an owner-side review and a manual merge.
+- Why: GitHub's activity log keeps a branch's history after the branch is
+  deleted. The guard refuses any activity but the App's own pushes, so the
+  owner's deletion counted against the new branch of the same name. The tick
+  only had timeouts for steps with no pull request, none for a review.
+- Implication: a new build takes the first branch name with no activity at all
+  (`agent/issue-<n>`, then `-2` to `-9`); the guard stays as strict. The tick
+  blocks a task whose head passed CI with no review verdict, at once when the
+  review run failed and after `review_timeout_hours` otherwise, and mentions
+  Gabriel. Never reuse a branch name a guard reads history for.
+
 ## 2026-11-23: Two pull requests each passed CI against an older main, and main broke (#476, #479, #457)
 - Tried: merging #476 (it added the test that forbids a direct `pf.fepois`
   call) and #479 (it added such a call) on 22 November.

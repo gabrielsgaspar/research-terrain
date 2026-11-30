@@ -29,6 +29,7 @@ from terrain.campaigns.facts import (
     Snapshot,
     Unblock,
     parse_review,
+    review_run_title,
 )
 from terrain.campaigns.gate import GateContext, evaluate
 from terrain.campaigns.limits import Limits, LimitsError
@@ -1443,10 +1444,21 @@ def test_act_closes_only_campaign_tracking_issues(tmp_path, monkeypatch):
 # what the snapshot reads for restarts and the red-main pause, with nothing in it
 RESTART_READS = {
     "/actions/workflows/agent-build.yml/runs": {"workflow_runs": []},
-    "/git/matching-refs/heads/agent/issue-": [],
+    "/actions/workflows/agent-review.yml/runs": {"workflow_runs": []},
     "/commits/main/check-runs": {"check_runs": []},
     "/pulls?state=closed": [],
 }
+
+
+def review_run(run_id: int, branch: str, conclusion: str, skipped: str = "") -> dict:
+    """An Agent review run as the runs API lists it, titled for `branch` at SHA."""
+    return {
+        "id": run_id,
+        "display_title": review_run_title(branch, SHA),
+        "status": "completed",
+        "conclusion": skipped or conclusion,
+        "created_at": NOW,
+    }
 
 
 class FakeGitHub:
@@ -1513,7 +1525,7 @@ def test_github_reader_builds_the_facts(tmp_path):
         f"/commits/{SHA}/check-runs": {
             "check_runs": [
                 {"id": 1, "status": "completed", "conclusion": "failure"},
-                {"id": 2, "status": "completed", "conclusion": "success"},
+                {"id": 2, "status": "completed", "conclusion": "success", "completed_at": NOW},
             ]
         },
         f"/commits/{SHA}/statuses": [{"context": "campaign-gate", "state": "success"}],
@@ -1538,15 +1550,28 @@ def test_github_reader_builds_the_facts(tmp_path):
         "/actions/workflows/campaign-ideate.yml/runs": {"workflow_runs": []},
         "/pulls?head=o%3Aexplore%2F0003_count-555": [],
         **RESTART_READS,
+        "/actions/workflows/agent-review.yml/runs": {
+            "workflow_runs": [
+                review_run(7, "agent/issue-10", "success", "skipped"),  # CI's push twin
+                review_run(6, "agent/issue-10", "failure"),
+                review_run(5, "agent/issue-10", "success"),  # older: the newest run wins
+                {**review_run(4, "agent/issue-9", "failure"), "display_title": "Agent review"},
+            ]
+        },
     }
     gh = FakeGitHub(answers)
     pr = gh.pull_request(20)
     assert pr.ci_test == "success"  # the newest check run wins
+    assert pr.ci_test_at == NOW
     assert pr.gate_status == "success" and pr.approvals == (OWNER,)
     assert pr.review_of_head().verdict == "approve" and pr.issue_title == title
     s = gh.snapshot(now=NOW, enabled=True, app_bot=BOT, since="2026-11-08", root=root)
     assert [i.number for i in s.issues] == [10] and s.issues[0].pr.number == 20
     assert [r.id for r in s.runs] == [555] and s.record_prs == {}
+    # the newest review run of each head that was not skipped; untitled runs are left out
+    assert {t: (r.id, r.conclusion) for t, r in s.review_runs.items()} == {
+        review_run_title("agent/issue-10", SHA): (6, "failure")
+    }
     assert s.results == {"research/explore-runs/0003/555.json": {"races": {"1pct": 70}}}
     assert s.data_rules == {}
     # a manifest's data-rule notes lines (decision 0016) are read for the close-out
@@ -4000,20 +4025,15 @@ def test_no_restart_while_an_agent_build_run_is_in_flight(tmp_path):
     assert st.detail == "its build starts again once no agent-build run is queued or in progress"
 
 
-def test_an_existing_branch_blocks_the_restart(tmp_path):
+def test_a_branch_left_behind_does_not_block_the_restart(tmp_path):
+    """agent-build takes a fresh branch for a new attempt (agent/issue-<n>-<k>), so the tick
+    no longer blocks a restart on an earlier build's branch or asks the owner to delete it
+    (a deleted branch keeps its deletion in GitHub's activity log, and agent-review's guard
+    then refuses every later push to that name: campaign 0015, s6, 2026-11-24)."""
     root = make_repo(tmp_path)
-    s = snap(
-        [early_ledger(), building(root)],
-        now="2026-11-09T13:01:00Z",
-        branches=frozenset({"agent/issue-10"}),
-    )
-    actions = run_decide(root, s)
-    assert restarts(actions) == [] and types(actions) == ["comment"]
-    cause = "an earlier build's branch agent/issue-10 exists, so agent-build cannot start again"
-    assert (
-        f"s1: **blocked**. Cause: {cause}. Needs you: {NEEDS_YOU['branch_exists']}"
-        in (actions[0]["body"])
-    )
+    actions = run_decide(root, snap([early_ledger(), building(root)], now="2026-11-09T13:01:00Z"))
+    assert [a["type"] for a in restarts(actions)] == ["restart_build"]
+    assert "branch_exists" not in NEEDS_YOU
 
 
 def test_needs_human_removed_by_the_owner_restarts_at_once(tmp_path):
@@ -4305,7 +4325,7 @@ def test_github_reader_reads_the_restart_facts(tmp_path):
         "/actions/workflows/explore-run.yml/runs": {"workflow_runs": []},
         "/actions/workflows/data-pipeline.yml/runs": {"workflow_runs": []},
         "/actions/workflows/campaign-ideate.yml/runs": {"workflow_runs": []},
-        "/git/matching-refs/heads/agent/issue-": [{"ref": "refs/heads/agent/issue-10"}],
+        "/actions/workflows/agent-review.yml/runs": {"workflow_runs": []},
         "/commits/main/check-runs": {
             "check_runs": [
                 {"id": 1, "status": "completed", "conclusion": "success", "head_sha": SHA},
@@ -4331,7 +4351,6 @@ def test_github_reader_reads_the_restart_facts(tmp_path):
     )
     assert s.builds_in_flight == 2
     assert s.label_events == {10: (LabelEvent("needs-human", "unlabeled", OWNER, NOW, 2),)}
-    assert s.branches == frozenset({"agent/issue-10"})
     assert s.main_ci == MainCheck(SHA, "failure", "https://github.com/o/r/runs/2") and s.main_red
     assert s.unblocks == (Unblock(40, 10, "o", "o", NOW),)
 
@@ -4933,7 +4952,7 @@ def limits_with(**values: int) -> Limits:
 
 
 def test_limits_load_the_real_file_with_the_old_values():
-    assert load_limits() == Limits(2, 12, 2, 3, 2, 6, 2, 2)
+    assert load_limits() == Limits(2, 12, 2, 3, 2, 6, 2, 2, 3)
     assert load_limits().build_timeout == dt.timedelta(hours=12)
 
 

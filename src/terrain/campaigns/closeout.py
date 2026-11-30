@@ -93,10 +93,16 @@ STOP_CAUSES: dict[str, StopCause] = {
         # also the block once the automatic restarts are used up
         r"^(no pull request .+ after |the build stalled again after )",
     ),
+    # ledgers from before a new attempt took a fresh branch (2026-11-30)
     "branch_exists": StopCause(
         "plumbing",
         "an earlier build's branch was left behind, so the build could not start again",
         r"^an earlier build's branch ",
+    ),
+    "review_stalled": StopCause(
+        "plumbing",
+        "the agent review gave no verdict (its guard refused the branch, or it never ran)",
+        r"^(the agent review of \S+ ended '|no agent review verdict on )",
     ),
     "pr_closed": StopCause(
         "plumbing",

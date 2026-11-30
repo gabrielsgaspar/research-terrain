@@ -24,7 +24,8 @@ PATH = "ops/limits.yaml"
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 # key -> (minimum, maximum), both included. Decision 0020, point 3; the last key is
-# amended there (2026-11-24) from `build_restarts_per_block`.
+# amended there (2026-11-24) from `build_restarts_per_block`; `review_timeout_hours` is
+# added there (2026-11-30).
 BOUNDS: dict[str, tuple[int, int]] = {
     "plan_timeout_hours": (1, 6),
     "build_timeout_hours": (6, 24),
@@ -34,6 +35,7 @@ BOUNDS: dict[str, tuple[int, int]] = {
     "fork_plan_timeout_hours": (2, 12),
     "max_auto_retries": (0, 3),
     "max_auto_build_restarts_per_step": (0, 2),
+    "review_timeout_hours": (1, 6),
 }
 
 
@@ -53,6 +55,7 @@ class Limits:
     fork_plan_timeout_hours: int
     max_auto_retries: int
     max_auto_build_restarts_per_step: int
+    review_timeout_hours: int
 
     def __post_init__(self) -> None:
         for f in fields(self):
@@ -81,6 +84,10 @@ class Limits:
     @property
     def fork_plan_timeout(self) -> dt.timedelta:
         return dt.timedelta(hours=self.fork_plan_timeout_hours)
+
+    @property
+    def review_timeout(self) -> dt.timedelta:
+        return dt.timedelta(hours=self.review_timeout_hours)
 
 
 def bound(key: str) -> str:
