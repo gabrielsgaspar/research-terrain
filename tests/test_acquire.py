@@ -168,6 +168,7 @@ def test_expansion_of_the_synthetic_entry():
         ("tse_general", 9),
         ("cgu_amendments", 1),
         ("camara_deputies", 1),
+        ("tse_campaign_finance", 2),
     ],
 )
 def test_real_catalog_url_counts(name, count):

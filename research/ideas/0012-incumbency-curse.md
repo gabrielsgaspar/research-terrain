@@ -1,9 +1,9 @@
 ---
 id: "0012"
 title: "Did the incumbency curse of Brazilian mayors' parties lift in 2020?"
-status: promising
+status: exploring
 created: 2026-11-22
-updated: 2026-11-23
+updated: 2026-11-30
 datasets:
   - mayor_incumbency_panel
 kill_criteria:
@@ -135,6 +135,81 @@ So a change over time is not by itself the effect of Pix. S4 and S5 are
 the link to the money, and they are weak: the federal bench is
 predetermined but not randomised, and the money is only known after e.
 
+## Rivals and a loose end (2026-11-30, campaign 0017)
+
+Declared on 2026-11-30, after campaign 0014's main run
+(`research/explore-runs/0012/45252259366.md`), on the same exploration
+half, from Gabriel's brief: every result below is a further analysis of
+data already seen. Design unchanged (decision 0017): the estimator of
+`explore/0012_incumbency_main.py`, loaded with importlib; triangular
+kernel, h = 0.135; errors clustered by municipality; 2,000 race re-flips.
+
+A change over time has many possible causes. What the timing already
+says, by outcome election (e+4):
+
+| Outcome | Cohort | What changed |
+| --- | --- | --- |
+| 2012 | 2008 | company donations allowed; no public campaign fund |
+| 2016 | 2012 | company donations banned; no public campaign fund |
+| 2020 | 2016 | first municipal election with the public campaign fund (FEFC); held in the pandemic; council coalitions ended |
+| 2024 | 2020 | a much larger FEFC; no pandemic |
+
+So the pandemic election is the 2016 cohort's outcome, not the 2020
+cohort's, and the campaign fund grew exactly when the curse reversed.
+
+**Pair A, the panel already built** (`explore/0012_curse_rivals.py`):
+
+- **R0.** Recompute campaign 0014's H1; it must equal that record's
+  `h1.diff.b` to 1e-6.
+- **R1, race type**, fixed before the race: a sitting-mayor race if one
+  finalist has `finalist_eligible` false (that finalist won at e-4 and is
+  the sitting mayor), else an open race; races with a null are counted and
+  left out. The H1 contrast for each type and their difference
+  (**declared**); counts of each type by election; the share of the swing
+  a change in the mix of types could explain (the 2008-2016 effects by
+  type, reweighted to the 2020 mix). These are Klašnja and Titiunik's
+  "Incumbent sample" and "Open Seat sample", where they found the curse
+  concentrated in the first.
+- **R2, the pandemic cohort.** The effect for 2016 minus 2008-2012 pooled
+  (**declared**, for `party_wins_next`), and 2020 minus 2016, for
+  `party_wins_next` and for `finalist_wins_next` (eligible rows).
+- **R3, like for like with Klašnja and Titiunik (2017).** Their -0.15 is
+  the effect for the incumbent party (the party that won at t-1, its
+  margin at t, its victory at t+1) for t = 2000, 2004 and 2008, outcomes
+  to 2012 (their text: "all Brazilian mayoral elections between 1996 and
+  2012", "the 2000-2012 period"; read by Claude Code on 2026-11-30). This
+  panel has the 2004 and 2008 cohorts, not 2000. R3 pools 2004 and 2008,
+  on rows with `party_held_mayor_lag` true (their unit) and on all rows
+  (ours), with their kernel and bandwidth and with the uniform kernel at
+  10%. The earlier "replication" (S1's 2004-2012 pooled, all rows) was
+  not like for like.
+- **R4, crowding** (weak): the H1 contrast for races with
+  `n_mayor_cands` of 2 against 3 or more, fixed at e, a rough look at the
+  end of council coalitions.
+- Declared estimates (two, Holm-adjusted): R1's difference between types;
+  R2's 2016 minus 2008-2012. The rest is descriptive.
+
+**Pair B, the campaign fund** (new data: `tse_campaign_finance`,
+`mayor_finance_panel`; `explore/0012_campaign_fund.py`). Outcomes at e+4,
+0 where the party (or the finalist) has no candidacy: ln(1 + public-fund
+reais per inhabitant of `population_e`) and ln(1 + total receipts per
+inhabitant), and the same among those who ran (selected, descriptive).
+
+- **F1** (**declared**): the jump in the party's public-fund money, 2020
+  cohort minus 2016 cohort.
+- **F2** (**declared**): the same for the finalist's own candidacy
+  (eligible rows).
+- **F3**: total receipts.
+- Declared estimates (two, Holm-adjusted): F1 and F2.
+- Reading, declared before the run: if winning brings clearly more public
+  campaign money four years later in the 2020 cohort than in the 2016
+  cohort, the campaign fund is a live rival to amendments and the paper
+  must say so; if not, it is weakened but not ruled out, because party
+  money can help incumbents in ways the accounts do not show.
+
+**Not tested here:** pandemic transfers to town halls during the
+2021-2024 term; the end of council coalitions beyond R4; a 2000 cohort.
+
 ## Literature
 
 - Klašnja and Titiunik (2017), "The Incumbency Curse: Weak Parties, Term
@@ -160,6 +235,8 @@ data and no build.
 - 2026-11-22: exploring. Campaign 0014 (`research/campaigns/0014-incumbency-curse/`)
   starts when this pull request merges.
 - 2026-11-23: promising, the recommendation of campaign 0014's close-out report (`research/campaigns/0014-incumbency-curse/report.md`); Gabriel accepts it by approving this pull request. The gate, the main run and fork f1 passed every kill rule on the exploration half; the main run's H1 difference is 0.216 (RI p 0.0005), and nothing here is a finding.
+- 2026-11-30: exploring. Campaign 0017 (`research/campaigns/0017-curse-rivals/`)
+  starts when this pull request merges.
 
 ## Variants tried
 
