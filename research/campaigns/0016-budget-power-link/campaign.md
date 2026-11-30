@@ -1,7 +1,7 @@
 ---
 id: "0016"
 title: "Did legislators' budget power end the incumbency curse? Seat holders' vote share and the mayor's party winning again, 2016 and 2020"
-status: active
+status: done
 idea: "0014"
 owner: gabrielsgaspar
 created: 2026-11-30

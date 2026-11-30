@@ -16,6 +16,23 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-11-30: Did legislators' budget power end the incumbency curse: no kill rule met, and money per head is flat in S (idea 0014, issue #518)
+- Tried: campaign 0016 ran a gate (`research/explore-runs/0014/46432676397.md`),
+  a main run (`research/explore-runs/0014/46438679466.md`) and one fork of the
+  gate with high defined by S / P (`research/explore-runs/0014/46442455893.md`),
+  on the exploration half, 2016 and 2020, h = 0.135.
+- Result: the gate and the fork passed every rule (join rate 1; balance
+  omnibus p 0.725 and 0.549; smallest cell 897 and 892 races). In the main
+  run, L1 (high minus low, party wins) was -0.0862 (randomisation p 0.112,
+  Holm p 0.336), L2 -0.012 and L3 -0.0119. Money per head (L5) was flat:
+  b 0.0417, randomisation p 0.806. The declared reading is undecided.
+- Why: S may not measure access to money here, and S may proxy for local
+  party organisation. Only two elections, both after 2015.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0016-budget-power-link/report.md`) recommends
+  `parked`: no kill criterion was met, but L5 is flat, so L1 cannot be read
+  as a link.
+
 ## 2026-11-30: What allied towns get: the main run is killed by one empty cell, a fork survives (idea 0013, issue #472)
 - Tried: campaign 0015 ran a gate
   (`research/explore-runs/0013/45058610219.md`), a main run
