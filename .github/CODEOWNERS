@@ -37,6 +37,8 @@
 /scripts/confirm_run.py @gabrielsgaspar
 /tests/test_confirm.py @gabrielsgaspar
 /tests/test_registered_0001.py @gabrielsgaspar
+/src/terrain/registered/r0012/ @gabrielsgaspar
+/tests/test_registered_0012.py @gabrielsgaspar
 /tests/world_0001.py @gabrielsgaspar
 /explore/0001_registered_check.py @gabrielsgaspar
 
