@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from terrain import ods
 from terrain.ods import OdsError, read_sheet
 
 IBGE = Path(__file__).resolve().parents[1] / "data" / "fixtures" / "ibge"
@@ -115,3 +116,35 @@ def test_the_ibge_fixtures_read():
         rows = read_sheet(buf.getvalue())
         assert any(header in r for r in rows)
         assert max(len(r) for r in rows) < 100
+
+
+# --- Writing
+
+
+def test_write_ods_round_trips_through_read_sheet(tmp_path):
+    sheets = {
+        "Label": [
+            ["n", "text", "class"],
+            ["1", "PAVIMENTAÇÃO & <DRENAGEM>", ""],
+            ["2", "a\nb", "X"],
+        ],
+        "Classes": [["one line"], [""], ["after a blank"]],
+    }
+    path = ods.write_ods(tmp_path / "f.ods", sheets, {"Label": [1.0, 10.0, 3.0]})
+    assert ods.read_sheet(path, "Label") == [
+        ["n", "text", "class"],
+        ["1", "PAVIMENTAÇÃO & <DRENAGEM>"],
+        ["2", "a\nb", "X"],
+    ]
+    assert ods.read_sheet(path, "Classes") == [["one line"], [], ["after a blank"]]
+    with zipfile.ZipFile(path) as zf:
+        first = zf.infolist()[0]
+        assert first.filename == "mimetype" and first.compress_type == zipfile.ZIP_STORED
+        assert zf.read("mimetype") == b"application/vnd.oasis.opendocument.spreadsheet"
+
+
+def test_write_ods_gives_the_same_bytes_for_the_same_input(tmp_path):
+    sheets = {"S": [["a", "b"], ["c"]]}
+    one = ods.write_ods(tmp_path / "1.ods", sheets).read_bytes()
+    two = ods.write_ods(tmp_path / "2.ods", sheets).read_bytes()
+    assert one == two

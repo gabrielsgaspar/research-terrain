@@ -196,6 +196,47 @@ def test_sample_script_writes_keys_and_texts_only(tmp_path):
     assert again == ["b", "c"] and module.EXTEND_SEED == pixtext.SEED + 1
 
 
+@pytest.mark.parametrize("seed", [1, 2, 3, 4, 5])
+def test_simple_sample_is_distinct_reproducible_and_independent_of_input_order(seed):
+    keys = [f"k{i:03d}" for i in range(500)]
+    got = pixtext.simple_sample(keys, 200, seed)
+    assert len(set(got)) == 200 and set(got) <= set(keys)
+    assert pixtext.simple_sample(list(reversed(keys)) + keys[:10], 200, seed) == got
+    assert pixtext.simple_sample(keys, 200, seed + 10) != got
+    assert got != sorted(got)  # shown in the order drawn
+    with pytest.raises(ValueError):
+        pixtext.simple_sample(keys[:5], 6, seed)
+
+
+def test_handlabel_file_shows_texts_and_the_codebook_but_no_model_label(tmp_path):
+    from terrain import ods
+
+    spec = importlib.util.spec_from_file_location(
+        "pix_label_sample_hand", REPO / "scripts" / "pix_label_sample.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["pix_label_sample_hand"] = module
+    spec.loader.exec_module(module)
+    assert (module.HANDLABEL_SEED, module.N_HAND) == (20261130, 200)
+    module.N_HAND = 3
+    keys = pl.DataFrame({"key": ["a", "b", "c", "d", "e"], "text": ["TA", "TB", "TC", "TD", "TE"]})
+    keys = module.unlabelled(keys, {"e"})
+    codebook = (REPO / "data" / "reference" / "pix_object_codebook.md").read_text(encoding="utf-8")
+    chosen = module.write_handlabel(keys, tmp_path, codebook, seed=9)
+    assert chosen == pixtext.simple_sample(["a", "b", "c", "d"], 3, 9)
+    rows = ods.read_sheet(tmp_path / module.HAND_FILE, "Label")
+    assert rows[0] == ["n", "text", "class", "note", "key"]
+    assert [r[0] for r in rows[1:]] == ["1", "2", "3"]
+    assert [r[4] for r in rows[1:]] == chosen and [r[2] for r in rows[1:]] == ["", "", ""]
+    assert [r[1] for r in rows[1:]] == ["T" + k.upper() for k in chosen]
+    classes = [r[0] if r else "" for r in ods.read_sheet(tmp_path / module.HAND_FILE, "Classes")]
+    text = "\n".join(classes)
+    assert all(c in text for c in pixtext.CLASSES)
+    assert "## Decision rules and borderline cases" in text and "Answer format" not in text
+    for label in ("specificity:", "second:", "claude-"):  # nothing from the label file
+        assert label not in text
+
+
 # --- Labels
 
 

@@ -232,6 +232,19 @@ def sample_keys(
     return chosen, second
 
 
+def simple_sample(keys: Sequence[str], n: int, seed: int) -> list[str]:
+    """`n` distinct keys drawn with equal probability, in the order drawn.
+
+    The pool is the sorted set of `keys`, drawn with `random.Random(seed)`, so the sample
+    depends only on the keys and the seed. Each key's inclusion probability is
+    n / len(pool), as design-based supervised learning needs (decision 0018, point 7).
+    """
+    pool = sorted(set(keys))
+    if n > len(pool):
+        raise ValueError(f"{n} keys asked for, {len(pool)} available")
+    return random.Random(seed).sample(pool, n)
+
+
 # --- Labels
 
 
