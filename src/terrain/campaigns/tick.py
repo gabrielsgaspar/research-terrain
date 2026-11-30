@@ -81,14 +81,20 @@ A step has at most one main-related restart per red episode (from the first tick
 that sees main red, or the first Comment W, until main's CI passes): a step with a
 Comment W is restarted only by the wait, never by the stopped-red case, and the
 restart after main is green is the same one, not a second.
-A pull request from agent/issue-<n> that was closed without merging is an
-earlier attempt once a newer plan was posted after it closed: the step is read
-as if it had no pull request (plan ready, building, stalled, restarted as usual),
-until a newer pull request exists. With no newer plan it still blocks.
+A pull request from agent/issue-<n> (or a later attempt's agent/issue-<n>-<k>)
+that was closed without merging is an earlier attempt once a newer plan was
+posted after it closed: the step is read as if it had no pull request (plan
+ready, building, stalled, restarted as usual), until a newer pull request
+exists. With no newer plan it still blocks. The next build takes a fresh branch
+(`terrain.campaigns.gate.task_branches`), so a branch left behind never blocks it.
 The breaker holds the automatic ones (stalled, red), not the owner's. One
-task in flight per campaign and the model-job budget hold all of them. If
-the issue's branch agent/issue-<n> exists, agent-build would refuse it, so
-the step is blocked instead.
+task in flight per campaign and the model-job budget hold all of them.
+
+A task pull request in review whose head passed CI but has no agent review
+verdict is blocked (`review_stalled`): at once if the head's Agent review run
+ended without one (its guard refused the branch, or it failed), and otherwise
+`review_timeout_hours` after CI passed. Agent review posts nothing on the pull
+request when its guard refuses, so without this the step would wait forever.
 
 While CI's test check failed on main's head commit, the tick merges nothing,
 files nothing, starts no build, restart or run and dispatches no workflow;
@@ -145,8 +151,15 @@ from terrain.campaigns.facts import (
     ownerfix_marker,
     parse_ownerfix,
     parse_waiting,
+    review_run_title,
 )
-from terrain.campaigns.gate import GateContext, closeout_paths, evaluate, lane_problem
+from terrain.campaigns.gate import (
+    TASK_BRANCH,
+    GateContext,
+    closeout_paths,
+    evaluate,
+    lane_problem,
+)
 from terrain.campaigns.limits import BOUNDS, Limits
 from terrain.campaigns.rules import evaluate as apply_rules
 from terrain.campaigns.spec import Campaign, Step, is_protected, path_allowed
@@ -244,10 +257,11 @@ NEEDS_YOU = {
         "open the Actions tab and read the issue's last Agent build run; to start it "
         "again, remove and re-add the `agent-build` label on the issue"
     ),
-    "branch_exists": (
-        "open the Code tab, choose Branches, delete the issue's `agent/issue-<n>` branch "
-        "if no pull request needs it, then remove and re-add the `agent-build` label on "
-        "the issue"
+    "review_stalled": (
+        "open the Agent review run from the Actions tab and read its failed step. If the "
+        "guard refused the branch, the review cannot run: review the pull request against "
+        "the plan's Done when list and merge it if every item is met. Otherwise re-run "
+        "the pull request's CI to start the review again"
     ),
 }
 NEEDS_YOU_DEFAULT = "open the links and read the last comment"
@@ -388,13 +402,16 @@ def _hours_text(n: int) -> str:
 
 def live_pr(issue: Issue) -> PullRequest | None:
     """The issue's pull request, unless it is an earlier attempt: one from agent/issue-<n>
-    closed without merging, with the issue's newest plan posted after it was closed."""
+    (or agent/issue-<n>-<k>) closed without merging, with the issue's newest plan posted
+    after it was closed."""
     pr = issue.pr
+    m = TASK_BRANCH.match(pr.head_ref) if pr is not None else None
     if (
         pr is None
         or pr.merged
         or pr.state != "closed"
-        or pr.head_ref != f"agent/issue-{issue.number}"
+        or m is None
+        or int(m.group(1)) != issue.number
         or not pr.closed_at
     ):
         return pr
@@ -520,7 +537,29 @@ def _task_state(
         st.status, st.detail = "blocked", f"PR #{pr.number} was closed without merging"
         st.cause = "pr_closed"
         return st
-    return _pr_state(st, pr, gctx)
+    return _review_stall(_pr_state(st, pr, gctx), pr, snap)
+
+
+def _review_stall(st: StepState, pr: PullRequest, snap: Snapshot) -> StepState:
+    """A task pull request in review, CI passed, no agent review verdict on its head:
+    blocked once the head's Agent review run ended without one, or `review_timeout_hours`
+    after CI passed (see the module docstring)."""
+    if st.status != "in_review" or pr.ci_test != "success" or pr.review_of_head() is not None:
+        return st
+    sha = pr.head_sha[:12]
+    run = snap.review_runs.get(review_run_title(pr.head_ref, pr.head_sha))
+    if run is not None and run.status == "completed" and run.conclusion != "success":
+        st.status, st.cause = "blocked", "review_stalled"
+        st.detail = (
+            f"the agent review of {sha} ended '{run.conclusion}' without a verdict (run {run.id})"
+        )
+        return st
+    if pr.ci_test_at and _older(snap.now, pr.ci_test_at, snap.limits.review_timeout):
+        st.status, st.cause = "blocked", "review_stalled"
+        hours = _hours_text(snap.limits.review_timeout_hours)
+        st.detail = f"no agent review verdict on {sha} {hours} after CI passed"
+        st.block_key = f"no agent review verdict on {sha} after CI passed"
+    return st
 
 
 def _pr_state(st: StepState, pr: PullRequest, gctx: GateContext) -> StepState:
@@ -1510,10 +1549,6 @@ def _restart(
             st.detail = f"the build stalled again after {times}"
         return st, None, posts
     action, name, line, pr, owners = due
-    branch = f"agent/issue-{issue.number}"
-    if branch in snap.branches:
-        detail = f"an earlier build's branch {branch} exists, so agent-build cannot start again"
-        return StepState("blocked", detail, cause="branch_exists", issue=issue), None, posts
     c = v.campaign
     used, budget = (v.fork_used, c.forks.budget) if s.fork and c.forks else (v.used, c.budget)
     if used.get("max_model_jobs", 0) >= budget.get("max_model_jobs", 0):

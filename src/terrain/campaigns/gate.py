@@ -56,7 +56,20 @@ from terrain.campaigns.spec import (
 )
 from terrain.explore_figures import FIGURES_MAX_COUNT, is_record_figure
 
-TASK_BRANCH = re.compile(r"^agent/issue-(\d+)$")
+# An issue's build branch: agent/issue-<n>, or agent/issue-<n>-<k> for a later attempt.
+# agent-build takes the first of `task_branches` that GitHub records no activity for, so
+# agent-review's guard sees a branch only the App has pushed to (a deleted and re-created
+# branch keeps its deletion in the activity log, and the guard refuses it).
+TASK_BRANCH = re.compile(r"^agent/issue-(\d+)(?:-([2-9]))?$")
+MAX_BUILD_BRANCHES = 9
+
+
+def task_branches(issue: int) -> list[str]:
+    """Issue `issue`'s build branches, in the order agent-build takes them."""
+    rest = [f"agent/issue-{issue}-{k}" for k in range(2, MAX_BUILD_BRANCHES + 1)]
+    return [f"agent/issue-{issue}", *rest]
+
+
 RECORD_BRANCH = re.compile(r"^explore/(\d{4}_[a-z0-9_]{1,60})-(\d+)$")
 MANIFEST_BRANCH = re.compile(r"^data/(acquire|build)-([a-z][a-z0-9_]{0,63})-(\d+)$")
 FORK_BRANCH = re.compile(r"^forks/(\d{4})-(s\d{1,2})-(\d+)$")

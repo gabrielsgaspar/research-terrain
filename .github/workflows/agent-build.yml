@@ -22,11 +22,18 @@ name: Agent build
 #
 # Fix rounds: when agent-review asks for changes on an agent PR, it dispatches
 # this workflow (workflow_dispatch, inputs issue and review_comment) at most
-# three times per PR. A fix round checks out the existing agent/issue-<n>
+# three times per PR. A fix round checks out the pull request's existing
 # branch instead of creating it, gives the builder the review's Must fix list
 # as data next to the original plan, and pushes the new commits on top. Every
 # check below (guard, plan, verify's paths and secrets, ruff, pytest) runs
 # exactly as for a first build, over all the branch's commits.
+#
+# Build branches: a new build takes the first of agent/issue-<n>,
+# agent/issue-<n>-2, ... agent/issue-<n>-9 that GitHub records no activity
+# for (step "Choose the build branch"). A branch name is never reused: a
+# deleted branch keeps its deletion in the activity log, and agent-review's
+# guard refuses a branch with any activity but the App's own pushes (campaign
+# 0015, s6, 2026-11-24: PR #513 waited six days for a review that could not run).
 #
 # Automatic fix round (decision 0019): when the first build of a campaign
 # task fails in a way the builder can fix (it stopped, left no usable
@@ -58,7 +65,7 @@ on:
   workflow_dispatch:
     inputs:
       issue:
-        description: "Issue number of the agent task (its branch is agent/issue-<n>)"
+        description: "Issue number of the agent task (its branch is agent/issue-<n> or agent/issue-<n>-<k>)"
         type: string
         required: true
       review_comment:
@@ -74,7 +81,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BRANCH: agent/issue-${{ github.event.issue.number || inputs.issue }}
+  # BRANCH (the build branch) is set by build's "Choose the build branch" step,
+  # and passed to verify and publish as build's output `branch`.
   # verify's uv cache (setup-uv would otherwise pick a temp dir). build
   # overrides this and puts Python and the cache under /opt; see its env.
   UV_CACHE_DIR: /home/runner/.cache/uv
@@ -183,8 +191,9 @@ jobs:
       contents: read # check out the repo and its history
       issues: read # read the plan comment and when the issue was last edited
     outputs:
-      reason: ${{ steps.context.outputs.reason || steps.guard.outputs.reason || steps.plan.outputs.reason || steps.branch.outputs.reason || steps.result.outputs.reason || steps.quotes.outputs.reason || steps.commits.outputs.reason }}
+      reason: ${{ steps.context.outputs.reason || steps.guard.outputs.reason || steps.pick.outputs.reason || steps.plan.outputs.reason || steps.branch.outputs.reason || steps.result.outputs.reason || steps.quotes.outputs.reason || steps.commits.outputs.reason }}
       guard_ok: ${{ steps.guard.outputs.guard_ok }}
+      branch: ${{ steps.pick.outputs.branch }}
       base_sha: ${{ steps.branch.outputs.base_sha }}
       plan_url: ${{ steps.plan.outputs.plan_url }}
       issue: ${{ steps.context.outputs.issue }}
@@ -266,7 +275,6 @@ jobs:
             echo "fix_round=" >> "${GITHUB_OUTPUT}"
             exit 0
           fi
-          branch="agent/issue-${issue}"
           gh api "repos/${REPO}/issues/comments/${INPUT_COMMENT}" > "${RUNNER_TEMP}/review.json" \
             || fail "Could not read review comment ${INPUT_COMMENT}."
           # Decision 0019: agent-build's own automatic fix round. The comment
@@ -320,6 +328,10 @@ jobs:
           fi
           pr="$(jq -r '.issue_url | split("/") | last' "${RUNNER_TEMP}/review.json")"
           gh api "repos/${REPO}/pulls/${pr}" > "${RUNNER_TEMP}/pr.json" || fail "Comment ${INPUT_COMMENT} is not on a pull request."
+          # The pull request's branch: agent/issue-<n>, or a later attempt's agent/issue-<n>-<k>.
+          branch="$(jq -r .head.ref "${RUNNER_TEMP}/pr.json")"
+          [[ "${branch}" =~ ^agent/issue-${issue}(-[2-9])?$ ]] \
+            || fail "Comment ${INPUT_COMMENT} is not on a pull request from a build branch of #${issue}."
           REVIEW="${RUNNER_TEMP}/review.json" PRJSON="${RUNNER_TEMP}/pr.json" BRANCH_NAME="${branch}" \
           OUT="${RUNNER_TEMP}/agent-out/review.md" python3 -I - <<'PY'
           import json, os, re, sys
@@ -367,6 +379,7 @@ jobs:
             echo "fix_round=${rounds}"
             echo "pr=${pr}"
             echo "pr_head=$(jq -r .head.sha "${RUNNER_TEMP}/pr.json")"
+            echo "pr_branch=${branch}"
           } >> "${GITHUB_OUTPUT}"
           echo "Fix round ${rounds} of 3 for #${pr} (${branch})."
 
@@ -412,6 +425,41 @@ jobs:
           done
           # report runs only if this is set, so a failed guard posts nothing.
           echo "guard_ok=true" >> "${GITHUB_OUTPUT}"
+
+      # 1b. The build branch. A fix round on a pull request keeps its branch.
+      #     Any other build takes the first name GitHub records no activity
+      #     for at all (no push, creation or deletion by anyone), so
+      #     agent-review's guard, which refuses any activity but the App's own
+      #     pushes, sees only this build's. An automatic fix round gets the
+      #     same name as its first attempt, which pushed nothing.
+      - name: Choose the build branch
+        id: pick
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ steps.context.outputs.issue }}
+          PR_BRANCH: ${{ steps.context.outputs.pr_branch }}
+        run: |
+          set -euo pipefail
+          fail() { printf 'reason=%s\n' "$1" >> "${GITHUB_OUTPUT}"; echo "::error::$1"; exit 1; }
+          [[ "${ISSUE}" =~ ^[1-9][0-9]{0,8}$ ]] || fail "The issue number is not a number."
+          branch="${PR_BRANCH}"
+          if [ -z "${branch}" ]; then
+            for name in "agent/issue-${ISSUE}" "agent/issue-${ISSUE}-"{2..9}; do
+              count="$(gh api "repos/${REPO}/activity?ref=refs/heads/${name}&per_page=1" --jq length)" \
+                || fail "Could not read GitHub's activity log for ${name}."
+              if [ "${count}" = 0 ]; then
+                branch="${name}"
+                break
+              fi
+              echo "${name} has activity already; a new build does not reuse it."
+            done
+            [ -n "${branch}" ] || fail "Issue #${ISSUE} has used all nine build branch names. A person must decide."
+          fi
+          [[ "${branch}" =~ ^agent/issue-${ISSUE}(-[2-9])?$ ]] || fail "${branch} is not a build branch of #${ISSUE}."
+          echo "Build branch: ${branch}"
+          echo "branch=${branch}" >> "${GITHUB_OUTPUT}"
+          echo "BRANCH=${branch}" >> "${GITHUB_ENV}"
 
       # 2. The plan. The newest comment by github-actions[bot] that starts with
       #    "## Agent plan: " must be a Plan (not "Needs clarification", "Out of
@@ -944,6 +992,8 @@ jobs:
     if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 15
+    env:
+      BRANCH: ${{ needs.build.outputs.branch }}
     # Runs Claude's code (pytest) again, from a fresh checkout. No secrets.
     permissions:
       contents: read # check out the repo
@@ -1498,6 +1548,7 @@ jobs:
     timeout-minutes: 10
     env:
       FIX_ROUND: ${{ needs.build.outputs.fix_round }}
+      BRANCH: ${{ needs.build.outputs.branch }}
     # GITHUB_TOKEN only checks out. The push and the PR use a token from our
     # own GitHub App, so that CI runs on the PR without an approval click
     # (GITHUB_TOKEN pushes start no workflows). That token is minted after the

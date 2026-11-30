@@ -49,8 +49,15 @@ from terrain.campaigns.facts import (
     Snapshot,
     Unblock,
     parse_review,
+    review_run_title,
 )
-from terrain.campaigns.gate import FORK_BRANCH, MANIFEST_BRANCH, RECORD_BRANCH, TASK_BRANCH
+from terrain.campaigns.gate import (
+    FORK_BRANCH,
+    MANIFEST_BRANCH,
+    RECORD_BRANCH,
+    TASK_BRANCH,
+    task_branches,
+)
 from terrain.campaigns.limits import load as load_limits
 
 _NEXT = re.compile(r'<([^>]+)>;\s*rel="next"')
@@ -60,6 +67,7 @@ LOG_TAIL_LINES = 200
 FAILED = ("failure", "timed_out")
 IDEATE_WORKFLOW = "campaign-ideate.yml"
 BUILD_WORKFLOW = "agent-build.yml"
+REVIEW_WORKFLOW = "agent-review.yml"
 MAX_FORK_PLAN_FILES = 40  # a fork plan adds at most a few forks' files
 RESTART_LABELS = ("agent-build", "needs-human")  # the label events the tick restarts from
 UNBLOCK_PRS = 50  # recently updated closed pull requests read for `Unblocks #<n>` lines
@@ -278,11 +286,11 @@ class GitHub:
         checks = self.get(f"/commits/{head_sha}/check-runs", check_name="test").get(
             "check_runs", []
         )
-        ci = None
+        ci, ci_at = None, ""
         if checks:
             newest = max(checks, key=lambda c: c.get("id", 0))  # a re-run replaces older runs
             if newest.get("status") == "completed":
-                ci = newest.get("conclusion")
+                ci, ci_at = newest.get("conclusion"), str(newest.get("completed_at") or "")
         statuses = self.pages(f"/commits/{head_sha}/statuses", limit=1)
         gate = next((s["state"] for s in statuses if s.get("context") == "campaign-gate"), None)
         notes = [c for c in self.comments(number) if c.author == REVIEW_BOT]
@@ -341,6 +349,7 @@ class GitHub:
             run_workflow=run_workflow,
             added_texts=added,
             agent_note=max(notes, key=lambda c: c.created_at) if notes else None,
+            ci_test_at=ci_at,
         )
 
     def _added_texts(
@@ -379,6 +388,19 @@ class GitHub:
             return None
         newest = max(found, key=lambda p: p["number"])
         return self.pull_request(newest["number"], with_issue=with_issue)
+
+    def task_pr(self, number: int) -> PullRequest | None:
+        """Issue `number`'s newest build pull request: from agent/issue-<n>, or from a
+        later attempt's agent/issue-<n>-<k> once the one before was closed unmerged."""
+        found = None
+        for branch in task_branches(number):
+            pr = self.pr_for_branch(branch, with_issue=False)
+            if pr is None:
+                break
+            found = pr
+            if pr.merged or pr.state == "open":
+                break
+        return found
 
     # -- the tick's snapshot -------------------------------------------------
 
@@ -432,6 +454,36 @@ class GitHub:
                 facts[r.id] = scanner.facts()
         return logs
 
+    def review_runs(self, created_since: str) -> dict[str, Run]:
+        """The newest Agent review run of each pull request head, by its title, leaving
+        out skipped runs (CI runs twice per push; only one of them starts a review)."""
+        raw = self.pages(
+            f"/actions/workflows/{REVIEW_WORKFLOW}/runs",
+            key="workflow_runs",
+            limit=3,
+            created=f">={created_since}",
+        )
+        newest: dict[str, Run] = {}
+        for r in raw:
+            title = str(r.get("display_title", ""))
+            parts = title.split(" ")  # Agent review <branch> <sha>; older runs: Agent review
+            if r.get("conclusion") == "skipped" or len(parts) != 4:
+                continue
+            if title != review_run_title(parts[2], parts[3]):
+                continue
+            run = Run(
+                r["id"],
+                REVIEW_WORKFLOW,
+                title,
+                r["status"],
+                r.get("conclusion"),
+                r["created_at"],
+                r.get("updated_at", ""),
+            )
+            if title not in newest or run.id > newest[title].id:
+                newest[title] = run
+        return newest
+
     # -- restarts and the red-main pause -------------------------------------
 
     def builds_in_flight(self, now: str) -> int:
@@ -463,13 +515,6 @@ class GitHub:
                 newest.get("conclusion") or "", "pending"
             )
         return MainCheck(str(newest.get("head_sha", "")), state, str(newest.get("html_url", "")))
-
-    def agent_branches(self) -> frozenset[str]:
-        """The agent/issue-<n> branches that exist."""
-        raw = self.pages("/git/matching-refs/heads/agent/issue-", limit=3)
-        return frozenset(
-            str(r["ref"]).removeprefix("refs/heads/") for r in raw or [] if r.get("ref")
-        )
 
     def label_events(self, number: int) -> tuple[LabelEvent, ...]:
         """Issue `number`'s agent-build and needs-human label events, oldest first."""
@@ -544,7 +589,7 @@ class GitHub:
             names = {lb["name"] for lb in raw.get("labels", [])}
             if with_pr and raw["state"] == "open" and names & set(RESTART_LABELS):
                 label_events[number] = self.label_events(number)
-            pr = self.pr_for_branch(f"agent/issue-{number}", with_issue=False) if with_pr else None
+            pr = self.task_pr(number) if with_pr else None
             if pr is not None:
                 pr = replace(pr, issue_body=body, issue_title=title)
             issues.append(
@@ -632,10 +677,10 @@ class GitHub:
             snap,
             label_events=label_events,
             builds_in_flight=building,
-            branches=self.agent_branches(),
             main_ci=self.main_check(),
             unblocks=self.unblocks(),
             limits=limits,
+            review_runs=self.review_runs(since),
         )
 
 

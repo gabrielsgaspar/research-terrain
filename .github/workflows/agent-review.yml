@@ -31,6 +31,9 @@ name: Agent review
 # (decision 0021)"; it counts like a met one only if the builder's
 # "## Contradiction (decision 0021)" section is in the PR body.
 # workflow_run only fires once this file is on main.
+# The run's title names the branch and head commit it reviews, so the campaign tick
+# can tell a review that ended without a verdict (terrain.campaigns.facts.review_run_title).
+run-name: Agent review ${{ github.event.workflow_run.head_branch }} ${{ github.event.workflow_run.head_sha }}
 on:
   workflow_run:
     workflows: [CI]
@@ -84,7 +87,9 @@ jobs:
       #      the match is checked here, not trusted from the query.
       #    - Every push to the branch was by our App, with no force push, and
       #      the newest one is the tested commit.
-      #    - The branch is agent/issue-<n>; the issue's author and whoever
+      #    - The branch is agent/issue-<n>, or agent/issue-<n>-<k> (k 2 to 9) for a
+      #      later attempt, which agent-build starts on a name with no activity at
+      #      all; the issue's author and whoever
       #      last added `agent-build` have admin or write, because the issue
       #      text goes to Claude (the same rule as agent-plan and agent-build).
       #      In a campaign the agent App files the issue and swaps its labels
@@ -114,7 +119,7 @@ jobs:
             [ "${permission}" = admin ] || [ "${permission}" = write ]
           }
 
-          [[ "${BRANCH}" =~ ^agent/issue-([1-9][0-9]{0,8})$ ]] || fail "The branch is not named agent/issue-<number>."
+          [[ "${BRANCH}" =~ ^agent/issue-([1-9][0-9]{0,8})(-[2-9])?$ ]] || fail "The branch is not named agent/issue-<number> or agent/issue-<number>-<attempt>."
           issue="${BASH_REMATCH[1]}"
 
           if [ "${TRIGGERING_ACTOR}" != "${APP_BOT}" ]; then
@@ -839,6 +844,7 @@ jobs:
             | gh api --method POST "repos/${REPO}/issues/${PR}/comments" --input - --jq .id)"
           if [ "${fix:-}" = true ]; then
             issue="${BRANCH#agent/issue-}"
+            issue="${issue%%-*}"  # agent/issue-<n>-<k>: a later attempt of issue <n>
             if [[ "${issue}" =~ ^[0-9]+$ ]] && gh workflow run agent-build.yml --repo "${REPO}" --ref main \
                 -f issue="${issue}" -f review_comment="${comment_id}"; then
               echo "Dispatched fix round for issue #${issue} (review comment ${comment_id})."

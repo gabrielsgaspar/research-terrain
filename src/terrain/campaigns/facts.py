@@ -117,6 +117,8 @@ class PullRequest:
     added_texts: tuple[tuple[str, str], ...] = ()
     # the newest comment an agent workflow posted on the pull request (decision 0019)
     agent_note: Comment | None = None
+    # when the newest `test` check on the head finished, "" if it has not
+    ci_test_at: str = ""
 
     def review_of_head(self) -> Review | None:
         mine = [r for r in self.reviews if self.head_sha.startswith(r.sha)]
@@ -229,12 +231,13 @@ class Snapshot:
     # Agent build runs queued or in progress, for any issue (a run cannot be tied to
     # its issue from the API: a fix round's run carries no issue number)
     builds_in_flight: int = 0
-    # the agent/issue-<n> branches that exist (agent-build refuses to start on one)
-    branches: frozenset[str] = frozenset()
     # CI's test check on main's head commit; None if it was not read
     main_ci: MainCheck | None = None
     # recently merged pull requests with an `Unblocks #<n>` line
     unblocks: tuple[Unblock, ...] = ()
+    # the newest Agent review run of each pull request head that was not skipped, by its
+    # title (`review_run_title`); runs from before the title named the head are not here
+    review_runs: dict[str, Run] = field(default_factory=dict)
     # ops/limits.yaml (decision 0020), read at the start of the tick; built by hand
     # (tests), the file of this checkout. Never a default value: a bad file raises.
     limits: Limits = field(default_factory=load)
@@ -243,6 +246,11 @@ class Snapshot:
     def main_red(self) -> bool:
         """Did CI's test check fail on main's head commit?"""
         return self.main_ci is not None and self.main_ci.state == "failure"
+
+
+def review_run_title(branch: str, sha: str) -> str:
+    """The title of an Agent review run (`run-name` in agent-review.yml) for a head."""
+    return f"Agent review {branch} {sha}"
 
 
 def ownerfix_marker(test: str) -> str:
