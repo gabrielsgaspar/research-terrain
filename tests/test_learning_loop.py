@@ -692,7 +692,9 @@ def test_github_reader_reads_the_failure_log_of_a_closeout_pr():
 
 
 def test_next_note_id_never_reuses_a_removed_one(tmp_path):
-    assert next_note_id(REPO) == "N014"  # N009 to N013 were removed; the intro names them
+    # N009 to N013 were removed and the intro names them, so they are never used again;
+    # every close-out adds notes after them, so this is a floor, not the exact next id
+    assert int(next_note_id(REPO)[1:]) >= 14
     (tmp_path / "research").mkdir()
     assert next_note_id(tmp_path) == "N001"
     (tmp_path / NOTES_PATH).write_text(
@@ -718,11 +720,34 @@ def test_the_scoreboard_rows_carry_the_stops():
 
 
 def test_status_page_shows_the_stops_of_the_last_five_campaigns(tmp_path):
-    assert status.stops_line(REPO) == (
+    # on main: the five newest Scoreboard rows, oldest first (every close-out adds a row)
+    newest = sorted(r["Campaign"] for r in closeout.read_scoreboard(REPO))[-5:]
+    line = status.stops_line(REPO)
+    assert line.startswith("Stops for you, last 5 campaigns: ")
+    assert [part.split(" ")[0] for part in line.split(": ", 1)[1].split(", ")] == newest
+    assert status.stops_line(tmp_path) == ""
+    six = tmp_path / "six"
+    (six / "research").mkdir(parents=True)
+    (six / NOTES_PATH).write_text(
+        "## Notes\n\n## Scoreboard\n\n| " + " | ".join(SCOREBOARD_HEADER) + " |\n"
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
+        + "".join(
+            f"| {cid} | 0 | 0 | 0 | 0 | 0 | 0 | {mine} | {plumbing} |\n"
+            for cid, mine, plumbing in (
+                ("0014", "3", "3"),
+                ("0009", "1", "n/a"),
+                ("0010", "0", "0"),
+                ("0011", "0", "0"),
+                ("0012", "0", "0"),
+                ("0013", "3", "2"),
+            )
+        ),
+        encoding="utf-8",
+    )
+    assert status.stops_line(six) == (
         "Stops for you, last 5 campaigns: 0010 0, 0011 0, 0012 0, 0013 3 (2 plumbing), "
         "0014 3 (3 plumbing)"
     )
-    assert status.stops_line(tmp_path) == ""
     root = make_repo(tmp_path / "r")
     (root / NOTES_PATH).write_text(
         "## Notes\n\n## Scoreboard\n\n| " + " | ".join(SCOREBOARD_HEADER) + " |\n"
@@ -752,4 +777,6 @@ def test_the_failure_log_starts_from_the_history():
     ):
         assert words in text, words
     sections = [ln for ln in text.splitlines() if ln.startswith("## ")]
-    assert sections == ["## 2026-11-24: the history so far (from Gabriel's notes of 22 November)"]
+    # the history comes first; every close-out from 0015 on appends a dated section after it
+    assert sections[0] == "## 2026-11-24: the history so far (from Gabriel's notes of 22 November)"
+    assert all(re.match(r"^## \d{4}-\d{2}-\d{2}: ", ln) for ln in sections)
