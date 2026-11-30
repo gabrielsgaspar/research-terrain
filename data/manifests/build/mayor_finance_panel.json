@@ -1,0 +1,46 @@
+{
+  "dataset": "mayor_finance_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/mayor_finance_panel/45a3ac1704c73778/",
+  "created_at": "2026-11-30T15:11:48.370382+00:00",
+  "code_commit": "08d163a88801dac6de9c3695c6e3b8e214e84750",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/mayor_finance_panel/45a3ac1704c73778/panel_2016.parquet",
+      "sha256": "8ed651ebb5d173f892a4d8ebdc13614d692a19a989f6bf064e1706fa05ad8db3",
+      "bytes": 85248
+    },
+    {
+      "path": "data/derived/mayor_finance_panel/45a3ac1704c73778/panel_2020.parquet",
+      "sha256": "88e6e548328d1d0783a5a5d99e8a33ed1efc421f1443e64393c939b167de6af9",
+      "bytes": 82885
+    },
+    {
+      "path": "data/derived/mayor_finance_panel/45a3ac1704c73778/coverage.parquet",
+      "sha256": "5b046604692bd28d26140049dec4d737a5c600d44a5fa5df11d252615dba1943",
+      "bytes": 1667
+    }
+  ],
+  "notes": "Y2020: mayoral_receipt_rows=260820, round2_rows=8102, no_receipt_rows=641, rows_by_source=fefc:38086,other:217870,party_fund:4223,none:641, candidacies_by_accounts_type=FINAL:18928,PARCIAL:289,REGULARIZA\u00c7\u00c3O DA OMISS\u00c3O:259,RELAT\u00d3RIO FINANCEIRO:41, candidacies_with_votes=18110, with_accounts=18071, coverage=0.9978, accounts_without_a_candidacy_with_votes=1446; Y2024: mayoral_receipt_rows=297291, round2_rows=16801, no_receipt_rows=344, rows_by_source=fefc:32605,other:262132,party_fund:2210,none:344, candidacies_by_accounts_type=FINAL:15541,PARCIAL:36,REGULARIZA\u00c7\u00c3O DA OMISS\u00c3O:27,RELAT\u00d3RIO FINANCEIRO:19, candidacies_with_votes=14766, with_accounts=14745, coverage=0.9986, accounts_without_a_candidacy_with_votes=878; E2016: rows=5342, rows_both_halves=10700, party_candidacy_next=2486, party_with_accounts=2486, finalist_candidacy_next=2372, finalist_with_accounts=2372, party_two_candidacies=124, finalist_two_candidacies=0; E2020: rows=5370, rows_both_halves=10734, party_candidacy_next=2424, party_with_accounts=2424, finalist_candidacy_next=2155, finalist_with_accounts=2154, party_two_candidacies=110, finalist_two_candidacies=0",
+  "inputs": [
+    "data/derived/tse_results/6f2af3d28c84af90/_MANIFEST.json",
+    "data/derived/tse_candidates/73af2aca241094a0/_MANIFEST.json",
+    "data/derived/tse_parties/5163c8aeaaebe88c/_MANIFEST.json",
+    "data/derived/mayor_incumbency_panel/ca9d009aa3ce9e02/_MANIFEST.json",
+    "data/raw/tse/campaign_finance/2026-11-30/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/mayor_finance_panel/45a3ac1704c73778/panel_2016.parquet",
+      "sha256": "6bd88b1d69ca7d37be4c41d4ea63d29e62a9231334759d079db95fa6aedbcb95",
+      "bytes": 85376
+    },
+    {
+      "path": "sealed/outcomes/mayor_finance_panel/45a3ac1704c73778/panel_2020.parquet",
+      "sha256": "16d2614970fd7ae5bac82546aaa3afa436459e5d570ac9278275cf8194fcb5e2",
+      "bytes": 82016
+    }
+  ]
+}
