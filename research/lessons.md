@@ -16,6 +16,23 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-11-30: Why did the incumbency curse reverse in 2020: race type does not explain it, the campaign-fund rival did not run (idea 0012, issue #533)
+- Tried: campaign 0017 ran a rivals script (`research/explore-runs/0012/46453391050.md`)
+  and one fork with the finalist's own win as the outcome
+  (`research/explore-runs/0012/46475091439.md`), on the exploration half,
+  h = 0.135. The campaign-fund task and run did not run: two instructions of
+  equal rank in the task's issue conflicted.
+- Result: H1 was reproduced (difference 6.94e-16). Race type, sitting minus
+  open: b -0.0762 (RI p 0.4); in the fork, b 0.00185 (RI p 0.989). The pandemic
+  cohort, 2016 minus 2008-2012, b 0.0784 (RI p 0.0925, Holm p 0.185). Like for
+  like with Klasnja and Titiunik, incumbent party, triangular 0.135: b -0.163
+  against their -0.15.
+- Why: the mix of race types hardly moved (open 0.549 to 0.506), so it cannot
+  carry the swing. Whether the campaign fund does is untested.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0017-curse-rivals/report.md`) recommends `promising`
+  and a short follow-up campaign for the campaign-fund rival.
+
 ## 2026-11-30: Did legislators' budget power end the incumbency curse: no kill rule met, and money per head is flat in S (idea 0014, issue #518)
 - Tried: campaign 0016 ran a gate (`research/explore-runs/0014/46432676397.md`),
   a main run (`research/explore-runs/0014/46438679466.md`) and one fork of the
