@@ -55,3 +55,7 @@ Written by the campaign tick from the close-out's categorised friction facts. 1 
 | Step | Stop | Cause | Hours lost |
 | --- | --- | --- | --- |
 | s6 | block | a pull request was closed without merging: PR #483 was closed without merging | 13.2 |
+
+## 2026-11-30: campaign 0016 (Did legislators' budget power end the incumbency curse? Seat holders' vote share and the mayor's party winning again, 2016 and 2020)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

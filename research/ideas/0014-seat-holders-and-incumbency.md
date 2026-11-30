@@ -1,7 +1,7 @@
 ---
 id: "0014"
 title: "Did legislators' budget power end the incumbency curse? Seat holders' vote share and the mayor's party winning again"
-status: exploring
+status: parked
 created: 2026-11-30
 updated: 2026-11-30
 datasets:
@@ -160,6 +160,12 @@ they are.
 - 2026-11-30: proposed (Gabriel's brief, 2026-11-30).
 - 2026-11-30: exploring. Campaign 0016 (`research/campaigns/0016-budget-power-link/`)
   starts when this pull request merges.
+
+- 2026-11-30: parked, the recommendation of campaign 0016's close-out report (`research/campaigns/0016-budget-power-link/report.md`); Gabriel accepts it by approving this pull request. No kill criterion was met, but money per head did not rise with S, so the main run's reading is undecided (L1 -0.0862, randomisation p 0.112).
+
+## Variants tried
+
+- f1 (parent step s2): measure. High is defined by R = S / P instead of S. Verdict: survived (fork), one fork tried at s2.
 
 ## Log
 
