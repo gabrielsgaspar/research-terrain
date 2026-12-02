@@ -32,6 +32,8 @@ dev = [
     "pytest>=9.2.0",
     "pytest-xdist>=3.8.0",
     "ruff>=0.17.3",
+    # Exact pin: a new ty release can add rules and turn CI red; upgrade it in its own PR.
+    "ty==1.0.0",
 ]
 
 [tool.ruff]
