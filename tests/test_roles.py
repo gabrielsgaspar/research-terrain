@@ -30,7 +30,7 @@ EXPECTED = {
         "Plan",
         "claude-opus-5-5",
         "40",
-        "d61227a5e7ec75cdf0a5b67fe78847d9a64a59f7d9a76283e2040680c30f1bf8",
+        "8f9f3a2f85206a12ded93b30c5e4b6b0a7abd6906a375fb4a8fb8f8acadc7102",
     ),
     "builder": (
         "agent-build.yml",
@@ -38,7 +38,7 @@ EXPECTED = {
         "Build",
         "claude-sonnet-5-5",
         "160",
-        "407bd2570671d63d75542f26f722848b890abd5faae8f8945e91ac2bcc5bf936",
+        "41558ec97437b57548bc377d2ca607cd82f29df55044b26dfe38aaa46f136071",
     ),
     "reviewer": (
         "agent-review.yml",

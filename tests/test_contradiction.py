@@ -660,7 +660,7 @@ FAKE_UV_FAILING = """\
 #!/usr/bin/env bash
 case "$*" in
   "sync --locked" | "sync --locked --offline") exit 0 ;;
-  "run ruff check ." | "run ruff format --check .") exit 0 ;;
+  "run ruff check ." | "run ruff format --check ." | "run ty check") exit 0 ;;
   "run pytest") cat "${FAKE_DIR}/pytest-task.log"; exit 1 ;;
   "run pytest -- "*) cat "${FAKE_DIR}/pytest-main.log"; exit 1 ;;
 esac
@@ -697,7 +697,7 @@ def run_step(job, name, env, cwd):
 @needs_bash
 def test_verify_saves_the_failing_ids_when_pytest_fails(tmp_path):
     env, out = fake_uv(tmp_path, "FAILED tests/test_a.py::test_one - x\n1 failed\n")
-    done = run_step("verify", "ruff check, ruff format --check, pytest", env, tmp_path)
+    done = run_step("verify", "ruff check, ruff format --check, ty check, pytest", env, tmp_path)
     assert done.returncode == 1
     outputs = tbfr.read_outputs(out)
     assert outputs["pytest_ids"] == "true" and outputs["fixable"] == "bundle"
@@ -709,7 +709,7 @@ def test_verify_saves_the_failing_ids_when_pytest_fails(tmp_path):
 @needs_bash
 def test_verify_saves_no_ids_when_pytest_fails_without_a_usable_id(tmp_path):
     env, out = fake_uv(tmp_path, "FAILED tests/t.py::t[a b] - x\nINTERNALERROR\n")
-    done = run_step("verify", "ruff check, ruff format --check, pytest", env, tmp_path)
+    done = run_step("verify", "ruff check, ruff format --check, ty check, pytest", env, tmp_path)
     assert done.returncode == 1
     assert "pytest_ids" not in tbfr.read_outputs(out)
     assert (tmp_path / "failing-ids.txt").read_text(encoding="utf-8") == ""

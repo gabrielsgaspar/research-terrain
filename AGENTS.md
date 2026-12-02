@@ -40,11 +40,12 @@ stop.
 ```bash
 uv sync                                 # install dependencies
 uv run ruff check . && uv run ruff format .
+uv run ty check                         # type check of src/ (config in pyproject.toml)
 uv run pytest                           # never touches the network, GCS or a model
 ```
 
-Run `uv run ruff check .`, `uv run ruff format --check .` and `uv run pytest`
-before saying a task is done.
+Run `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check`
+and `uv run pytest` before saying a task is done.
 
 ## Layout
 
@@ -132,6 +133,13 @@ overleaf/         the paper (Git submodule to Overleaf), human-only
 
 - Logic lives in `src/terrain/` with tests; scripts in `pipeline/`,
   `explore/` and `figures/` stay thin.
+- `uv run ty check` must pass on `src/`. Fix a type error in the code. When
+  a value is set because of a status the checker cannot see, say so with
+  `terrain.need.need(value, "what")`, not an `assert`. Suppress a diagnostic
+  only for a library's wrong or missing types, with the rule named and the
+  reason on the same line: `# ty: ignore[rule-name]  # why`. Never add to
+  `ty-baseline.json`: it lists old diagnostics in modules hashed into build
+  outputs, and only shrinks (a test checks).
 - Every figure imports the shared style in `src/terrain/style.py`
   (`terrain.style`), follows `figures/STYLE.md`, and is saved as PNG through
   its `save_png`.
