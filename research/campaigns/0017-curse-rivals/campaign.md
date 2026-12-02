@@ -1,7 +1,7 @@
 ---
 id: "0017"
 title: "Why did the incumbency curse reverse in 2020? Rivals to amendment money (race type, the pandemic cohort, the campaign fund) and a like-for-like Klasnja-Titiunik check"
-status: active
+status: done
 idea: "0012"
 owner: gabrielsgaspar
 created: 2026-11-30

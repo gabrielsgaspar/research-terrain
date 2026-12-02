@@ -59,3 +59,7 @@ Written by the campaign tick from the close-out's categorised friction facts. 1 
 ## 2026-11-30: campaign 0016 (Did legislators' budget power end the incumbency curse? Seat holders' vote share and the mayor's party winning again, 2016 and 2020)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-11-30: campaign 0017 (Why did the incumbency curse reverse in 2020? Rivals to amendment money (race type, the pandemic cohort, the campaign fund) and a like-for-like Klasnja-Titiunik check)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

@@ -36,6 +36,7 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N014] (builder) When a task stops, post the one input a person must give, so the first stop is not followed by a second plan. From: campaign 0015, s6 stopped for a person for 22.4 hours. Added 2026-11-30.
 - [N015] (planner) For a task whose first plan was not usable, name in the second plan what changed from the first, so the build starts from one clear list. From: campaign 0015, s6 had 2 plans. Added 2026-11-30.
 - [N016] (design) Before a run step, check that every cell a fit needs has rows in the data; an empty cell gives a non-finite value and ends the step. From: campaign 0015, s5 ended on one empty cell (no_plan, cycle C). Added 2026-11-30.
+- [N017] (design) Before filing a task draft, check that no two of its lines ask for different things of one output, because lines of equal rank that differ cannot be ranked. From: campaign 0017, s5 had two equal-rank lines that conflicted. Added 2026-11-30.
 
 ## Scoreboard
 
@@ -51,3 +52,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0014 | 6 | 3 | 0 | 0 | 30.1 | 3 | 3 | 3 |
 | 0015 | 7 | 2 | 0 | 0 | 187.2 | 3 | 2 | 1 |
 | 0016 | 6 | 0 | 0 | 0 | 1.4 | 0 | 0 | 0 |
+| 0017 | 8 | 0 | 0 | 0 | 2.7 | 1 | 0 | 0 |
