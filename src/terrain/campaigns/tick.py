@@ -163,6 +163,7 @@ from terrain.campaigns.gate import (
 from terrain.campaigns.limits import BOUNDS, Limits
 from terrain.campaigns.rules import evaluate as apply_rules
 from terrain.campaigns.spec import Campaign, Step, is_protected, path_allowed
+from terrain.need import need
 
 GATE_WORKFLOW = "campaign-gate.yml"
 EXPLORE_WORKFLOW = "explore-run.yml"
@@ -312,6 +313,23 @@ class StepState:
     # for a block whose cause names a limit from ops/limits.yaml: the cause in its old
     # fixed wording, which its id hashes instead of `detail` (see the module docstring)
     block_key: str = ""
+
+    # The issue, pull request, run and repair that the status says are set (`need`).
+    @property
+    def need_issue(self) -> Issue:
+        return need(self.issue, "the step's issue")
+
+    @property
+    def need_pr(self) -> PullRequest:
+        return need(self.pr, "the step's pull request")
+
+    @property
+    def need_run(self) -> Run:
+        return need(self.run, "the step's run")
+
+    @property
+    def need_repair(self) -> Issue:
+        return need(self.repair, "the step's repair issue")
 
     def links(self) -> str:
         parts = []
@@ -791,7 +809,7 @@ def _repair_state(
     out = StepState(rst.status, issue=issue, pr=rst.pr, run=st.run, repair=issue)
     if rst.status == "done":
         out.status = "repair_merged"
-        out.detail = f"repair PR #{rst.pr.number} merged; the run starts again"
+        out.detail = f"repair PR #{rst.need_pr.number} merged; the run starts again"
     elif rst.status == "blocked":
         out.detail, out.cause = f"the repair task: {rst.detail}", rst.cause
         out.block_key = f"the repair task: {rst.block_key}" if rst.block_key else ""
@@ -882,7 +900,7 @@ def _adoption_of(events: dict[str, str]) -> tuple[str, str, tuple[str, ...]] | N
     found = sorted((events[e], e) for e in events if ADOPT_EVENT.match(e))
     if not found:
         return None
-    m = ADOPT_EVENT.match(found[0][1])
+    m = need(ADOPT_EVENT.match(found[0][1]), "the adoption event")
     return m.group(1), m.group(2), tuple(m.group(3).split(","))
 
 
@@ -940,7 +958,7 @@ def view(
                 st = StepState("skipped", "an earlier kill rule stopped the campaign")
             parent = c.fork(s.fork).parent_step if s.fork and c.fork(s.fork) else ""
             for a in s.after:
-                dep, dep_step = states[a], c.step(a)
+                dep, dep_step = states[a], need(c.step(a), f"step {a}")
                 if a == parent or (s.id in adopted and a == point):
                     continue  # a fork point: its verdict, whatever it is, is what forks follow
                 if dep.status == "skipped":
@@ -1020,6 +1038,10 @@ class PointState:
     detail: str = ""
     pr: PullRequest | None = None
     facts: dict = field(default_factory=dict)  # the ideation comment's counts
+
+    @property
+    def need_pr(self) -> PullRequest:
+        return need(self.pr, "the fork plan's pull request")
 
 
 def ideation_comment(v: CampaignView, sid: str, app_bot: str) -> tuple[dict, str] | None:
@@ -1103,7 +1125,7 @@ def fork_outcome(v: CampaignView, fork_id: str, can_start: bool, now: str) -> st
     """survived, killed, cannot run, or pending: what fork `fork_id` came to so far."""
     c = v.campaign
     f = c.fork(fork_id)
-    steps = [c.step(sid) for sid in f.step_ids if c.step(sid)]
+    steps = [s for sid in f.step_ids if (s := c.step(sid))]
     states = [v.states[s.id] for s in steps]
     runs = [v.states[s.id] for s in steps if s.kind == "explore_run"]
     if any(st.status == "done" and st.verdict == "killed" for st in runs):
@@ -1272,7 +1294,7 @@ def forks_facts(v: CampaignView, snap: Snapshot, root: Path) -> str:
 
     rows = []
     for f in c.fork_files:
-        steps = [c.step(sid) for sid in f.step_ids if c.step(sid)]
+        steps = [s for sid in f.step_ids if (s := c.step(sid))]
         runs = [s for s in steps if s.kind == "explore_run"]
         outcome = fork_outcome(v, f.id, False, snap.now)
         verdict = f"{outcome} (fork)" if outcome in ("survived", "killed") else outcome
@@ -1295,7 +1317,7 @@ def forks_facts(v: CampaignView, snap: Snapshot, root: Path) -> str:
         found = ideation_comment(v, sid, snap.app_bot)
         facts = found[0] if found else {}
         at = c.forks_at(sid)
-        ran = [f for f in at if any(_begun(v, c.step(x)) for x in f.step_ids if c.step(x))]
+        ran = [f for f in at if any(_begun(v, s) for x in f.step_ids if (s := c.step(x)))]
         survived = [f for f in at if fork_outcome(v, f.id, False, snap.now) == "survived"]
         proposed = facts.get("proposed", len(at))
         refused = facts.get("refused", 0)
@@ -1411,7 +1433,7 @@ def _waiting_due(s: Step, st: StepState, snap: Snapshot) -> Due | None:
     w, check = st.waiting, snap.main_ci
     if w is None or check is None or check.state != "success":
         return None
-    n = st.issue.number
+    n = st.need_issue.number
     if check.sha[:12] != w.sha:
         why = f"CI's test check passed on main at {check.sha[:12]}, not {w.sha}"
     elif _older(snap.now, w.created_at, MAIN_SAME_SHA_WAIT):
@@ -1429,7 +1451,7 @@ def _restart_due(
     v: CampaignView, s: Step, st: StepState, snap: Snapshot, gctx: GateContext, plan: Plan
 ) -> tuple[Due | None, list[tuple[str, str]]]:
     """The restart task step `s` is due, if any, and a stopped-red event to post."""
-    issue = st.issue
+    issue = st.need_issue
     events, owner, n = v.events, gctx.repo_owner, issue.number
     labels = sorted(snap.label_events.get(n, ()), key=lambda e: (_time(e.created_at), e.id))
     last = _last_restart(s.id, events)
@@ -1498,7 +1520,7 @@ def _restart_due(
     ]
     posts: list[tuple[str, str]] = []
     if snap.main_red and not stops:
-        sha = snap.main_ci.sha[:12]
+        sha = need(snap.main_ci, "main's CI check").sha[:12]
         name = f"{s.id}:stopped-red:{sha}"
         if name in events:
             return None, []  # the same commit red again after a restart: the stall rule is left
@@ -1594,12 +1616,12 @@ def _close_skipped(st: StepState, snap: Snapshot) -> dict:
     comment = (
         "Skipped by the campaign tick (decision 0021): the build found two instructions "
         "and neither is stricter, so it stopped. The build: "
-        f"{_run_link(snap, st.contradiction.run)}. The campaign goes on without this step "
-        "and the steps after it."
+        f"{_run_link(snap, need(st.contradiction, 'the contradiction').run)}. "
+        "The campaign goes on without this step and the steps after it."
     )
     return {
         "type": "close_task",
-        "issue": st.issue.number,
+        "issue": st.need_issue.number,
         "state_reason": "not_planned",
         "comment": comment,
     }
@@ -1733,7 +1755,7 @@ def _skipped_line(s: Step, st: StepState) -> str:
     the builder's comment gave them, each cut by code to QUOTE_CHARS characters."""
     quotes = " ".join(
         f'Text {k}{_where(q)}: "{cut_quote(q.text)}"'
-        for k, q in enumerate(st.contradiction.quotes, 1)
+        for k, q in enumerate(need(st.contradiction, "the contradiction").quotes, 1)
     )
     where = f"#{st.issue.number}" if st.issue else "its issue"
     return (
@@ -1776,7 +1798,9 @@ def checks_not_run(v: CampaignView) -> list[str]:
             out.append(f"Kill rule {k.id} of step {s.id} ({k.says}) was never applied: {reason}.")
     for s in c.steps:
         pr = v.states[s.id].pr
-        review = pr.review_of_head() if pr and pr.merged else None
+        if pr is None or not pr.merged:
+            continue
+        review = pr.review_of_head()
         for rid, status in sorted((review.referee if review else {}).items()):
             if status == "Not applicable":
                 out.append(
@@ -2210,7 +2234,10 @@ def _reason(v: CampaignView, stopped: bool, today: dt.date) -> str:
         return "the owner stopped it"
     point = v.adoption[1] if v.adoption else ""
     if any(
-        s.verdict == "killed" and c.step(k).on_kill == "stop" and not c.step(k).fork and k != point
+        s.verdict == "killed"
+        and (step := need(c.step(k), f"step {k}")).on_kill == "stop"
+        and not step.fork
+        and k != point
         for k, s in states.items()
     ):
         return "a kill rule stopped it"
@@ -2342,14 +2369,14 @@ def _advance(
                 wait = breaker_wait if hold else "once no other task is in flight"
                 st = StepState(
                     "repair_waiting",
-                    f"run {st.run.id} ended '{st.run.conclusion}' after "
+                    f"run {st.need_run.id} ended '{st.need_run.conclusion}' after "
                     f"{snap.limits.max_auto_retries} retries; a repair is filed {wait}",
                     run=st.run,
                 )
             elif why_not == "":
                 event(
                     _repair_event(s.id),
-                    f"{s.id}: run {st.run.id} ended '{st.run.conclusion}' after "
+                    f"{s.id}: run {st.need_run.id} ended '{st.need_run.conclusion}' after "
                     f"{snap.limits.max_auto_retries} retries. Filing a repair task to fix "
                     "the code "
                     f"(repair {_repairs(c, v) + 1} of at most {repair.MAX_PER_CAMPAIGN} "
@@ -2358,11 +2385,11 @@ def _advance(
                 title, body = repair.repair_issue(
                     c,
                     s,
-                    st.run.id,
-                    snap.run_logs.get(st.run.id, ""),
+                    st.need_run.id,
+                    snap.run_logs.get(st.need_run.id, ""),
                     repair.repair_paths(c, s, gctx.codeowners),
                     repair.MAX_PER_STEP,
-                    snap.run_facts.get(st.run.id),
+                    snap.run_facts.get(st.need_run.id),
                 )
                 doing.append(
                     {
@@ -2392,7 +2419,7 @@ def _advance(
                 event(
                     _repair_event(s.id, "run"),
                     f"{s.id}: started `{s.stage} {s.target}` again after the repair "
-                    f"(PR #{st.pr.number}).",
+                    f"(PR #{st.need_pr.number}).",
                 )
                 doing.append(run_dispatch(c, s))
                 slots.take(c, s)
@@ -2402,15 +2429,15 @@ def _advance(
                 if hold or slots.wait(c, s):
                     st = StepState(
                         "retry_waiting",
-                        f"run {st.run.id} ended '{st.run.conclusion}'; it starts again "
+                        f"run {st.need_run.id} ended '{st.need_run.conclusion}'; it starts again "
                         f"{breaker_wait if hold else slots.wait(c, s)}",
                         run=st.run,
                     )
                 else:
                     event(
                         f"{s.id}:retry:{st.retry}",
-                        f"{s.id}: run {st.run.id} ended '{st.run.conclusion}'. Retrying by "
-                        f"itself ({st.retry} of {snap.limits.max_auto_retries}) with a "
+                        f"{s.id}: run {st.need_run.id} ended '{st.need_run.conclusion}'. "
+                        f"Retrying by itself ({st.retry} of {snap.limits.max_auto_retries}) with a "
                         "fresh run.",
                     )
                     doing.append(run_dispatch(c, s))
@@ -2422,14 +2449,14 @@ def _advance(
                 if hold or slots.wait(c, s):
                     st = StepState(
                         "resume_waiting",
-                        f"run {st.run.id} is still exporting ({n} of {m} done); it starts "
+                        f"run {st.need_run.id} is still exporting ({n} of {m} done); it starts "
                         f"again {breaker_wait if hold else slots.wait(c, s)}",
                         run=st.run,
                     )
                 else:
                     event(
                         f"{s.id}:continue:{k}:{n}",
-                        f"{s.id}: run {st.run.id} is still exporting ({n} of {m} done). "
+                        f"{s.id}: run {st.need_run.id} is still exporting ({n} of {m} done). "
                         f"Starting it again by itself ({k} of at most {MAX_CONTINUES}); "
                         "this is no failure and uses no retry.",
                     )
@@ -2447,12 +2474,12 @@ def _advance(
                     f"{s.id}: repair PR #{st.repair.pr.number} merged.",
                 )
             if st.status == "done" and s.kind == "task":
-                event(f"{s.id}:merged", f"{s.id}: PR #{st.pr.number} merged.")
+                event(f"{s.id}:merged", f"{s.id}: PR #{st.need_pr.number} merged.")
             if st.status == "done" and s.kind == "explore_run":
                 lines = "\n".join(f"  - {ln}" for ln in st.verdict_lines)
                 event(
                     f"{s.id}:verdict",
-                    f"{s.id}: run {st.run.id} recorded (PR #{st.pr.number}). Verdict: "
+                    f"{s.id}: run {st.need_run.id} recorded (PR #{st.need_pr.number}). Verdict: "
                     f"**{verdict_words(c, s, st)}**.{fork_note(c, s)}\n{lines}",
                 )
             if st.status == "done" and s.kind == "pipeline_run":
@@ -2471,19 +2498,19 @@ def _advance(
                 doing.append(
                     {
                         "type": "swap_labels",
-                        "issue": st.issue.number,
+                        "issue": st.need_issue.number,
                         "remove": "agent-plan",
                         "add": "agent-build",
                     }
                 )
             elif st.status == "mergeable":
-                doing.append({"type": "merge", "pr": st.pr.number, "sha": st.pr.head_sha})
+                doing.append({"type": "merge", "pr": st.need_pr.number, "sha": st.need_pr.head_sha})
             elif st.status == "awaiting_gate":
                 doing.append(
                     {
                         "type": "dispatch",
                         "workflow": GATE_WORKFLOW,
-                        "inputs": {"pr": str(st.pr.number)},
+                        "inputs": {"pr": str(st.need_pr.number)},
                     }
                 )
 
@@ -2499,19 +2526,21 @@ def _advance(
                 points_busy = True
                 event(
                     f"{sid}:ideate:pr",
-                    f"{sid}: the ideation proposed forks in PR #{ps.pr.number}; the gate checks "
-                    "them and the tick merges it.",
+                    f"{sid}: the ideation proposed forks in PR #{ps.need_pr.number}; "
+                    "the gate checks them and the tick merges it.",
                 )
                 if red:
                     pass  # merged once main is green again
                 elif ps.detail == "mergeable":
-                    doing.append({"type": "merge", "pr": ps.pr.number, "sha": ps.pr.head_sha})
+                    doing.append(
+                        {"type": "merge", "pr": ps.need_pr.number, "sha": ps.need_pr.head_sha}
+                    )
                 elif ps.detail == "awaiting_gate":
                     doing.append(
                         {
                             "type": "dispatch",
                             "workflow": GATE_WORKFLOW,
-                            "inputs": {"pr": str(ps.pr.number)},
+                            "inputs": {"pr": str(ps.need_pr.number)},
                         }
                     )
             elif ps.status == "ideating":
@@ -2703,21 +2732,23 @@ def _advance(
                         {
                             "type": "dispatch",
                             "workflow": GATE_WORKFLOW,
-                            "inputs": {"pr": str(cst.pr.number)},
+                            "inputs": {"pr": str(cst.need_pr.number)},
                         }
                     )
-                elif cst.status == "mergeable" and c.owner in cst.pr.approvals:
+                elif cst.status == "mergeable" and c.owner in cst.need_pr.approvals:
                     # the owner's GitHub review approves this exact head commit:
                     # that is how the owner accepts the report (decision 0012)
                     event(
-                        f"closeout:approved:{cst.pr.head_sha[:12]}",
-                        f"Close-out approved by @{c.owner}; merging PR #{cst.pr.number}.",
+                        f"closeout:approved:{cst.need_pr.head_sha[:12]}",
+                        f"Close-out approved by @{c.owner}; merging PR #{cst.need_pr.number}.",
                     )
-                    doing.append({"type": "merge", "pr": cst.pr.number, "sha": cst.pr.head_sha})
+                    doing.append(
+                        {"type": "merge", "pr": cst.need_pr.number, "sha": cst.need_pr.head_sha}
+                    )
                 elif cst.status == "mergeable":
                     event(
                         "closeout:ready",
-                        f"@{c.owner} the report is ready: PR #{cst.pr.number}. To accept it, "
+                        f"@{c.owner} the report is ready: PR #{cst.need_pr.number}. To accept it, "
                         "open the pull request, choose Files changed, then Review changes, "
                         "then Approve. It is then merged for you. To reject it, close the "
                         "pull request.",

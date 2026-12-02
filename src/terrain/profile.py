@@ -30,6 +30,7 @@ import re
 import unicodedata
 from collections.abc import Iterable, Mapping
 from pathlib import Path
+from typing import cast
 
 ENV = "TERRAIN_PROFILE_OUT"  # where the build writes its profile; unset: nothing is written
 
@@ -138,7 +139,9 @@ def write_profile(
     profile raises ValueError: it is a bug in the check, caught by its tests.
     """
     if isinstance(counts, Mapping):
-        triples = [(p, c, n) for (p, c), n in counts.items()]
+        # a Mapping could also match the Iterable branch; the signature says it does not
+        pairs = cast(Mapping[tuple[str, str], int], counts)
+        triples = [(p, c, n) for (p, c), n in pairs.items()]
     else:
         triples = list(counts)
     rows = sorted([str(p), str(c), n] for p, c, n in triples)

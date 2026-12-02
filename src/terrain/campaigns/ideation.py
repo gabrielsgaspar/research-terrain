@@ -167,7 +167,7 @@ def _line(text: object, limit: int = TITLE_MAX) -> str:
 
 def parent_verdict(root: Path, c: Campaign, point: str) -> tuple[str, str, list[str]]:
     """(record path, verdict, rule lines) of the fork point's newest run record."""
-    parent = c.step(point)
+    parent = c.need_step(point)
     found = forks.parent_records(root, c, parent)
     if not found:
         return "", "", []
@@ -207,7 +207,7 @@ def with_envelope(root: Path, c: Campaign, envelope: forks.Envelope) -> dict[str
 def brief(root: Path, c: Campaign, point: str, dry_run: bool = False) -> str:
     """The page the ideation model reads first, written by code."""
     env = c.forks
-    parent = c.step(point)
+    parent = c.need_step(point)
     record, verdict, lines = parent_verdict(root, c, point)
     at = c.forks_at(point)
     left = env.max_forks - len(c.fork_files)
@@ -231,7 +231,7 @@ def brief(root: Path, c: Campaign, point: str, dry_run: bool = False) -> str:
     rule_lines = "\n".join(f"  - {ln}" for ln in lines) or "  - (no record)"
 
     def what(sid: str) -> str:
-        s = c.step(sid)
+        s = c.need_step(sid)
         if s.kind == "task" and (root / s.draft).is_file():
             first = (root / s.draft).read_text(encoding="utf-8").split("\n", 1)[0]
             return f"{sid} ({s.type} task): {first.removeprefix('# Task: ')}"
@@ -462,7 +462,8 @@ def build(
     """
     if not isinstance(data, dict) or data.get("decision") not in ("fork", "none"):
         return Built("none", "the ideation job returned no usable answer", 0)
-    props = data.get("forks") if isinstance(data.get("forks"), list) else []
+    props = data.get("forks")
+    props = props if isinstance(props, list) else []
     out = Built(
         decision=str(data["decision"]),
         reason=_safe(data.get("reason"), 600),
@@ -511,8 +512,8 @@ def build(
         overlay = trial
         out.files.update(files)
         fork = c2.fork(fid)
-        steps = ", ".join(f"{sid} {c2.step(sid).kind}" for sid in fork.step_ids)
-        rules = sum(len(c2.step(s).kill_rules) for s in fork.step_ids)
+        steps = ", ".join(f"{sid} {c2.need_step(sid).kind}" for sid in fork.step_ids)
+        rules = sum(len(c2.need_step(s).kill_rules) for s in fork.step_ids)
         out.written.append(
             (fid, title, f"{fork.type}: {fork.dimension}. Steps: {steps}; {rules} kill rules.")
         )

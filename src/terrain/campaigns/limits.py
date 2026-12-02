@@ -18,6 +18,7 @@ from dataclasses import dataclass, fields
 from pathlib import Path
 
 import yaml
+import yaml.resolver
 
 PATH = "ops/limits.yaml"
 # This checkout's root: the tick runs from a checkout of main, so this is the file on main.

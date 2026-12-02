@@ -122,7 +122,7 @@ def font_family() -> str:
 def configure() -> Any:
     """Apply the paper style to matplotlib and return pyplot."""
     family = font_family()
-    plt.rcParams.update(
+    plt.rcParams.update(  # ty: ignore[no-matching-overload]  # matplotlib types rc keys as literal names
         {
             **RCPARAMS,
             "font.family": family,

@@ -247,11 +247,12 @@ def waiting_on_you(
                     out.append(_block_item(c, f"step {s.id}", st, snap, tracking))
         elif cst.status == "blocked":
             out.append(_block_item(c, "close-out", cst, snap, tracking))
-        elif cst.status == "mergeable" and c.owner not in cst.pr.approvals:
+        elif cst.status == "mergeable" and c.owner not in cst.need_pr.approvals:
             out.append(
-                f"- Campaign {c.id}: the report is ready in PR #{cst.pr.number}. To accept it, "
-                "open the pull request, choose Files changed, then Review changes, then "
-                "Approve; it is then merged for you. To reject it, close the pull request."
+                f"- Campaign {c.id}: the report is ready in PR #{cst.need_pr.number}. "
+                "To accept it, open the pull request, choose Files changed, then Review "
+                "changes, then Approve; it is then merged for you. To reject it, close the "
+                "pull request."
             )
     return out
 

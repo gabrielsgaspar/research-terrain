@@ -18,6 +18,7 @@ from __future__ import annotations
 import re
 import tempfile
 from collections.abc import Sequence
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -77,6 +78,14 @@ Extent = tuple[float, float, float, float]
 
 
 # --- Reading
+
+
+def _number(value: object) -> float:
+    """A polars numeric scalar (`Series.min()` and the like) as a float. polars types
+    these as any Python literal, so a type checker cannot see that they are numbers."""
+    if isinstance(value, bool) or not isinstance(value, int | float | Decimal):
+        raise TypeError(f"expected a number, got {value!r}")
+    return float(value)
 
 
 def fetch(store: Store, manifest: dict[str, Any], suffix: str, tmp_dir: Path) -> Path:
@@ -395,7 +404,7 @@ def _population_cells(ax: Any, cells: pl.DataFrame, norm: LogNorm) -> PolyCollec
         cells["x_km"].to_numpy(), cells["y_km"].to_numpy(), cells["pop_2022"].to_numpy()
     )
     collection = PolyCollection(
-        squares,
+        squares,  # ty: ignore[invalid-argument-type]  # stub wants a Sequence; arrays work
         array=values,
         cmap=style.SCALES["purple"],
         norm=norm,
@@ -416,7 +425,7 @@ def population_figure(layers: Layers, cells: pl.DataFrame) -> tuple[Any, Any, An
     fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.1)
     base_map(ax, layers, POPULATION_ZOOM)
     pop = cells["pop_2022"]
-    norm = _colour_norm(int(pop.max()) if (pop > 0).any() else 1)
+    norm = _colour_norm(int(_number(pop.max())) if (pop > 0).any() else 1)
     collection = _population_cells(ax, cells, norm)
     child = style.inset(ax, POPULATION_INSET, POPULATION_INSET, corner=POPULATION_INSET_CORNER)
     base_map(child, layers, amazon_extent(layers))
@@ -824,10 +833,10 @@ def close_pair_extent(exposures: Sequence[pl.DataFrame]) -> Extent:
         raise ValueError("the municipality has no reached cells to draw")
     m = EXTENT_MARGIN_KM
     return (
-        float(cells["x_km"].min()) - m,
-        float(cells["x_km"].max()) + 1 + m,
-        float(cells["y_km"].min()) - m,
-        float(cells["y_km"].max()) + 1 + m,
+        _number(cells["x_km"].min()) - m,
+        _number(cells["x_km"].max()) + 1 + m,
+        _number(cells["y_km"].min()) - m,
+        _number(cells["y_km"].max()) + 1 + m,
     )
 
 
@@ -873,7 +882,7 @@ def close_pair_figure(
 ) -> tuple[Any, list[Any], Any, Any]:
     """Figure 6: two panels, one extent and one exposure scale; returns fig, axes, bar, legend."""
     extent = close_pair_extent(exposures)
-    vmax = max(float(e["e"].max() or 0.0) for e in exposures)
+    vmax = max(_number(e["e"].max() or 0.0) for e in exposures)
     norm = Normalize(0.0, vmax if vmax > 0 else 1.0)
     fig, grid = plt.subplots(1, 2, figsize=style.WIDE)
     axes = list(grid)
@@ -898,7 +907,7 @@ def close_pair_figure(
             )
             ax.add_collection(
                 PolyCollection(
-                    squares,
+                    squares,  # ty: ignore[invalid-argument-type]  # stub wants a Sequence; arrays work
                     array=values,
                     cmap=style.SCALES[style.DEFAULT_SCALE],
                     norm=norm,
