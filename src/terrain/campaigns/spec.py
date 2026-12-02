@@ -23,6 +23,7 @@ from typing import Any
 import yaml
 
 from terrain.campaigns.codeowners import CodeOwners
+from terrain.need import need
 
 CAMPAIGNS_DIR = "research/campaigns"
 STATUSES = {"draft", "active", "done", "stopped"}
@@ -150,6 +151,10 @@ class Campaign:
 
     def step(self, step_id: str) -> Step | None:
         return next((s for s in self.steps if s.id == step_id), None)
+
+    def need_step(self, step_id: str) -> Step:
+        """Step `step_id`, which the caller knows the campaign has (`need`)."""
+        return need(self.step(step_id), f"step {step_id}")
 
     @property
     def main_steps(self) -> tuple[Step, ...]:
@@ -400,9 +405,9 @@ def _check_against_repo(c: Campaign, root: Path, owners: CodeOwners, problems: l
             exists = (root / "explore" / f"{s.script}.py").is_file()
             earlier = ancestors(c, s.id)
             made_before = any(
-                f"explore/{s.script}.py" in c.step(a).allowed_paths
-                for a in earlier
-                if c.step(a) and c.step(a).kind == "task"
+                f"explore/{s.script}.py" in e.allowed_paths
+                for e in (c.step(a) for a in earlier)
+                if e and e.kind == "task"
             )
             if not exists and not made_before:
                 problems.append(
@@ -425,7 +430,7 @@ def _check_against_repo(c: Campaign, root: Path, owners: CodeOwners, problems: l
             if not (root / "pipeline" / s.stage / f"{s.target}.py").is_file():
                 earlier = ancestors(c, s.id)
                 path = f"pipeline/{s.stage}/{s.target}.py"
-                if not any(c.step(a) and path in c.step(a).allowed_paths for a in earlier):
+                if not any(e and path in e.allowed_paths for e in (c.step(a) for a in earlier)):
                     problems.append(
                         f"{where}: step {s.id} runs {path}, which neither exists "
                         "nor is written by an earlier task step"
@@ -435,10 +440,11 @@ def _check_against_repo(c: Campaign, root: Path, owners: CodeOwners, problems: l
 def ancestors(c: Campaign, step_id: str) -> set[str]:
     """Every step that `step_id` comes after, directly or through other steps."""
     out: set[str] = set()
-    frontier = set(c.step(step_id).after) if c.step(step_id) else set()
+    first = c.step(step_id)
+    frontier = set(first.after) if first else set()
     while frontier:
         out |= frontier
-        frontier = {a for f in frontier if c.step(f) for a in c.step(f).after} - out
+        frontier = {a for s in (c.step(f) for f in frontier) if s for a in s.after} - out
     return out
 
 
@@ -508,7 +514,8 @@ def parse_campaign(root: Path, folder: Path, overlay: Mapping[str, str] | None =
         problems.append(f"{where}: 'end_by' is before 'created'")
     if created and end_by and (end_by - created).days > 31:
         problems.append(f"{where}: a campaign may run at most 31 days")
-    raw_budget = fm.get("budget") if isinstance(fm.get("budget"), dict) else {}
+    raw_budget = fm.get("budget")
+    raw_budget = raw_budget if isinstance(raw_budget, dict) else {}
     budget: dict[str, int] = {}
     for key in sorted(BUDGET_KEYS):
         value = raw_budget.get(key)
@@ -586,7 +593,7 @@ def parse_campaign(root: Path, folder: Path, overlay: Mapping[str, str] | None =
     for key, n in (("max_tasks", tasks), ("max_explore_runs", runs), ("max_pipeline_runs", pipes)):
         if key in budget and budget[key] < n:
             problems.append(f"{where}: budget.{key} is {budget[key]} but the campaign lists {n}")
-    return Campaign(**{**c.__dict__, "problems": tuple(problems)})
+    return replace(c, problems=tuple(problems))
 
 
 def load_campaigns(root: Path) -> list[Campaign]:

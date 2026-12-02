@@ -6,6 +6,7 @@ can overwrite an existing object: `create` raises `ObjectExistsError`.
 
 from __future__ import annotations
 
+import builtins
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -17,7 +18,7 @@ class ObjectExistsError(FileExistsError):
 class Store(Protocol):
     def exists(self, path: str) -> bool: ...
 
-    def list(self, prefix: str) -> list[str]: ...
+    def list(self, prefix: str) -> builtins.list[str]: ...
 
     def read_bytes(self, path: str) -> bytes: ...
 
@@ -35,7 +36,7 @@ class MemoryStore:
     def exists(self, path: str) -> bool:
         return path in self._objects
 
-    def list(self, prefix: str) -> list[str]:
+    def list(self, prefix: str) -> builtins.list[str]:
         return sorted(p for p in self._objects if p.startswith(prefix))
 
     def read_bytes(self, path: str) -> bytes:
@@ -71,7 +72,7 @@ class GCSStore:
     def exists(self, path: str) -> bool:
         return bool(self._bucket.blob(path).exists())
 
-    def list(self, prefix: str) -> list[str]:
+    def list(self, prefix: str) -> builtins.list[str]:
         blobs = self._client.list_blobs(self._bucket, prefix=prefix)
         return sorted(b.name for b in blobs)
 

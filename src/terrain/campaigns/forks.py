@@ -38,7 +38,7 @@ import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 import yaml
 
@@ -167,7 +167,7 @@ class Fork:
 # -- the envelope ----------------------------------------------------------------------
 
 
-def _whole(value: object, lo: int, hi: int | None = None) -> bool:
+def _whole(value: object, lo: int, hi: int | None = None) -> TypeGuard[int]:
     if isinstance(value, bool) or not isinstance(value, int):
         return False
     return value >= lo and (hi is None or value <= hi)

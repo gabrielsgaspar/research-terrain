@@ -818,7 +818,7 @@ jobs:
             --model ${{ steps.role.outputs.model }}
             --max-turns ${{ steps.role.outputs.max_turns }}
             --tools "Read,Grep,Glob,Edit,Write,Bash"
-            --allowedTools "Read" "Grep" "Glob" "Edit(./**)" "Bash(uv sync)" "Bash(uv run ruff *)" "Bash(uv run pytest *)" "Bash(git status)" "Bash(git diff)" "Bash(git add *)" "Bash(git rm *)" "Bash(git commit -m *)"
+            --allowedTools "Read" "Grep" "Glob" "Edit(./**)" "Bash(uv sync)" "Bash(uv run ruff *)" "Bash(uv run ty check*)" "Bash(uv run pytest *)" "Bash(git status)" "Bash(git diff)" "Bash(git add *)" "Bash(git rm *)" "Bash(git commit -m *)"
             --disallowedTools "mcp__*" "NotebookEdit" "WebFetch" "WebSearch" "Edit(./.git/**)" "Edit(./.agent-build/**)" "Bash(git commit *-F *)" "Bash(git commit *--file*)" "Bash(git commit *--template*)" "Bash(git commit *-t *)" "Bash(git * --pathspec-from-file*)" "Read(./.git/config)" "Read(//proc/**)" "Read(//etc/**)" "Read(//root/**)" "Read(//tmp/**)" "Read(//home/runner/.*)" "Read(//home/runner/.*/**)" "Read(//home/runner/work/_temp/**)" "Read(//home/runner/work/_actions/**)" "Read(//home/runner/work/_tool/**)" "Read(//home/runner/runners/**)"
             --json-schema '{"type":"object","properties":{"status":{"type":"string","enum":["done","blocked","contradiction"]},"summary":{"type":"string"},"contradictions_resolved":{"type":"array","items":{"type":"object","properties":{"winner":{"type":"object","properties":{"text":{"type":"string"},"source":{"type":"string"},"level":{"type":"integer","minimum":1,"maximum":6}},"required":["text","source","level"]},"loser":{"type":"object","properties":{"text":{"type":"string"},"source":{"type":"string"},"level":{"type":"integer","minimum":1,"maximum":6}},"required":["text","source","level"]},"why":{"type":"string"},"tests":{"type":"array","items":{"type":"string"}}},"required":["winner","loser","why","tests"]}},"quotes":{"type":"array","items":{"type":"object","properties":{"text":{"type":"string"},"source":{"type":"string"},"level":{"type":"integer","minimum":1,"maximum":6}},"required":["text","source","level"]}}},"required":["status","summary"]}'
           prompt: ${{ steps.role.outputs.prompt }}
@@ -1449,12 +1449,12 @@ jobs:
           enable-cache: false
           cache-local-path: /home/runner/.cache/uv
 
-      # A failed ruff or pytest is one the builder can fix (decision 0019):
+      # A failed ruff, ty or pytest is one the builder can fix (decision 0019):
       # report quotes the last 60 lines of its output in the fix-round
       # comment, without terminal colours and with each line cut to 300
       # characters. uv sync failing is not: pyproject.toml and uv.lock are
       # not the builder's to change.
-      - name: ruff check, ruff format --check, pytest
+      - name: ruff check, ruff format --check, ty check, pytest
         id: checks
         run: |
           set -euo pipefail
@@ -1477,6 +1477,7 @@ jobs:
           uv sync --locked || fail "uv sync --locked failed: pyproject.toml and uv.lock do not match."
           uv run ruff check . 2>&1 | tee "${log}" || fixable "ruff check"
           uv run ruff format --check . 2>&1 | tee "${log}" || fixable "ruff format --check"
+          uv run ty check 2>&1 | tee "${log}" || fixable "ty check"
           # Decision 0021: when pytest fails, the failing node ids go to a
           # file for the run on main below. No usable id (a crash, a space or
           # comma in an id) leaves the file out, and the failure is the task's.
@@ -1724,7 +1725,7 @@ jobs:
                   print(f"First-attempt tests that the round changed: {os.environ.get('ROUND_TESTS') or 'none'}.")
               print()
           print("---")
-          print(f"_[Run]({os.environ['RUN_URL']}). verify passed: paths against the plan, secret scan, ruff check, ruff format --check, pytest._")
+          print(f"_[Run]({os.environ['RUN_URL']}). verify passed: paths against the plan, secret scan, ruff check, ruff format --check, ty check, pytest._")
           EOF
           gh pr create --repo "${REPO}" --base "${BASE_BRANCH}" --head "${BRANCH}" \
             --title "${ISSUE_TITLE}" --body-file "${RUNNER_TEMP}/pr-body.md" \

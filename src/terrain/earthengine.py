@@ -52,6 +52,7 @@ from terrain.manifest import (
     sha256_file,
     write_manifest,
 )
+from terrain.need import need
 from terrain.storage import GCSStore, Store
 
 # OAuth scope names, not data URLs; built from parts because a test keeps the
@@ -507,8 +508,10 @@ class RealEarthEngine:
     def band_names(self, asset: str) -> list[str]:
         ee = self._ee
         if self._is_collection(asset):
-            return list(ee.ImageCollection(asset).first().bandNames().getInfo())
-        return list(ee.Image(asset).bandNames().getInfo())
+            names = ee.ImageCollection(asset).first().bandNames().getInfo()
+        else:
+            names = ee.Image(asset).bandNames().getInfo()
+        return list(need(names, f"the band names of {asset}"))
 
     def _is_collection(self, asset: str) -> bool:
         return str(self._ee.data.getAsset(asset).get("type", "")) == "IMAGE_COLLECTION"
@@ -565,7 +568,7 @@ class RealEarthEngine:
             crs=params["crs"],
             crsTransform=params["crs_transform"],
             dimensions=params["dimensions"],
-            maxPixels=1e10,
+            maxPixels=10_000_000_000,
             fileFormat="GeoTIFF",
             fileDimensions=params["file_dimensions"],
             shardSize=params["shard_size"],

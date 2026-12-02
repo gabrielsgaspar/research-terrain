@@ -49,6 +49,7 @@ only (decision 0011, point 7).
 
 from __future__ import annotations
 
+import builtins
 import csv
 import datetime as dt
 import hashlib
@@ -349,7 +350,7 @@ class RunContext:
     assigned: bool = False
     pairs: int = 0
     pairs_flipped: int = 0
-    _log: list[str] = field(default_factory=list)
+    _log: builtins.list[str] = field(default_factory=list)
 
     def restrict(self, df: pl.DataFrame, column: str = "cd_ibge") -> pl.DataFrame:
         """Keep only rows of confirmation municipalities."""
@@ -395,7 +396,7 @@ class RunContext:
         self._guard(path)
         self.store.download(path, local_file)
 
-    def list(self, prefix: str) -> list[str]:
+    def list(self, prefix: str) -> builtins.list[str]:
         return self.store.list(prefix)
 
 

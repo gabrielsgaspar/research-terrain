@@ -407,7 +407,8 @@ def catalogue_frame(raw: pl.DataFrame) -> tuple[pl.DataFrame, dict[str, Any]]:
         pl.when(usable).then(la).otherwise(None).alias("latitude"),
         pl.when(usable).then(lo).otherwise(None).alias("longitude"),
     )
-    frame = frame.select(list(CATALOGUE_SCHEMA)).cast(CATALOGUE_SCHEMA).sort("id_escola")
+    schema: Any = CATALOGUE_SCHEMA  # polars types `cast`'s keys invariantly: no dict[str, ...] fits
+    frame = frame.select(list(CATALOGUE_SCHEMA)).cast(schema).sort("id_escola")
     situacao = raw.group_by("situacao_catalogo").len().sort("situacao_catalogo", nulls_last=True)
     stats = {
         "with_endereco": raw["endereco"].is_not_null().sum(),

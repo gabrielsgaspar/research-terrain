@@ -5,10 +5,13 @@ from __future__ import annotations
 import json
 import urllib.error
 import urllib.request
-from collections.abc import Iterator
+import urllib.response
+from collections.abc import Generator
 from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass
-from typing import Any, BinaryIO, Protocol
+from typing import Any, BinaryIO, Protocol, cast
+
+from terrain.need import need
 
 TIMEOUT = 120
 # Some servers (the World Bank's, behind Cloudflare) refuse urllib's default agent with 403.
@@ -88,9 +91,9 @@ class UrllibFetcher:
             return _headers(resp)
 
     @contextmanager
-    def get(self, url: str) -> Iterator[tuple[Headers, BinaryIO]]:
+    def get(self, url: str) -> Generator[tuple[Headers, BinaryIO], None, None]:
         with _urlopen(_request(url, "GET")) as resp:
-            yield _headers(resp), resp
+            yield _headers(resp), cast(BinaryIO, resp)
 
     def json(self, url: str) -> Any:
         with _urlopen(_request(url, "GET")) as resp:
@@ -101,6 +104,10 @@ class UrllibFetcher:
             return resp.read(limit)
 
     @contextmanager
-    def get_from(self, url: str, offset: int) -> Iterator[tuple[int, str, Headers, BinaryIO]]:
+    def get_from(
+        self, url: str, offset: int
+    ) -> Generator[tuple[int, str, Headers, BinaryIO], None, None]:
         with _urlopen(_request(url, "GET", Range=f"bytes={offset}-")) as resp:
-            yield resp.status, resp.headers.get("Content-Range", ""), _headers(resp), resp
+            status = need(resp.status, "the HTTP status")
+            span = resp.headers.get("Content-Range", "")
+            yield status, span, _headers(resp), cast(BinaryIO, resp)

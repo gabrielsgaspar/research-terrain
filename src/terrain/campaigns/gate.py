@@ -55,6 +55,7 @@ from terrain.campaigns.spec import (
     path_allowed,
 )
 from terrain.explore_figures import FIGURES_MAX_COUNT, is_record_figure
+from terrain.need import need
 
 # An issue's build branch: agent/issue-<n>, or agent/issue-<n>-<k> for a later attempt.
 # agent-build takes the first of `task_branches` that GitHub records no activity for, so
@@ -369,7 +370,7 @@ def evaluate(pr: PullRequest, ctx: GateContext) -> GateResult:
         elif fixing:
             return _repair(pr, ctx, *fixing)
     elif m_rec or m_man:
-        run_id = m_rec.group(2) if m_rec else m_man.group(3)
+        run_id = m_rec.group(2) if m_rec else need(m_man, "the manifest branch").group(3)
         found = markers.parse_run_title(pr.run_title)
         if found:
             kind = "record" if m_rec else "manifest"
@@ -414,7 +415,7 @@ def evaluate(pr: PullRequest, ctx: GateContext) -> GateResult:
             if mismatch:
                 failures.append(mismatch)
         elif kind == "record":
-            script = m_rec.group(1)
+            script = need(m_rec, "the record branch").group(1)
             if script != step.script:
                 failures.append(f"the run is of {script}, but step {sid} runs {step.script}")
             idea = script[:4]
@@ -435,6 +436,7 @@ def evaluate(pr: PullRequest, ctx: GateContext) -> GateResult:
                     f"not {len(figures)}"
                 )
         else:
+            m_man = need(m_man, "the manifest branch")
             stage, target = m_man.group(1), m_man.group(2)
             if (stage, target) != (step.stage, step.target):
                 failures.append(
@@ -466,7 +468,7 @@ def evaluate(pr: PullRequest, ctx: GateContext) -> GateResult:
         elif review.verdict != "approve":
             pending.append("the agent review asked for changes (fix rounds run on their own)")
         elif kind == "task":
-            step = campaign.step(sid)
+            step = campaign.need_step(sid)
             na_ok = set(campaign.referee_not_applicable_ok)
             rows = ("R1", "R2", "R3", "R4", "R5", "R6", "R7") if step.type == "explore" else ()
             for rid in rows:

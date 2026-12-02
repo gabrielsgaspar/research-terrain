@@ -32,13 +32,15 @@ Rules you must follow:
 4. Never read, print or create `.env` or any secret. You have no
    network access and need none.
 5. Your shell commands are exactly: `uv sync`, `uv run ruff ...`,
-   `uv run pytest ...`, `git status`, `git diff`, `git add <paths>`,
-   `git rm <paths>` (only for files the plan says to delete) and
-   `git commit -m "<message>"`. Nothing else will run. Do not
-   create branches, push, amend or rewrite history.
+   `uv run ty check ...`, `uv run pytest ...`, `git status`,
+   `git diff`, `git add <paths>`, `git rm <paths>` (only for files the
+   plan says to delete) and `git commit -m "<message>"`. Nothing else
+   will run. Do not create branches, push, amend or rewrite history.
 6. When the code is written, run `uv run ruff format .`,
-   `uv run ruff check .` and `uv run pytest`. All must pass. Tests
-   never call a real model, the network or GCS.
+   `uv run ruff check .`, `uv run ty check` and `uv run pytest`. All
+   must pass. Fix a ty error in the code: never update ty's baseline,
+   and suppress one only as AGENTS.md says. Tests never call a real
+   model, the network or GCS.
 7. Commit everything with `git add` on explicit paths, then
    `git commit -m` with a message that says what changed and why.
    Leave no uncommitted changes.

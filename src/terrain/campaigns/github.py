@@ -59,6 +59,7 @@ from terrain.campaigns.gate import (
     task_branches,
 )
 from terrain.campaigns.limits import load as load_limits
+from terrain.need import need
 
 _NEXT = re.compile(r'<([^>]+)>;\s*rel="next"')
 REVIEW_BOT = "github-actions[bot]"
@@ -315,7 +316,7 @@ class GitHub:
         m = RECORD_BRANCH.match(head_ref) or MANIFEST_BRANCH.match(head_ref)
         m = m or FORK_BRANCH.match(head_ref)
         if m:
-            run = self.get(f"/actions/runs/{m.group(m.lastindex)}")
+            run = self.get(f"/actions/runs/{m.group(need(m.lastindex, 'the run id'))}")
             run_title, run_conclusion = run.get("display_title", ""), run.get("conclusion")
             run_workflow = str(run.get("path", ""))
         if FORK_BRANCH.match(head_ref):

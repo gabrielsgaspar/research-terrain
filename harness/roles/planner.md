@@ -52,8 +52,8 @@ For `plan`, write `comment` in Markdown with these sections:
   you could not verify from the repository.
 - **Done when**: a checklist (`- [ ]`). Every item must be checkable by
   an agent by reading code or running a free local command, such as
-  `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest`
-  or `git diff --stat`. No item may need a paid API call, a real model,
+  `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check`,
+  `uv run pytest` or `git diff --stat`. No item may need a paid API call, a real model,
   the network, GCS or a secret. Tests never call the real API or GCS.
   Data checks run against small text fixtures in `data/fixtures/`,
   never against the bucket.

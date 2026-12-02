@@ -148,11 +148,16 @@ def test_verify_runs_every_check_it_ran_before():
         "Scan every commit's metadata, file names and added lines for secrets",
         "Check every commit's paths against the plan",
         "Check that an automatic fix round keeps the tests",
-        "ruff check, ruff format --check, pytest",
+        "ruff check, ruff format --check, ty check, pytest",
     ]
     assert [n for n in names if n in checks] == checks
-    run = step("verify", "ruff check, ruff format --check, pytest")["run"]
-    for command in ("uv sync --locked", "uv run ruff check .", "uv run ruff format --check ."):
+    run = step("verify", "ruff check, ruff format --check, ty check, pytest")["run"]
+    for command in (
+        "uv sync --locked",
+        "uv run ruff check .",
+        "uv run ruff format --check .",
+        "uv run ty check",
+    ):
         assert command in run
     assert "uv run pytest 2>&1" in run
     # none of them is skipped for a fix round
@@ -310,6 +315,7 @@ case "$*" in
   "sync --locked") exit 0 ;;
   "run ruff check .") echo "ruff check output"; exit "${RUFF_EXIT:-0}" ;;
   "run ruff format --check .") echo "formatted"; exit 0 ;;
+  "run ty check") echo "ty check output"; exit "${TY_EXIT:-0}" ;;
   "run pytest")
     long="$(printf 'x%.0s' $(seq 1 400))"
     for i in $(seq 1 100); do printf 'line %s \\033[31mred\\033[0m %s\\n' "$i" "$long"; done
@@ -319,7 +325,7 @@ exit 3
 """
 
 
-def run_checks(tmp_path, ruff_exit: str = "0") -> tuple[int, dict]:
+def run_checks(tmp_path, ruff_exit: str = "0", ty_exit: str = "0") -> tuple[int, dict]:
     bindir = tmp_path / "bin"
     bindir.mkdir()
     (bindir / "uv").write_text(FAKE_UV, encoding="utf-8")
@@ -332,8 +338,9 @@ def run_checks(tmp_path, ruff_exit: str = "0") -> tuple[int, dict]:
         "RUNNER_TEMP": str(tmp_path),
         "GITHUB_OUTPUT": str(out),
         "RUFF_EXIT": ruff_exit,
+        "TY_EXIT": ty_exit,
     }
-    script = step("verify", "ruff check, ruff format --check, pytest")["run"]
+    script = step("verify", "ruff check, ruff format --check, ty check, pytest")["run"]
     done = subprocess.run(["bash", "-c", script], env=env, capture_output=True, cwd=tmp_path)
     return done.returncode, read_outputs(out)
 
@@ -347,6 +354,18 @@ def test_a_failed_pytest_gives_its_last_60_lines(tmp_path):
     assert len(lines) == 60 and lines[0].startswith("line 41 red xxx")
     assert lines[-1].startswith("line 100 red ")
     assert "\x1b" not in out["tail"] and max(len(line) for line in lines) == 300
+
+
+@needs_bash
+def test_a_failed_ty_check_is_fixable_and_stops_before_pytest(tmp_path):
+    code, out = run_checks(tmp_path, ty_exit="1")
+    assert code == 1
+    assert (out["reason"], out["fixable"], out["check"], out["tail"]) == (
+        "ty check failed.",
+        "bundle",
+        "ty check",
+        "ty check output",
+    )
 
 
 @needs_bash
