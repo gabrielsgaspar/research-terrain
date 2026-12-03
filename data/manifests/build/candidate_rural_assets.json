@@ -1,0 +1,21 @@
+{
+  "dataset": "candidate_rural_assets",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/candidate_rural_assets/d8f06c27901fb50f/",
+  "created_at": "2026-12-03T20:25:16.486829+00:00",
+  "code_commit": "36cdd1df6325d3879d3a85d9591e66ec50ea548d",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/candidate_rural_assets/d8f06c27901fb50f/rural_assets.parquet",
+      "sha256": "8285d84745f0b5922de88ce77def5d8db52b5f59ef9a4ba854da33fb56ef6ed5",
+      "bytes": 758740
+    }
+  ],
+  "notes": "Y2008: mayoral_candidacies=15986, declaring=14610, items=97749, value_unread=0, rural=6460, rural_keyword_without_terra_nua=6460, rural_terra_nua_without_keyword=0, farm_occupation=2000, occupations=234:239,601:1280,602:420,606:61, cms_ruralist=2412, asset_rows_all_offices=791319; Y2012: mayoral_candidacies=16276, declaring=14850, items=102276, value_unread=0, rural=6034, rural_keyword_without_terra_nua=3739, rural_terra_nua_without_keyword=245, farm_occupation=1691, occupations=234:225,601:1024,602:381,606:61, cms_ruralist=2148, asset_rows_all_offices=895663; Y2016: mayoral_candidacies=17274, declaring=15593, items=108697, value_unread=0, rural=5683, rural_keyword_without_terra_nua=3466, rural_terra_nua_without_keyword=253, farm_occupation=1627, occupations=234:266,601:977,602:317,606:67, cms_ruralist=2097, asset_rows_all_offices=977510; Y2020: mayoral_candidacies=19832, declaring=17658, items=115020, value_unread=0, rural=5839, rural_keyword_without_terra_nua=3941, rural_terra_nua_without_keyword=193, farm_occupation=1731, occupations=234:296,601:1042,602:308,606:85, cms_ruralist=2335, asset_rows_all_offices=1015279; Y2024: mayoral_candidacies=15801, declaring=14228, items=97912, value_unread=0, rural=4640, rural_keyword_without_terra_nua=3203, rural_terra_nua_without_keyword=198, farm_occupation=1550, occupations=234:310,601:938,602:249,606:53, cms_ruralist=2082, asset_rows_all_offices=911354",
+  "inputs": [
+    "data/raw/tse/assets/2026-12-03/_MANIFEST.json",
+    "data/derived/tse_candidates/73af2aca241094a0/_MANIFEST.json"
+  ]
+}

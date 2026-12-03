@@ -143,7 +143,16 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   - Exposed: any month in the window above the town's 99th percentile
     of its 1981-2010 monthly totals.
   - Drought: the 12-month anomaly, standardized on the 1981-2010 normal
-    by calendar month, falls below -1.5 in the window.
+    by calendar month, stays below -1.5 for at least 6 consecutive months
+    within the window (a sustained severe drought).
+  - The drought rule was tightened on 2026-12-03, before any labelling, by
+    the planner under Gabriel's delegation of that date. The first rule
+    ("any month below -1.5") marked 66-71% of towns in every window (first
+    `rain_exposure` build, #635). That left about 1,000 towns per cycle
+    with neither shock, for the comparison and for k3's spread.
+  - Only treatment-side counts had been seen when the rule changed: towns
+    exposed, in drought, both and neither, per window. No platform text,
+    label or outcome had been read.
   - The rules are fixed in code before any platform is read.
   - Window and normal decided by the planner under Gabriel's delegation
     of 2026-12-03.
@@ -162,6 +171,12 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
     2024, 1.43 GB; sizes by HEAD on 2026-12-03). Streamed one
     zip at a time; only the text extracted from each PDF and counts reach
     the bucket.
+    - One acquire per year and block of states,
+      `tse_platforms_<year>_<a-d>`, about 2.6 GB each. A whole year ran past
+      the workflow's 180 minutes at the TSE server's 0.7 MB/s.
+    - 2020 names have no part suffix (`<UF>/2020<UF><SQ>.pdf`), read as
+      part 1. The first 2020 run recognised none of them.
+    - Both decided by the planner under Gabriel's delegation of 2026-12-03.
   - `platform_segments`: segments of exploration-half mayoral platforms,
     with coverage counts.
   - `chirps_monthly` and `rain_exposure`: CHIRPS monthly precipitation

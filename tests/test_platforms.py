@@ -25,7 +25,12 @@ URL = "https://example.test/proposta_governo_<year>_<uf>.zip"
 ENTRY = {
     "name": "tse_platforms",
     "gcs": "data/raw/tse/platforms/",
-    "platforms": {"url": URL, "years": [2024], "ufs": ["AC", "RR"], "min_pdfs": 3},
+    "platforms": {
+        "url": URL,
+        "years": [2020, 2024],
+        "blocks": {"a": ["AC", "RR"], "b": ["SP"]},
+        "min_pdfs": 3,
+    },
 }
 
 
@@ -168,6 +173,22 @@ def test_read_state_rows_and_counts(tmp_path):
     assert scan["chars"][0] == 0 and scan["pages"][0] == 1
 
 
+def test_read_state_reads_2020_names_without_a_part_as_part_1(tmp_path):
+    # 2020 zips: "AC/2020AC<SQ>.pdf", one file per candidacy (seen 2026-12-03)
+    path = tmp_path / "ac2020.zip"
+    members = {
+        "AC/2020AC10000647281.pdf": make_pdf([LONG]),
+        "AC/2020AC10000985521.PDF": make_pdf(["Outro plano."]),
+        "LEIAME.pdf": make_pdf(["Leia-me"]),  # no state or candidacy in the name
+    }
+    path.write_bytes(zip_of(members))
+    table, counts = platforms.read_state(path, 2020, "AC")
+    assert table["sq_candidato"].to_list() == ["10000647281", "10000985521"]
+    assert table["part"].to_list() == [1, 1]
+    assert counts["pdfs"] == 2 and counts["other_pdf"] == 1
+    assert counts["name_other_state"] == 0 and counts["duplicate_sq_part"] == 0
+
+
 def test_read_state_counts_names_of_another_state(tmp_path):
     path = tmp_path / "x.zip"
     path.write_bytes(zip_of({"2024RR20000000001_01.pdf": make_pdf([LONG])}))
@@ -232,15 +253,18 @@ def bodies() -> dict[str, bytes]:
 
 
 def acquire(store, fetcher, tmp_path, entry=ENTRY, today=date(2026, 12, 3)):
-    return platforms.acquire_year(store, fetcher, entry, 2024, today, tmp_path / "dl", "abc123")
+    return platforms.acquire_block(
+        store, fetcher, entry, 2024, "a", today, tmp_path / "dl", "abc123"
+    )
 
 
 def test_acquire_writes_one_file_per_state_and_the_zip_list(tmp_path):
     store = MemoryStore()
     m = acquire(store, FakeFetcher(bodies()), tmp_path)
-    assert m["status"] == "created" and m["dataset"] == "tse_platforms_2024"
-    assert m["gcs_prefix"] == "data/raw/tse/platforms/2024/2026-12-03/"
-    assert validate_manifest(m, stage="acquire", dataset="tse_platforms_2024") == []
+    assert m["status"] == "created" and m["dataset"] == "tse_platforms_2024_a"
+    assert m["gcs_prefix"] == "data/raw/tse/platforms/2024/a/2026-12-03/"
+    assert validate_manifest(m, stage="acquire", dataset="tse_platforms_2024_a") == []
+    assert "year=2024, block=a, states=AC,RR" in m["notes"]
     names = [f["path"].rsplit("/", 1)[-1] for f in m["files"]]
     assert names == ["platforms_2024_AC.parquet", "platforms_2024_RR.parquet", "zips.json"]
     for f in m["files"]:
@@ -278,7 +302,7 @@ def test_second_run_unchanged_then_new_code_reacquires(tmp_path, monkeypatch):
     monkeypatch.setattr(platforms, "rule_sha256", lambda: "0" * 64)
     third = acquire(store, FakeFetcher(bodies()), tmp_path / "c")
     assert third["status"] == "created"
-    assert third["gcs_prefix"] == "data/raw/tse/platforms/2024/2026-12-03-2/"
+    assert third["gcs_prefix"] == "data/raw/tse/platforms/2024/a/2026-12-03-2/"
 
 
 def test_acquire_stops_below_the_floor_and_uploads_nothing(tmp_path):
@@ -289,31 +313,52 @@ def test_acquire_stops_below_the_floor_and_uploads_nothing(tmp_path):
     assert store.list("data/") == []
 
 
-def test_check_year_stops_on_a_state_without_pdfs_or_too_many_unreadable():
+def test_check_block_stops_on_a_state_without_pdfs_or_too_many_unreadable():
     ok = platforms.Counter({"pdfs": 10, "ok": 10})
-    with pytest.raises(platforms.PlatformsError, match="states with none: RR"):
-        platforms.check_year(2024, {"AC": ok, "RR": platforms.Counter()}, 1)
+    with pytest.raises(platforms.PlatformsError, match="2024 a: .*states with none: RR"):
+        platforms.check_block(2024, "a", {"AC": ok, "RR": platforms.Counter()}, 1)
     bad = platforms.Counter({"pdfs": 10, "ok": 7, "unreadable": 2, "timeout": 1})
     with pytest.raises(platforms.PlatformsError, match="3 of 20 PDFs"):
-        platforms.check_year(2024, {"AC": ok, "RR": bad}, 1)
-    platforms.check_year(2024, {"AC": ok, "RR": ok}, 20)
+        platforms.check_block(2024, "a", {"AC": ok, "RR": bad}, 1)
+    platforms.check_block(2024, "a", {"AC": ok, "RR": ok}, 20)
 
 
-def test_year_not_in_catalog_refused():
+def test_year_or_block_not_in_catalog_refused():
     with pytest.raises(platforms.PlatformsError, match="not one of the catalog's years"):
-        platforms.state_urls(ENTRY, 2016)
+        platforms.state_urls(ENTRY, 2016, "a")
+    with pytest.raises(platforms.PlatformsError, match="not one of the catalog's blocks"):
+        platforms.state_urls(ENTRY, 2024, "z")
+    assert [uf for uf, _ in platforms.state_urls(ENTRY, 2020, "b")] == ["SP"]
 
 
-def test_real_catalog_and_one_script_per_year():
+def test_blocks_refuse_a_state_twice_or_a_bad_name():
+    def entry(spec):
+        return {**ENTRY, "platforms": {**ENTRY["platforms"], "blocks": spec}}
+
+    with pytest.raises(platforms.PlatformsError, match=r"two blocks \['AC'\]"):
+        platforms.blocks(entry({"a": ["AC"], "b": ["AC", "RR"]}))
+    with pytest.raises(platforms.PlatformsError, match=r"bad or empty blocks \['ab', 'c'\]"):
+        platforms.blocks(entry({"ab": ["AC"], "c": []}))
+    with pytest.raises(platforms.PlatformsError, match="no blocks"):
+        platforms.blocks(entry({}))
+
+
+def test_real_catalog_blocks_cover_the_26_states_and_one_script_per_target():
     entry = dataset("tse_platforms")
     years = [int(y) for y in entry["platforms"]["years"]]
     assert years == [2020, 2024]
-    assert len(entry["platforms"]["ufs"]) == 26 and "DF" not in entry["platforms"]["ufs"]
+    spec = platforms.blocks(entry)
+    assert sorted(spec) == ["a", "b", "c", "d"]
+    states = sorted(uf for ufs in spec.values() for uf in ufs)
+    assert len(states) == 26 and len(set(states)) == 26 and "DF" not in states
+    expected = set()
     for y in years:
-        script = REPO / "pipeline" / "acquire" / f"tse_platforms_{y}.py"
-        source = script.read_text(encoding="utf-8")
-        assert f"run({y})" in source and "from terrain.platforms import run" in source
-        urls = platforms.state_urls(entry, y)
-        assert urls[0][1].endswith(f"/proposta_governo_{y}_AC.zip")
-    extra = sorted((REPO / "pipeline" / "acquire").glob("tse_platforms_*.py"))
-    assert len(extra) == len(years)
+        for b in spec:
+            name = platforms.target(y, b)
+            expected.add(f"{name}.py")
+            source = (REPO / "pipeline" / "acquire" / f"{name}.py").read_text(encoding="utf-8")
+            assert f'run({y}, "{b}")' in source and "from terrain.platforms import run" in source
+            urls = platforms.state_urls(entry, y, b)
+            assert urls[0][1].endswith(f"/proposta_governo_{y}_{spec[b][0]}.zip")
+    found = {p.name for p in (REPO / "pipeline" / "acquire").glob("tse_platforms_*.py")}
+    assert found == expected  # the whole-year scripts are gone

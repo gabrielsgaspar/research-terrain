@@ -221,12 +221,18 @@ datasets:
     notes: >
       Idea 0020. The platforms (propostas de governo) filed by executive
       candidates, one PDF per candidacy and part, named
-      <year><UF><SQ_CANDIDATO>_<part>.pdf; in municipal years these are the
-      mayoral candidacies. 2020: 10.42 GB, 2024: 10.02 GB in 26 state zips
-      each (sizes by HEAD, 2026-12-03); the TSE regenerates the files (2024
-      last modified 2026-12-02). The zips are not stored: one acquire target
-      per year (pipeline/acquire/tse_platforms_<year>.py) streams each state
-      zip, extracts every PDF's text with pypdf (at most 300 pages and 120
+      <year><UF><SQ_CANDIDATO>_<part>.pdf in 2024 and
+      <year><UF><SQ_CANDIDATO>.pdf in 2020 (one file per candidacy, read as
+      part 1); in municipal years these are the mayoral candidacies. 2020:
+      10.42 GB, 2024: 10.02 GB in 26 state zips each (sizes by HEAD,
+      2026-12-03); the TSE regenerates the files (2024 last modified
+      2026-12-02). The TSE server gave about 0.7 MB/s, so a whole year took
+      over 180 minutes (runs 47185808559, 47185817292 timed out): one acquire
+      target per year and block of states
+      (pipeline/acquire/tse_platforms_<year>_<block>.py, blocks a-d below,
+      decided by the planner under Gabriel's delegation of 2026-12-03).
+      The zips are not stored: each target streams each state zip of its
+      block, extracts every PDF's text with pypdf (at most 300 pages and 120
       seconds per PDF) and writes one Parquet file per state with the text
       and counts, plus zips.json (each zip's size and SHA-256). The text
       holds both halves, like every raw TSE file; only the build
@@ -238,8 +244,15 @@ datasets:
     platforms:
       url: https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_<year>_<uf>.zip
       years: [2020, 2024]
-      ufs: [AC, AL, AM, AP, BA, CE, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
-      min_pdfs: 10000
+      # One acquire target per year and block (tse_platforms_<year>_<block>); about 2.6 GB
+      # of zips per block and year (HEAD sizes 2026-12-03), so each job takes about an hour.
+      # Every one of the 26 states (no DF) is in exactly one block.
+      blocks:
+        a: [ES, MG, MS, MT, PE, RR]
+        b: [AL, AP, CE, PI, SP, TO]
+        c: [AC, AM, BA, GO, MA, PB, RJ]
+        d: [PA, PR, RN, RO, RS, SC, SE]
+      min_pdfs: 3000  # per block and year (each block has 3,600 to 4,900)
 
   - name: platform_segments
     source: built from tse_platforms (2020, 2024), tse_candidates and municipalities, split by half
@@ -991,6 +1004,38 @@ datasets:
       naming fazenda, gado, sitio or agropecuaria). No asset text, item value, CPF or título is
       stored. Built by src/terrain/builds/candidate_rural_assets.py.
 
+  - name: landowner_mayor_panel
+    source: built from tse_results, tse_candidates, candidate_rural_assets, mayor_incumbency_panel, municipalities, ibge_population_annual, ibge_farm_area_2017 and tesouro_transfers_2007 to tesouro_transfers_2026, split by half
+    licence: public (TSE, IBGE; Tesouro files ODbL), as its sources
+    derived: data/derived/landowner_mayor_panel/
+    sealed: sealed/outcomes/landowner_mayor_panel/
+    contract: data/contracts/landowner_mayor_panel.md
+    status: planned
+    notes: >
+      Idea 0017, campaign 0019: one row per two-finalist mayoral race of 2008-2024 (the
+      incumbency panel's races, recomputed with its code) with both finalists' rural-asset
+      flags, the landholder's margin where exactly one holds rural land or cattle, the farm
+      area (Censo 2017), and the ITR transferred to the municipality (the year before, the
+      term's mean, a lagged stand-in) with its logs per hectare and per inhabitant and the
+      year the transfer doubled (the agreement). Rules in src/terrain/itr.py. Exploration-half
+      rows in derived, the rest sealed. Built by src/terrain/builds/landowner_mayor_panel.py.
+
+  - name: religious_org_panel
+    source: built from receita_cnpj_religious, municipalities, ibge_population_annual and ibge_census_religion_2022, split by half
+    licence: public (Receita Federal, IBGE), as its sources; counts only
+    derived: data/derived/religious_org_panel/
+    sealed: sealed/outcomes/religious_org_panel/
+    contract: data/contracts/religious_org_panel.md
+    status: planned
+    notes: >
+      Idea 0022, campaign 0023: town_year.parquet, one row per municipality and year from
+      1995 to the year before the CNPJ snapshot, with religious establishments opened (all,
+      head offices, natureza 3220, CNAE 9491), closed and in the stock, and the population;
+      town.parquet, one row per municipality with the Censo 2022 religion counts and shares
+      and the 2022 stock. Receita municipality codes matched to IBGE by name and state, with
+      17 reviewed variants in the code. Exploration-half rows in derived, the rest sealed.
+      Built by src/terrain/builds/religious_org_panel.py.
+
   - name: amendments_monthly
     source: built from tse_general, cgu_amendments, tse_results, tse_candidates, municipalities and camara_deputies, split by half
     licence: public (TSE, CGU), as its sources
@@ -1360,6 +1405,62 @@ datasets:
       year, and the first year with a type-42 unit. A treatment, not an
       outcome: both halves in derived, no sealed folder; explore scripts
       restrict it. Built by src/terrain/builds/samu_panel.py.
+
+  - name: receita_cnpj_religious
+    source: "Receita Federal, CNPJ open data (Cadastro Nacional da Pessoa Jurídica), monthly snapshot on the public share https://arquivos.receitafederal.gov.br (WebDAV, Dados/Cadastros/CNPJ/<YYYY-MM>/)"
+    licence: "federal open data (dados abertos, Decreto 8.777/2016); the Receita names no other licence"
+    gcs: data/raw/receita/cnpj_religious/
+    contract: data/contracts/receita_cnpj_religious.md
+    status: planned
+    notes: >
+      Idea 0022. The religious establishments of the latest complete month (natureza
+      jurídica 3220 Organização Religiosa, or main or secondary CNAE 9491-0/00), read with
+      terrain.cnpj. Listed on 2026-12-03: folders 2023-05 to 2026-11; in 2026-11,
+      Empresas0-9.zip 1,455,433,782 bytes and Estabelecimentos0-9.zip 5,461,217,857
+      bytes (Estabelecimentos0 alone 2.3 GB), Municipios.zip 43,443 bytes (5,572 codes).
+      The files are read on the runner and never stored: they hold addresses, phones,
+      e-mails and the names of individual entrepreneurs. Written under
+      data/raw/receita/cnpj_religious/<YYYY-MM>/<YYYY-MM-DD>/: religious_establishments.csv.gz
+      (CNPJ and CNPJ básico as unsalted SHA-256, dates, status, CNAE, state, Receita
+      municipality code, natureza, trade name for natureza 3220 only),
+      religious_organizations.csv.gz (legal names of natureza-3220 companies; personal-
+      adjacent, kept in raw only, decision 0018 labelling input), municipios.csv and
+      source_files.json. The share ignores byte ranges from GitHub's runners (run
+      47214600128), so each file is downloaded whole over one connection, four files at
+      once, unzipped as it arrives and never stored; a dropped stream reads the file again
+      (three reads at most). A local session got about 75 KB/s per connection. Fallback: Base dos Dados, basedosdados.br_me_cnpj
+      (BigQuery; the same Receita files, with an id_municipio column).
+    cnpj:
+      webdav: https://arquivos.receitafederal.gov.br/public.php/webdav/
+      share: gn672Ad4CF8N6TK
+      folder: Dados/Cadastros/CNPJ/
+      empresas: 10
+      estabelecimentos: 10
+      municipios: Municipios.zip
+      min_organizations: 20000
+      min_establishments: 100000
+
+  - name: ibge_census_religion_2022
+    source: "IBGE, Censo Demográfico 2022, SIDRA table 9537 (apisidra.ibge.gov.br): persons aged 10 or more by religion, every municipality"
+    licence: "public (IBGE open data)"
+    gcs: data/raw/ibge/census_religion_2022/
+    status: planned
+    notes: >
+      Idea 0022: validates the church measure (rule k2a), not an outcome. Variable 140
+      (persons aged 10 or more), 2022, level N6, classification 133 (religião) at Total
+      (95278), Católica Apostólica Romana (95263), Evangélicas (95277), Espírita (2826) and
+      Umbanda e Candomblé (2827), with sex (2) and age group (58) at Total. Checked on
+      2026-12-03: a JSON array of 27,851 items (a header item, then one per municipality and
+      religion), 11,358,302 bytes, Content-Length on GET; 5,570 municipalities; values
+      numeric in 25,254 items and "-" (zero) in 2,596. The API answers HEAD with a short
+      page, so the file uses complete_by get_length (no HEAD; downloaded on every run).
+      Fallback: the same table through the SIDRA web download.
+    acquire:
+      files:
+        - url: https://apisidra.ibge.gov.br/values/t/9537/n6/all/v/140/p/2022/c133/95278,95263,95277,2826,2827/c2/6794/c58/95253
+          name: census_religion_2022.json
+          complete_by: get_length
+          check: {type: json, min_rows: 27000}
 
   - name: ibge_population_annual
     source: "IBGE municipal population (estimates and census counts), via Base dos Dados: basedosdados.br_ibge_populacao.municipio"

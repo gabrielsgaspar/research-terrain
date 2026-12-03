@@ -3,8 +3,9 @@
 Mayoral platforms of the 2020 and 2024 municipal elections, cut into segments
 of one or two sentences, split by half (idea 0020, decisions 0001, 0011 and
 0018). Built by `src/terrain/builds/platform_segments.py` (text rules in
-`src/terrain/platformtext.py`) from the acquires `tse_platforms_2020` and
-`tse_platforms_2024`, `tse_candidates` and `municipalities`.
+`src/terrain/platformtext.py`) from the acquires `tse_platforms_<year>_<block>`
+(2020 and 2024, blocks a-d of the catalog; the build stops unless a year's four
+blocks hold the 26 states once each), `tse_candidates` and `municipalities`.
 
 ## Folders
 

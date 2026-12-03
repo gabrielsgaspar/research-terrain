@@ -1,0 +1,24 @@
+{
+  "dataset": "ibge_census_religion_2022",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/ibge/census_religion_2022/2026-12-03/",
+  "created_at": "2026-12-03T22:11:16.618049+00:00",
+  "code_commit": "765bb57009f177ee519afc4e1df10e840ae16244",
+  "sources": [
+    {
+      "url": "https://apisidra.ibge.gov.br/values/t/9537/n6/all/v/140/p/2022/c133/95278,95263,95277,2826,2827/c2/6794/c58/95253",
+      "last_modified": "",
+      "etag": "",
+      "bytes": 11358302
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/ibge/census_religion_2022/2026-12-03/census_religion_2022.json",
+      "sha256": "85b866e5e2ea0f5d8c69cc4831133ab9262e81d468d557ae89b8a628c8ddcb79",
+      "bytes": 11358302
+    }
+  ],
+  "notes": ""
+}

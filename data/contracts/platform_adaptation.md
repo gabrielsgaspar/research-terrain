@@ -3,7 +3,7 @@
 What each mayoral platform of 2020 and 2024 promises about climate risk: every
 segment gets one class, and each candidacy gets its counts and shares by class
 (idea 0020; decision 0018). Built by `src/terrain/builds/platform_adaptation.py`
-from the acquires `tse_platforms_2020` and `tse_platforms_2024`,
+from the acquires `tse_platforms_<year>_<block>` (2020 and 2024, blocks a-d),
 `tse_candidates` and `municipalities` (the inputs of `platform_segments`), with
 `data/reference/platform_adaptation_labels.yaml` and
 `data/reference/platform_adaptation_codebook.md`.

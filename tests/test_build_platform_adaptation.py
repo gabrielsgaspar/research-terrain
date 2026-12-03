@@ -17,6 +17,7 @@ import yaml
 from terrain import adaptlabels, platforms, platformtext
 from terrain.builds import platform_adaptation as pa
 from terrain.builds.polling_place_tenure import BuildError
+from terrain.catalog import dataset
 from terrain.explore import EXPLORE_LIST, EXPLORE_LIST_NON_AMAZON
 from terrain.manifest import MANIFEST_NAME, validate_manifest
 from terrain.storage import MemoryStore
@@ -25,6 +26,7 @@ DERIVED = "data/derived/platform_adaptation/"
 SEALED = "sealed/outcomes/platform_adaptation/"
 E1, E2, C1 = "2900108", "2900207", "2900306"  # E1, E2 exploration; C1 confirmation
 TSE = {E1: "33014", E2: "33022", C1: "33030"}
+BLOCKS = platforms.blocks(dataset(platforms.ENTRY))  # the catalog's four blocks
 TEMPLATES = {
     "ADAPT_SPECIFIC": (
         "Construir galerias de drenagem e contenção de encostas no bairro {n} contra alagamentos."
@@ -126,15 +128,21 @@ def stage(store):
         store.create(path, blob)
         return entry(path, blob)
 
-    acquires = {}
+    acquires: dict[int, dict[str, dict]] = {}
+    empty = parquet(pl.DataFrame(schema=platforms.SCHEMA))
     for y in (2020, 2024):
-        p = f"data/raw/tse/platforms/{y}/2026-12-03/"
         blob = parquet(pdfs(y))
-        acquires[y] = {
-            "dataset": f"tse_platforms_{y}",
-            "gcs_prefix": p,
-            "files": [put(p + f"platforms_{y}_BA.parquet", blob)],
-        }
+        acquires[y] = {}
+        for b, ufs in BLOCKS.items():  # every PDF in BA's file, the other states empty
+            p = f"data/raw/tse/platforms/{y}/{b}/2026-12-03/"
+            acquires[y][b] = {
+                "dataset": platforms.target(y, b),
+                "gcs_prefix": p,
+                "files": [
+                    put(p + f"platforms_{y}_{uf}.parquet", blob if uf == "BA" else empty)
+                    for uf in ufs
+                ],
+            }
     munis = pl.DataFrame(
         [(c, TSE[c], "BA", f"Cidade {i}") for i, c in enumerate((E1, E2, C1))],
         schema=["cd_ibge", "cd_tse", "uf", "name_ibge"], orient="row",
@@ -155,8 +163,9 @@ def run(store, manifests, tmp_path, refs):
     work.mkdir(exist_ok=True)
     labels, codebook = refs
     return pa.build(
-        store, *manifests, labels_path=labels, codebook_path=codebook, derived_root=DERIVED,
-        sealed_root=SEALED, tmp_dir=work, code_commit="abc", created_at="2026-12-04T00:00:00+00:00",
+        store, *manifests, blocks=BLOCKS, labels_path=labels, codebook_path=codebook,
+        derived_root=DERIVED, sealed_root=SEALED, tmp_dir=work, code_commit="abc",
+        created_at="2026-12-04T00:00:00+00:00",
     )  # fmt: skip
 
 

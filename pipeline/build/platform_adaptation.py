@@ -11,6 +11,7 @@ import os
 import tempfile
 from pathlib import Path
 
+from terrain import platforms
 from terrain.builds.platform_adaptation import BuildError, build
 from terrain.builds.platform_segments import YEARS
 from terrain.catalog import REPO, dataset
@@ -35,12 +36,14 @@ def main() -> None:
 
     store = GCSStore(os.environ["TERRAIN_BUCKET"])
     out = dataset("platform_adaptation")
+    blocks = platforms.blocks(dataset(platforms.ENTRY))
     with tempfile.TemporaryDirectory() as tmp:
         manifest = build(
             store,
-            {y: _load("acquire", f"tse_platforms_{y}") for y in YEARS},
+            {y: {b: _load("acquire", platforms.target(y, b)) for b in blocks} for y in YEARS},
             _load("build", "tse_candidates"),
             _load("build", "municipalities"),
+            blocks=blocks,
             labels_path=REFERENCE / "platform_adaptation_labels.yaml",
             codebook_path=REFERENCE / "platform_adaptation_codebook.md",
             derived_root=out["derived"],

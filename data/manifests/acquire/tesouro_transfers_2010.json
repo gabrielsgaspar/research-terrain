@@ -1,0 +1,24 @@
+{
+  "dataset": "tesouro_transfers_2010",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tesouro/transfers/2010/2026-12-03/",
+  "created_at": "2026-12-03T20:23:39.336987+00:00",
+  "code_commit": "36cdd1df6325d3879d3a85d9591e66ec50ea548d",
+  "sources": [
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/37d2e747-67df-4fd0-94bc-6e51904a8185/download/transferenciamunicipios2010.csv.csv",
+      "last_modified": "Thu, 29 Sep 2016 20:15:15 GMT",
+      "etag": "\"1475180115.0-56937709\"",
+      "bytes": 56937709
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tesouro/transfers/2010/2026-12-03/Transferencia_Municipios_2010_37d2e747.csv",
+      "sha256": "d68853542e9822524fd3035b469b5092bee17e8aeaee126950ae4654925c108d",
+      "bytes": 56937709
+    }
+  ],
+  "notes": ""
+}

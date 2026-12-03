@@ -195,10 +195,11 @@ def check_no_text(paths: list[Path], texts: list[str]) -> None:
 
 def build(
     store: Any,
-    acquire_manifests: dict[int, dict[str, Any]],
+    acquire_manifests: dict[int, dict[str, dict[str, Any]]],
     candidates_manifest: dict[str, Any],
     municipalities_manifest: dict[str, Any],
     *,
+    blocks: dict[str, list[str]],
     labels_path: Path,
     codebook_path: Path,
     derived_root: str,
@@ -219,7 +220,7 @@ def build(
 
     explore, split_shas = read_lists(store)
     explore_ids = sorted(explore)
-    yearly = ps.acquire_entries(acquire_manifests)
+    yearly = ps.acquire_entries(acquire_manifests, blocks)
     cand_entry = _file(candidates_manifest, "/candidates.parquet")
     muni_entry = _file(municipalities_manifest, "/municipalities.parquet")
     entries = [*(f for files in yearly.values() for f in files), cand_entry, muni_entry]
@@ -318,7 +319,7 @@ def build(
         inputs=[
             m["gcs_prefix"] + MANIFEST_NAME
             for m in (
-                *(acquire_manifests[y] for y in ps.YEARS),
+                *(acquire_manifests[y][b] for y in ps.YEARS for b in sorted(blocks)),
                 candidates_manifest,
                 municipalities_manifest,
             )
