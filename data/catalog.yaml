@@ -221,12 +221,18 @@ datasets:
     notes: >
       Idea 0020. The platforms (propostas de governo) filed by executive
       candidates, one PDF per candidacy and part, named
-      <year><UF><SQ_CANDIDATO>_<part>.pdf; in municipal years these are the
-      mayoral candidacies. 2020: 10.42 GB, 2024: 10.02 GB in 26 state zips
-      each (sizes by HEAD, 2026-12-03); the TSE regenerates the files (2024
-      last modified 2026-12-02). The zips are not stored: one acquire target
-      per year (pipeline/acquire/tse_platforms_<year>.py) streams each state
-      zip, extracts every PDF's text with pypdf (at most 300 pages and 120
+      <year><UF><SQ_CANDIDATO>_<part>.pdf in 2024 and
+      <year><UF><SQ_CANDIDATO>.pdf in 2020 (one file per candidacy, read as
+      part 1); in municipal years these are the mayoral candidacies. 2020:
+      10.42 GB, 2024: 10.02 GB in 26 state zips each (sizes by HEAD,
+      2026-12-03); the TSE regenerates the files (2024 last modified
+      2026-12-02). The TSE server gave about 0.7 MB/s, so a whole year took
+      over 180 minutes (runs 47185808559, 47185817292 timed out): one acquire
+      target per year and block of states
+      (pipeline/acquire/tse_platforms_<year>_<block>.py, blocks a-d below,
+      decided by the planner under Gabriel's delegation of 2026-12-03).
+      The zips are not stored: each target streams each state zip of its
+      block, extracts every PDF's text with pypdf (at most 300 pages and 120
       seconds per PDF) and writes one Parquet file per state with the text
       and counts, plus zips.json (each zip's size and SHA-256). The text
       holds both halves, like every raw TSE file; only the build
@@ -238,8 +244,15 @@ datasets:
     platforms:
       url: https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_<year>_<uf>.zip
       years: [2020, 2024]
-      ufs: [AC, AL, AM, AP, BA, CE, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
-      min_pdfs: 10000
+      # One acquire target per year and block (tse_platforms_<year>_<block>); about 2.6 GB
+      # of zips per block and year (HEAD sizes 2026-12-03), so each job takes about an hour.
+      # Every one of the 26 states (no DF) is in exactly one block.
+      blocks:
+        a: [ES, MG, MS, MT, PE, RR]
+        b: [AL, AP, CE, PI, SP, TO]
+        c: [AC, AM, BA, GO, MA, PB, RJ]
+        d: [PA, PR, RN, RO, RS, SC, SE]
+      min_pdfs: 3000  # per block and year (each block has 3,600 to 4,900)
 
   - name: platform_segments
     source: built from tse_platforms (2020, 2024), tse_candidates and municipalities, split by half

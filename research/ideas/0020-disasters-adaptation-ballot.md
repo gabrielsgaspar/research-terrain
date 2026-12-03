@@ -151,6 +151,12 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
     2024, 1.43 GB; sizes by HEAD on 2026-12-03). Streamed one
     zip at a time; only the text extracted from each PDF and counts reach
     the bucket.
+    - One acquire per year and block of states,
+      `tse_platforms_<year>_<a-d>`, about 2.6 GB each. A whole year ran past
+      the workflow's 180 minutes at the TSE server's 0.7 MB/s.
+    - 2020 names have no part suffix (`<UF>/2020<UF><SQ>.pdf`), read as
+      part 1. The first 2020 run recognised none of them.
+    - Both decided by the planner under Gabriel's delegation of 2026-12-03.
   - `platform_segments`: segments of exploration-half mayoral platforms,
     with coverage counts.
   - `chirps_monthly` and `rain_exposure`: CHIRPS monthly precipitation

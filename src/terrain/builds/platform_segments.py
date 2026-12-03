@@ -2,8 +2,9 @@
 
 Contract of the output: data/contracts/platform_segments.md. Decisions 0001, 0011, 0018.
 
-Reads the acquires `tse_platforms_<year>` (the text of every platform PDF, both halves,
-`terrain.platforms`), `tse_candidates` and `municipalities`. A PDF belongs to a candidacy by
+Reads the acquires `tse_platforms_<year>_<block>` (the text of every platform PDF, both
+halves, `terrain.platforms`; four blocks of states per year, which must hold the 26 states
+once each), `tse_candidates` and `municipalities`. A PDF belongs to a candidacy by
 (`year`, `sq_candidato`); only mayoral candidacies (`cd_cargo` 11) of the year's ordinary
 election (`cd_tipo_eleicao` 2) are kept. A candidacy's parts are read in part order. Its
 platform has extractable text when its pages carry at least
@@ -23,6 +24,7 @@ segment holds an ID-shaped number.
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -102,6 +104,8 @@ COVERAGE_SCHEMA: dict[str, Any] = {
 }
 CANDIDACIES = "candidacies.parquet"
 COVERAGE = "coverage.parquet"
+N_STATES = 26  # every state but DF, each in one block of acquires
+STATE_FILE = re.compile(r"^platforms_\d{4}_([A-Z]{2})\.parquet$")
 
 
 def segments_name(year: int) -> str:
@@ -122,15 +126,37 @@ def input_hash(
     return content_hash(shas, ",".join(split_shas), f"years={YEARS}", *sources)
 
 
-def acquire_entries(manifests: dict[int, dict[str, Any]]) -> dict[int, list[dict[str, Any]]]:
-    """The Parquet files of each year's acquire, one per state."""
+def acquire_entries(
+    manifests: dict[int, dict[str, dict[str, Any]]], blocks: dict[str, list[str]]
+) -> dict[int, list[dict[str, Any]]]:
+    """The Parquet files of each year's acquires, one per state, sorted by path.
+
+    `manifests` maps year -> block -> the manifest of `tse_platforms_<year>_<block>`.
+    Stops unless the blocks hold the `N_STATES` states once each, every year has a manifest
+    for every block, and each block's files are exactly its states, once each."""
+    named = Counter(uf for ufs in blocks.values() for uf in ufs)
+    twice = sorted(uf for uf, n in named.items() if n > 1)
+    if twice or len(named) != N_STATES:
+        raise BuildError(
+            f"the blocks hold {len(named)} states ({N_STATES} expected); in two blocks: "
+            f"{','.join(twice) or 'none'}"
+        )
     out: dict[int, list[dict[str, Any]]] = {}
     for y in YEARS:
-        if y not in manifests:
-            raise BuildError(f"no tse_platforms_{y} manifest")
-        files = [f for f in manifests[y]["files"] if f["path"].endswith(".parquet")]
-        if not files:
-            raise BuildError(f"tse_platforms_{y}: no Parquet file")
+        files: list[dict[str, Any]] = []
+        for b, ufs in sorted(blocks.items()):
+            name = platforms.target(y, b)
+            m = manifests.get(y, {}).get(b)
+            if m is None:
+                raise BuildError(f"no {name} manifest")
+            if m.get("dataset") != name:
+                raise BuildError(f"{name}: the manifest is for {m.get('dataset')}")
+            got = [f for f in m["files"] if f["path"].endswith(".parquet")]
+            states = Counter(STATE_FILE.sub(r"\1", f["path"].rsplit("/", 1)[-1]) for f in got)
+            wrong = sorted(set(states) ^ set(ufs)) + sorted(s for s, n in states.items() if n > 1)
+            if wrong:
+                raise BuildError(f"{name}: state files do not match the block: {','.join(wrong)}")
+            files += got
         out[y] = sorted(files, key=lambda f: f["path"])
     return out
 
@@ -332,10 +358,11 @@ def _note(year: int, c: Counter[str], extra: dict[str, int]) -> str:
 
 def build(
     store: Store,
-    acquire_manifests: dict[int, dict[str, Any]],
+    acquire_manifests: dict[int, dict[str, dict[str, Any]]],
     candidates_manifest: dict[str, Any],
     municipalities_manifest: dict[str, Any],
     *,
+    blocks: dict[str, list[str]],
     derived_root: str,
     sealed_root: str,
     tmp_dir: Path,
@@ -347,7 +374,7 @@ def build(
     listed or read. Nothing is uploaded unless every check has passed."""
     explore, split_shas = read_lists(store)
     explore_ids = sorted(explore)
-    yearly = acquire_entries(acquire_manifests)
+    yearly = acquire_entries(acquire_manifests, blocks)
     cand_entry = _file(candidates_manifest, "/candidates.parquet")
     muni_entry = _file(municipalities_manifest, "/municipalities.parquet")
     entries = [*(f for files in yearly.values() for f in files), cand_entry, muni_entry]
@@ -440,7 +467,7 @@ def build(
         inputs=[
             m["gcs_prefix"] + MANIFEST_NAME
             for m in (
-                *(acquire_manifests[y] for y in YEARS),
+                *(acquire_manifests[y][b] for y in YEARS for b in sorted(blocks)),
                 candidates_manifest,
                 municipalities_manifest,
             )
