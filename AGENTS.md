@@ -237,8 +237,9 @@ overleaf/         the paper (Git submodule to Overleaf), human-only
 - Agents never push to main and never change workflows. They never merge,
   with one exception: the campaign tick merges an agent pull request of an
   active campaign when the required `campaign-gate` check passes (see
-  "Campaigns"). Local sessions never merge: `gh pr merge` is denied in
-  `.claude/settings.json`, and Gabriel merges everything else.
+  "Campaigns"). Local sessions never merge, except the planner session (see
+  "Campaigns"): `gh pr merge` is denied in `.claude/settings.json`, and
+  Gabriel merges everything else.
 
 ### Campaigns
 
@@ -251,6 +252,11 @@ workflow carries it out; the `campaign-gate` check decides what may merge.
   The tick files each draft word for word and never edits an issue after
   filing; the gate refuses a pull request whose issue no longer matches its
   draft. A campaign's own files never change while it runs (they are owned).
+- The planner session that Gabriel starts under herdr (launched without
+  project settings, see _local/planner/) may merge PRs and run gh commands,
+  under the rules in its prompt; it asks Gabriel before merging campaign PRs,
+  close-outs and changes to protected paths. Every other local session never
+  merges.
 - A plan may list only the step's `allowed_paths`. Only then does the tick
   move it from `agent-plan` to `agent-build`; anything else blocks the step
   and asks Gabriel.
