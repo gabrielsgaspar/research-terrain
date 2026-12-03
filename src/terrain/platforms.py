@@ -1,11 +1,15 @@
-"""Acquire one year of mayoral platforms filed with the TSE, as text (idea 0020).
+"""Acquire one block of states' mayoral platforms filed with the TSE, as text (idea 0020).
 
-Contract: `data/contracts/tse_platforms.md`. One acquire target per year
-(`pipeline/acquire/tse_platforms_<year>.py`), all reading the catalog entry `tse_platforms`.
+Contract: `data/contracts/tse_platforms.md`. One acquire target per year and block of
+states (`pipeline/acquire/tse_platforms_<year>_<block>.py`), all reading the catalog entry
+`tse_platforms`; its `blocks` split the 26 states into four groups of about 2.6 GB, so that
+each job ends well inside the workflow's time limit (a whole year took over 180 minutes at
+the TSE server's speed). The builds take a year's blocks together.
 
 The source is one zip per state and year, `proposta_governo_<year>_<UF>.zip` (40 MB to
-1.4 GB; about 10 GB a year), holding one PDF per candidacy and part, named
-`<year><UF><SQ_CANDIDATO>_<part>.pdf`. The zips are not stored: each is downloaded, read
+1.4 GB; about 10 GB a year), holding one PDF per candidacy (and part), named
+`<year><UF><SQ_CANDIDATO>_<part>.pdf` (2024) or `<year><UF><SQ_CANDIDATO>.pdf` (2020: one
+file per candidacy, read as part 1). The zips are not stored: each is downloaded, read
 member by member and deleted before the next. Each PDF's text is extracted with pypdf, in a
 pool of worker processes, with a page cap and a time limit per PDF. What is written, per
 state: one Parquet file with a row per PDF member (its name, SQ_CANDIDATO, part, size,
@@ -50,12 +54,14 @@ from terrain.profile import write_profile
 from terrain.storage import GCSStore, Store
 
 ENTRY = "tse_platforms"
-# A PDF member: optional folder, year, state, SQ_CANDIDATO, part. Case of `.pdf` ignored.
-MEMBER = re.compile(r"^(?:.*/)?(\d{4})([A-Za-z]{2})(\d{1,20})_(\d{1,3})\.pdf$", re.IGNORECASE)
+# A PDF member: optional folder, year, state, SQ_CANDIDATO, optional part (2020 names have
+# none: part 1). Case of `.pdf` ignored.
+MEMBER = re.compile(r"^(?:.*/)?(\d{4})([A-Za-z]{2})(\d{1,20})(?:_(\d{1,3}))?\.pdf$", re.IGNORECASE)
+BLOCK_NAME = re.compile(r"^[a-z]$")
 MAX_PAGES = 300  # pages read per PDF; the rest are counted, not read
 PDF_TIMEOUT = 120  # seconds per PDF before it counts as `timeout`
 BATCH_PER_WORKER = 4  # PDFs held in memory per worker at a time
-MAX_UNREADABLE_SHARE = 0.10  # of a year's PDFs: `unreadable`, `encrypted` or `timeout`
+MAX_UNREADABLE_SHARE = 0.10  # of a block's PDFs: `unreadable`, `encrypted` or `timeout`
 CHARS_PER_PAGE = 150  # non-space characters per page; only for the notes (the build decides)
 STATUSES = ("ok", "encrypted", "unreadable", "timeout")
 PAGE_BREAK = "\f"  # written between the text of two pages
@@ -81,26 +87,45 @@ class PlatformsError(RuntimeError):
     """The year's data failed a check; nothing was uploaded."""
 
 
-def target(year: int) -> str:
-    """The acquire target (script name and manifest dataset) of one year."""
-    return f"{ENTRY}_{year}"
+def target(year: int, block: str) -> str:
+    """The acquire target (script name and manifest dataset) of one year and block."""
+    return f"{ENTRY}_{year}_{block}"
 
 
-def year_root(entry: dict[str, Any], year: int) -> str:
-    return f"{entry['gcs']}{year}/"
+def block_root(entry: dict[str, Any], year: int, block: str) -> str:
+    return f"{entry['gcs']}{year}/{block}/"
+
+
+def blocks(entry: dict[str, Any]) -> dict[str, list[str]]:
+    """The catalog's blocks of states, checked: one-letter names, every state once."""
+    spec = entry["platforms"].get("blocks")
+    if not isinstance(spec, dict) or not spec:
+        raise PlatformsError(f"{ENTRY}: the catalog names no blocks of states")
+    out = {str(b): [str(uf) for uf in ufs] for b, ufs in spec.items()}
+    seen: Counter[str] = Counter(uf for ufs in out.values() for uf in ufs)
+    bad = sorted(b for b in out if not BLOCK_NAME.match(b) or not out[b])
+    twice = sorted(uf for uf, n in seen.items() if n > 1)
+    if bad or twice:
+        raise PlatformsError(
+            f"{ENTRY}: bad or empty blocks {bad or 'none'}; states in two blocks {twice or 'none'}"
+        )
+    return out
 
 
 def output_name(year: int, uf: str) -> str:
     return f"platforms_{year}_{uf}.parquet"
 
 
-def state_urls(entry: dict[str, Any], year: int) -> list[tuple[str, str]]:
-    """(UF, URL) of every state zip of the year, in the catalog's order."""
+def state_urls(entry: dict[str, Any], year: int, block: str) -> list[tuple[str, str]]:
+    """(UF, URL) of every state zip of the year's block, in the catalog's order."""
     spec = entry["platforms"]
     if year not in [int(y) for y in spec["years"]]:
         raise PlatformsError(f"{year} is not one of the catalog's years for {ENTRY}")
+    ufs = blocks(entry).get(block)
+    if ufs is None:
+        raise PlatformsError(f"{block!r} is not one of the catalog's blocks for {ENTRY}")
     url = str(spec["url"]).replace("<year>", str(year))
-    return [(str(uf), url.replace("<uf>", str(uf))) for uf in spec["ufs"]]
+    return [(uf, url.replace("<uf>", uf)) for uf in ufs]
 
 
 def rule_sha256() -> str:
@@ -214,7 +239,7 @@ def read_state(
 ) -> tuple[pl.DataFrame, Counter[str]]:
     """One row per PDF member of the state zip at `path`, sorted by member, and counts.
 
-    Members that are not PDFs named like `<year><UF><SQ>_<part>.pdf` are counted by
+    Members that are not PDFs named like `<year><UF><SQ>[_<part>].pdf` are counted by
     extension (`other_<ext>`), never read. A PDF whose name carries another year or state is
     kept and counted (`name_other_state`). With `workers` above 1, PDFs are read by a pool
     of `spawn` processes, `BATCH_PER_WORKER` per worker at a time, so memory stays bounded.
@@ -261,7 +286,7 @@ def read_state(
                                 "uf": uf,
                                 "member": name,
                                 "sq_candidato": m.group(3),
-                                "part": int(m.group(4)),
+                                "part": int(m.group(4) or 1),
                                 "pdf_bytes": len(data),
                                 "pdf_sha256": hashlib.sha256(data).hexdigest(),
                                 "pages": got.pages,
@@ -290,12 +315,13 @@ def read_state(
     return table, counts
 
 
-# --- the year -------------------------------------------------------------------------
+# --- the block ------------------------------------------------------------------------
 
 
-def check_year(year: int, by_state: dict[str, Counter[str]], min_pdfs: int) -> None:
-    """Stop unless every state has a PDF, the year has at least `min_pdfs` PDFs and at most
+def check_block(year: int, block: str, by_state: dict[str, Counter[str]], min_pdfs: int) -> None:
+    """Stop unless every state has a PDF, the block has at least `min_pdfs` PDFs and at most
     `MAX_UNREADABLE_SHARE` of them are unreadable, encrypted or timed out."""
+    label = f"{year} {block}"
     empty = sorted(uf for uf, c in by_state.items() if c["pdfs"] == 0)
     total = sum(c["pdfs"] for c in by_state.values())
     if empty or total < min_pdfs:
@@ -304,7 +330,7 @@ def check_year(year: int, by_state: dict[str, Counter[str]], min_pdfs: int) -> N
             [(str(year), "ok", total), (str(year), "empty", len(empty))],
         )
         raise PlatformsError(
-            f"{year}: {total} PDFs (at least {min_pdfs} expected); states with none: "
+            f"{label}: {total} PDFs (at least {min_pdfs} expected); states with none: "
             f"{','.join(empty) or 'none'}"
         )
     bad = sum(c[s] for c in by_state.values() for s in STATUSES if s != "ok")
@@ -314,7 +340,7 @@ def check_year(year: int, by_state: dict[str, Counter[str]], min_pdfs: int) -> N
             [(str(year), "ok", total - bad), (str(year), "unparseable", bad)],
         )
         raise PlatformsError(
-            f"{year}: {bad} of {total} PDFs are unreadable, encrypted or timed out "
+            f"{label}: {bad} of {total} PDFs are unreadable, encrypted or timed out "
             f"(more than {MAX_UNREADABLE_SHARE:.0%})"
         )
 
@@ -325,20 +351,21 @@ def _state_note(uf: str, c: Counter[str]) -> str:
     return f"{uf}: " + ", ".join(f"{k}={c[k]}" for k in keys)
 
 
-def acquire_year(
+def acquire_block(
     store: Store,
     fetcher: Fetcher,
     entry: dict[str, Any],
     year: int,
+    block: str,
     today: date,
     tmp_dir: Path,
     code_commit: str,
     *,
     workers: int = 1,
 ) -> dict[str, Any]:
-    """Run one year's acquire. Returns the manifest; uploads only when `created`."""
-    states = state_urls(entry, year)
-    root = year_root(entry, year)
+    """Run one year's block of states. Returns the manifest; uploads only when `created`."""
+    states = state_urls(entry, year, block)
+    root = block_root(entry, year, block)
     sources: list[dict[str, Any]] = []
     heads = {}
     for _, url in states:
@@ -359,7 +386,7 @@ def acquire_year(
     old = latest_manifest(store, root)
     if old is not None and old.get("sources") == sources:
         return build_manifest(
-            dataset=target(year),
+            dataset=target(year, block),
             stage="acquire",
             status="unchanged",
             gcs_prefix=old["gcs_prefix"],
@@ -392,7 +419,7 @@ def acquire_year(
         zips[uf] = {"url": url, "bytes": size, "sha256": digest}
         seconds = round(time.monotonic() - started)
         print(f"{_state_note(uf, counts)}, seconds={seconds}", flush=True)
-    check_year(year, by_state, int(entry["platforms"]["min_pdfs"]))
+    check_block(year, block, by_state, int(entry["platforms"]["min_pdfs"]))
 
     zips_path = tmp_dir / "zips.json"
     zips_path.write_text(json.dumps(zips, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -413,14 +440,14 @@ def acquire_year(
     for c in by_state.values():
         total.update(c)
     notes = [
-        f"year={year}",
+        f"year={year}, block={block}, states={','.join(uf for uf, _ in states)}",
         f"extractor={extractor()}, max_pages={MAX_PAGES}, pdf_timeout_s={PDF_TIMEOUT}, "
         f"text_dense=at least {CHARS_PER_PAGE} non-space characters per page",
         _state_note("all", total),
         *[_state_note(uf, by_state[uf]) for uf, _ in states],
     ]
     return build_manifest(
-        dataset=target(year),
+        dataset=target(year, block),
         stage="acquire",
         status="created",
         gcs_prefix=prefix,
@@ -431,19 +458,21 @@ def acquire_year(
     )
 
 
-def run(year: int) -> None:
-    """Entry point for `pipeline/acquire/tse_platforms_<year>.py`. Contract: pipeline/README.md."""
+def run(year: int, block: str) -> None:
+    """Entry point for `pipeline/acquire/tse_platforms_<year>_<block>.py`. Contract:
+    pipeline/README.md."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest-out", required=True, type=Path)
     args = parser.parse_args()
     store = GCSStore(os.environ["TERRAIN_BUCKET"])
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            manifest = acquire_year(
+            manifest = acquire_block(
                 store,
                 UrllibFetcher(),
                 dataset(ENTRY),
                 year,
+                block,
                 datetime.now(UTC).date(),
                 Path(tmp),
                 os.environ.get("CODE_COMMIT", ""),

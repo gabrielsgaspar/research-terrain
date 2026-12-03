@@ -11,6 +11,7 @@ import pytest
 from terrain import platforms
 from terrain.builds import platform_segments as build_mod
 from terrain.builds.polling_place_tenure import BuildError
+from terrain.catalog import dataset
 from terrain.explore import EXPLORE_LIST, EXPLORE_LIST_NON_AMAZON
 from terrain.manifest import MANIFEST_NAME, validate_manifest
 from terrain.storage import MemoryStore
@@ -18,6 +19,7 @@ from terrain.storage import MemoryStore
 DERIVED = "data/derived/platform_segments/"
 SEALED = "sealed/outcomes/platform_segments/"
 E1, E2, C1 = "2900108", "2900207", "2900306"  # E1, E2 exploration; C1 confirmation
+BLOCKS = platforms.blocks(dataset(platforms.ENTRY))  # the catalog's four blocks
 TSE = {E1: "33014", E2: "33022", C1: "33030"}
 
 TEXT = "\n".join(
@@ -125,18 +127,22 @@ def stage(store, *, years_pdfs=None):
         store.create(path, blob)
         return entry(path, blob)
 
-    acquires = {}
+    acquires: dict[int, dict[str, dict]] = {}
+    empty = parquet(pl.DataFrame(schema=platforms.SCHEMA))
     for y in build_mod.YEARS:
-        p = f"data/raw/tse/platforms/{y}/2026-12-03/"
         frame = (years_pdfs or {}).get(y, pdfs(y))
-        acquires[y] = {
-            "dataset": f"tse_platforms_{y}",
-            "gcs_prefix": p,
-            "files": [
-                put(p + f"platforms_{y}_BA.parquet", parquet(frame)),
-                put(p + "zips.json", b"{}"),
-            ],
-        }
+        acquires[y] = {}
+        for b, ufs in BLOCKS.items():  # every PDF in BA's file, the other states empty
+            p = f"data/raw/tse/platforms/{y}/{b}/2026-12-03/"
+            files = [
+                put(p + f"platforms_{y}_{uf}.parquet", parquet(frame) if uf == "BA" else empty)
+                for uf in ufs
+            ]
+            acquires[y][b] = {
+                "dataset": platforms.target(y, b),
+                "gcs_prefix": p,
+                "files": [*files, put(p + "zips.json", b"{}")],
+            }
     cp, mp = "data/derived/tse_candidates/c1/", "data/derived/municipalities/m1/"
     return (
         acquires,
@@ -147,12 +153,13 @@ def stage(store, *, years_pdfs=None):
     )  # fmt: skip
 
 
-def run(store, manifests, tmp_path):
+def run(store, manifests, tmp_path, blocks=None):
     work = tmp_path / "work"
     work.mkdir(exist_ok=True)
     return build_mod.build(
         store,
         *manifests,
+        blocks=blocks or BLOCKS,
         derived_root=DERIVED,
         sealed_root=SEALED,
         tmp_dir=work,
@@ -275,9 +282,40 @@ def test_candidacy_without_a_town_stops(tmp_path):
         run(store, (manifests[0], manifests[1], m2), tmp_path)
 
 
-def test_missing_year_stops(tmp_path):
+def test_missing_year_or_block_stops(tmp_path):
     store = MemoryStore()
     acquires, cands, munis = stage(store)
-    del acquires[2024]
-    with pytest.raises(BuildError, match="no tse_platforms_2024 manifest"):
+    del acquires[2024]["c"]
+    with pytest.raises(BuildError, match="no tse_platforms_2024_c manifest"):
         run(store, (acquires, cands, munis), tmp_path)
+    del acquires[2020]
+    with pytest.raises(BuildError, match="no tse_platforms_2020_a manifest"):
+        run(store, (acquires, cands, munis), tmp_path)
+
+
+def test_block_files_must_be_its_states(tmp_path):
+    store = MemoryStore()
+    acquires, cands, munis = stage(store)
+    a = acquires[2024]["a"]
+    a["files"] = [f for f in a["files"] if not f["path"].endswith("_MG.parquet")]
+    with pytest.raises(BuildError, match="tse_platforms_2024_a: state files .*: MG"):
+        run(store, (acquires, cands, munis), tmp_path)
+    acquires, cands, munis = stage(MemoryStore())
+    b = acquires[2020]["b"]
+    b["files"].append(dict(b["files"][0]))  # AL twice
+    with pytest.raises(BuildError, match="tse_platforms_2020_b: state files .*: AL"):
+        run(store, (acquires, cands, munis), tmp_path)
+    acquires[2020]["b"]["dataset"] = "tse_platforms_2020_c"
+    with pytest.raises(BuildError, match="the manifest is for tse_platforms_2020_c"):
+        run(store, (acquires, cands, munis), tmp_path)
+
+
+def test_blocks_must_hold_the_26_states_once(tmp_path):
+    store = MemoryStore()
+    manifests = stage(store)
+    short = {**BLOCKS, "d": BLOCKS["d"][1:]}
+    with pytest.raises(BuildError, match=r"hold 25 states \(26 expected\)"):
+        run(store, manifests, tmp_path, blocks=short)
+    twice = {**BLOCKS, "d": [*BLOCKS["d"], "MG"]}
+    with pytest.raises(BuildError, match="in two blocks: MG"):
+        run(store, manifests, tmp_path, blocks=twice)
