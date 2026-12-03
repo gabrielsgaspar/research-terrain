@@ -66,7 +66,7 @@ steps:
         field: placebo.fail
         op: "=="
         value: 1
-        confirmed: false
+        confirmed: true
       - id: k5
         says: "Some gate estimate, standard error or p-value is not a finite number"
         field: estimates.finite
@@ -234,11 +234,12 @@ Every design choice below was decided by the planner under Gabriel's delegation 
 - The data rules found by the first real builds: `AJUSTE FUNDEB` counts as ITR, and 2022 is an
   unknown year (the planner's decision B); recorded in the idea file and the contract.
 
-Suggested by Claude Code (worker w-land), awaiting the planner's confirmation:
+Suggested by Claude Code (worker w-land) and confirmed by the planner on 2026-12-03, decided by
+the planner under Gabriel's delegation of 2026-12-03:
 
 - **k4** (the lagged-outcome placebo, size 0.15): decision 0017 point 3 asks for a gate on
-  lagged outcomes with a size stated in the campaign; 0.15 is k2's effect size.
-  `confirmed: false` until the planner confirms it.
+  lagged outcomes with a size stated in the campaign; 0.15 is k2's effect size. Hence
+  `confirmed: true`.
 - **The seven balance covariates** (the rural finalist's `fin_female`, `fin_age`,
   `fin_higher_ed`, `finalist_eligible`, `party_held_mayor_lag`, from `mayor_incumbency_panel`
   joined on the party; the town's log population and log farm area).
