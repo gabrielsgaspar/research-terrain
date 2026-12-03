@@ -210,7 +210,12 @@ Power, from counts only (no fee read), declared here before the gate:
   version was not checked). Bandiera, Prat and Valletti (2008 working
   paper) give only unconditional spreads in levels ("for all goods the
   standard deviation is at least half the mean"). The gate also reports
-  MDE at sigma 0.3, 0.5 and 0.7.
+  MDE at sigma 0.3, 0.5 and 0.7. Caveat: one artist's shows in one month
+  are probably more alike than Russian items within a good and month, so
+  the spread of log fees is probably smaller than 1.283 and the rule
+  strict; the cited value is kept because thresholds come from the
+  literature, and a cheap kill at the gate is what Gabriel asked for
+  (planner's decision, 2026-12-03).
 - **Rule (Gabriel's, 2026-12-03).** The gate dies if MDE at sigma 1.283 is
   above ln 1.10 (a 10% election-year premium).
 - **Optimistic.** The formula ignores clustering by buyer: errors are
