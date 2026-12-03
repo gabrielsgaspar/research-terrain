@@ -1,0 +1,27 @@
+{
+  "dataset": "rain_exposure",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/rain_exposure/fe26e5def1b211ee/",
+  "created_at": "2026-12-03T21:08:23.756785+00:00",
+  "code_commit": "6eaf5c8b0f0b9ac4f3348f2d34efb6161749c606",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/rain_exposure/fe26e5def1b211ee/rain_monthly.parquet",
+      "sha256": "b4523310830a9c6c6e5e9b59ec1f95760d13795f5c006c3e9010b1d318d6c5fe",
+      "bytes": 21889929
+    },
+    {
+      "path": "data/derived/rain_exposure/fe26e5def1b211ee/rain_exposure.parquet",
+      "sha256": "3d513f2ca8a87232fcbdc0bdf4c8aed471fb8bed4e59477834cd9260b31df3b2",
+      "bytes": 349563
+    }
+  ],
+  "notes": "municipalities=5571, months=528 (1981-01 to 2024-12); thresholds from the 1981-2010 normal; cells_overlapped=286464; no_data=1 (2605459), some_months_missing=0 (none); under_50%_of_area_with_data=1; 2016 window 2012-08 to 2016-07: exposed=2127, drought=3981, both=1482, neither=944; 2020 window 2016-09 to 2020-08: exposed=1649, drought=3660, both=796, neither=1057; 2024 window 2020-08 to 2024-07: exposed=2617, drought=3779, both=1924, neither=1098",
+  "inputs": [
+    "data/raw/chirps/monthly/2026-12-03/_MANIFEST.json",
+    "data/raw/ibge/boundaries_2024/2026-11-04/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ]
+}
