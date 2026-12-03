@@ -51,6 +51,7 @@ MEMBER = re.compile(r"^(\d{4})_(\d{6})_(" + "|".join(TOPICS) + r")\.zip$")
 SERVICE_ELEMENTS = frozenset({"36", "39"})
 MIN_VALUE = 5000.0  # reais; the declared floor (idea 0015)
 MAX_BAD_DATE_SHARE = 0.01  # of kept commitments
+MAX_BAD_DESPESA_SHARE = 0.01  # of municipalities with a Despesa file, per year
 CURRENT_REVENUE = "RECEITAS CORRENTES"
 # A cell shaped like a CPF (11 digits) or a CNPJ (14) must never be written.
 ID_SHAPE = re.compile(r"\d{11}")
@@ -115,15 +116,29 @@ def rule_sha256() -> str:
 # --- reading one municipality ---------------------------------------------------------
 
 
+class BadMember(Exception):
+    """One XML member of a municipality's topic zip cannot be read; names the member only."""
+
+    def __init__(self, member: str) -> None:
+        super().__init__(member)
+        self.member = member
+
+
 def _records(zf: zipfile.ZipFile, suffix: str) -> Iterator[dict[str, str]]:
-    """Attributes of every record of the member ending in `suffix` (none if absent)."""
+    """Attributes of every record of the member ending in `suffix` (none if absent).
+
+    A member that is not well-formed XML raises `BadMember` with its name (never a value).
+    """
     names = [n for n in zf.namelist() if n.endswith(suffix)]
     for name in names:
-        with zf.open(name) as f:
-            for _, elem in ElementTree.iterparse(f, events=("end",)):
-                if elem.attrib:
-                    yield dict(elem.attrib)
-                elem.clear()
+        try:
+            with zf.open(name) as f:
+                for _, elem in ElementTree.iterparse(f, events=("end",)):
+                    if elem.attrib:
+                        yield dict(elem.attrib)
+                    elem.clear()
+        except (ElementTree.ParseError, zipfile.BadZipFile, EOFError) as err:
+            raise BadMember(name) from err
 
 
 def _float(text: str | None) -> float | None:
@@ -166,22 +181,70 @@ def _revenue(receita: zipfile.ZipFile | None) -> tuple[float | None, int]:
 
 
 def read_municipality(
-    code6: str, year: int, topics: dict[str, zipfile.ZipFile], counts: Counter[str]
+    code6: str,
+    year: int,
+    topics: dict[str, zipfile.ZipFile],
+    counts: Counter[str],
+    failed: list[tuple[str, str]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str], dict[str, Any]]:
     """Commitment rows, their creditor documents (memory only) and the revenue row.
 
     The creditor list is parallel to the rows and never leaves the caller's memory.
+
+    A topic whose XML cannot be read is skipped, and (topic, member name) is appended to
+    `failed`: a bad `Despesa` member gives the municipality no commitment rows (and none of
+    its counts); a bad `Licitacao` or `Relacionamentos` member leaves `modality` empty; a
+    bad `Receita` member leaves the revenue empty. The caller decides when to stop.
     """
+    failed = [] if failed is None else failed
     modality: dict[str, str] = {}
     if "Licitacao" in topics:
-        for r in _records(topics["Licitacao"], "_Licitacao.xml"):
-            modality[r.get("idLicitacao", "")] = r.get("dsModalidadeLicitacao", "")
+        try:
+            for r in _records(topics["Licitacao"], "_Licitacao.xml"):
+                modality[r.get("idLicitacao", "")] = r.get("dsModalidadeLicitacao", "")
+        except BadMember as err:
+            failed.append(("Licitacao", err.member))
+            modality = {}
     link: dict[str, str] = {}
     if "Relacionamentos" in topics:
-        for r in _records(topics["Relacionamentos"], "_LicitacaoXEmpenho.xml"):
-            link.setdefault(r.get("idEmpenho", ""), r.get("idLicitacao", ""))
+        try:
+            for r in _records(topics["Relacionamentos"], "_LicitacaoXEmpenho.xml"):
+                link.setdefault(r.get("idEmpenho", ""), r.get("idLicitacao", ""))
+        except BadMember as err:
+            failed.append(("Relacionamentos", err.member))
+            link = {}
+    local: Counter[str] = Counter()
+    try:
+        rows, creditors = _commitments(code6, year, topics["Despesa"], modality, link, local)
+        counts.update(local)
+    except BadMember as err:
+        failed.append(("Despesa", err.member))
+        rows, creditors = [], []
+    try:
+        total, months = _revenue(topics.get("Receita"))
+    except BadMember as err:
+        failed.append(("Receita", err.member))
+        total, months = None, 0
+    if total is None:
+        counts["no_revenue"] += 1
+    revenue = {
+        "cd_ibge6": code6,
+        "year": year,
+        "current_revenue": "" if total is None else round(total, 2),
+        "revenue_months": months,
+    }
+    return rows, creditors, revenue
+
+
+def _commitments(
+    code6: str,
+    year: int,
+    despesa: zipfile.ZipFile,
+    modality: dict[str, str],
+    link: dict[str, str],
+    counts: Counter[str],
+) -> tuple[list[dict[str, Any]], list[str]]:
     first_liq: dict[str, date] = {}
-    despesa = topics["Despesa"]
     for r in _records(despesa, "_EmpenhoLiquidacao.xml"):
         d = _day(r.get("dtLiquidacao"))
         key = r.get("idEmpenho", "")
@@ -247,16 +310,7 @@ def read_municipality(
             }
         )
         creditors.append(_digits(r.get("nrDocCredor")))
-    total, months = _revenue(topics.get("Receita"))
-    if total is None:
-        counts["no_revenue"] += 1
-    revenue = {
-        "cd_ibge6": code6,
-        "year": year,
-        "current_revenue": "" if total is None else round(total, 2),
-        "revenue_months": months,
-    }
-    return rows, creditors, revenue
+    return rows, creditors
 
 
 def add_creditor_counts(rows: list[dict[str, Any]], creditors: list[str]) -> None:
@@ -292,14 +346,49 @@ def _nested(outer: zipfile.ZipFile, name: str) -> zipfile.ZipFile:
     return zipfile.ZipFile(io.BytesIO(outer.read(name)))
 
 
+def _empty_zip() -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w"):
+        pass
+    return buf.getvalue()
+
+
+_EMPTY_ZIP = _empty_zip()  # stands in for a Despesa zip that could not be opened
+
+
+def check_failures(year: int, failures: dict[str, list[str]], n_despesa: int) -> None:
+    """Stop if more than MAX_BAD_DESPESA_SHARE of the municipalities' Despesa files are bad.
+
+    Bad members of the other topics only leave fields empty; they are counted in the notes.
+    The message names the share and up to five members (municipality code and file name).
+    """
+    bad = len(failures.get("Despesa", []))
+    if n_despesa and bad / n_despesa > MAX_BAD_DESPESA_SHARE:
+        write_profile(
+            "tcepr_despesa_parse",
+            [(str(year), "ok", n_despesa - bad), (str(year), "unparseable", bad)],
+        )
+        first = ", ".join(sorted(failures["Despesa"])[:5])
+        raise TceprError(
+            f"{year}: {bad} of {n_despesa} municipalities' Despesa files cannot be read "
+            f"(more than {MAX_BAD_DESPESA_SHARE:.0%}); first: {first}"
+        )
+
+
 def read_year(
-    path: Path, year: int, min_municipalities: int
+    path: Path, year: int, min_municipalities: int, unreadable: list[str] | None = None
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], Counter[str]]:
-    """Commitment rows and revenue rows of the yearly zip at `path`, with counts."""
+    """Commitment rows and revenue rows of the yearly zip at `path`, with counts.
+
+    The names of members that could not be read (topic zip, and XML file inside it) are
+    appended to `unreadable`, sorted, when it is given.
+    """
     counts: Counter[str] = Counter()
     rows: list[dict[str, Any]] = []
     creditors: list[str] = []
     revenue: list[dict[str, Any]] = []
+    failures: dict[str, list[str]] = {t: [] for t in TOPICS}
+    with_despesa: list[str] = []
     try:
         with zipfile.ZipFile(path) as outer:
             members = municipality_members(outer, year)
@@ -314,14 +403,32 @@ def read_year(
                     f"expected at least {min_municipalities}"
                 )
             for code6 in with_despesa:
-                topics = {t: _nested(outer, n) for t, n in members[code6].items()}
-                r, c, rev = read_municipality(code6, year, topics, counts)
+                topics: dict[str, zipfile.ZipFile] = {}
+                municipality_failed: list[tuple[str, str]] = []
+                for t, n in members[code6].items():
+                    try:
+                        topics[t] = _nested(outer, n)
+                    except (zipfile.BadZipFile, EOFError):
+                        municipality_failed.append((t, n))
+                # a Despesa zip that cannot be opened reads as an empty one (no rows)
+                topics.setdefault("Despesa", zipfile.ZipFile(io.BytesIO(_EMPTY_ZIP)))
+                r, c, rev = read_municipality(code6, year, topics, counts, municipality_failed)
                 rows.extend(r)
                 creditors.extend(c)
                 revenue.append(rev)
+                for topic, member in municipality_failed:
+                    outer_name = members[code6][topic]
+                    label = outer_name if member == outer_name else f"{outer_name}/{member}"
+                    failures[topic].append(label)
             counts["municipalities"] = len(with_despesa)
-    except (zipfile.BadZipFile, ElementTree.ParseError) as err:
+    except zipfile.BadZipFile as err:
         raise TceprError(f"{path.name}: {type(err).__name__}") from None
+    for topic in TOPICS:
+        if failures[topic]:
+            counts[f"unreadable_{topic.lower()}"] = len(failures[topic])
+    if unreadable is not None:
+        unreadable.extend(sorted(m for t in TOPICS for m in failures[t]))
+    check_failures(year, failures, len(with_despesa))
     add_creditor_counts(rows, creditors)
     del creditors
     kept = len(rows) + counts["bad_dt_empenho"]
@@ -357,13 +464,20 @@ def write_csv_gz(rows: list[dict[str, Any]], columns: tuple[str, ...], dest: Pat
         gz.write(buf.getvalue().encode("utf-8"))
 
 
-def _notes(year: int, counts: Counter[str], rows: list[dict[str, Any]]) -> str:
+def _notes(
+    year: int,
+    counts: Counter[str],
+    rows: list[dict[str, Any]],
+    unreadable: list[str] | None = None,
+) -> str:
     parts = [f"year={year}", f"municipalities={counts['municipalities']}", f"rows={len(rows)}"]
     parts += [f"{k}={counts[k]}" for k in sorted(counts) if k != "municipalities"]
     one = [r for r in rows if r["verdict"] == showtext.ONE_SHOW]
     parts.append(f"one_show_artists={len({r['artist'] for r in one})}")
     parts.append(f"one_show_with_show_date={sum(1 for r in one if r['show_date'])}")
     parts.append(f"one_show_no_bid={sum(1 for r in one if r['no_bid'])}")
+    if unreadable:
+        parts.append(f"unreadable_members={','.join(unreadable)}")
     return "; ".join(parts)
 
 
@@ -407,8 +521,13 @@ def acquire_year(
     _download(fetcher, url, head, zpath, head.content_length)
     if zpath.stat().st_size != head.content_length:
         raise TceprError(f"{zpath.name}: size differs from Content-Length")
-    rows, revenue, counts = read_year(zpath, year, int(entry["tcepr"]["min_municipalities"]))
-    zpath.unlink()  # the source zip, with its identifiers, is never stored
+    unreadable: list[str] = []
+    try:
+        rows, revenue, counts = read_year(
+            zpath, year, int(entry["tcepr"]["min_municipalities"]), unreadable
+        )
+    finally:
+        zpath.unlink()  # the source zip, with its identifiers, is never stored
     check_no_identifiers(rows, TEXT_COLUMNS, f"commitments_{year}")
 
     outputs = {
@@ -438,7 +557,7 @@ def acquire_year(
         gcs_prefix=prefix,
         files=files,
         sources=[source],
-        notes=_notes(year, counts, rows),
+        notes=_notes(year, counts, rows, unreadable),
         code_commit=code_commit,
     )
 
