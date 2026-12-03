@@ -1,0 +1,58 @@
+{
+  "dataset": "tcepr_shows_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/tcepr_shows_panel/10d75af97011f65f/",
+  "created_at": "2026-12-03T16:10:55.288132+00:00",
+  "code_commit": "8a93f3d1d9dfc9111416eae70f21eb9b0be2ad78",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/tcepr_shows_panel/10d75af97011f65f/commitments.parquet",
+      "sha256": "c114fa3005561e9b0ca6d45a45ce26d95af7854ea94ede9714afadaf45fbb893",
+      "bytes": 266231
+    },
+    {
+      "path": "data/derived/tcepr_shows_panel/10d75af97011f65f/towns.parquet",
+      "sha256": "dab6883bc42531e0d7ca426874912c867a6c9b90f7f24050dfb251b3c2fbc786",
+      "bytes": 31588
+    },
+    {
+      "path": "data/derived/tcepr_shows_panel/10d75af97011f65f/coverage.parquet",
+      "sha256": "8503685e28ee2a25f16adb3de08080f12edfba0da314bef64e019bc2745c585d",
+      "bytes": 3138
+    }
+  ],
+  "notes": "2013: explore=438, sealed=412, unmatched=0, towns_without_revenue=0, towns_without_eligibility=12; 2014: explore=502, sealed=501, unmatched=0, towns_without_revenue=0, towns_without_eligibility=12; 2015: explore=543, sealed=556, unmatched=0, towns_without_revenue=0, towns_without_eligibility=12; 2016: explore=454, sealed=402, unmatched=0, towns_without_revenue=0, towns_without_eligibility=12; 2017: explore=499, sealed=563, unmatched=0, towns_without_revenue=0, towns_without_eligibility=15; 2018: explore=543, sealed=599, unmatched=0, towns_without_revenue=0, towns_without_eligibility=15; 2019: explore=662, sealed=657, unmatched=0, towns_without_revenue=0, towns_without_eligibility=15; 2020: explore=158, sealed=135, unmatched=0, towns_without_revenue=0, towns_without_eligibility=15; 2021: explore=241, sealed=247, unmatched=0, towns_without_revenue=0, towns_without_eligibility=12; 2022: explore=1023, sealed=945, unmatched=0, towns_without_revenue=0, towns_without_eligibility=12; 2023: explore=1241, sealed=1183, unmatched=0, towns_without_revenue=0, towns_without_eligibility=12; 2024: explore=1498, sealed=1340, unmatched=0, towns_without_revenue=0, towns_without_eligibility=12; 2025: explore=1949, sealed=1722, unmatched=0, towns_without_revenue=0, towns_without_eligibility=0; artist keys (one_show, both halves): before=2502, after=2293; explore: commitments=9751, one_show=3481, artists=1575, artist_keys=1479, towns=199",
+  "inputs": [
+    "data/raw/tcepr/shows/2013/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2014/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2015/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2016/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2017/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2018/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2019/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2020/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2021/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2022/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2023/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2024/2026-12-03/_MANIFEST.json",
+    "data/raw/tcepr/shows/2025/2026-12-03/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json",
+    "data/derived/mayor_incumbency_panel/ca9d009aa3ce9e02/_MANIFEST.json",
+    "data/raw/cgu/amendments/2026-11-16/_MANIFEST.json",
+    "data/raw/ibge/population_annual/2026-11-13/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/tcepr_shows_panel/10d75af97011f65f/commitments.parquet",
+      "sha256": "801ce2932f12c99d6947788e2f455caa7f3d134e70c4caa2a3c468a871605860",
+      "bytes": 254165
+    },
+    {
+      "path": "sealed/outcomes/tcepr_shows_panel/10d75af97011f65f/towns.parquet",
+      "sha256": "99eb2d48c528306e86258e80c21909f9a173f1f775d2dd4452fcb46c47d9b558",
+      "bytes": 31204
+    }
+  ]
+}
