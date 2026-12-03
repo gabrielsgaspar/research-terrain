@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import urllib.error
 import urllib.request
 import urllib.response
@@ -38,6 +39,18 @@ class Headers:
     last_modified: str
     etag: str
     content_length: int | None
+    # The full size a `Content-Range: bytes a-b/<total>` header gives, if one was sent. Some
+    # servers (Tesouro Transparente's CKAN) send it on a plain 200 and no Content-Length.
+    range_total: int | None = None
+
+
+_RANGE_TOTAL = re.compile(r"^bytes (?:\d+-\d+|\*)/(\d+)$")
+
+
+def range_total(content_range: str | None) -> int | None:
+    """The total of a `Content-Range` value (`bytes 0-99/1000` -> 1000); None otherwise."""
+    found = _RANGE_TOTAL.match((content_range or "").strip())
+    return int(found.group(1)) if found else None
 
 
 class Fetcher(Protocol):
@@ -66,6 +79,7 @@ def _headers(resp: urllib.response.addinfourl) -> Headers:
         last_modified=resp.headers.get("Last-Modified", ""),
         etag=resp.headers.get("ETag", ""),
         content_length=int(length) if length is not None else None,
+        range_total=range_total(resp.headers.get("Content-Range")),
     )
 
 

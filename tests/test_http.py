@@ -8,7 +8,7 @@ import urllib.request
 import pytest
 
 from terrain import http
-from terrain.http import USER_AGENT, HTTPStatusError, UrllibFetcher
+from terrain.http import USER_AGENT, HTTPStatusError, UrllibFetcher, range_total
 
 URL = "https://example.test/data.xlsx"
 
@@ -114,3 +114,18 @@ def test_read_returns_at_most_limit_bytes(monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", lambda request, timeout: _Response(b"x" * 50))
     assert UrllibFetcher().read(URL, 10) == b"x" * 10
     assert UrllibFetcher().read(URL, 100) == b"x" * 50
+
+
+@pytest.mark.parametrize(
+    ("value", "total"),
+    [
+        ("bytes 0-7585503/7585504", 7585504),
+        ("bytes 100-199/1000", 1000),
+        ("bytes */1000", 1000),
+        ("bytes 0-99/*", None),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_range_total(value, total):
+    assert range_total(value) == total

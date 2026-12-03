@@ -1057,4 +1057,173 @@ def test_real_gold_price_xlsx_is_proven_by_its_zip_directory():
     assert xlsx.check == {"type": "zip", "member": "xl/workbook.xml"}
     assert files["CPIAUCSL.csv"].complete_by is None
     others = [f for e in load_catalog() if "acquire" in e for f in expand_urls(e)]
-    assert [f.name for f in others if f.complete_by] == ["CMO-Historical-Data-Monthly.xlsx"]
+    zipped = [f.name for f in others if f.complete_by == "zip_directory"]
+    assert zipped == ["CMO-Historical-Data-Monthly.xlsx"]
+
+
+# --- content_range, encoding, json and max_failures (idea 0017) -------------------
+
+RURL = "https://example.test/ckan/resource/abc/download/transfers.csv"
+LATIN = "Município;UF;ANO;Mês;Item transferência;\nAcrelândia;AC;2020;09;ITR;\n".encode("latin-1")
+
+
+class _RangeFetcher(FakeFetcher):
+    """Sends no Content-Length, only `Content-Range: bytes 0-N/<total>` on a plain 200."""
+
+    def __init__(self, body: bytes, total: int | None = None) -> None:
+        super().__init__(urls=[RURL])
+        self.bodies[RURL] = body
+        self.no_length.add(RURL)
+        self.total = len(body) if total is None else total
+
+    def _head(self, url: str) -> Headers:
+        return Headers("Mon, 01 Jan 2024 00:00:00 GMT", self.etags[url], None, self.total)
+
+
+def rentry(**extra):
+    item = {
+        "url": RURL,
+        "complete_by": "content_range",
+        "check": {
+            "type": "csv",
+            "delimiter": ";",
+            "encoding": "latin-1",
+            "columns": ["Município", "UF", "ANO", "Mês"],
+        },
+    }
+    return {"name": "test_ds", "gcs": ROOT, "acquire": {"files": [item], **extra}}
+
+
+def test_content_range_total_is_the_expected_size(tmp_path):
+    store = MemoryStore()
+    m = run(store, _RangeFetcher(LATIN), tmp_path, entry=rentry())
+    assert m["status"] == "created"
+    assert m["sources"][0]["bytes"] == len(LATIN)
+    assert m["files"][0]["sha256"] == hashlib.sha256(LATIN).hexdigest()
+
+
+def test_content_range_size_mismatch_raises_and_uploads_nothing(tmp_path):
+    store = MemoryStore()
+    with pytest.raises(AcquireError):
+        run(store, _RangeFetcher(LATIN, total=len(LATIN) + 5), tmp_path, entry=rentry())
+    assert store.list("") == []
+
+
+def test_content_range_without_a_total_raises(tmp_path):
+    store = MemoryStore()
+    fetcher = _RangeFetcher(LATIN)
+    fetcher.total = None
+    with pytest.raises(AcquireError, match="no Content-Range total"):
+        run(store, fetcher, tmp_path, entry=rentry())
+
+
+def test_content_range_resumes_after_stalls(tmp_path):
+    store = MemoryStore()
+    fetcher = _RangeFetcher(LATIN * 50)
+    fetcher.stalls[RURL] = 3
+    m = run(store, fetcher, tmp_path, entry=rentry())
+    assert m["files"][0]["sha256"] == hashlib.sha256(LATIN * 50).hexdigest()
+
+
+def test_csv_check_reads_its_encoding(tmp_path):
+    path = tmp_path / "t.csv"
+    path.write_bytes(LATIN)
+    check = {"type": "csv", "delimiter": ";", "columns": ["Município", "Mês"]}
+    with pytest.raises(AcquireError, match="not valid UTF-8"):
+        check_file(path, check)
+    assert check_file(path, {**check, "encoding": "latin-1"}) == 1
+
+
+def test_json_check(tmp_path):
+    path = tmp_path / "t.json"
+    path.write_text(json.dumps([{"V": "Valor"}, {"V": "1"}, {"V": "2"}]), encoding="utf-8")
+    assert check_file(path, {"type": "json", "min_rows": 3}) is None
+    with pytest.raises(AcquireError, match="3 items, expected at least 4"):
+        check_file(path, {"type": "json", "min_rows": 4})
+    path.write_text('{"a": 1}', encoding="utf-8")
+    with pytest.raises(AcquireError, match="not a JSON array"):
+        check_file(path, {"type": "json"})
+    path.write_text("<html>", encoding="utf-8")
+    with pytest.raises(AcquireError, match="not valid JSON"):
+        check_file(path, {"type": "json"})
+
+
+def test_max_failures_lets_a_slow_server_finish(tmp_path):
+    store = MemoryStore()
+    fetcher = _RangeFetcher(LATIN * 50)
+    fetcher.stalls[RURL] = 20
+    with pytest.raises(AcquireError, match="download failed 9 times"):
+        run(store, fetcher, tmp_path, entry=rentry())
+    fetcher.stalls[RURL] = 20
+    m = run(store, fetcher, tmp_path / "again", entry=rentry(max_failures=40))
+    assert m["files"][0]["sha256"] == hashlib.sha256(LATIN * 50).hexdigest()
+
+
+@pytest.mark.parametrize("value", [7, 201, "40", True, 12.5])
+def test_max_failures_out_of_bounds_raises(tmp_path, value):
+    with pytest.raises(AcquireError, match="max_failures must be"):
+        run(MemoryStore(), _RangeFetcher(LATIN), tmp_path, entry=rentry(max_failures=value))
+
+
+GURL = "https://example.test/values/t/1/n6/all"
+GBODY = json.dumps([{"V": "Valor"}] + [{"V": str(i)} for i in range(30)]).encode()
+
+
+class _NoHeadFetcher(FakeFetcher):
+    """Its HEAD must not be used; GET sends the true Content-Length."""
+
+    def __init__(self) -> None:
+        super().__init__(urls=[GURL])
+        self.bodies[GURL] = GBODY
+
+    def head(self, url):
+        raise AssertionError("no HEAD may be sent")
+
+
+def gentry():
+    item = {"url": GURL, "name": "t.json", "complete_by": "get_length"}
+    item["check"] = {"type": "json", "min_rows": 20}
+    return {"name": "test_ds", "gcs": ROOT, "acquire": {"files": [item]}}
+
+
+def test_get_length_sends_no_head_and_records_the_get_size(tmp_path):
+    store = MemoryStore()
+    m = run(store, _NoHeadFetcher(), tmp_path, entry=gentry())
+    assert m["status"] == "created"
+    assert m["sources"] == [{"url": GURL, "last_modified": "", "etag": "", "bytes": len(GBODY)}]
+    assert m["files"][0]["sha256"] == hashlib.sha256(GBODY).hexdigest()
+
+
+def test_get_length_is_never_unchanged(tmp_path):
+    store = MemoryStore()
+    first = run(store, _NoHeadFetcher(), tmp_path, entry=gentry())
+    write_manifest(first, store, tmp_path / "m.json")
+    second = run(store, _NoHeadFetcher(), tmp_path / "b", entry=gentry())
+    assert second["status"] == "created"
+    assert second["gcs_prefix"] != first["gcs_prefix"]
+
+
+def test_get_length_without_content_length_raises(tmp_path):
+    store = MemoryStore()
+    fetcher = _NoHeadFetcher()
+    fetcher.no_length.add(GURL)
+    with pytest.raises(AcquireError, match="no Content-Length on GET"):
+        run(store, fetcher, tmp_path, entry=gentry())
+    assert store.list("") == []
+
+
+def test_get_length_short_body_resumes_then_matches(tmp_path):
+    store = MemoryStore()
+    fetcher = _NoHeadFetcher()
+    fetcher.stalls[GURL] = 2
+    m = run(store, fetcher, tmp_path, entry=gentry())
+    assert m["files"][0]["bytes"] == len(GBODY)
+
+
+def test_get_length_size_mismatch_raises(tmp_path):
+    store = MemoryStore()
+    fetcher = _NoHeadFetcher()
+    fetcher.declared[GURL] = len(GBODY) - 3  # the GET says fewer bytes than it sends
+    with pytest.raises(AcquireError, match="expected"):
+        run(store, fetcher, tmp_path, entry=gentry())
+    assert store.list("") == []
