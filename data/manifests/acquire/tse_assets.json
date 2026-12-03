@@ -1,0 +1,68 @@
+{
+  "dataset": "tse_assets",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tse/assets/2026-12-03/",
+  "created_at": "2026-12-03T20:12:12.574111+00:00",
+  "code_commit": "fbe3d0c2d098a08710f414eab0766a3d636618d9",
+  "sources": [
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_2008.zip",
+      "last_modified": "Wed, 01 Sep 2021 14:11:42 GMT",
+      "etag": "\"25b9787-5caefa5404380\"",
+      "bytes": 39556999
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_2012.zip",
+      "last_modified": "Wed, 01 Sep 2021 14:11:47 GMT",
+      "etag": "\"2faba4c-5caefa58c8ec0\"",
+      "bytes": 49986124
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_2016.zip",
+      "last_modified": "Fri, 30 Apr 2021 16:42:43 GMT",
+      "etag": "\"457ccdd-5c1334d01a6c0\"",
+      "bytes": 72862941
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_2020.zip",
+      "last_modified": "Tue, 06 Jan 2026 19:51:12 GMT",
+      "etag": "\"4de43fd-647bd7f701e99\"",
+      "bytes": 81675261
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_2024.zip",
+      "last_modified": "Thu, 03 Dec 2026 05:21:49 GMT",
+      "etag": "\"2a37897-661b3efbfbd19\"",
+      "bytes": 44267671
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tse/assets/2026-12-03/bem_candidato_2008.zip",
+      "sha256": "bcd2d9f54056c764acba4c6bdc5e74f0a7fcdc65869c6fb9a2c71bdb3544cc80",
+      "bytes": 39556999
+    },
+    {
+      "path": "data/raw/tse/assets/2026-12-03/bem_candidato_2012.zip",
+      "sha256": "5e5b61fa9e911d6f0eea1e0364f091ccfc764075bd8637eed714c9865e8d09ff",
+      "bytes": 49986124
+    },
+    {
+      "path": "data/raw/tse/assets/2026-12-03/bem_candidato_2016.zip",
+      "sha256": "c6fbc4bb18cadbf680b4488952c4f222692e9a8695b53155313131ddeb5ede1d",
+      "bytes": 72862941
+    },
+    {
+      "path": "data/raw/tse/assets/2026-12-03/bem_candidato_2020.zip",
+      "sha256": "04353565306af1a894811520d8b9c73ea50730bd271dee25b1d1407e2ef8ba74",
+      "bytes": 81675261
+    },
+    {
+      "path": "data/raw/tse/assets/2026-12-03/bem_candidato_2024.zip",
+      "sha256": "7261b8b0209965f463687ec61ccfe8af8ec4ba0ac7fa81f26f1cb8cc368cc36a",
+      "bytes": 44267671
+    }
+  ],
+  "notes": ""
+}
