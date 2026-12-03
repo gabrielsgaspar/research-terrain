@@ -34,6 +34,10 @@ from terrain.storage import GCSStore, Store
 
 CHUNK = 1 << 20
 MAX_FAILURES = 8  # stalls or bad resumes tolerated per file
+# An entry may raise it (`acquire.max_failures`) for a slow server that drops connections but
+# serves byte ranges, up to this bound: every resume still has to answer the right 206.
+MAX_FAILURES_BOUND = 200
+COMPLETE_BY = ("zip_directory", "content_range", "get_length")
 COUNT_LIMIT = 1 << 16  # bytes; a WFS hits answer is one short XML element
 COUNT_TYPES = ("wfs_hits",)
 # check types whose file is a zip: its end record and directory are its last
@@ -85,17 +89,31 @@ def _complete_by(item: dict[str, Any]) -> str | None:
     `complete_by: zip_directory` lets a zip served without a Content-Length be
     accepted: a cut zip loses its end record, and the zip check reads the
     directory and every member's CRC-32, so it fails on any short or damaged
-    file. Only for zip-type checks, never next to `meta:` or `count:`.
+    file. Only for zip-type checks.
+
+    `complete_by: content_range` takes the expected size from the total of the
+    HEAD's `Content-Range` (`bytes 0-N/<total>`), for a server that sends that
+    on a plain 200 but no Content-Length; the file must then have exactly that
+    many bytes. Any check type.
+
+    `complete_by: get_length` sends no HEAD, for a server whose HEAD is wrong or
+    refused (IBGE's apisidra answers HEAD with a 246-byte page, servicodados with
+    405): the expected size is the GET's own Content-Length, which must be sent,
+    and the file must have exactly that many bytes. With no HEAD there is no
+    version to compare, so an entry with such a file is downloaded on every run
+    (never `unchanged`). Any check type.
+
+    Never next to `meta:` or `count:`.
     """
     value = item.get("complete_by")
     if value is None:
         return None
     url = item["url"]
-    if value != "zip_directory":
+    if value not in COMPLETE_BY:
         raise AcquireError(f"{url}: unknown complete_by {value}")
     if item.get("meta") is not None or item.get("count") is not None:
         raise AcquireError(f"{url}: complete_by cannot be given with meta or count")
-    if item["check"].get("type") not in ZIP_CHECKS:
+    if value == "zip_directory" and item["check"].get("type") not in ZIP_CHECKS:
         raise AcquireError(f"{url}: complete_by zip_directory needs a zip or ods check")
     return value
 
@@ -138,10 +156,13 @@ def _check_csv(
     forbid_columns: list[str],
     min_rows: int,
     delimiter: str = ",",
+    encoding: str = "utf-8-sig",
 ) -> int:
     """Header has every `columns` name and no `forbid_columns` name; enough rows.
 
-    Fields are split on `delimiter` (the check's `delimiter:`, a comma by default).
+    Fields are split on `delimiter` (the check's `delimiter:`, a comma by default)
+    and the file is decoded as `encoding` (the check's `encoding:`, UTF-8 by
+    default, with or without a BOM; `latin-1` for files published in it).
 
     Returns the number of data rows (non-blank records after the header).
 
@@ -149,7 +170,7 @@ def _check_csv(
     cell of the file (an HTML page's first line must not be echoed).
     """
     try:
-        with open(path, encoding="utf-8-sig", newline="") as f:
+        with open(path, encoding=encoding, newline="") as f:
             reader = csv.reader(f, delimiter=delimiter)
             header = next(reader, None)
             if header is None:
@@ -163,12 +184,29 @@ def _check_csv(
                 raise AcquireError(f"{path.name}: forbidden columns {forbidden}")
             rows = sum(1 for row in reader if any(cell.strip() for cell in row))
     except UnicodeDecodeError:
-        raise AcquireError(f"{path.name}: not valid UTF-8") from None
+        label = "UTF-8" if encoding == "utf-8-sig" else encoding
+        raise AcquireError(f"{path.name}: not valid {label}") from None
     except csv.Error:
         raise AcquireError(f"{path.name}: not readable as CSV") from None
     if rows < min_rows:
         raise AcquireError(f"{path.name}: {rows} data rows, expected at least {min_rows}")
     return rows
+
+
+def _check_json(path: Path, min_rows: int) -> int:
+    """A JSON array of at least `min_rows` items; returns the number of items.
+
+    Messages give counts only, never the file's content.
+    """
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise AcquireError(f"{path.name}: not valid JSON") from None
+    if not isinstance(data, list):
+        raise AcquireError(f"{path.name}: not a JSON array")
+    if len(data) < min_rows:
+        raise AcquireError(f"{path.name}: {len(data)} items, expected at least {min_rows}")
+    return len(data)
 
 
 def check_file(path: Path, check: dict[str, Any]) -> int | None:
@@ -185,7 +223,10 @@ def check_file(path: Path, check: dict[str, Any]) -> int | None:
                 list(check.get("forbid_columns", [])),
                 int(check.get("min_rows", 1)),
                 str(check.get("delimiter", ",")),
+                str(check.get("encoding", "utf-8-sig")),
             )
+        elif kind == "json":
+            _check_json(path, int(check.get("min_rows", 1)))
         elif kind == "zip":
             _check_zip(path, check.get("member"))
         elif kind == "ods":
@@ -223,6 +264,22 @@ def wfs_hits(body: bytes, url: str) -> int:
     if not re.fullmatch(r"[0-9]+", value):
         raise AcquireError(f"{url}: count answer has no integer numberMatched")
     return int(value)
+
+
+def _max_failures(entry: dict[str, Any]) -> int:
+    """`acquire.max_failures` of the entry (a whole number from MAX_FAILURES to
+    MAX_FAILURES_BOUND), or MAX_FAILURES."""
+    value = entry["acquire"].get("max_failures", MAX_FAILURES)
+    if (
+        not isinstance(value, int)
+        or isinstance(value, bool)
+        or not MAX_FAILURES <= value <= MAX_FAILURES_BOUND
+    ):
+        raise AcquireError(
+            f"{entry['name']}: max_failures must be a whole number from {MAX_FAILURES} "
+            f"to {MAX_FAILURES_BOUND}"
+        )
+    return value
 
 
 def _source(url: str, h: Headers) -> dict[str, Any]:
@@ -265,7 +322,14 @@ def _sha256(path: Path) -> str:
 
 
 def _download(
-    fetcher: Fetcher, url: str, head: Headers | None, dest: Path, expected: int | None
+    fetcher: Fetcher,
+    url: str,
+    head: Headers | None,
+    dest: Path,
+    expected: int | None,
+    max_failures: int = MAX_FAILURES,
+    *,
+    size_from_get: bool = False,
 ) -> str:
     """Stream `url` to `dest`; return its SHA-256, taken from the finished file.
 
@@ -274,6 +338,9 @@ def _download(
     bytes already written with a Range request; a resume not answered by the
     right 206 restarts from the start. Each stall or restart is a failure, and
     after MAX_FAILURES the file raises.
+
+    With `size_from_get` (and no `head`), the expected size is the first GET's
+    Content-Length, and the finished file must have exactly that many bytes.
     """
     dest.unlink(missing_ok=True)
     failures = 0
@@ -281,7 +348,7 @@ def _download(
     def fail(why: str) -> None:
         nonlocal failures
         failures += 1
-        if failures > MAX_FAILURES:
+        if failures > max_failures:
             raise AcquireError(f"{url}: download failed {failures} times ({why})")
 
     while True:
@@ -296,16 +363,24 @@ def _download(
                         continue
                 if offset == 0 and head is not None and got != head:
                     raise AcquireError(f"{url}: headers changed between HEAD and GET")
+                if offset == 0 and size_from_get:
+                    if got.content_length is None:
+                        raise AcquireError(f"{url}: no Content-Length on GET")
+                    expected = got.content_length
                 with open(dest, "ab") as out:
                     for chunk in iter(lambda: stream.read(CHUNK), b""):
                         out.write(chunk)
                 if expected is not None and dest.stat().st_size < expected:
                     raise _Short
             break
+        except AcquireError:
+            raise
         except HTTPStatusError as err:
             fail(f"HTTP {err.status} {err.reason}".rstrip())
         except (OSError, IncompleteRead, _Short) as err:
             fail(type(err).__name__)
+    if size_from_get and dest.stat().st_size != expected:
+        raise AcquireError(f"{url}: got {dest.stat().st_size} bytes, expected {expected}")
     return _sha256(dest)
 
 
@@ -335,6 +410,7 @@ def acquire(
     root = entry["gcs"]
     name = entry["name"]
     files_wanted = expand_urls(entry)
+    max_failures = _max_failures(entry)
 
     heads: dict[str, Headers] = {}
     expected_size: dict[str, int | None] = {}
@@ -357,6 +433,9 @@ def acquire(
                     "bytes": size,
                 }
             )
+        elif f.complete_by == "get_length":
+            expected_size[f.url] = None
+            sources.append({"url": f.url, "last_modified": "", "etag": "", "bytes": None})
         else:
             heads[f.url] = fetcher.head(f.url)
             length = heads[f.url].content_length
@@ -364,13 +443,19 @@ def acquire(
             if f.count is not None:
                 expected_rows[f.url] = wfs_hits(fetcher.read(f.count, COUNT_LIMIT + 1), f.count)
                 source["rows"] = expected_rows[f.url]
+            elif f.complete_by == "content_range":
+                if heads[f.url].range_total is None:
+                    raise AcquireError(f"{f.url}: no Content-Range total")
+                length = heads[f.url].range_total
+                source["bytes"] = length
             elif length is None and f.complete_by is None:
                 raise AcquireError(f"{f.url}: no Content-Length")
             expected_size[f.url] = length
             sources.append(source)
 
     old = latest_manifest(store, root)
-    if old is not None and _unchanged(old, sources):
+    headless = any(f.complete_by == "get_length" for f in files_wanted)
+    if old is not None and not headless and _unchanged(old, sources):
         return build_manifest(
             dataset=name,
             stage="acquire",
@@ -387,8 +472,13 @@ def acquire(
     for f in files_wanted:
         dest = tmp_dir / f.name
         expected = expected_size[f.url]
-        digest = _download(fetcher, f.url, heads.get(f.url), dest, expected)
+        by_get = f.complete_by == "get_length"
+        digest = _download(
+            fetcher, f.url, heads.get(f.url), dest, expected, max_failures, size_from_get=by_get
+        )
         size = dest.stat().st_size
+        if by_get:
+            next(s for s in sources if s["url"] == f.url)["bytes"] = size
         if expected is not None and size != expected:
             raise AcquireError(f"{f.name}: got {size} bytes, expected {expected}")
         rows = check_file(dest, f.check)
