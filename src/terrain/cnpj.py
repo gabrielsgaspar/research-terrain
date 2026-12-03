@@ -10,15 +10,22 @@ per establishment, head office or branch: the full CNPJ, status, dates, CNAE, ad
 phones, e-mail, ...), about 7 GB in all. Every file is `;`-separated, quoted, Latin-1, with
 no header. Only the latest complete month is read.
 
-The files are read on the runner and never stored. A religious establishment is one whose
-company has `natureza jurídica` 3220 (Organização Religiosa, created by Lei 10.825/2003) or
-whose main or secondary CNAE is 9491-0/00 (Atividades de organizações religiosas ou
-filosóficas): before 2003 churches registered as associations, so the CNAE catches them.
+No file is stored, not even on the runner's disk. Each is downloaded whole over one
+connection (the share ignores byte ranges from GitHub's runners: run 47214600128) and
+unzipped as it arrives (`stream_lines`): the zip's local header, the deflated member, then its
+central directory, against which the member's CRC-32 and sizes are checked. A file whose
+stream drops is read again from its start, at most MAX_FILE_TRIES times.
 
-1. Pass A, over every Empresas file: the companies of natureza 3220 (kept on disk until 3).
-2. Pass B, over every Estabelecimentos file, one at a time (each deleted once read): the
-   establishments of those companies, and every establishment with CNAE 9491000.
-3. Pass C, over the Empresas files again: the natureza of the companies found only by CNAE.
+A religious establishment is one whose company has `natureza jurídica` 3220 (Organização
+Religiosa, created by Lei 10.825/2003) or whose main or secondary CNAE is 9491-0/00
+(Atividades de organizações religiosas ou filosóficas): before 2003 churches registered as
+associations, so the CNAE catches them.
+
+1. Pass A, over every Empresas file: the companies of natureza 3220 (with their names), and
+   the natureza of every company, kept in memory as two compact arrays.
+2. Pass B, over every Estabelecimentos file: the establishments of natureza-3220 companies,
+   and every establishment with CNAE 9491000. The natureza of the companies found only by
+   CNAE comes from pass A's arrays.
 
 What is written (gzip CSV, UTF-8): per establishment, a SHA-256 of its 14-digit CNPJ and of
 its 8-digit CNPJ básico (the raw numbers are never written; no salt exists in the data
@@ -31,8 +38,8 @@ entrepreneur's carries a person's name, sometimes a CPF) are never written. Runs
 more digits in a kept name are replaced by `#`. The Receita's municipality table
 (`Municipios.zip`, code and name) is written as it is.
 
-Nothing is uploaded unless every file was found, downloaded at its listed size, read to its
-end (the zip CRC is checked) and every check passed.
+Nothing is uploaded unless every file was found, read whole at its listed size, its CRC
+matched and every check passed.
 """
 
 from __future__ import annotations
@@ -46,21 +53,24 @@ import io
 import json
 import os
 import re
+import struct
 import tempfile
-import threading
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-import zipfile
 import zlib
+from array import array
 from collections import Counter
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Generator, Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from contextlib import AbstractContextManager, contextmanager
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, NamedTuple, Protocol
 from urllib.parse import quote, unquote, urlparse
+
+import numpy as np
 
 from terrain.catalog import dataset
 from terrain.http import USER_AGENT
@@ -71,12 +81,12 @@ from terrain.storage import GCSStore, Store
 ENTRY = "receita_cnpj_religious"
 RELIGIOUS_NATUREZA = "3220"
 RELIGIOUS_CNAE = "9491000"
-MAX_BAD_SHARE = 0.01  # of the candidate lines of one file that do not split into fields
+MAX_BAD_SHARE = 0.01  # of the lines of one file that do not split into fields
 MAX_NO_COMPANY_SHARE = 0.01  # of the CNAE-only CNPJ básicos with no Empresas row
-CHUNK = 64 * 1024 * 1024  # bytes per ranged request
-WORKERS = 8  # parallel ranged requests per file
-MAX_FAILURES = 8  # failed requests tolerated per chunk before the run stops
-TIMEOUT = 120
+MAX_FILE_TRIES = 3  # reads of one file (a dropped stream starts the file again)
+WORKERS = 4  # files read at once, one connection each
+READ_BLOCK = 1 << 20
+TIMEOUT = 300
 _MONTH = re.compile(r"^\d{4}-\d{2}$")
 _LONG_DIGITS = re.compile(r"\d[\d.\-/ ]{9,}\d")  # 11+ characters of digits and separators
 
@@ -136,23 +146,143 @@ def split_line(line: bytes) -> list[str]:
     return next(csv.reader([text], delimiter=";", quotechar='"'), [])
 
 
-def member_lines(path: Path) -> Iterator[bytes]:
-    """The lines of the one member of a Receita zip. Reading to the end checks its CRC."""
+# --- Reading a zip as it streams ------------------------------------------------------
+
+_LOCAL = b"PK\x03\x04"
+_CENTRAL = b"PK\x01\x02"
+_EOCD = b"PK\x05\x06"
+_EOCD64 = b"PK\x06\x06"
+_EOCD64_LOCATOR = b"PK\x06\x07"
+_FULL32 = 0xFFFFFFFF
+
+
+@dataclass
+class StreamStats:
+    """What one streamed file turned out to be."""
+
+    bytes: int = 0
+    sha256: str = ""
+    member: str = ""
+    member_bytes: int = 0
+
+
+def _zip64_extra(extra: bytes, wanted: list[str]) -> dict[str, int]:
+    """The zip64 extended-information fields (id 1) named in `wanted`, in order."""
+    at = 0
+    while at + 4 <= len(extra):
+        kind, size = struct.unpack("<HH", extra[at : at + 4])
+        body = extra[at + 4 : at + 4 + size]
+        if kind == 1:
+            values = struct.unpack(f"<{len(body) // 8}Q", body[: len(body) // 8 * 8])
+            return dict(zip(wanted, values, strict=False))
+        at += 4 + size
+    return {}
+
+
+def _central_entry(tail: bytes, tail_start: int, name: str) -> tuple[int, int, int, int]:
+    """(CRC-32, compressed size, uncompressed size, entries) of the first central-directory
+    entry, from the bytes after the member (`tail`, which starts at offset `tail_start`)."""
+    end = tail.rfind(_EOCD)
+    if end < 0 or len(tail) < end + 22:
+        raise CnpjError(f"{name}: no end of central directory")
+    entries, cd_size, cd_offset = struct.unpack("<HII", tail[end + 10 : end + 20])
+    if cd_offset == _FULL32 or entries == 0xFFFF:
+        loc = tail.rfind(_EOCD64_LOCATOR, 0, end)
+        if loc < 0:
+            raise CnpjError(f"{name}: zip64 end record missing")
+        (eocd64_at,) = struct.unpack("<Q", tail[loc + 8 : loc + 16])
+        rec = eocd64_at - tail_start
+        if rec < 0 or tail[rec : rec + 4] != _EOCD64:
+            raise CnpjError(f"{name}: zip64 end record not where its locator says")
+        entries, cd_size, cd_offset = struct.unpack("<QQQ", tail[rec + 32 : rec + 56])
+    at = cd_offset - tail_start
+    if at < 0 or tail[at : at + 4] != _CENTRAL:
+        raise CnpjError(f"{name}: central directory not where the end record says")
+    crc, csize, usize = struct.unpack("<III", tail[at + 16 : at + 28])
+    name_len, extra_len = struct.unpack("<HH", tail[at + 28 : at + 32])
+    extra = tail[at + 46 + name_len : at + 46 + name_len + extra_len]
+    wanted = [k for k, v in (("usize", usize), ("csize", csize)) if v == _FULL32]
+    big = _zip64_extra(extra, wanted)
+    return crc, big.get("csize", csize), big.get("usize", usize), entries
+
+
+def stream_lines(chunks: Iterable[bytes], name: str, stats: StreamStats) -> Iterator[bytes]:
+    """The lines of the one member of a zip that arrives as `chunks`, without a seek.
+
+    Reads the local header, inflates the member (deflate or stored) as it comes, then reads
+    the rest of the stream and checks the member's CRC-32 and sizes against the central
+    directory, which must list exactly one entry. Fills `stats` once the stream ends.
+    """
+    it = iter(chunks)
+    digest = hashlib.sha256()
+    total = 0
+    buf = b""
+
+    def more() -> bool:
+        nonlocal buf, total
+        block = next(it, b"")
+        if block:
+            digest.update(block)
+            total += len(block)
+            buf += block
+        return bool(block)
+
+    while len(buf) < 30:
+        if not more():
+            raise CnpjError(f"{name}: shorter than a zip header")
+    if buf[:4] != _LOCAL:
+        raise CnpjError(f"{name}: not a zip file")
+    method = struct.unpack("<H", buf[8:10])[0]
+    name_len, extra_len = struct.unpack("<HH", buf[26:30])
+    while len(buf) < 30 + name_len + extra_len:
+        if not more():
+            raise CnpjError(f"{name}: zip header is cut")
+    stats.member = buf[30 : 30 + name_len].decode("latin-1")
+    if method not in (0, 8):
+        raise CnpjError(f"{name}: compression method {method} is not deflate")
+    data_start = 30 + name_len + extra_len
+    buf = buf[data_start:]
+    inflate = zlib.decompressobj(-15) if method == 8 else None
+    crc, usize, rest = 0, 0, b""
+    if inflate is None:
+        raise CnpjError(f"{name}: stored members are not read (the Receita deflates)")
     try:
-        with zipfile.ZipFile(path) as zf:
-            names = zf.namelist()
-            if len(names) != 1:
-                raise CnpjError(f"{path.name}: {len(names)} members, expected 1")
-            with zf.open(names[0]) as fh:
-                rest = b""
-                while block := fh.read(1 << 22):
-                    lines = (rest + block).split(b"\n")
-                    rest = lines.pop()
-                    yield from lines
-                if rest:
-                    yield rest
-    except (zipfile.BadZipFile, zlib.error, EOFError, OSError) as err:
-        raise CnpjError(f"{path.name}: cannot read ({type(err).__name__}: {err})") from err
+        while True:
+            out = inflate.decompress(buf)
+            buf = b""
+            if out:
+                crc = zlib.crc32(out, crc)
+                usize += len(out)
+                lines = (rest + out).split(b"\n")
+                rest = lines.pop()
+                yield from lines
+            if inflate.eof:
+                break
+            if not more():
+                raise CnpjError(f"{name}: the stream ended inside the member")
+    except zlib.error as err:
+        raise CnpjError(f"{name}: cannot inflate ({err})") from err
+    if rest:
+        yield rest
+    tail = inflate.unused_data
+    tail_start = total - len(tail)
+    while more():
+        pass
+    tail = tail + buf
+    csize = tail_start - data_start
+    want_crc, want_csize, want_usize, entries = _central_entry(tail, tail_start, name)
+    if entries != 1:
+        raise CnpjError(f"{name}: {entries} members, expected 1")
+    if (crc, csize, usize) != (want_crc, want_csize, want_usize):
+        raise CnpjError(f"{name}: CRC or sizes differ from the central directory")
+    stats.bytes, stats.sha256, stats.member_bytes = total, digest.hexdigest(), usize
+
+
+# --- The two passes -------------------------------------------------------------------
+
+_NATUREZA_FIELD = f'";"{RELIGIOUS_NATUREZA}";"'.encode("ascii")
+_CNAE_FIELD = RELIGIOUS_CNAE.encode("ascii")
+_SEP = b'";"'
 
 
 @dataclass
@@ -171,34 +301,47 @@ class FileCount:
                 [("all", "ok", self.candidates - self.bad), ("all", "unparseable", self.bad)],
             )
             raise CnpjError(
-                f"{name}: {self.bad} of {self.candidates} candidate lines do not split into "
+                f"{name}: {self.bad} of {self.candidates} lines read do not split into "
                 f"fields (more than {MAX_BAD_SHARE:.0%})"
             )
 
 
-# --- The three passes -------------------------------------------------------------
+@dataclass
+class Companies:
+    """Pass A's result for one Empresas file."""
 
-_NATUREZA_FIELD = f'";"{RELIGIOUS_NATUREZA}";"'.encode("ascii")
-_CNAE_FIELD = RELIGIOUS_CNAE.encode("ascii")
+    religious: dict[str, tuple[str, str, str, bool]] = field(default_factory=dict)
+    basicos: array = field(default_factory=lambda: array("i"))
+    naturezas: array = field(default_factory=lambda: array("h"))
 
 
-def pass_a(lines: Iterable[bytes], count: FileCount) -> dict[str, tuple[str, str, str, bool]]:
-    """Companies of natureza 3220: básico -> (natureza, porte, scrubbed legal name, scrubbed)."""
-    out: dict[str, tuple[str, str, str, bool]] = {}
+def pass_a(lines: Iterable[bytes], count: FileCount) -> Companies:
+    """Every company's (básico, natureza), and the natureza-3220 companies' natureza, porte,
+    scrubbed legal name and whether it was scrubbed."""
+    out = Companies()
     for line in lines:
         count.lines += 1
-        if _NATUREZA_FIELD not in line:
-            continue
-        count.candidates += 1
-        f = split_line(line)
-        if len(f) != EMP_FIELDS:
+        count.candidates += 1  # every company line is read
+        parts = line.rstrip(b"\r").split(_SEP)
+        if len(parts) == EMP_FIELDS:
+            basico, natureza = parts[0][1:], parts[EMP_NATUREZA]
+        else:  # a quote or separator inside a field: the full parser decides
+            f = split_line(line)
+            if len(f) != EMP_FIELDS:
+                count.bad += 1
+                continue
+            basico, natureza = f[EMP_BASICO].encode("latin-1"), f[EMP_NATUREZA].encode("latin-1")
+        if not (basico.isdigit() and len(basico) == 8 and natureza.isdigit()):
             count.bad += 1
             continue
-        if f[EMP_NATUREZA] != RELIGIOUS_NATUREZA:
-            continue
-        name, scrubbed = scrub(f[EMP_NAME])
-        out[f[EMP_BASICO]] = (f[EMP_NATUREZA], f[EMP_PORTE], name, scrubbed)
-        count.kept += 1
+        out.basicos.append(int(basico))
+        out.naturezas.append(int(natureza))
+        if _NATUREZA_FIELD in line:
+            f = split_line(line)
+            if len(f) == EMP_FIELDS and f[EMP_NATUREZA] == RELIGIOUS_NATUREZA:
+                name, scrubbed = scrub(f[EMP_NAME])
+                out.religious[f[EMP_BASICO]] = (f[EMP_NATUREZA], f[EMP_PORTE], name, scrubbed)
+                count.kept += 1
     return out
 
 
@@ -220,10 +363,9 @@ class Establishment(NamedTuple):
     fantasia_scrubbed: bool
 
 
-def pass_b(
-    lines: Iterable[bytes], religious: set[bytes], count: FileCount
-) -> Iterator[Establishment]:
+def pass_b(lines: Iterable[bytes], religious: set[bytes], count: FileCount) -> list[Establishment]:
     """Establishments of a natureza-3220 company, or with CNAE 9491000."""
+    out: list[Establishment] = []
     for line in lines:
         count.lines += 1
         if line[1:9] not in religious and _CNAE_FIELD not in line:
@@ -239,38 +381,46 @@ def pass_b(
             continue
         fantasia, scrubbed = scrub(f[EST_FANTASIA]) if in_3220 else ("", False)
         count.kept += 1
-        yield Establishment(
-            basico=f[EST_BASICO],
-            cnpj=f[EST_BASICO] + f[EST_ORDEM] + f[EST_DV],
-            matriz_filial=f[EST_MATRIZ],
-            situacao=f[EST_SITUACAO],
-            data_situacao=f[EST_DATA_SITUACAO],
-            motivo=f[EST_MOTIVO],
-            data_inicio=f[EST_INICIO],
-            cnae=f[EST_CNAE],
-            cnae_9491_secundaria="1" if secondary else "0",
-            uf=f[EST_UF],
-            municipio=f[EST_MUNICIPIO],
-            nome_fantasia=fantasia,
-            fantasia_scrubbed=scrubbed,
+        out.append(
+            Establishment(
+                basico=f[EST_BASICO],
+                cnpj=f[EST_BASICO] + f[EST_ORDEM] + f[EST_DV],
+                matriz_filial=f[EST_MATRIZ],
+                situacao=f[EST_SITUACAO],
+                data_situacao=f[EST_DATA_SITUACAO],
+                motivo=f[EST_MOTIVO],
+                data_inicio=f[EST_INICIO],
+                cnae=f[EST_CNAE],
+                cnae_9491_secundaria="1" if secondary else "0",
+                uf=f[EST_UF],
+                municipio=f[EST_MUNICIPIO],
+                nome_fantasia=fantasia,
+                fantasia_scrubbed=scrubbed,
+            )
         )
-
-
-def pass_c(lines: Iterable[bytes], wanted: set[bytes], count: FileCount) -> dict[str, str]:
-    """The natureza of each wanted básico."""
-    out: dict[str, str] = {}
-    for line in lines:
-        count.lines += 1
-        if line[1:9] not in wanted:
-            continue
-        count.candidates += 1
-        f = split_line(line)
-        if len(f) != EMP_FIELDS:
-            count.bad += 1
-            continue
-        out[f[EMP_BASICO]] = f[EMP_NATUREZA]
-        count.kept += 1
     return out
+
+
+def natureza_lookup(parts: list[Companies]) -> Callable[[Iterable[str]], dict[str, str]]:
+    """A function: CNPJ básicos -> their natureza (4 digits), for those with an Empresas row."""
+    keys = np.concatenate([np.frombuffer(p.basicos, dtype=np.int32) for p in parts])
+    vals = np.concatenate([np.frombuffer(p.naturezas, dtype=np.int16) for p in parts])
+    order = np.argsort(keys, kind="stable")
+    keys, vals = keys[order], vals[order]
+
+    def find(basicos: Iterable[str]) -> dict[str, str]:
+        wanted = sorted(b for b in set(basicos) if b.isdigit())
+        if not wanted:
+            return {}
+        q = np.array([int(b) for b in wanted], dtype=np.int32)
+        at = np.searchsorted(keys, q)
+        out = {}
+        for b, i, v in zip(wanted, at.tolist(), q.tolist(), strict=True):
+            if i < len(keys) and int(keys[i]) == v:
+                out[b] = f"{int(vals[i]):04d}"
+        return out
+
+    return find
 
 
 def establishment_row(e: Establishment, natureza: str) -> tuple[str, ...]:
@@ -309,8 +459,8 @@ class Source(Protocol):
         """Name -> Listed for every entry of `folder` (sub-folders end with `/`)."""
         ...
 
-    def fetch(self, path: str, dest: Path, size: int) -> None:
-        """Download `path` (relative to the share's root) to `dest`, exactly `size` bytes."""
+    def stream(self, path: str) -> AbstractContextManager[Iterator[bytes]]:
+        """The bytes of `path` (relative to the share's root), as they arrive."""
         ...
 
 
@@ -338,10 +488,9 @@ def parse_propfind(xml_text: str, folder_href: str) -> dict[str, Listed]:
 class WebdavSource:
     """A public Nextcloud share over WebDAV: the share token is the user, with no password."""
 
-    def __init__(self, base: str, share: str, workers: int = WORKERS) -> None:
+    def __init__(self, base: str, share: str) -> None:
         self.base = base.rstrip("/") + "/"
         self.auth = "Basic " + base64.b64encode(f"{share}:".encode("ascii")).decode("ascii")
-        self.workers = workers
 
     def _request(self, path: str, method: str, **headers: str) -> urllib.request.Request:
         url = self.base + quote(path)
@@ -350,67 +499,34 @@ class WebdavSource:
 
     def list(self, folder: str) -> dict[str, Listed]:
         req = self._request(folder, "PROPFIND", Depth="1")
-        for attempt in range(MAX_FAILURES + 1):
+        for attempt in range(MAX_FILE_TRIES + 1):
             try:
                 with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                     text = resp.read().decode("utf-8")
-                break
+                path = urlparse(self.base + quote(folder)).path
+                return parse_propfind(text, path)
             except (OSError, urllib.error.URLError) as err:
-                if attempt == MAX_FAILURES:
+                if attempt == MAX_FILE_TRIES:
                     raise CnpjError(f"listing {folder}: {err}") from err
-        path = urlparse(self.base + quote(folder)).path
-        return parse_propfind(text, path)
+        raise AssertionError("unreachable")
 
-    def _range(self, path: str, start: int, end: int, write: Callable[[int, bytes], None]) -> None:
-        """Bytes start..end (inclusive) of `path`, resumed after a dropped link."""
-        at = start
-        for attempt in range(MAX_FAILURES + 1):
-            try:
-                req = self._request(path, "GET", Range=f"bytes={at}-{end}")
-                with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-                    if resp.status != 206:
-                        raise CnpjError(f"{path}: the server ignored the byte range")
-                    while at <= end:
-                        block = resp.read(min(1 << 20, end - at + 1))
-                        if not block:
-                            break
-                        write(at, block)
-                        at += len(block)
-                if at > end:
-                    return
-            except (OSError, urllib.error.URLError) as err:
-                if attempt == MAX_FAILURES:
-                    raise CnpjError(f"{path}: bytes {start}-{end} failed ({err})") from err
-        raise CnpjError(f"{path}: bytes {start}-{end} still short after {MAX_FAILURES} tries")
+    @contextmanager
+    def stream(self, path: str) -> Generator[Iterator[bytes]]:
+        req = self._request(path, "GET", **{"Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            if resp.status != 200:
+                raise CnpjError(f"{path}: HTTP {resp.status}")
+            length = resp.headers.get("Content-Length")
 
-    def fetch(self, path: str, dest: Path, size: int) -> None:
-        fetch_in_chunks(lambda s, e, w: self._range(path, s, e, w), dest, size, self.workers)
+            def blocks() -> Iterator[bytes]:
+                got = 0
+                while block := resp.read(READ_BLOCK):
+                    got += len(block)
+                    yield block
+                if length is not None and got != int(length):
+                    raise OSError(f"{path}: got {got} bytes, Content-Length {length}")
 
-
-def fetch_in_chunks(
-    get_range: Callable[[int, int, Callable[[int, bytes], None]], None],
-    dest: Path,
-    size: int,
-    workers: int = WORKERS,
-    chunk: int = CHUNK,
-) -> None:
-    """Fill `dest` with `size` bytes, `workers` ranges at a time (the share limits the speed
-    of each connection: about 75 KB/s each from a local session, 8 at once 0.6 MB/s)."""
-    lock = threading.Lock()
-    with open(dest, "wb") as out:
-        out.truncate(size)
-
-        def write(at: int, block: bytes) -> None:
-            with lock:
-                out.seek(at)
-                out.write(block)
-
-        spans = [(s, min(s + chunk, size) - 1) for s in range(0, size, chunk)]
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            for future in [pool.submit(get_range, s, e, write) for s, e in spans]:
-                future.result()
-    if dest.stat().st_size != size:
-        raise CnpjError(f"{dest.name}: got {dest.stat().st_size} bytes, listed {size}")
+            yield blocks()
 
 
 # --- The acquire --------------------------------------------------------------------
@@ -451,16 +567,74 @@ def write_csv_gz(header: tuple[str, ...], rows: Iterable[tuple[str, ...]], dest:
         text.detach()
 
 
-def read_municipios(path: Path) -> list[tuple[str, str]]:
+def read_municipios(lines: Iterable[bytes], name: str, count: FileCount) -> list[tuple[str, str]]:
     rows = []
-    for line in member_lines(path):
+    for line in lines:
+        count.lines += 1
+        count.candidates += 1
+        count.kept += 1
         f = split_line(line)
         if len(f) != 2 or not f[0].isdigit():
-            raise CnpjError(f"{path.name}: a line is not (code, name)")
+            raise CnpjError(f"{name}: a line is not (code, name)")
         rows.append((f[0], f[1]))
     if not rows:
-        raise CnpjError(f"{path.name}: no rows")
+        raise CnpjError(f"{name}: no rows")
     return rows
+
+
+def read_file[T](
+    source: Source,
+    folder: str,
+    name: str,
+    listed: Listed,
+    read: Callable[[Iterator[bytes], FileCount], T],
+) -> tuple[T, dict[str, Any]]:
+    """`read` applied to the lines of one zip on the share, and the file's record.
+
+    A dropped or cut stream reads the file again from its start (MAX_FILE_TRIES in all);
+    `read` starts afresh each time. The file must have its listed size.
+    """
+    for attempt in range(1, MAX_FILE_TRIES + 1):
+        stats, count = StreamStats(), FileCount()
+        try:
+            with source.stream(folder + name) as chunks:
+                result = read(stream_lines(chunks, name, stats), count)
+        except (OSError, urllib.error.URLError, CnpjError) as err:
+            if attempt == MAX_FILE_TRIES:
+                raise CnpjError(f"{name}: failed {attempt} times, last: {err}") from err
+            continue
+        if stats.bytes != listed.size:
+            raise CnpjError(f"{name}: got {stats.bytes} bytes, the share lists {listed.size}")
+        count.check(name)
+        if stats.member_bytes == 0 or count.lines == 0:
+            raise CnpjError(f"{name}: no lines")
+        return result, {
+            "name": name,
+            "bytes": stats.bytes,
+            "sha256": stats.sha256,
+            "modified": listed.modified,
+            "etag": listed.etag,
+            "member_bytes": stats.member_bytes,
+            "lines": count.lines,
+            "kept": count.kept,
+            "bad_lines": count.bad,
+            "tries": attempt,
+        }
+    raise AssertionError("unreachable")
+
+
+def read_all[T](
+    source: Source,
+    folder: str,
+    names: list[str],
+    listing: dict[str, Listed],
+    read: Callable[[Iterator[bytes], FileCount], T],
+    workers: int,
+) -> list[tuple[T, dict[str, Any]]]:
+    """`read_file` over `names`, `workers` files at once; results in the order of `names`."""
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(read_file, source, folder, n, listing[n], read) for n in names]
+        return [f.result() for f in futures]
 
 
 def acquire(
@@ -470,6 +644,7 @@ def acquire(
     today: date,
     tmp_dir: Path,
     code_commit: str,
+    workers: int = WORKERS,
 ) -> dict[str, Any]:
     """Run the acquire. Returns the manifest; uploads only when `created`."""
     spec = entry["cnpj"]
@@ -503,60 +678,27 @@ def acquire(
             code_commit=code_commit,
         )
 
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-    per_file: list[dict[str, Any]] = []
-
-    def download(name: str) -> Path:
-        dest = tmp_dir / name
-        source.fetch(folder + name, dest, listing[name].size)
-        if dest.stat().st_size != listing[name].size:
-            raise CnpjError(f"{name}: got {dest.stat().st_size} bytes, listed {listing[name].size}")
-        return dest
-
-    def record(name: str, path: Path, count: FileCount) -> None:
-        count.check(name)
-        if count.lines == 0:
-            raise CnpjError(f"{name}: no lines")
-        per_file.append(
-            {
-                "name": name,
-                "bytes": path.stat().st_size,
-                "sha256": sha256_file(path),
-                "modified": listing[name].modified,
-                "etag": listing[name].etag,
-                "lines": count.lines,
-                "kept": count.kept,
-                "bad_lines": count.bad,
-            }
-        )
-
-    # Pass A: natureza-3220 companies. The Empresas files stay on disk for pass C.
+    # Pass A: every company's natureza, and the natureza-3220 companies.
+    companies = read_all(source, folder, empresas, listing, pass_a, workers)
     orgs: dict[str, tuple[str, str, str, bool]] = {}
-    emp_paths: list[Path] = []
-    for name in empresas:
-        path = download(name)
-        count = FileCount()
-        orgs.update(pass_a(member_lines(path), count))
-        record(name, path, count)
-        emp_paths.append(path)
+    for part, _ in companies:
+        orgs.update(part.religious)
+    natureza_of = natureza_lookup([part for part, _ in companies])
+    n_companies = sum(len(part.basicos) for part, _ in companies)
+    per_file = [record for _, record in companies]
+    del companies
     religious = {b.encode("ascii", "replace") for b in orgs}
 
-    # Pass B: establishments, one file at a time.
+    # Pass B: the establishments.
     found: list[Establishment] = []
-    for name in estab:
-        path = download(name)
-        count = FileCount()
-        found.extend(pass_b(member_lines(path), religious, count))
-        record(name, path, count)
-        path.unlink()
+    for part, record in read_all(
+        source, folder, estab, listing, lambda ls, c: pass_b(ls, religious, c), workers
+    ):
+        found.extend(part)
+        per_file.append(record)
 
-    # Pass C: natureza of the companies found by CNAE only.
     extra = {e.basico for e in found} - set(orgs)
-    extra_bytes = {b.encode("ascii", "replace") for b in extra}
-    naturezas: dict[str, str] = {}
-    for path in emp_paths:
-        naturezas.update(pass_c(member_lines(path), extra_bytes, FileCount()))
-        path.unlink()
+    naturezas = natureza_of(extra)
     no_company = len(extra - set(naturezas))
     if extra and no_company / len(extra) > MAX_NO_COMPANY_SHARE:
         write_profile(
@@ -567,7 +709,6 @@ def acquire(
             f"{no_company} of {len(extra)} CNAE-only CNPJ básicos have no Empresas row "
             f"(more than {MAX_NO_COMPANY_SHARE:.0%})"
         )
-
     if len(orgs) < int(spec["min_organizations"]):
         raise CnpjError(
             f"{len(orgs)} natureza-3220 companies, fewer than {spec['min_organizations']}"
@@ -587,22 +728,16 @@ def acquire(
     }
     org_rows = sorted((sha(b), v[0], v[1], v[2]) for b, v in orgs.items())
 
-    mun_path = download(municipios)
-    mun_rows = read_municipios(mun_path)
-    per_file.append(
-        {
-            "name": municipios,
-            "bytes": mun_path.stat().st_size,
-            "sha256": sha256_file(mun_path),
-            "modified": listing[municipios].modified,
-            "etag": listing[municipios].etag,
-            "lines": len(mun_rows),
-            "kept": len(mun_rows),
-            "bad_lines": 0,
-        }
+    mun_rows, mun_record = read_file(
+        source,
+        folder,
+        municipios,
+        listing[municipios],
+        lambda ls, c: read_municipios(ls, municipios, c),
     )
-    mun_path.unlink()
+    per_file.append(mun_record)
 
+    tmp_dir.mkdir(parents=True, exist_ok=True)
     out_est, out_org = tmp_dir / ESTABLISHMENTS_FILE, tmp_dir / ORGANIZATIONS_FILE
     out_mun, out_src = tmp_dir / MUNICIPIOS_FILE, tmp_dir / SOURCE_FILES
     write_csv_gz(ESTABLISHMENT_COLUMNS, rows, out_est)
@@ -622,11 +757,13 @@ def acquire(
         for r in rows
     )
     notes = (
-        f"month={month}; source_bytes={src['bytes']}; "
-        f"empresas_lines={sum(p['lines'] for p in per_file if p['name'].startswith('Empresas'))}; "
+        f"month={month}; source_bytes={src['bytes']}; companies={n_companies}; "
+        f"empresas_lines="
+        f"{sum(p['lines'] for p in per_file if p['name'].startswith('Empresas'))}; "
         f"estabelecimentos_lines="
         f"{sum(p['lines'] for p in per_file if p['name'].startswith('Estabelecimentos'))}; "
         f"bad_lines={sum(p['bad_lines'] for p in per_file)}; "
+        f"rereads={sum(p['tries'] - 1 for p in per_file)}; "
         f"organizations_3220={len(orgs)}; establishments={len(rows)}; "
         f"by_rule=both:{by_rule['both']},natureza_only:{by_rule['natureza_only']},"
         f"cnae_only:{by_rule['cnae_only']}; cnae_only_companies={len(extra)}; "

@@ -7,6 +7,7 @@ here, to check that none of them reaches the bucket except the names the contrac
 import gzip
 import io
 import zipfile
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
@@ -107,8 +108,14 @@ def month_files(**override: list[str]) -> dict[str, bytes]:
 
 
 class FakeSource:
-    def __init__(self, months: dict[str, dict[str, bytes]], short: str = "") -> None:
+    """Serves the months' files in 37-byte chunks. `short` names a file always cut by 10
+    bytes; `drops` a file whose first `drops` reads stop half-way with an OSError."""
+
+    def __init__(
+        self, months: dict[str, dict[str, bytes]], short: str = "", drop: str = "", drops: int = 0
+    ) -> None:
         self.months, self.short, self.fetched = months, short, []
+        self.drop, self.drops = drop, drops
 
     def list(self, folder: str) -> dict[str, cnpj.Listed]:
         if folder == SPEC["folder"]:
@@ -121,17 +128,22 @@ class FakeSource:
             for n, b in self.months[month].items()
         }
 
-    def fetch(self, path: str, dest: Path, size: int) -> None:
+    @contextmanager
+    def stream(self, path: str):
         month, name = path[len(SPEC["folder"]) :].split("/")
         data = self.months[month][name]
         if name == self.short:
             data = data[:-10]
         self.fetched.append(name)
+        cut = name == self.drop and self.fetched.count(name) <= self.drops
 
-        def get_range(start: int, end: int, write) -> None:
-            write(start, data[start : end + 1])
+        def chunks():
+            for i in range(0, len(data), 37):
+                if cut and i > len(data) // 2:
+                    raise OSError("connection reset")
+                yield data[i : i + 37]
 
-        cnpj.fetch_in_chunks(get_range, dest, len(data), workers=3, chunk=97)
+        yield chunks()
 
 
 def run(tmp_path: Path, source: FakeSource, store: MemoryStore | None = None):
@@ -308,20 +320,106 @@ def test_split_line_handles_quotes_and_latin1():
     assert cnpj.split_line(raw + b"\r") == ["1", 'IGREJA SÃO JOÃO "CENTRAL"', "3220"]
 
 
-def test_fetch_in_chunks_reassembles_out_of_order_ranges(tmp_path):
-    data = bytes(range(256)) * 41
-    calls = []
+def lines_of(data: bytes, chunk: int = 7) -> tuple[list[bytes], cnpj.StreamStats]:
+    stats = cnpj.StreamStats()
+    pieces = [data[i : i + chunk] for i in range(0, len(data), chunk)]
+    return list(cnpj.stream_lines(pieces, "t.zip", stats)), stats
 
-    def get_range(start, end, write):
-        calls.append((start, end))
-        mid = (start + end) // 2
-        write(mid + 1, data[mid + 1 : end + 1])  # second half first
-        write(start, data[start : mid + 1])
 
-    dest = tmp_path / "f"
-    cnpj.fetch_in_chunks(get_range, dest, len(data), workers=4, chunk=1000)
-    assert dest.read_bytes() == data
-    assert sorted(calls)[0] == (0, 999) and sorted(calls)[-1] == (10000, len(data) - 1)
+TEXT = "\n".join(f'"{i:08d}";"NOME {i}";"3999"' for i in range(500)) + "\n"
+
+
+def unseekable_zip(text: str, force_zip64: bool) -> bytes:
+    """A zip written to a stream that cannot seek: sizes after the data (a data descriptor)."""
+
+    class Sink(io.RawIOBase):
+        def __init__(self) -> None:
+            self.buf = bytearray()
+
+        def writable(self) -> bool:
+            return True
+
+        def write(self, b) -> int:
+            self.buf += b
+            return len(b)
+
+    sink = Sink()
+    with zipfile.ZipFile(sink, "w", zipfile.ZIP_DEFLATED) as zf:
+        info = zipfile.ZipInfo("M.CSV", date_time=(2026, 11, 15, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        with zf.open(info, "w", force_zip64=force_zip64) as fh:
+            fh.write(text.encode("latin-1"))
+    return bytes(sink.buf)
+
+
+@pytest.mark.parametrize("chunk", [1, 7, 4096])
+def test_stream_lines_reads_a_zip_without_seeking(chunk):
+    data = zip_bytes(TEXT.splitlines())
+    got, stats = lines_of(data, chunk)
+    assert [g.decode() for g in got] == TEXT.splitlines()
+    assert stats.bytes == len(data) and stats.member_bytes == len(TEXT)
+    assert stats.member == "K3241.K03200Y0.D61114.CSV"
+
+
+@pytest.mark.parametrize("force_zip64", [False, True])
+def test_stream_lines_reads_data_descriptors_and_zip64(force_zip64):
+    data = unseekable_zip(TEXT, force_zip64)
+    got, stats = lines_of(data)
+    assert len(got) == 500 and stats.member_bytes == len(TEXT)
+
+
+def test_stream_lines_refuses_a_cut_stream():
+    data = zip_bytes(TEXT.splitlines())
+    with pytest.raises(cnpj.CnpjError):
+        lines_of(data[: len(data) // 2])
+    with pytest.raises(cnpj.CnpjError, match="central directory"):
+        lines_of(data[:-5])
+
+
+def test_stream_lines_refuses_a_wrong_crc():
+    data = bytearray(zip_bytes(TEXT.splitlines()))
+    cd = data.rfind(b"PK\x01\x02")
+    data[cd + 16] ^= 0xFF  # the CRC-32 in the central directory
+    with pytest.raises(cnpj.CnpjError, match="CRC"):
+        lines_of(bytes(data))
+
+
+def test_stream_lines_refuses_two_members():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name in ("A", "B"):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            zf.writestr(info, b"x\n", compress_type=zipfile.ZIP_DEFLATED)
+    with pytest.raises(cnpj.CnpjError, match="2 members"):
+        lines_of(buf.getvalue())
+
+
+def test_a_dropped_stream_reads_the_file_again(tmp_path):
+    source = FakeSource({"2026-11": month_files()}, drop="Estabelecimentos0.zip", drops=1)
+    store, m = run(tmp_path, source)
+    assert source.fetched.count("Estabelecimentos0.zip") == 2
+    rows = read_gz_csv(store, m["gcs_prefix"] + cnpj.ESTABLISHMENTS_FILE)
+    assert len(rows) == 6 and "rereads=1" in m["notes"]
+
+
+def test_a_stream_that_keeps_dropping_stops(tmp_path):
+    source = FakeSource({"2026-11": month_files()}, drop="Empresas1.zip", drops=9)
+    store = MemoryStore()
+    with pytest.raises(cnpj.CnpjError, match="failed 3 times"):
+        run(tmp_path, source, store)
+    assert store.list("") == []
+
+
+def test_natureza_lookup():
+    parts = [cnpj.Companies(), cnpj.Companies()]
+    parts[0].basicos.extend([5, 1]), parts[0].naturezas.extend([3999, 2135])
+    parts[1].basicos.extend([99999999]), parts[1].naturezas.extend([3220])
+    find = cnpj.natureza_lookup(parts)
+    assert find(["00000001", "00000005", "99999999", "00000002"]) == {
+        "00000001": "2135",
+        "00000005": "3999",
+        "99999999": "3220",
+    }
 
 
 PROPFIND = """<?xml version="1.0"?>
