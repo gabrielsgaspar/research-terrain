@@ -1,7 +1,7 @@
 ---
 id: "0018"
 title: "Same show, different price: does the gap in fees Paraná towns pay for the same artist follow election incentives, unmonitored money or buyer capacity?"
-status: draft
+status: active
 idea: "0015"
 owner: gabrielsgaspar
 created: 2026-12-03
@@ -325,8 +325,13 @@ of Gabriel's power rule; k2, a non-finite estimate) confirmed by Gabriel on
 Closest paper: Best, Hjort and Szakonyi (2023). Gabriel, 2026-12-03,
 through the planner: "Yes, I have read Best, Hjort and Szakonyi".
 
-Builds dry-run: PLACEHOLDER (the `tcepr_shows_panel` dry run on the 13
-real acquires, run by the planner; its notes go here).
+Builds dry-run: by the planner's decision (2026-12-03), no local dry run
+(the planner's link to GCS read at about 20 KB/s); instead the real build
+ran on a GitHub runner before this PR (owner PR #573; a build uploads
+only after every check passes). Its manifest notes: PLACEHOLDER (run id
+and notes, counts only). The 13 yearly acquires ran on runners
+(manifests #559-#572); 2018 and 2025 each skipped unreadable Despesa
+members of 1 and 2 towns (#565).
 
 Not looked at: no fee compared across buyers, no estimate. Only counts of
 commitments, verdicts, artist keys and municipalities, read from the
