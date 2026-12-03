@@ -66,14 +66,14 @@ election and its run-off code, joined on `sg_ue` and `sq_candidato` without lead
 | `farm_ha` | float | area of the agricultural establishments, Censo Agropecuário 2017 (hectares); null where IBGE suppressed it |
 | `n_farms` | int | agricultural establishments, 2017 |
 | `itr_pre` | float | gross ITR of year e-1 (reais, nominal) |
-| `itr_post` | float | mean gross ITR of years e+1 to e+4 (the term); null unless all four are known |
-| `itr_lag` | float | mean gross ITR of e-3 to e: the stand-in outcome for the power check, read before the term |
+| `itr_post` | float | mean gross ITR of years e+1 to e+4 (the term), without 2022 (below); null unless each of the years used is known |
+| `itr_lag` | float | mean gross ITR of e-3 to e, without 2022: the stand-in outcome for the power check, read before the term |
 | `itr_lag_control` | float | gross ITR of e-5: the stand-in's control |
 | `ln_itr_ha_pre`, `ln_itr_ha_post`, `ln_itr_ha_lag`, `ln_itr_ha_lag_control` | float | natural log of the ITR column over `farm_ha`; null when either is 0, below 0 or null |
 | `ln_itr_pc_pre`, `ln_itr_pc_post` | float | natural log of the ITR column over `population_e` (the per-capita check); null likewise |
 | `agreement_year` | int | the first year the municipality's ITR doubled and stayed (below); null if none |
 | `at_risk` | bool | no agreement year up to e (the municipality still kept 50% at the election); null without an ITR series |
-| `agree_in_term` | bool | for a municipality at risk: the agreement year is in e+1 to e+4. True when it is; false when it is not and every year e+1 to e+5 is known (e+5 is the rule's confirming year); null otherwise and when not at risk |
+| `agree_in_term` | bool | for a municipality at risk: the agreement year is in e+1 to e+4. True when it is; false when it is not and every year e+1 to e+5 except 2022 is known (e+5 is the rule's confirming year); null otherwise and when not at risk |
 
 ## ITR (`terrain.itr`)
 
@@ -84,7 +84,17 @@ election and its run-off code, joined on `sg_ue` and `sq_candidato` without lead
   has no sub-label column. A month's amounts may be below 0 (adjustments).
 - **Gross ITR of a year:** the sum of its 12 months. A municipality in a month's file with no ITR
   row got 0 that month; one in no file of the year has no value. A yearly total below 0 is null.
-  Only 2007 to 2025 are used: every month of those years must be in some file.
+  Only 2007 to 2025 are used: every month of those years must be in some file, except
+  October 2022.
+- **2022 is an unknown year for every municipality.** The source never published October 2022:
+  none of the 146 resources of the CKAN dataset holds it (checked 2026-12-03, second real build,
+  run 47210365545). ITR money comes in around the September due date, so a 2022 of 11 months
+  would understate towns by their own October shares, which differ between towns; a year unknown
+  for every town is the same for all. So 2022 has no yearly value (`itr.UNKNOWN_YEARS`); a
+  window's mean uses its other years (the 2020 term: 2021, 2023 and 2024); `agree_in_term` asks
+  for the term's other years; the agreement rule skips 2022 (below). Filling October from
+  another source (CGU's Portal da Transparência) was weighed and not taken: another source and a
+  check of it. Decided by the planner under Gabriel's delegation of 2026-12-03.
 - **Keys:** the year and month columns inside each file (`ANO` or `Ano`, `Mês`, padded or not),
   never the file's name. A month in two files is kept once if the two have the same ITR per
   municipality (within R$ 0.01) and the same municipalities; else the build stops.
@@ -100,9 +110,10 @@ election and its run-off code, joined on `sg_ue` and `sq_candidato` without lead
   its state to the normalised IBGE name or the latest TSE name (upper case, no accents, signs as
   spaces); then to that name with its spaces removed (`SAO JOAO DALIANCA` for `SAO JOAO D
   ALIANCA`); then to a reviewed variant in `NAME_VARIANTS`. Names of one code are summed.
-- **Agreement year:** the first year t from 2008 whose yearly ITR and that of t+1 are both at
-  least 1.8 times the median of the known yearly ITR of t-3 to t-1 (at least one known, median
-  above 0). Under the agreement (Lei 11.250/2005) a municipality keeps 100% of the ITR instead of
+- **Agreement year:** the first year t from 2008 whose yearly ITR and that of the next year
+  are both at least 1.8 times the median of the known yearly ITR of the three years before t
+  (at least one known, median above 0). 2022 is skipped: it is never t, the year after 2021 is
+  2023, and the three years before 2023 are 2019 to 2021. Under the agreement (Lei 11.250/2005) a municipality keeps 100% of the ITR instead of
   50%, so the transfer about doubles; 1.8 leaves room for noise and the second year rules out a
   one-year spike. A return to 50% is not looked for. An agreement year of exactly e is confirmed
   by e+1, a year of the term.

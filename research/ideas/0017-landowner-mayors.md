@@ -137,6 +137,17 @@ planner under Gabriel's delegation of 2026-12-03):
 - All ITR rules (the items summed, the month keys, the agreement jump rule) were fixed in
   `src/terrain/itr.py` before any ITR amount was read; the probes that settled the item labels
   printed labels, counts and signs only.
+- Rules added after the first real builds stopped, from labels, months, counts and shapes only,
+  never an amount (decided by the planner under Gabriel's delegation of 2026-12-03):
+  - `AJUSTE FUNDEB` rows count as ITR: gross ITR is every row whose item is `ITR` (run
+    47208329364 stopped on 2,048 such rows of the 2020-01 file).
+  - **2022 is an unknown year for every town.** The source never published October 2022, and
+    ITR money comes in around the September due date, so an 11-month 2022 would understate
+    towns unevenly; a year unknown for all is the same for all. The 2020 cycle's term mean uses
+    2021, 2023 and 2024; the agreement rule skips 2022. Filling October from CGU's Portal da
+    Transparência was weighed and not taken.
+  - `-` is read as 0, and the early copy of 2023-03 is left out, superseded by two later copies
+    that agree (run 47210365545; `data/contracts/landowner_mayor_panel.md`).
 
 ## Status
 

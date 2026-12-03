@@ -16,9 +16,16 @@ was read (decided by the planner under Gabriel's delegation of 2026-12-03):
 - A month held by two files must have the same ITR sums per municipality in both; one is kept.
   Different sums stop the build.
 - A municipality in a month's file with no ITR row received 0 that month.
+- A year with a month the source never published (`UNPUBLISHED`: October 2022) is an unknown
+  year for every municipality (`UNKNOWN_YEARS`), never a year of 11 months: ITR money comes in
+  around the September due date, so a missing October would understate towns unevenly, while a
+  year unknown for all is the same for all (decided by the planner under Gabriel's delegation
+  of 2026-12-03). Means over a window use the window's other years; the agreement rule skips
+  the year.
 - The agreement year (`agreement_year`): the first year t, from 2008, in which the yearly ITR
-  of t and of t+1 are both at least `JUMP` times the median of the yearly ITR of the up to
-  three years before t (at least one known). Under the agreement (Lei 11.250/2005) the
+  of t and of the next year with data are both at least `JUMP` times the median of the yearly
+  ITR of the up to three years before t (years in `UNKNOWN_YEARS` skipped; at least one
+  known). Under the agreement (Lei 11.250/2005) the
   municipality keeps 100% of the ITR instead of 50%, so its transfer about doubles; 1.8 leaves
   room for noise, and the second year rules out a one-year spike. A later return to 50% is not
   looked for.
@@ -43,6 +50,10 @@ BASE_YEARS = 3
 FIRST_JUMP_YEAR = 2008
 CHUNK_BYTES = 1 << 24
 MONEY_TOLERANCE = 0.01  # reais: two copies of a month must agree within this
+# Months no Tesouro file holds because the source never published them (none of the CKAN
+# dataset's 146 resources holds 2022-10; checked 2026-12-03), and the years they make unknown.
+UNPUBLISHED = frozenset({(2022, 10)})
+UNKNOWN_YEARS = frozenset(y for y, _ in UNPUBLISHED)
 
 # The columns read, by role: the first name found in the header is used.
 COLUMNS: dict[str, tuple[str, ...]] = {
@@ -232,8 +243,9 @@ def merge_months(
 
 
 def check_months(months: list[tuple[int, int]], first: int, last: int) -> None:
-    """Every month of the years `first` to `last` must be held by some file."""
-    held = set(months)
+    """Every month of the years `first` to `last` must be held by some file, except the
+    months in `UNPUBLISHED`."""
+    held = set(months) | UNPUBLISHED
     missing = [
         f"{y}-{m:02d}" for y in range(first, last + 1) for m in range(1, 13) if (y, m) not in held
     ]
@@ -246,7 +258,8 @@ def check_months(months: list[tuple[int, int]], first: int, last: int) -> None:
 def yearly(sums: pl.DataFrame, towns: pl.DataFrame, complete_years: list[int]) -> pl.DataFrame:
     """Gross ITR per (uf, name, year) for the complete years: the sum of its months, 0 for a
     municipality present in a month's file without an ITR row. A municipality in no file of a
-    year has no row for it."""
+    year has no row for it; a year in `UNKNOWN_YEARS` has no row for any."""
+    complete_years = [y for y in complete_years if y not in UNKNOWN_YEARS]
     present = (
         towns.filter(pl.col("year").is_in(complete_years)).select("uf", "name", "year").unique()
     )
@@ -260,15 +273,32 @@ def yearly(sums: pl.DataFrame, towns: pl.DataFrame, complete_years: list[int]) -
     )
 
 
-def agreement_year(series: dict[int, float | None], *, jump: float = JUMP) -> int | None:
-    """The first year t (from FIRST_JUMP_YEAR) with ITR(t) and ITR(t+1) both at least `jump`
-    times the median of the known ITR of t-3 to t-1, that median above 0; else None. A year
-    whose own, next or every base value is unknown is skipped."""
+def _known_years(start: int, step: int, n: int, unknown: frozenset[int]) -> list[int]:
+    """`n` years from `start` going by `step` (+1 or -1), skipping the years in `unknown`."""
+    out, y = [], start
+    while len(out) < n:
+        if y not in unknown:
+            out.append(y)
+        y += step
+    return out
+
+
+def agreement_year(
+    series: dict[int, float | None],
+    *,
+    jump: float = JUMP,
+    unknown: frozenset[int] = UNKNOWN_YEARS,
+) -> int | None:
+    """The first year t (from FIRST_JUMP_YEAR, not in `unknown`) with ITR(t) and the ITR of the
+    next year not in `unknown` both at least `jump` times the median of the known ITR of the
+    BASE_YEARS years before t (years in `unknown` skipped), that median above 0; else None. A
+    year whose own, next or every base value is unknown is skipped."""
     for t in sorted(series):
-        if t < FIRST_JUMP_YEAR:
+        if t < FIRST_JUMP_YEAR or t in unknown:
             continue
-        now, after = series.get(t), series.get(t + 1)
-        base_values = [series.get(s) for s in range(t - BASE_YEARS, t)]
+        now = series.get(t)
+        after = series.get(_known_years(t + 1, 1, 1, unknown)[0])
+        base_values = [series.get(s) for s in _known_years(t - 1, -1, BASE_YEARS, unknown)]
         known = [v for v in base_values if v is not None]
         if now is None or after is None or not known:
             continue

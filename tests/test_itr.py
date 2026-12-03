@@ -79,6 +79,28 @@ def test_zero_base_and_unknown_years_are_skipped():
     assert itr.agreement_year(flat(100.0) | {2025: 300.0}) is None  # no 2026 to confirm
 
 
+def test_october_2022_makes_2022_unknown_for_every_town():
+    assert (2022, 10) in itr.UNPUBLISHED and itr.UNKNOWN_YEARS == frozenset({2022})
+    months = [(2022, m) for m in range(1, 13) if m != 10]
+    itr.check_months(months, 2022, 2022)  # the unpublished month is not missing
+    s = sums([("AC", "X", y, m, 10.0, 1) for y in (2021, 2022) for m in range(1, 13)])
+    t = towns([("AC", "X", y, m) for y in (2021, 2022) for m in range(1, 13)])
+    assert itr.yearly(s, t, [2021, 2022]).select("year", "itr").rows() == [(2021, 120.0)]
+
+
+def test_the_agreement_rule_skips_an_unknown_year():
+    # a doubling in 2021 is confirmed by 2023, the next year with data
+    series = flat(100.0) | {2021: 200.0, 2022: None, 2023: 200.0, 2024: 200.0}
+    assert itr.agreement_year(series) == 2021
+    # without the skip, 2022 cannot confirm 2021, and 2023's base (100, 200) hides the doubling
+    assert itr.agreement_year(series, unknown=frozenset()) is None
+    # a doubling in 2023 is judged against 2019-2021 (2022 skipped), and 2022 is never t
+    series = flat(100.0) | {2021: 150.0, 2022: 900.0, 2023: 250.0, 2024: 250.0}
+    # 2021 is below 180; 2023's base is median(100, 100, 150) = 100, and 2022's 900 is not read
+    assert itr.agreement_year(series) == 2023
+    assert itr.agreement_year(series, unknown=frozenset()) == 2022
+
+
 def test_nothing_before_the_first_jump_year():
     assert itr.agreement_year({2006: 10.0, 2007: 30.0, 2008: 30.0}) is None
 

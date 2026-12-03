@@ -175,7 +175,9 @@ def all_months(year, skip=()):
 def tesouro_files(*, drop=None, conflict=False, bad_sub=False):
     files = {}
     for y in range(2011, 2026):
-        skip = {2018: (5,), 2021: (8,)}.get(y, ())
+        # 2018-05 and 2021-08 come in their own files below; 2022-10 is in none (as in the
+        # real source), so 2022 is an unknown year
+        skip = {2018: (5,), 2021: (8,), 2022: (10,)}.get(y, ())
         months = [ym for ym in all_months(y, skip) if ym != drop]
         files[f"Transferencia_Municipios_{y}_aaaa.csv"] = tesouro_csv(months)
     files["Transferencia_Mensal_Municipios_201805_bbbb.csv"] = tesouro_csv([(2018, 5)], sub=False)
@@ -418,6 +420,25 @@ def test_the_notes_count_itr_rows_per_sub_label(tmp_path):
     notes = run(store, inputs, tmp_path)["notes"]
     labels = notes.split("itr_sub_labels=")[1].split(",")[0]
     assert labels.startswith("(no column):") and "AJUSTE FUNDEB:" in labels
+
+
+def test_windows_leave_out_the_unknown_year():
+    series = pl.DataFrame(
+        [("1", y, float(y - 2020)) for y in (2021, 2023, 2024)] + [("2", 2021, 1.0)],
+        schema=["cd_ibge", "year", "itr"],
+        orient="row",
+    )
+    out = lp._window(series, [2021, 2022, 2023, 2024], "itr_post").sort("cd_ibge")
+    # town 1: mean of 2021, 2023 and 2024; town 2 lacks 2023 and 2024
+    assert out.rows() == [("1", pytest.approx(8 / 3)), ("2", None)]
+
+
+def test_the_2020_term_is_decided_without_2022(built):
+    store, manifest, _ = built
+    t = whole(store, manifest, 2020)
+    assert t["itr_post"].null_count() < t.height  # the term mean exists without 2022
+    assert t.filter(pl.col("at_risk").fill_null(False))["agree_in_term"].null_count() == 0
+    assert "unpublished_months=2022-10, unknown_years=2022," in manifest["notes"]
 
 
 def test_a_stop_on_names_lists_every_unmatched_and_ambiguous_name():

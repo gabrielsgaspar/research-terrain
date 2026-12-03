@@ -390,12 +390,14 @@ def agreements(series: pl.DataFrame) -> pl.DataFrame:
 
 
 def _window(series: pl.DataFrame, years: list[int], name: str) -> pl.DataFrame:
-    """`cd_ibge` and `name`: the mean ITR of `years`, null unless every year is known."""
+    """`cd_ibge` and `name`: the mean ITR of `years` without the years unknown for every
+    municipality (`itr.UNKNOWN_YEARS`), null unless each of those is known."""
+    used = [y for y in years if y not in itr.UNKNOWN_YEARS]
     return (
-        series.filter(pl.col("year").is_in(years))
+        series.filter(pl.col("year").is_in(used))
         .group_by("cd_ibge")
         .agg(pl.col("itr").mean().alias(name), pl.col("itr").count().alias("_n"))
-        .with_columns(pl.when(pl.col("_n") == len(years)).then(pl.col(name)).alias(name))
+        .with_columns(pl.when(pl.col("_n") == len(used)).then(pl.col(name)).alias(name))
         .drop("_n")
     )
 
@@ -418,7 +420,8 @@ def itr_columns(
     out = races
     for name, years in frames.items():
         out = out.join(_window(series, years, name), on="cd_ibge", how="left")
-    term = [e + k for k in range(1, STEP + 2)]  # the term and the year after (the rule's t+1)
+    # the term and the year after (the rule's confirming year), without the unknown years
+    term = [e + k for k in range(1, STEP + 2) if e + k not in itr.UNKNOWN_YEARS]
     known = (
         series.filter(pl.col("year").is_in(term))
         .group_by("cd_ibge")
@@ -616,6 +619,9 @@ def build(
         + "+".join(f"{k}:{n}" for k, n in itr_counts["sub_labels"].items())
         + f", months={itr_counts['first_month']}.."
         f"{itr_counts['last_month']}, complete_years={itr_years[0]}-{itr_years[1]}, "
+        f"unpublished_months="
+        + "+".join(f"{y}-{m:02d}" for y, m in sorted(itr.UNPUBLISHED))
+        + f", unknown_years={'+'.join(str(y) for y in sorted(itr.UNKNOWN_YEARS))}, "
         f"months_in_two_files={'+'.join(itr_counts['months_twice']) or 'none'}, "
         f"name_pairs={walk_counts['pairs']}, unmatched={len(unmatched)}"
         f" ({'+'.join(unmatched[:10]) or 'none'}), "
