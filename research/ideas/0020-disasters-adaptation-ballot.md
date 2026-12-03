@@ -11,6 +11,8 @@ datasets:
   - municipalities
   - ibge_population_annual
   - mayor_incumbency_panel
+  - chirps_monthly
+  - rain_exposure
 kill_criteria:
   - "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Measure quality (k2): the classifier's cross-validated macro-F1 is under 0.80, or two-pass Cohen's kappa is under 0.70, on the codebook's classes (decided by the planner under Gabriel's delegation of 2026-12-03)."
