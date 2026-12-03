@@ -2,6 +2,8 @@
 
 Decision 0018, idea 0020. The classes were decided by the planner under
 Gabriel's delegation of 2026-12-03; this codebook is approved by merging it.
+The measure it feeds is model-only: no person has labelled a text yet
+(decision 0018, point 7, is pending).
 It is the only instruction a labelling model receives, with the texts; its
 SHA-256 is stored in `data/reference/platform_adaptation_labels.yaml`.
 Changing a word of it means relabelling.
@@ -21,7 +23,7 @@ same way.
 
 | Class | What it covers |
 | --- | --- |
-| `ADAPT_SPECIFIC` | A concrete measure against floods, landslides, storms or drought: drainage works, slope containment, early warning, Defesa Civil, water security, relocation from risk areas, risk mapping and risk plans. |
+| `ADAPT_SPECIFIC` | A concrete measure against floods, landslides, storms or drought: storm-water drainage, slope containment, early warning, Defesa Civil, water security, relocation from risk areas, risk mapping and risk plans. |
 | `ADAPT_GENERIC` | Climate risk or adaptation named without a concrete measure: "enfrentar as mudanças climáticas", "cidade resiliente", "prevenir desastres", "adaptação climática". |
 | `RELIEF` | Relief and reconstruction after a disaster: aid to victims, the homeless or the displaced, rebuilding what a flood, landslide, storm or drought destroyed, emergency support. |
 | `ENV_OTHER` | Environment that is not about climate risk: waste, recycling, sewage, water treatment and supply networks, parks and green areas, trees, environmental education and licensing, animal welfare, renewable energy, emissions. |
@@ -30,11 +32,13 @@ same way.
 ### Words that point to each class
 
 - `ADAPT_SPECIFIC`:
-  - Drainage: DRENAGEM, MACRODRENAGEM, MICRODRENAGEM, GALERIAS PLUVIAIS,
-    BOCAS DE LOBO, CANAIS, CANALIZAÇÃO DE CÓRREGOS, PISCINÕES, BACIAS DE
-    DETENÇÃO or RETENÇÃO, DESASSOREAMENTO, LIMPEZA DE RIOS, CÓRREGOS and
-    CANAIS (against flooding), DIQUES, COMPORTAS, CONTENÇÃO DE CHEIAS,
-    ALAGAMENTOS, ENCHENTES, INUNDAÇÕES (with a measure).
+  - Storm-water works on their own: MACRODRENAGEM, GALERIAS PLUVIAIS,
+    DRENAGEM PLUVIAL, PISCINÕES, BACIAS DE CONTENÇÃO, DETENÇÃO or RETENÇÃO,
+    CANALIZAÇÃO DE CÓRREGOS, DIQUES, COMPORTAS, CONTENÇÃO DE CHEIAS.
+  - Any drainage or river work framed against ENCHENTES, ALAGAMENTOS,
+    INUNDAÇÕES, CHUVAS, DESLIZAMENTOS or ÁREAS DE RISCO: DRENAGEM,
+    MICRODRENAGEM, BOCAS DE LOBO, CANAIS, DESASSOREAMENTO, LIMPEZA DE RIOS,
+    CÓRREGOS and CANAIS.
   - Slopes: CONTENÇÃO DE ENCOSTAS, MUROS DE ARRIMO, OBRAS DE CONTENÇÃO,
     ESTABILIZAÇÃO DE TALUDES, DESLIZAMENTOS, ÁREAS DE RISCO (with a measure).
   - Warning and civil defence: DEFESA CIVIL (structure, staff, equipment,
@@ -74,9 +78,14 @@ same way.
    its list (a work, a system, a body, a plan with named actions, a
    relocation). Naming the risk alone ("o município sofre com enchentes")
    is `ADAPT_GENERIC` if it promises to act, `NONE` if it only describes.
-3. **Drainage counts wherever it appears.** "Pavimentação e drenagem das
-   ruas do bairro" is `ADAPT_SPECIFIC`: drainage is promised as an object.
-   Paving alone ("asfaltar as ruas") is `NONE`.
+3. **Drainage counts only against floods and rain, or as storm-water works
+   on their own.** Drainage framed against floods, flooding, rain,
+   landslides or risk areas ("drenagem para acabar com os alagamentos do
+   bairro") is `ADAPT_SPECIFIC`, and so are storm-water works named on their
+   own (galerias pluviais, macrodrenagem, bacias de contenção). Routine
+   drainage with paving and no such framing ("pavimentação e drenagem das
+   ruas do bairro") is `NONE`: ordinary infrastructure. Paving alone is
+   `NONE`.
 4. **Water: sources and storage are adaptation; networks are not.** New
    sources or storage (wells, cisterns, dams, reservoirs, adutoras, rain
    capture) or anything named against drought or scarcity is

@@ -17,7 +17,7 @@ datasets:
   - platform_adaptation
 kill_criteria:
   - "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
-  - "Measure quality (k2): the classifier's cross-validated macro-F1 is under 0.80, or two-pass Cohen's kappa is under 0.70, on the codebook's classes (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Measure quality (k2): the classifier's cross-validated macro-F1 on four groups (ADAPT_SPECIFIC; ADAPT_GENERIC and RELIEF; ENV_OTHER; NONE) is under 0.80, or two-pass Cohen's kappa on the codebook's classes is under 0.70; ADAPT_SPECIFIC's own F1 is reported with no kill rule (decided by the planner under Gabriel's delegation of 2026-12-03; changed from macro-F1 on the five classes before any label, because ADAPT_GENERIC and RELIEF are expected to be rare)."
   - "Power (k3): the minimum detectable effect on the adaptation-specific share of segments is above 25% of its mean, computed from design counts and the measure's spread in never-exposed towns, with no exposed-town outcome read (decided by the planner under Gabriel's delegation of 2026-12-03)."
 related: ["0018"]
 ---
@@ -118,9 +118,19 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   adaptation-specific (drainage, slope containment, early warning, Defesa
   Civil, water security, relocation), adaptation-generic,
   reconstruction/relief, environment-other, none. A plain classifier
-  trained on the labels is applied to every segment. Outcome: the share of
-  a platform's segments in each class, and whether it has any
-  adaptation-specific segment.
+  trained on the labels is applied to every segment (`platform_adaptation`).
+  Outcome: the share of a platform's segments in each class, and whether it
+  has any adaptation-specific segment.
+  - Model-only measure until Gabriel's hand labels exist (decision 0018,
+    point 7); every record of it says so.
+  - k2 reads macro-F1 on four groups, with ADAPT_GENERIC and RELIEF
+    pooled, because those two classes are expected to be rare: a macro-F1
+    over five classes could fail on them alone while ADAPT_SPECIFIC is
+    measured well. Changed before any label (the planner, under Gabriel's
+    delegation of 2026-12-03).
+  - Drainage is adaptation-specific only when framed against floods, rain,
+    landslides or risk areas, or as storm-water works on their own;
+    routine "pavimentação e drenagem" is none (the planner, same date).
 - **Exposure.** CHIRPS daily precipitation (UCSB-CHG/CHIRPS/DAILY, Earth
   Engine), monthly municipal means 1981-2024 (`chirps_monthly`,
   `rain_exposure`).

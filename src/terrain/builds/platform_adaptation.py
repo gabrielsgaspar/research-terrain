@@ -8,8 +8,9 @@ classifier of `terrain.pixtext.make_classifier` on the model labels of
 `data/reference/platform_adaptation_labels.yaml`, and gives every segment of both halves a
 class. Exploration-half rows go to the derived folder, the rest to `sealed/outcomes/`, which
 is never read. It writes the measure's quality (Cohen's kappa between the two labelling
-passes, the classifier's cross-validated macro-F1) for the campaign's gate. No text reaches
-an output; no model is called.
+passes, the classifier's cross-validated macro-F1 on the classes and on the gate's four
+groups) for the campaign's gate. No text reaches an output; no model is called. The measure
+is model-only until Gabriel's hand labels exist (decision 0018, point 7).
 """
 
 from __future__ import annotations
@@ -110,20 +111,30 @@ def train_texts(labels: dict[str, Any], explore_segs: pl.DataFrame) -> tuple[lis
 
 
 def quality(doc: dict[str, Any], texts: list[str], classes: list[str], seed: int) -> dict[str, Any]:
-    """Kappa between the labelling passes and the classifier's cross-validated scores."""
-    n_second, kappa = adaptlabels.kappa(doc["labels"])
+    """Kappa between the labelling passes and the classifier's cross-validated scores, on
+    the five classes and on the gate's four groups (`adaptlabels.GROUPS`)."""
+    n_second, kappas = adaptlabels.kappa(doc["labels"])
     predicted = pixtext.cross_validate(texts, classes, seed=seed)
     per_class = f1_score(classes, predicted, labels=list(adaptlabels.CLASSES), average=None)
+    g_true = [adaptlabels.GROUPS[c] for c in classes]
+    g_pred = [adaptlabels.GROUPS[c] for c in predicted]
+    per_group = f1_score(g_true, g_pred, labels=list(adaptlabels.GROUP_NAMES), average=None)
+    by_class = {c: float(f) for c, f in zip(adaptlabels.CLASSES, per_class, strict=True)}
     return {
+        "measure": adaptlabels.MODEL_ONLY,
         "labels": len(texts),
         "label_counts": dict(sorted(Counter(classes).items())),
         "second_pass": n_second,
-        "kappa": kappa,
+        "kappa_classes": kappas["classes"],
+        "kappa_groups": kappas["groups"],
         "cv_folds": pixtext.CV_FOLDS,
         **{f"cv_{k}": v for k, v in pixtext.scores(classes, predicted).items()},
-        "cv_f1_by_class": {
-            c: float(f) for c, f in zip(adaptlabels.CLASSES, per_class, strict=True)
+        **{f"cv_{k}_groups": v for k, v in pixtext.scores(g_true, g_pred).items()},
+        "cv_f1_by_class": by_class,
+        "cv_f1_by_group": {
+            g: float(f) for g, f in zip(adaptlabels.GROUP_NAMES, per_group, strict=True)
         },
+        "cv_f1_specific": by_class[adaptlabels.SPECIFIC],
         "model": doc["model"],
         "date": str(doc["date"]),
         "codebook_sha256": doc["codebook_sha256"],
@@ -278,8 +289,12 @@ def build(
 
     explore_measure = measure.filter(is_explore)
     notes = [
-        f"labels={q['labels']}, second_pass={q['second_pass']}, kappa={q['kappa']}, "
-        f"cv_macro_f1={q['cv_macro_f1']:.4f}, cv_accuracy={q['cv_accuracy']:.4f}",
+        adaptlabels.MODEL_ONLY,
+        f"labels={q['labels']}, second_pass={q['second_pass']}, "
+        f"kappa_classes={q['kappa_classes']}, kappa_groups={q['kappa_groups']}",
+        f"cv_macro_f1_groups={q['cv_macro_f1_groups']:.4f}, "
+        f"cv_macro_f1={q['cv_macro_f1']:.4f}, cv_f1_specific={q['cv_f1_specific']:.4f}",
+        "cv_f1_by_group: " + ", ".join(f"{g}={f:.3f}" for g, f in q["cv_f1_by_group"].items()),
         "cv_f1_by_class: " + ", ".join(f"{c}={f:.3f}" for c, f in q["cv_f1_by_class"].items()),
         "label_counts: " + ", ".join(f"{c}={n}" for c, n in q["label_counts"].items()),
     ]

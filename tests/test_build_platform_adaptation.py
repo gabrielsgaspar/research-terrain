@@ -193,11 +193,17 @@ def test_manifest_files_and_split(built):
 def test_quality(built):
     store, _, _, m = built
     q = json.loads(store.read_bytes(by_name(m)["quality.json"]))
-    assert q["labels"] == 60 and q["second_pass"] == 12 and q["kappa"] == pytest.approx(1.0)
+    assert q["labels"] == 60 and q["second_pass"] == 12
+    assert q["kappa_classes"] == pytest.approx(1.0) and q["kappa_groups"] == pytest.approx(1.0)
     assert q["label_counts"] == dict.fromkeys(sorted(TEMPLATES), 12)
     assert q["cv_macro_f1"] > 0.95 and set(q["cv_f1_by_class"]) == set(adaptlabels.CLASSES)
+    assert q["cv_macro_f1_groups"] > 0.95
+    assert set(q["cv_f1_by_group"]) == set(adaptlabels.GROUP_NAMES)
+    assert q["cv_f1_specific"] == q["cv_f1_by_class"]["ADAPT_SPECIFIC"]
+    assert q["measure"].startswith("model-only")
     assert q["model"] == "test-model" and q["seed"] == adaptlabels.SEED
-    assert "cv_macro_f1=" in m["notes"] and "kappa=1.0" in m["notes"]
+    assert m["notes"].startswith("model-only measure")
+    assert "cv_macro_f1_groups=" in m["notes"] and "kappa_classes=1.0" in m["notes"]
 
 
 def test_candidacy_measure(built):

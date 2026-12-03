@@ -277,6 +277,8 @@ datasets:
       exploration half's segment classes (keys, no text) and quality.json
       (two-pass kappa, cross-validated macro-F1); confirmation-half
       candidacies only in sealed (pinned in tests/test_split.py).
+      Model-only measure: no person has labelled a text yet (decision 0018,
+      point 7, pending).
 
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)

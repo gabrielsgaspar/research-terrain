@@ -85,7 +85,16 @@ def good_doc():
 def test_load_labels_and_kappa(tmp_path):
     doc = al.load_labels(write(tmp_path, good_doc()))
     n, k = al.kappa(doc["labels"])
-    assert n == 3 and k == pytest.approx(0.5)  # (2/3 - 1/3) / (1 - 1/3)
+    assert n == 3 and k["classes"] == pytest.approx(0.5)  # (2/3 - 1/3) / (1 - 1/3)
+    # groups: SPECIFIC/SPECIFIC, NONE/NONE, OTHER_RISK/NONE: the same agreement here
+    assert k["groups"] == pytest.approx(0.5)
+
+
+def test_groups_cover_every_class_and_pool_the_rare_ones():
+    assert set(al.GROUPS) == set(al.CLASSES)
+    assert set(al.GROUPS.values()) == set(al.GROUP_NAMES)
+    assert al.GROUPS["ADAPT_GENERIC"] == al.GROUPS["RELIEF"] == "OTHER_RISK"
+    assert al.GROUPS["ADAPT_SPECIFIC"] == "SPECIFIC"
 
 
 @pytest.mark.parametrize(

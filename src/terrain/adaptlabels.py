@@ -30,6 +30,20 @@ from terrain.builds.polling_place_tenure import BuildError
 
 CLASSES = ("ADAPT_SPECIFIC", "ADAPT_GENERIC", "RELIEF", "ENV_OTHER", "NONE")
 SPECIFIC = "ADAPT_SPECIFIC"
+# The four groups of the gate's macro-F1 (k2; decided by the planner under Gabriel's
+# delegation of 2026-12-03, before any label): ADAPT_GENERIC and RELIEF are pooled because
+# they are rare, and a macro-F1 over five classes could fail on them alone.
+GROUPS = {
+    "ADAPT_SPECIFIC": "SPECIFIC",
+    "ADAPT_GENERIC": "OTHER_RISK",
+    "RELIEF": "OTHER_RISK",
+    "ENV_OTHER": "ENVIRONMENT",
+    "NONE": "NONE",
+}
+GROUP_NAMES = ("SPECIFIC", "OTHER_RISK", "ENVIRONMENT", "NONE")
+MODEL_ONLY = (
+    "model-only measure: no person has labelled a text yet (decision 0018, point 7, pending)"
+)
 SEED = 20261203  # the sample's seed and the classifier's random_state
 N_TEXTS = 15000  # the planner's cap on model labels (2026-12-03)
 N_SECOND = 1000  # of them, labelled a second time for kappa
@@ -125,10 +139,14 @@ def load_labels(path: Path) -> dict[str, Any]:
     return doc
 
 
-def kappa(labels: dict[str, dict[str, str]]) -> tuple[int, float | None]:
-    """(texts with a second pass, Cohen's kappa between the passes on classes)."""
+def kappa(labels: dict[str, dict[str, str]]) -> tuple[int, dict[str, float | None]]:
+    """(texts with a second pass, Cohen's kappa between the passes on classes and on
+    `GROUPS`)."""
     pairs = [(e["class"], e["second"]) for e in labels.values() if "second" in e]
     if len(pairs) < 2:
-        return len(pairs), None
+        return len(pairs), {"classes": None, "groups": None}
     first, second = zip(*pairs, strict=True)
-    return len(pairs), float(cohen_kappa_score(first, second))
+    return len(pairs), {
+        "classes": float(cohen_kappa_score(first, second)),
+        "groups": float(cohen_kappa_score([GROUPS[c] for c in first], [GROUPS[c] for c in second])),
+    }

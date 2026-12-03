@@ -8,6 +8,11 @@ from the acquires `tse_platforms_2020` and `tse_platforms_2024`,
 `data/reference/platform_adaptation_labels.yaml` and
 `data/reference/platform_adaptation_codebook.md`.
 
+**Model-only measure.** Every class comes from a classifier trained on a
+model's labels; no person has labelled a text yet. Gabriel's hand labels
+(decision 0018, point 7) are needed before any design that uses this measure
+is registered for the confirmation half.
+
 ## How
 
 1. Every mayoral platform of both halves is cut into segments with the code
@@ -21,7 +26,8 @@ from the acquires `tse_platforms_2020` and `tse_platforms_2024`,
    `ADAPT_GENERIC`, `RELIEF`, `ENV_OTHER` or `NONE` (the codebook's).
 4. Quality: Cohen's kappa between the two labelling passes, over the
    texts with a second pass; the classifier's 5-fold stratified
-   cross-validated macro-F1, accuracy and F1 by class.
+   cross-validated macro-F1, accuracy and F1 by class, and the same on the
+   four groups of the gate (below).
 
 No model is called; texts are used in memory only.
 
@@ -63,10 +69,20 @@ One row per exploration-half segment: `year` (Int32), `cd_ibge`,
 
 ## quality.json (derived only)
 
-`labels` (labelled texts used), `label_counts` (by class), `second_pass`,
-`kappa`, `cv_folds`, `cv_accuracy`, `cv_macro_f1`, `cv_f1_by_class`, and the
-label file's `model`, `date`, `codebook_sha256` and `seed`. The campaign's
-gate reads `kappa` and `cv_macro_f1` (idea 0020, k2).
+`measure` (the model-only note), `labels` (labelled texts used),
+`label_counts` (by class), `second_pass`, `kappa_classes`, `kappa_groups`,
+`cv_folds`, `cv_accuracy`, `cv_macro_f1`, `cv_f1_by_class`,
+`cv_accuracy_groups`, `cv_macro_f1_groups`, `cv_f1_by_group`,
+`cv_f1_specific` (ADAPT_SPECIFIC's own F1), and the label file's `model`,
+`date`, `codebook_sha256` and `seed`.
+
+The four groups are `SPECIFIC` (ADAPT_SPECIFIC), `OTHER_RISK` (ADAPT_GENERIC
+and RELIEF), `ENVIRONMENT` (ENV_OTHER) and `NONE`. The campaign's gate (idea
+0020, k2) reads `cv_macro_f1_groups` (at least 0.80) and `kappa_classes` (at
+least 0.70). `cv_f1_specific` is reported, with no kill rule. Decided by the
+planner under Gabriel's delegation of 2026-12-03, before any label: ADAPT_GENERIC
+and RELIEF are expected to be rare, and a macro-F1 over the five classes could
+fail on them alone while ADAPT_SPECIFIC is measured well.
 
 ## Checks (the build stops and uploads nothing)
 
@@ -81,7 +97,8 @@ gate reads `kappa` and `cv_macro_f1` (idea 0020, k2).
 
 ## Notes
 
-The labels, second-pass texts, kappa, cross-validated macro-F1 and accuracy,
-F1 by class, label counts by class, and per year the exploration half's
+The model-only note, the labels, second-pass texts, both kappas, the
+cross-validated macro-F1 on groups and on classes, ADAPT_SPECIFIC's F1, F1 by
+group and by class, label counts by class, and per year the exploration half's
 candidacies, those with segments and their segments. No class counts of
 unlabelled segments by town, exposure or anything else.
