@@ -1,0 +1,24 @@
+{
+  "dataset": "ibge_farm_area_2017",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/ibge/farm_area_2017/2026-12-03/",
+  "created_at": "2026-12-03T20:12:22.282408+00:00",
+  "code_commit": "a6d461a06c257e950e2df71afbc56ad1df3fc8ca",
+  "sources": [
+    {
+      "url": "https://apisidra.ibge.gov.br/values/t/6754/n6/all/v/183,184/p/2017/c829/46302/c221/111195/c12517/113601/c220/110085",
+      "last_modified": "",
+      "etag": "",
+      "bytes": 5059699
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/ibge/farm_area_2017/2026-12-03/censo_agro_2017_area.json",
+      "sha256": "6120187b2439cd403f303516fd951146e2d6936de94680085f93d0b6455e0724",
+      "bytes": 5059699
+    }
+  ],
+  "notes": ""
+}
