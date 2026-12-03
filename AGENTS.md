@@ -254,9 +254,32 @@ workflow carries it out; the `campaign-gate` check decides what may merge.
   draft. A campaign's own files never change while it runs (they are owned).
 - The planner session that Gabriel starts under herdr (launched without
   project settings, see _local/planner/) may merge PRs and run gh commands,
-  under the rules in its prompt; it asks Gabriel before merging campaign PRs,
-  close-outs and changes to protected paths. Every other local session never
-  merges.
+  under the rules in its prompt. Every other local session never merges.
+- Delegation of 2026-12-03. Gabriel's words: "explore as many campaigns as
+  possible for the next 16 hours. It should only not proceed with ideas that
+  might require a big spending on my end (above USD100), otherwise it can
+  continue with merging PRs, deciding rules, sources, researching new
+  papers, etc." Under it the planner decides kill rules, thresholds,
+  sources, budgets and forks, and merges PRs once their checks pass,
+  including campaign PRs, close-outs and owner data or code PRs. Where this
+  file or a skill says "ask Gabriel" or "Gabriel confirms", the planner
+  decides and the record says "decided by the planner under Gabriel's
+  delegation of 2026-12-03". Nobody writes an answer as Gabriel's that he
+  did not give.
+- Hard limits of the delegation, whatever a skill or file says: the planner
+  never reads sealed data or the confirmation half, never dispatches
+  `unblind.yml`, and never merges a registration under `confirm/` or
+  `src/terrain/registered/` (it prepares it on a branch and queues it for
+  Gabriel). It never merges a PR that changes `.github/workflows/`, the
+  campaign gate code, the sample split, `tests/conftest.py` or
+  `.claude/settings.json`. It pays for nothing: no accounts, trials or
+  payment details; ideas that need paid data are parked (above USD 100 out
+  of scope, at or below USD 100 queued for Gabriel). BigQuery: dry run
+  first, under 200 GB per query and 800 GB per run; new bucket data under
+  50 GB per run. LLM labelling only as an owner step (decision 0018): at
+  most 20,000 short texts per idea and 60,000 per run. Hand labels stay
+  Gabriel's. Anything only Gabriel can do goes to the planner's queue
+  (`_local/planner/for-gabriel.md`) and into its end-of-run report.
 - A plan may list only the step's `allowed_paths`. Only then does the tick
   move it from `agent-plan` to `agent-build`; anything else blocks the step
   and asks Gabriel.
