@@ -1,0 +1,30 @@
+{
+  "dataset": "tcepr_shows_2013",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tcepr/shows/2013/2026-12-03/",
+  "created_at": "2026-12-03T15:04:23.708391+00:00",
+  "code_commit": "cec7168fe96707f64b4211b204d35f1dfeedddf5",
+  "sources": [
+    {
+      "url": "https://pit.tce.pr.gov.br/Arquivos/2013_PIT_TodosArquivos.zip",
+      "last_modified": "Mon, 20 Jan 2020 20:28:17 GMT",
+      "etag": "\"cf31f525d0cfd51:0\"",
+      "bytes": 1708783423,
+      "rule_sha256": "107b8198e2f639670ce1e32513b3641bab6a6600c95c7435186334e9c6424b61"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tcepr/shows/2013/2026-12-03/commitments_2013.csv.gz",
+      "sha256": "d8a357df26ca76b28193367646eb95ea2a3837d8040ff2f91c6f325ce8cb24aa",
+      "bytes": 19209
+    },
+    {
+      "path": "data/raw/tcepr/shows/2013/2026-12-03/revenue_2013.csv.gz",
+      "sha256": "502372fec756d7565ee693af1ff9264d5f69b88a02dd3165fe1babcdabaefe29",
+      "bytes": 3661
+    }
+  ],
+  "notes": "year=2013; municipalities=399; rows=850; empenhos_read=3520596; verdict_bundle=224; verdict_multi_artist=30; verdict_multi_show=113; verdict_no_artist=225; verdict_no_show_item=10; verdict_not_show=122951; verdict_one_show=248; one_show_artists=180; one_show_with_show_date=141; one_show_no_bid=161"
+}
