@@ -1,0 +1,201 @@
+---
+id: "0015"
+title: "Same show, different price: active and passive waste in municipal hiring of artists"
+status: proposed
+created: 2026-12-03
+updated: 2026-12-03
+datasets:
+  - tcepr_shows
+  - mayor_incumbency_panel
+  - cgu_amendments
+  - ibge_population_annual
+  - municipalities
+kill_criteria:
+  - "Measurement: artist, date and fee are present for less than 80% of exploration-half show reais (stated by Gabriel in the planner prompt, 2026-12-03)."
+  - "Scale: fewer than 100 artists have at least 5 public shows within 12 months (stated by Gabriel in the planner prompt, 2026-12-03)."
+  - "Geography: municipalities matched to an IBGE code hold less than 95% of show reais (stated by Gabriel in the planner prompt, 2026-12-03)."
+  - "Power: the design, computed from counts only, cannot detect a 10% election-year premium (stated by Gabriel in the planner prompt, 2026-12-03)."
+related: ["0009", "0011"]
+---
+
+# 0015: Same show, different price: active and passive waste in municipal hiring of artists
+
+## Claim
+
+When two town halls hire the same artist in the same month, they buy the
+same service: one show by one artist on one night. So any gap between the
+fees they pay is overpayment by one of them. These gaps measure waste in
+public procurement cleanly. The drivers declared below tell whether that
+waste is active (rents for officials or their allies) or passive
+(buyers who cannot bargain).
+
+## Why economists would care
+
+- **A clean measure of price dispersion in public procurement.** Studies of
+  overpayment struggle because governments buy goods that differ in
+  quality, quantity and terms. Bandiera, Prat and Valletti (2009, AER) used
+  generic goods bought by Italian public bodies; Best, Hjort and Szakonyi
+  (2023, AER) used identical items in Russian procurement. A show by a
+  named artist in a given month is about as identical as a public purchase
+  gets, and it is bought without a tender (inexigibilidade, Lei
+  14.133/2021, art. 74, II), so the price is set by the buyer and the
+  seller alone.
+- **Active versus passive waste.** Bandiera, Prat and Valletti split waste
+  into active waste, which benefits the official who decides, and passive
+  waste, which benefits nobody (lack of skill or effort). The drivers below
+  each point to one kind: election incentives, unmonitored money and
+  middlemen to active waste, and buyer capacity to passive waste.
+- **Political cycles and monitoring.** Ferraz and Finan (2011, AER) showed
+  that Brazilian mayors who can run again steal less than term-limited
+  ones. Shows are also a campaign tool. The same comparison, eligible
+  against term-limited mayors, shows whether election incentives raise or
+  lower what town halls pay. Federal Pix transfers (transferências
+  especiais) arrive with no agreed object and little local scrutiny
+  (ideas 0009-0013), so they test whether unmonitored money is spent less
+  carefully.
+- **Policy.** Paraná's municipalities spent about R$ 1.2 billion on shows in
+  2021 to mid-2026 (TCE-PR, as reported in the press), and TCE-MG and
+  TCE-PR have opened audits on fees. A within-artist measure gives the
+  audit courts a benchmark for a fair price.
+
+## When and why this idea was formed
+
+Formed on 2026-12-03 from Gabriel's planner prompt. The source (TCE-PR's
+yearly open-data files of municipal commitments) was profiled on 2026-12-03
+with counts only, on 16 of 399 Paraná municipalities in 2024: the share
+of show reais with an artist name, a date and a procurement link, and the
+share of creditors that are firms. No fee was compared across buyers and
+no outcome was read. Everything below is declared before any fee
+difference is computed.
+
+## Prediction
+
+The outcome is the log fee of one show (`ln vlEmpenho`), compared within
+artist x month (pyfixest `feols`, artist x month fixed effects, errors
+clustered by buyer municipality). Seven declared drivers, Holm-adjusted
+together; everything else is descriptive.
+
+1. **D1 Election incentive (active waste).** Re-election-eligible mayor
+   x pre-election window. The window is 1 January to 30 June of a
+   municipal election year (2016, 2020, 2024). It ends where electoral law
+   starts to bar publicly paid shows at inaugurations, three months before
+   the vote (Lei 9.504/1997, art. 75). Municipal elections are on the same
+   day across Brazil, so an election-year dummy alone is absorbed by the
+   artist x month effects. The driver is identified from eligible and
+   term-limited mayors hiring the same artist in the same month.
+   Hypothesis: **positive** (shows are a campaign tool; a mayor who can
+   run again pays more to get the artist in time).
+2. **D2 Term limit (active waste).** Term-limited mayor (all months).
+   Hypothesis: **positive** (no re-election incentive, more rents:
+   Ferraz and Finan 2011).
+3. **D3 Pix money (active waste).** Pix reais the municipality received in
+   the calendar year before the commitment, per inhabitant
+   (`ln(1 + reais per inhabitant)`), from `cgu_amendments` for every
+   Paraná town, zero where it received none (not only towns in
+   `amendments_panel`'s rows). Pix began in 2020, so D3 is zero for all
+   commitments before 2021. Hypothesis: **positive** (unmonitored money is
+   spent less carefully).
+4. **D4 Population (passive waste).** `ln` population of the buyer.
+   Hypothesis: **negative** (larger towns have more capable buyers and
+   more bargaining power).
+5. **D5 Revenue per inhabitant (passive waste).** `ln` of the buyer's
+   current revenue per inhabitant in the year. Hypothesis: **negative**
+   for capacity. A positive sign would instead fit a richer town's higher
+   willingness to pay; the report says which.
+6. **D6 No-bid contract.** The commitment is linked to an inexigibilidade
+   procedure (against dispensa, pregão or no link). Hypothesis:
+   **positive**.
+7. **D7 Middleman.** The creditor is paid for at least two distinct
+   artists in the data (an empresário or agency, not the artist's own
+   firm). Hypothesis: **positive** (an intermediary's markup).
+
+Against the idea as a whole: the kill criteria above (measurement, scale,
+geography, power). A design that survives them but finds no driver after
+Holm is a valid result: dispersion is then not explained by these
+channels, and the report says how large the within-artist dispersion
+is (a count-free design number, not an outcome test).
+
+## Declared before any data
+
+- **Pricing date and cell (the planner's reading of Gabriel's k1,
+  2026-12-03).** The fee is set when the town commits the money, so the
+  commitment date (`dtEmpenho`) is the pricing date, and a show's artist x
+  month cell uses the commitment month. The show date, when the text gives
+  one, is kept as a second field. Sensitivity check: the main run again on
+  rows with a show date in the text, cells by show month.
+- **COVID.** Shows stopped for most of 2020 and 2021. Commitments from
+  March 2020 to December 2021 are left out of the main run. The 2020
+  pre-election window is then January to February 2020 only, and it is
+  reported apart. Sensitivity check: the main run without the 2020
+  election (2016 and 2024 only).
+- **Mayor eligibility** comes from `mayor_incumbency_panel`
+  (`finalist_eligible` of the winner of the election that started the
+  term: 2012 for 2013-2016, 2016 for 2017-2020, 2020 for 2021-2024).
+  2025 (term from 2024) has no eligibility in that panel and is used for
+  D3-D7 only.
+- **One show.** A commitment is one show only if: one artist is named; no
+  infrastructure, transport, lodging or food words; no count of more than
+  one show; and a show item (element 3.3.90.39, item 23, 05 or 99, or
+  subfunction 392) or an inexigibilidade link. The rule is fixed in
+  `data/contracts/tcepr_shows.md` before any fee is read. Commitments
+  that say the fee includes the artist's transport or lodging are kept
+  and flagged; sensitivity check: drop them.
+- **Value floor.** R$ 5,000 per commitment (below it, small local acts and
+  partial payments dominate). TCE-PR's own panel uses R$ 20,000; the main
+  run uses R$ 5,000 and reports the R$ 20,000 version as a check.
+- **Sample.** Exploration-half municipalities only (decision 0001), as
+  buyers. An artist x month cell needs at least two buyers.
+
+## Design
+
+Unit: one commitment (empenho) that pays one show. Buyer: the municipality
+(`cdIBGE`), all its entities. Years: commitments of 2013 to 2025 (three
+municipal elections: 2016, 2020, 2024). Paraná only (399 municipalities);
+Minas Gerais is a possible later extension (TCE-MG's open-data portal was
+unreachable on 2026-12-03).
+
+Within artist x month, every buyer faces the same seller and the same
+season, so differences in quality and demand timing are held fixed. What
+is left is who buys and how. The drivers are measured before the
+commitment or do not depend on the fee (mayor eligibility, last year's
+Pix money, population, revenue, the procedure, the creditor's other
+clients).
+
+Power, from counts only (no fee read): the number of artist x month cells
+in election-year windows with both an eligible and a term-limited buyer,
+and buyers per cell, combined with a within-artist log-fee standard
+deviation taken from outside this data and declared in the campaign. The
+step dies if the minimum detectable D1 effect is above 10%.
+
+## Literature
+
+- Bandiera, Prat and Valletti (2009), "Active and Passive Waste in
+  Government Spending: Evidence from a Policy Experiment", AER 99(4).
+- Best, Hjort and Szakonyi (2023), "Individuals and Organizations as
+  Sources of State Effectiveness", AER 113(8): price variation for
+  identical items across public buyers. Closest paper (web, unverified).
+- Ferraz and Finan (2011), "Electoral Accountability and Corruption:
+  Evidence from the Audits of Local Governments", AER 101(4).
+- TCE-MG, "Shows artísticos municipais" panel and audit report (2026);
+  TCE-PR, "Painel de Gastos com Eventos Municipais" (2026); De Olho nos
+  Ruralistas, "Farras" dossier (2026): descriptive, no within-artist
+  comparison (web, unverified).
+- Ideas 0009-0013 on Pix money in this repository.
+
+## Data needed
+
+- `tcepr_shows` (new): TCE-PR yearly open-data files, 2013-2025, commitments
+  for services with their procedure link and liquidation dates, and
+  municipal current revenue. Not yet in the catalog.
+- `mayor_incumbency_panel` (in the bucket): mayor eligibility.
+- `cgu_amendments` (in the bucket): Pix reais per municipality and year.
+- `ibge_population_annual`, `municipalities` (in the bucket).
+
+## Status
+
+- 2026-12-03: proposed (Gabriel's planner prompt, 2026-12-03).
+
+## Log
+
+- Step 1 source report: TCE-PR chosen over the TCE-MG panel and MiDES
+  (planner decision, 2026-12-03).
