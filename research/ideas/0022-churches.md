@@ -12,6 +12,7 @@ datasets:
   - ibge_population_annual
   - receita_cnpj_religious
   - ibge_census_religion_2022
+  - religious_org_panel
 kill_criteria:
   - "Scale (k1): fewer than 300 exploration-half mayoral close races (decision 0017 bandwidth 0.135, 2008-2020) with exactly one PRB/Republicanos or PSC finalist AND fewer than 1,000 exploration-half council close pairs (0.50%, 2008-2020) with exactly one religious-titled candidate: both designs fail (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Measure (k2a): the correlation across exploration-half towns of the 2022 stock of religious establishments per head with the 2022 Census evangelical share (SIDRA 9537) is below 0.3. The stock includes Catholic parishes, so the bar is lower than the 0.5 first proposed for an evangelical-only stock (decided by the planner under Gabriel's delegation of 2026-12-03)."
@@ -156,3 +157,7 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, except where ma
 
 - Owner pull request "Idea 0022: Receita CNPJ religious organizations and Census religion
   acquires" (`receita_cnpj_religious`, `ibge_census_religion_2022`): this file.
+- #651: the CNPJ acquire streams whole files (the share ignores byte ranges from runners,
+  run 47214600128). #653: the religious-title rule (`terrain.religioustitles`).
+- Owner pull request "Idea 0022: religious_org_panel build": the panel, split by half, with
+  17 reviewed municipality-name variants (planner, 2026-12-03).
