@@ -32,7 +32,11 @@ SHA-256 in its manifest.
 
 CNES gives a 6-digit code (`CODUFMUN`, the IBGE code without its check digit); the build
 joins it to the 7-digit code whose first six digits match, and stops if two municipalities
-share six digits. The panel holds both halves: it is a treatment, not an outcome, so there
+share six digits. The Federal District has one municipality, Brasília (530010), but CNES
+gives its administrative regions codes of their own (530020-530180, 18 codes; 1,368 of the
+3,439 DF rows in December 2005, which stopped data-pipeline run 47201579987): every code
+starting with 53 is counted as Brasília, and the notes give the rows moved per year
+(`df_region_rows`). The panel holds both halves: it is a treatment, not an outcome, so there
 is no sealed folder; explore scripts restrict it like any input. The hash of the output
 path covers this build and `terrain/cnes.py`.
 

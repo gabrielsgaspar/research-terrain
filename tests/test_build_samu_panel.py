@@ -112,7 +112,8 @@ def test_panel_counts_units_per_town_and_year(tmp_path):
     assert df.filter(pl.col("year") == 2012)["n_regulation"].to_list() == [1]
     assert "towns_ever_type42=2" in m["notes"]
     assert (
-        "2016: rows=7 unmatched_rows=0 towns_with_type42=2 type42=3 towns_in_cnes=4" in m["notes"]
+        "2016: rows=7 unmatched_rows=0 df_region_rows=0 "
+        "towns_with_type42=2 type42=3 towns_in_cnes=4" in m["notes"]
     )
 
 
@@ -182,6 +183,41 @@ def test_unmatched_codes_at_one_percent_pass_and_are_counted(tmp_path):
     m = run(store, tmp_path, *inputs(store, rows))
     assert "2007: rows=101 unmatched_rows=1" in m["notes"]
     assert read_panel(store, m).height == 80
+
+
+def test_federal_district_regions_count_as_brasilia(tmp_path):
+    """CNES gives DF's administrative regions codes 530020-530180 (run 47201579987)."""
+
+    def rows(year: int) -> list[tuple[str, str]]:
+        base = year_rows(year)
+        if year == 2018:
+            base += [("530020", "42"), ("530180", "42"), ("530180", "02"), ("530135", "76")]
+        return base
+
+    store = MemoryStore()
+    m = run(store, tmp_path, *inputs(store, rows))
+    df = read_panel(store, m).filter(pl.col("cd_ibge") == "5300108", pl.col("year") == 2018)
+    assert df.row(0, named=True) == {
+        "cd_ibge": "5300108",
+        "year": 2018,
+        "n_mobile_urgency": 2,
+        "n_regulation": 2,
+        "n_establishments": 6,
+        "in_cnes": True,
+        "first_samu_year": 2018,
+    }
+    assert "2018: rows=11 unmatched_rows=0 df_region_rows=4 " in m["notes"]
+    assert "2017: rows=7 unmatched_rows=0 df_region_rows=0 " in m["notes"]
+
+
+def test_a_code_of_another_state_is_not_moved_to_brasilia(tmp_path):
+    def rows(year: int) -> list[tuple[str, str]]:
+        base = year_rows(year) * 40
+        return [*base, ("520000", "42"), ("520000", "02")] if year == 2009 else base
+
+    store = MemoryStore()
+    with pytest.raises(sp.BuildError, match="2009: 2 of 122 CNES rows match no municipality"):
+        run(store, tmp_path, *inputs(store, rows))
 
 
 def test_towns_sharing_six_digits_stop():
