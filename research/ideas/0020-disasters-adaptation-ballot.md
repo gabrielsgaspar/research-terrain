@@ -175,6 +175,21 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
 - Owner steps: the PDF library `pypdf` added to `uv.lock` (first owner
   pull request); hand labels for decision 0018 point 7, which are
   Gabriel's, needed before any registration.
+- Labelling route (decision 0018 owner step, outside workflows; decided by
+  the planner under Gabriel's delegation of 2026-12-03):
+  - The planner runs `scripts/platform_label_sample.py` once the builds
+    exist, and gives the go; labelling starts only then.
+  - The designer splits the sample into batch files of 100 numbered texts
+    in its scratchpad, outside the repository. The 15,000 texts are shuffled
+    into batches, and the 1,000 second-pass texts are re-shuffled into their
+    own batches.
+  - Each batch goes to a fresh subagent of the designer's Claude Code
+    session (`claude-opus-5-5`, Gabriel's subscription). It gets only the
+    codebook file and that batch file, and returns one line per text:
+    number and class, nothing else.
+  - No CLI or API call is made. The texts never enter Git; only keys and
+    classes go to `data/reference/platform_adaptation_labels.yaml`, as in
+    #470.
 
 ## Provenance
 
