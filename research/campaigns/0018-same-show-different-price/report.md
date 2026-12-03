@@ -147,7 +147,7 @@ N018 (design): "Profile the count that each scale or power rule reads before the
 
 N019 (builder): "Before the first commit of a script task, list each rule the issue states and test each one, then run ruff and pytest, because s1 needed 2 fix rounds." It answers the s1 row of "Stops by cause" (category agent). The review threads of PR #579 were not read, so the note names no cause for the 2 fix rounds.
 
-No old note was merged or removed; the file held 12 notes and now holds 14.
+No old note was merged or removed.
 
 ### Checks in code proposed
 
@@ -170,7 +170,7 @@ The recommendations below are the agent's, not Gabriel's.
    - Option A: `promising`.
    - Option B: `parked`.
    - Option C: `dead`.
-   - Agent's recommendation: option C, `dead`. The plan's path failed (s2 killed on k1, k2 and k4) and no fork was declared, so no variant survived. k2 is 50 against 100, and the minimum detectable effect (3.66 ln points) is about 38 times 0.09531. `parked` is the alternative, if a source with more repeat artists, such as TCE-MG, is ever approved. Nothing here is a finding.
+   - Agent's recommendation: option C, `dead`. The plan's path failed (s2 killed on k1, k2 and k4) and no fork was declared, so no variant survived. k2 is 50 against 100, and the minimum detectable effect is 3.66 ln points against 0.09531. `parked` is the alternative, if a source with more repeat artists, such as TCE-MG, is ever approved. Nothing here is a finding.
 2. Whether to file a new idea on pre-election show spending per inhabitant (spending volume, not price dispersion)?
    - Option A: no.
    - Option B: yes, a new idea that uses the same show data with a different outcome.
