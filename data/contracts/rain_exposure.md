@@ -10,6 +10,13 @@ fixed in `src/terrain/builds/rain_exposure.py` before any platform was read.
 - **Normal:** both thresholds come from the town's 1981-2010 months only, so
   no exposure window (2012-2024) sets its own threshold. The acquire runs
   1981-2024.
+- **Drought:** the 12-month anomaly stays below -1.5 for at least 6
+  consecutive months within the window: a sustained severe drought.
+  - Tightened on 2026-12-03, by the planner under Gabriel's delegation of
+    that date. The first rule ("any window month below -1.5") marked 66-71%
+    of towns in every window (build of #635).
+  - Only treatment-side counts had been seen then. No platform had been
+    labelled.
 
 Built from the acquire `chirps_monthly` (CHIRPS daily v2.0 summed by month in
 Earth Engine), `ibge_boundaries_2024` (`BR_Municipios_2024.zip`) and
@@ -48,7 +55,8 @@ One row per municipality and election (2016, 2020, 2024), sorted by `cd_ibge`,
 | `exposed` | Boolean | `months_above_p99` > 0 |
 | `spi12_min` | Float64 | the window's lowest 12-month standardized anomaly |
 | `months_spi12_below` | Int32 | months of the window whose anomaly is below -1.5 |
-| `drought` | Boolean | `months_spi12_below` > 0 |
+| `longest_spi12_run` | Int32 | the longest run of consecutive window months whose anomaly is below -1.5 |
+| `drought` | Boolean | `longest_spi12_run` >= 6 |
 
 The 12-month standardized anomaly of a month is the total of the 12 months
 ending with it, minus the town's mean of such totals ending in the same
@@ -67,7 +75,8 @@ without data has null exposure columns.
 
 ## Notes
 
-Municipalities and months, the normal, cells overlapped, municipalities
-without data or with months missing (by code), municipalities with under half
-their area under data, and per election the window and the counts exposed, in
-drought, both and neither.
+Municipalities and months, the normal and both rules, cells overlapped,
+municipalities without data or with months missing (by code), municipalities
+with under half their area under data, and per election the window and the
+counts exposed, in drought, both and neither, plus `any_month_below` (towns
+with any window month below -1.5: the first rule, for comparison).

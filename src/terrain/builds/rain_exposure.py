@@ -19,8 +19,11 @@ Treatment-side data (decisions 0003 and 0011): not split by half.
 - Drought: the 12-month total ending each month (from December 1981), minus the town's
   mean of such totals ending in the same calendar month within the normal, over their
   standard deviation (`ddof` 1; 30 totals for December, 29 for the other months). A town is
-  in `drought` if any month of the window is below `DROUGHT_Z`. A standardized anomaly, not
-  a gamma-fitted SPI: hence "SPI-like".
+  in `drought` if the anomaly stays below `DROUGHT_Z` for at least `DROUGHT_MONTHS`
+  consecutive months within the window: a sustained severe drought. A standardized anomaly,
+  not a gamma-fitted SPI: hence "SPI-like". (Tightened from "any month below" before any
+  platform was labelled, when that rule marked 66-71% of towns in every window; decided by
+  the planner under Gabriel's delegation of 2026-12-03 on treatment-side counts only.)
 """
 
 from __future__ import annotations
@@ -63,6 +66,7 @@ WINDOW_MONTHS = 48
 NORMAL = (1981, 2010)  # first and last year of the climate normal the thresholds come from
 P99 = 99.0
 DROUGHT_Z = -1.5
+DROUGHT_MONTHS = 6  # consecutive window months below DROUGHT_Z for `drought`
 SPI_MONTHS = 12
 MAX_NO_DATA = 5  # municipalities without a single cell with data before the build stops
 LOW_SHARE = 0.5  # municipalities with less of their area under data are counted in the notes
@@ -88,6 +92,7 @@ EXPOSURE_SCHEMA = pl.Schema(
         "exposed": pl.Boolean,
         "spi12_min": pl.Float64,
         "months_spi12_below": pl.Int32,
+        "longest_spi12_run": pl.Int32,
         "drought": pl.Boolean,
     }
 )
@@ -251,6 +256,17 @@ def spi_like(precip: np.ndarray, first_year: int) -> np.ndarray:
     return z
 
 
+def longest_run(mask: np.ndarray) -> np.ndarray:
+    """Per row, the longest run of consecutive True values."""
+    n, months = mask.shape
+    run = np.zeros(n, dtype=np.int64)
+    best = np.zeros(n, dtype=np.int64)
+    for t in range(months):
+        run = np.where(mask[:, t], run + 1, 0)
+        best = np.maximum(best, run)
+    return best
+
+
 def exposure_rows(
     codes: list[str], precip: np.ndarray, first_year: int, elections: list[int]
 ) -> pl.DataFrame:
@@ -273,6 +289,7 @@ def exposure_rows(
         win, zwin = precip[:, a:b], z[:, a:b]
         above = (win > p99[:, None]).sum(axis=1)
         below = (zwin < DROUGHT_Z).sum(axis=1)
+        streak = longest_run(zwin < DROUGHT_Z)
         if np.isnan(zwin[has]).any():
             raise BuildError(f"the {election} window has a month without a 12-month anomaly")
         with warnings.catch_warnings():
@@ -291,9 +308,14 @@ def exposure_rows(
                     "exposed": above > 0,
                     "spi12_min": zmin,
                     "months_spi12_below": below,
-                    "drought": below > 0,
+                    "longest_spi12_run": streak,
+                    "drought": streak >= DROUGHT_MONTHS,
                 },
-                schema_overrides={"months_above_p99": pl.Int32, "months_spi12_below": pl.Int32},
+                schema_overrides={
+                    "months_above_p99": pl.Int32,
+                    "months_spi12_below": pl.Int32,
+                    "longest_spi12_run": pl.Int32,
+                },
             ).with_columns(
                 # a town without data in every month has no exposure, not "unexposed"
                 *(
@@ -423,7 +445,9 @@ def build(
 
     notes = [
         f"municipalities={n}, months={months} ({years[0]}-01 to {years[-1]}-12)",
-        f"thresholds from the {NORMAL[0]}-{NORMAL[1]} normal",
+        f"thresholds from the {NORMAL[0]}-{NORMAL[1]} normal; exposed: a window month above "
+        f"the p{P99:g}; drought: at least {DROUGHT_MONTHS} consecutive window months with the "
+        f"12-month anomaly below {DROUGHT_Z}",
         f"cells_overlapped={len(np.unique(flat_offsets))}",
         f"no_data={len(no_data)} ({', '.join(no_data) or 'none'}), "
         f"some_months_missing={len(gaps)} ({', '.join(gaps) or 'none'})",
@@ -436,7 +460,8 @@ def build(
             f"{election} window {_label(start)} to {_label(end)}: "
             f"exposed={int(e['exposed'].sum())}, drought={int(e['drought'].sum())}, "
             f"both={int((e['exposed'] & e['drought']).sum())}, "
-            f"neither={int((~e['exposed'] & ~e['drought']).sum())}"
+            f"neither={int((~e['exposed'] & ~e['drought']).sum())}, "
+            f"any_month_below={int((e['months_spi12_below'] > 0).sum())}"
         )
     return build_manifest(
         dataset=DATASET,
