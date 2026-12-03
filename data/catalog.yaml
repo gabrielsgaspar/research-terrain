@@ -212,6 +212,35 @@ datasets:
           years: [2008, 2012, 2016, 2020, 2024]
           check: {type: zip, member: "*_BRASIL.csv"}
 
+  - name: tse_platforms
+    source: "TSE open data, propostas de governo (https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/), one zip per state and year"
+    licence: "TSE open data, CC BY (as w-ideas recorded it on 2026-12-03)"
+    gcs: data/raw/tse/platforms/
+    contract: data/contracts/tse_platforms.md
+    status: planned
+    notes: >
+      Idea 0020. The platforms (propostas de governo) filed by executive
+      candidates, one PDF per candidacy and part, named
+      <year><UF><SQ_CANDIDATO>_<part>.pdf; in municipal years these are the
+      mayoral candidacies. 2020: 10.42 GB, 2024: 10.02 GB in 26 state zips
+      each (sizes by HEAD, 2026-12-03); the TSE regenerates the files (2024
+      last modified 2026-12-02). The zips are not stored: one acquire target
+      per year (pipeline/acquire/tse_platforms_<year>.py) streams each state
+      zip, extracts every PDF's text with pypdf (at most 300 pages and 120
+      seconds per PDF) and writes one Parquet file per state with the text
+      and counts, plus zips.json (each zip's size and SHA-256). The text
+      holds both halves, like every raw TSE file; only the build
+      platform_segments splits it. Candidates' names and, on some covers,
+      CPF-shaped numbers may appear in the text; the build masks ID-shaped
+      digits. Fallback: none with the PDFs (2012 and 2016 exist on the same
+      host). AC 2024 check (2026-12-03): 61 of 63 PDF names match a mayoral
+      candidacy of consulta_cand_2024 by SQ_CANDIDATO.
+    platforms:
+      url: https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_<year>_<uf>.zip
+      years: [2020, 2024]
+      ufs: [AC, AL, AM, AP, BA, CE, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
+      min_pdfs: 10000
+
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)
     licence: check the repository licence
