@@ -1243,6 +1243,56 @@ datasets:
         count: n_obitos
       min_rows: 50000
 
+  - name: datasus_cnes_st
+    source: "DATASUS, Cadastro Nacional de Estabelecimentos de Saúde (CNES), establishment files (ST), ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/"
+    licence: "public data of the Ministério da Saúde (DATASUS file transfer service); no named licence found. Only establishment columns are stored."
+    gcs: data/raw/datasus/cnes_st/
+    contract: data/contracts/datasus_cnes_st.md
+    status: planned
+    notes: >
+      Idea 0021. Every health establishment in CNES, December of each year
+      2005-2024, all 27 states: one .dbc file (DATASUS's compressed DBF) per
+      state and month, ST<UF><YY>12.dbc, 540 files, 254,931,670 bytes listed
+      on 2026-12-03. Read with datasus-dbc and terrain.cnes. Kept columns:
+      CNES (establishment number), CODUFMUN (6-digit IBGE municipality code),
+      TP_UNID (establishment type; 42 is a SAMU 192 mobile unit, Portaria SAS
+      288/2018, one row per vehicle), COMPETEN (year and month), VINC_SUS,
+      TPGESTAO. The files also hold owners' CPFs and CNPJs (CPF_CNPJ and
+      others): they are read in memory and never stored. Four targets, one
+      per block of five years (datasus_cnes_st_<first>_<last>, 38, 57, 71
+      and 89 MB of source files), each under
+      data/raw/datasus/cnes_st/<first>-<last>/<YYYY-MM-DD>/, writing
+      cnes_st_<year>12.csv.gz per year and source_files.json (each file's
+      size, SHA-256, date and rows). DATASUS limits each FTP connection to
+      about 10-17 KB/s (measured locally on 2026-12-03), so each target
+      downloads over 6 connections and resumes a dropped file. No GitHub runner has fetched from this
+      host before; it is FTP only (HTTP and HTTPS time out). Fallback: Base
+      dos Dados, basedosdados.br_ms_cnes.estabelecimento (BigQuery, column
+      tipo_unidade, 2005-2024), which gave no dry-run byte estimate on
+      2026-12-03.
+    cnes:
+      host: ftp.datasus.gov.br
+      directory: /dissemin/publicos/CNES/200508_/Dados/ST/
+      prefix: ST
+      month: 12
+      blocks: [[2005, 2009], [2010, 2014], [2015, 2019], [2020, 2024]]
+      states: [AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
+
+  - name: samu_panel
+    source: built from datasus_cnes_st (four blocks, 2005-2024) and municipalities
+    licence: as its sources (DATASUS, IBGE); counts of establishments only
+    derived: data/derived/samu_panel/
+    contract: data/contracts/samu_panel.md
+    status: planned
+    notes: >
+      Idea 0021. samu_panel.parquet: one row per municipality and year
+      2005-2024 (5,571 x 20) with the CNES establishments of type 42 (SAMU
+      192 mobile units, one per vehicle), of type 76 (urgency regulation
+      centres) and of any type in December, whether the town is in CNES that
+      year, and the first year with a type-42 unit. A treatment, not an
+      outcome: both halves in derived, no sealed folder; explore scripts
+      restrict it. Built by src/terrain/builds/samu_panel.py.
+
   - name: ibge_population_annual
     source: "IBGE municipal population (estimates and census counts), via Base dos Dados: basedosdados.br_ibge_populacao.municipio"
     licence: "public (IBGE); Base dos Dados lists no licence"
