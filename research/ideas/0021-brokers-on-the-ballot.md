@@ -13,6 +13,7 @@ datasets:
 kill_criteria:
   - "Scale (k1): fewer than 1,000 health-service-claim candidacies (councillor and mayor, rule-based keyword measure) in some cycle 2008-2024 on the exploration half. If health alone fails, the gate reports the all-service count and the planner decides (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Treatment coverage (k3): the SAMU municipality-year panel covers less than 80% of exploration-half town-years 2005-2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Treated towns (k4): fewer than 300 exploration-half towns first treated 2012-2023, towns with a unit by December 2011 left out (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Measure (k2, at the labelling step, decision 0018): classifier macro-F1 below 0.80 or two-pass kappa below 0.70 (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Main run: the minimum detectable effect at 80% power is above 25% of the baseline health-service-claim share (library rule power_mde_share), or an estimate is not finite (decided by the planner under Gabriel's delegation of 2026-12-03)."
 related: []
@@ -103,8 +104,11 @@ where marked.
   survives and the planner says go: at most 15,000 exploration-half ballot
   names labelled by a model as service claim or not, and the service
   type; then a classifier. Rule k2 above.
-- **Treatment.** The first December (2005-2024) with at least one CNES
-  establishment of type 42 in the town, from `samu_panel`. Type 42 is the
+- **Treatment** (option A, decided by the planner under Gabriel's
+  delegation of 2026-12-03). The first December from 2012 on with at
+  least one CNES establishment of type 42 in the town, from `samu_panel`.
+  Towns with a unit in any December 2005-2011 are left out of the event
+  study (see "Registration before about 2012" below). Type 42 is the
   CNES type of SAMU 192 mobile units: "Unidade Móvel de Nível
   Pré-Hospitalar na Área de Urgência" (Portaria SAS 356/2013), renamed
   "Unidade de Atendimento Pré-Hospitalar Móvel de Urgência" by Portaria
@@ -120,8 +124,9 @@ where marked.
   estimator (Sun-Abraham style saturated event study, or stacked DiD;
   pyfixest has both). Other-service names in the same town-cycle are the
   within-town control (a triple difference). Errors clustered by town.
-- **Gate (counts, coverage and design only; no outcome).** k1 and k3
-  above, on the exploration half.
+- **Gate (counts, coverage and design only; no outcome).** k1, k3 and k4
+  above, on the exploration half; cohort sizes with and without the 2012
+  cohort.
 - **Main run rules.** From `research/campaigns/kill-rule-library.yaml`:
   `power_mde_share` and `finite`.
 
@@ -141,8 +146,9 @@ where marked.
   3 in 1 town in 2008, 51 in 26 in 2012), when per-vehicle registration
   became the rule (Portaria GM/MS 1.010/2012, Portaria SAS 356/2013). A
   first type-42 year before about 2012 may date the registration, not the
-  service (`data/contracts/samu_panel.md`, "Known limits"). The campaign
-  design must say how the treatment handles this.
+  service (`data/contracts/samu_panel.md`, "Known limits"). Option A
+  (Design) leaves those towns out; the main run also reports its estimate
+  without the 2012 cohort.
 - **Names are a choice.** A broker may drop the service word from the
   name and keep the trade. The outcome is the public claim, not the
   practice.
@@ -170,10 +176,15 @@ where marked.
 
 ## Status
 
-- 2026-12-03: exploring. Campaign 0022 is being designed; the owner data
-  pull requests come first.
+- 2026-12-03: exploring. Owner data pull requests merged (#596, #636;
+  manifests #603, #604, #606, #607, #639); name rule `terrain.servicenames`
+  (#640). Campaign 0022 (`research/campaigns/0022-brokers-on-the-ballot/`)
+  designed: gate (k1, k3, k4), then a stacked DiD main run.
 
 ## Log
 
-- Owner pull request "Idea 0021: CNES establishment acquire and SAMU
+- Owner pull request #596 "Idea 0021: CNES establishment acquire and SAMU
   panel build (datasus_cnes_st, samu_panel, datasus-dbc)": this file.
+- #636: the Federal District's administrative-region codes count as
+  Brasília (build run 47201579987 had stopped on them).
+- Campaign 0022 pull request: option A treatment timing and k4.
