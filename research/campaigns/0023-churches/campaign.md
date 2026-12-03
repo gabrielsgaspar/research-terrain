@@ -189,7 +189,7 @@ The brief's k1, k2a (here k2), k3 and k4 (decided by the planner under Gabriel's
 - **k2** `k2a.corr < 0.3` (the idea's k2a): the stock per head across towns must track where evangelicals live (Censo 2022, SIDRA 9537), or the registry does not measure church presence. The bar is 0.3, not 0.5, because the stock also counts Catholic parishes.
 - **k3** `power.best_mde_share > 0.25`. The MDE is 2.80 × the re-flip SD of the design's estimate, with pre-period openings per 10,000 (years e-4 to e-1) standing in for the term outcome, over their mean. It reads no opening of the term.
 - **k4** `validity.best_omnibus_p < 0.05`: decision 0017 point 2. Predetermined covariates of the finalist or titled candidate and of the town, as listed in the draft.
-- **k5** `placebo.all_fail == 1`: decision 0017 point 3, which makes a lagged-outcome jump a gate when it is both larger than a stated size and significant. The size, 25% of the pre-period mean, is the designer's, set to k3's scale. The planner may drop this rule; see Provenance.
+- **k5** `placebo.all_fail == 1`: decision 0017 point 3, which makes a lagged-outcome jump a gate when it is both larger than a stated size and significant. The size, 25% of the pre-period mean (k3's scale), is the planner's choice.
 - **k6** `design.n_usable < 1`: k3, k4 and k5 are each judged on the best design. So one design could pass k3 and fail k4, and the other the reverse, with no single design passing all. k6 catches that. The main run then uses only the usable designs.
 - **k7** and **s4 k1** `estimates.finite != true`: the library rule `finite`.
 
@@ -236,12 +236,13 @@ brief for this idea and the planner's later messages):
 - **Outcome:** natureza 3220 or CNAE 9491-0/00, openings per 10,000 in years e+1 to e+4, one snapshot, the name and state crosswalk with a 1% stop. The 17 reviewed variants (planner's message of 2026-12-03).
 - **Sample:** 2008-2016 main, 2020 a check.
 - **Kill rules k1-k4,** the stage 2 rule and its 15,000-name cap.
+- **Combining the rules across two designs** (planner's answer of 2026-12-03): `k1.both_below`; k3 and k4 judged on the best design that meets its count; k6 (no single design passes count, validity, placebo and power together); the main run uses only the usable designs.
+- **k5,** the decision 0017 point 3 placebo, at 25% of the pre-period mean with p < 0.05 (the size is the planner's choice).
+- **k2 reads `k2a.corr`:** the validator needs ids like `k1`, so the idea's k2a is step s2's k2.
 - **Budget:** about 10 model jobs, `end_by` 2026-12-17, `max_forks` 3.
 
 Suggested by the designer (w-churches):
 
-- **Combining the brief's rules across two designs:** `k1.both_below`; best-design aggregates for k3 and k4; k6 for "no single usable design".
-- **k5,** the decision 0017 placebo at 25% of the pre-period mean.
 - **Gate details:**
   - pre-period openings (years e-4 to e-1) as the stand-in for k3 and the placebo;
   - the covariate lists for the omnibus;
