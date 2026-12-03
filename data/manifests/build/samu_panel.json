@@ -1,0 +1,24 @@
+{
+  "dataset": "samu_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/samu_panel/9af10f28cca4f061/",
+  "created_at": "2026-12-03T21:15:18.328097+00:00",
+  "code_commit": "2fecef9e142499af38f5310eedc02f707541849c",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/samu_panel/9af10f28cca4f061/samu_panel.parquet",
+      "sha256": "dba58f36577383009e154ea04315cf2b79ed29b8b3cf1de721fe50e637a8e36e",
+      "bytes": 127034
+    }
+  ],
+  "notes": "municipalities=5571; years=20; town_years=111420; town_years_in_cnes=111343; towns_ever_type42=2501; 2005: rows=120321 unmatched_rows=0 df_region_rows=1368 towns_with_type42=143 type42=203 towns_in_cnes=5559; 2006: rows=155905 unmatched_rows=0 df_region_rows=1587 towns_with_type42=174 type42=261 towns_in_cnes=5563; 2007: rows=170982 unmatched_rows=0 df_region_rows=1855 towns_with_type42=190 type42=286 towns_in_cnes=5564; 2008: rows=190563 unmatched_rows=0 df_region_rows=2174 towns_with_type42=233 type42=343 towns_in_cnes=5564; 2009: rows=208811 unmatched_rows=0 df_region_rows=2477 towns_with_type42=268 type42=402 towns_in_cnes=5565; 2010: rows=224191 unmatched_rows=0 df_region_rows=2689 towns_with_type42=341 type42=492 towns_in_cnes=5565; 2011: rows=237303 unmatched_rows=0 df_region_rows=2833 towns_with_type42=486 type42=658 towns_in_cnes=5565; 2012: rows=250239 unmatched_rows=0 df_region_rows=2616 towns_with_type42=1028 type42=2445 towns_in_cnes=5565; 2013: rows=265291 unmatched_rows=0 df_region_rows=2799 towns_with_type42=1382 type42=3291 towns_in_cnes=5569; 2014: rows=280227 unmatched_rows=0 df_region_rows=2937 towns_with_type42=1577 type42=3757 towns_in_cnes=5570; 2015: rows=286011 unmatched_rows=0 df_region_rows=2592 towns_with_type42=1711 type42=3880 towns_in_cnes=5570; 2016: rows=298173 unmatched_rows=0 df_region_rows=2391 towns_with_type42=1793 type42=4003 towns_in_cnes=5567; 2017: rows=312783 unmatched_rows=0 df_region_rows=1 towns_with_type42=1840 type42=4062 towns_in_cnes=5570; 2018: rows=331058 unmatched_rows=0 df_region_rows=0 towns_with_type42=1879 type42=4163 towns_in_cnes=5569; 2019: rows=345017 unmatched_rows=0 df_region_rows=0 towns_with_type42=1959 type42=4277 towns_in_cnes=5570; 2020: rows=332192 unmatched_rows=0 df_region_rows=0 towns_with_type42=2089 type42=4566 towns_in_cnes=5570; 2021: rows=364917 unmatched_rows=0 df_region_rows=0 towns_with_type42=2199 type42=4794 towns_in_cnes=5569; 2022: rows=388398 unmatched_rows=0 df_region_rows=0 towns_with_type42=2256 type42=4959 towns_in_cnes=5569; 2023: rows=407633 unmatched_rows=0 df_region_rows=0 towns_with_type42=2318 type42=5136 towns_in_cnes=5570; 2024: rows=445306 unmatched_rows=0 df_region_rows=0 towns_with_type42=2424 type42=5376 towns_in_cnes=5570",
+  "inputs": [
+    "data/raw/datasus/cnes_st/2005-2009/2026-12-03/_MANIFEST.json",
+    "data/raw/datasus/cnes_st/2010-2014/2026-12-03/_MANIFEST.json",
+    "data/raw/datasus/cnes_st/2015-2019/2026-12-03/_MANIFEST.json",
+    "data/raw/datasus/cnes_st/2020-2024/2026-12-03/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ]
+}
