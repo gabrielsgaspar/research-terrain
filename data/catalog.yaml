@@ -1357,6 +1357,62 @@ datasets:
       outcome: both halves in derived, no sealed folder; explore scripts
       restrict it. Built by src/terrain/builds/samu_panel.py.
 
+  - name: receita_cnpj_religious
+    source: "Receita Federal, CNPJ open data (Cadastro Nacional da Pessoa Jurídica), monthly snapshot on the public share https://arquivos.receitafederal.gov.br (WebDAV, Dados/Cadastros/CNPJ/<YYYY-MM>/)"
+    licence: "federal open data (dados abertos, Decreto 8.777/2016); the Receita names no other licence"
+    gcs: data/raw/receita/cnpj_religious/
+    contract: data/contracts/receita_cnpj_religious.md
+    status: planned
+    notes: >
+      Idea 0022. The religious establishments of the latest complete month (natureza
+      jurídica 3220 Organização Religiosa, or main or secondary CNAE 9491-0/00), read with
+      terrain.cnpj. Listed on 2026-12-03: folders 2023-05 to 2026-11; in 2026-11,
+      Empresas0-9.zip 1,455,433,782 bytes and Estabelecimentos0-9.zip 5,461,217,857
+      bytes (Estabelecimentos0 alone 2.3 GB), Municipios.zip 43,443 bytes (5,572 codes).
+      The files are read on the runner and never stored: they hold addresses, phones,
+      e-mails and the names of individual entrepreneurs. Written under
+      data/raw/receita/cnpj_religious/<YYYY-MM>/<YYYY-MM-DD>/: religious_establishments.csv.gz
+      (CNPJ and CNPJ básico as unsalted SHA-256, dates, status, CNAE, state, Receita
+      municipality code, natureza, trade name for natureza 3220 only),
+      religious_organizations.csv.gz (legal names of natureza-3220 companies; personal-
+      adjacent, kept in raw only, decision 0018 labelling input), municipios.csv and
+      source_files.json. The share limits each connection's speed (about 75 KB/s each,
+      0.6 MB/s over 8 from a local session on 2026-12-03, where the local link was the cap);
+      the acquire downloads each file in 64 MB ranges, 8 at once. No GitHub runner has
+      fetched from this host before. Fallback: Base dos Dados, basedosdados.br_me_cnpj
+      (BigQuery; the same Receita files, with an id_municipio column).
+    cnpj:
+      webdav: https://arquivos.receitafederal.gov.br/public.php/webdav/
+      share: gn672Ad4CF8N6TK
+      folder: Dados/Cadastros/CNPJ/
+      empresas: 10
+      estabelecimentos: 10
+      municipios: Municipios.zip
+      min_organizations: 20000
+      min_establishments: 100000
+
+  - name: ibge_census_religion_2022
+    source: "IBGE, Censo Demográfico 2022, SIDRA table 9537 (apisidra.ibge.gov.br): persons aged 10 or more by religion, every municipality"
+    licence: "public (IBGE open data)"
+    gcs: data/raw/ibge/census_religion_2022/
+    status: planned
+    notes: >
+      Idea 0022: validates the church measure (rule k2a), not an outcome. Variable 140
+      (persons aged 10 or more), 2022, level N6, classification 133 (religião) at Total
+      (95278), Católica Apostólica Romana (95263), Evangélicas (95277), Espírita (2826) and
+      Umbanda e Candomblé (2827), with sex (2) and age group (58) at Total. Checked on
+      2026-12-03: a JSON array of 27,851 items (a header item, then one per municipality and
+      religion), 11,358,302 bytes, Content-Length on GET; 5,570 municipalities; values
+      numeric in 25,254 items and "-" (zero) in 2,596. The API answers HEAD with a short
+      page, so the file uses complete_by get_length (no HEAD; downloaded on every run).
+      Fallback: the same table through the SIDRA web download.
+    acquire:
+      files:
+        - url: https://apisidra.ibge.gov.br/values/t/9537/n6/all/v/140/p/2022/c133/95278,95263,95277,2826,2827/c2/6794/c58/95253
+          name: census_religion_2022.json
+          complete_by: get_length
+          check: {type: json, min_rows: 27000}
+
   - name: ibge_population_annual
     source: "IBGE municipal population (estimates and census counts), via Base dos Dados: basedosdados.br_ibge_populacao.municipio"
     licence: "public (IBGE); Base dos Dados lists no licence"
