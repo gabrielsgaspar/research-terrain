@@ -1481,3 +1481,29 @@ datasets:
       Indigenous share. gold_prices.parquet has one row per complete year:
       real gold and soybean prices in 2024 dollars. Built by campaign 0007
       step s6, run in step s7.
+
+  - name: tcepr_shows
+    source: "Tribunal de Contas do Estado do Paraná, Portal Informação para Todos, Download de Dados (yearly all-municipality files, https://pit.tce.pr.gov.br/Dados/DadosConsulta/Consolidado)"
+    licence: "TCE-PR 'Dados Abertos - Regras de Utilização': public data, no specific restriction, free for any purpose within the law; providers and TCE-PR disclaim responsibility after download. No named licence."
+    gcs: data/raw/tcepr/shows/
+    contract: data/contracts/tcepr_shows.md
+    status: planned
+    notes: >
+      Idea 0015. Paraná municipalities' commitments (empenhos) for services
+      (elements 3.3.90.36 and 3.3.90.39) of at least R$ 5,000, classified by
+      the single-show rule (terrain.showtext), with their procedure and first
+      liquidation date, and each municipality's current revenue, 2013-2025.
+      Source: https://pit.tce.pr.gov.br/Arquivos/<year>_PIT_TodosArquivos.zip
+      (1.3-2.2 GB per year, rebuilt weekly). The source holds CPFs (creditor
+      documents, MEI firm names, descriptions, officials' fields): the
+      acquire reads them in memory only and stores de-identified rows; the
+      yearly zips are not stored. No GitHub runner has fetched from this host
+      before. Fallback: TCE-PR's per-municipality download
+      (https://pit.tce.pr.gov.br/Dados/DadosConsulta/Consulta), the same
+      files one municipality at a time; MiDES (Base dos Dados, BigQuery,
+      2003-2021) is not used. Minas Gerais (TCE-MG SICOM open data) is a
+      possible later extension.
+    tcepr:
+      url: https://pit.tce.pr.gov.br/Arquivos/<year>_PIT_TodosArquivos.zip
+      years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+      min_municipalities: 300
