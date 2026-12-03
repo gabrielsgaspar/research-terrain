@@ -76,7 +76,7 @@ steps:
         op: ">"
         value: 0.09531
         confirmed: true
-    on_kill: stop
+    on_kill: skip_dependents
   - id: s3
     kind: task
     type: explore
@@ -102,7 +102,7 @@ steps:
         op: "!="
         value: true
         confirmed: false
-    on_kill: stop
+    on_kill: skip_dependents
 ---
 
 # 0018: Same show, different price
@@ -172,8 +172,9 @@ public fees, with drivers declared in advance.
   artists of k2, the IBGE match of k3, and the power check of k4, all from
   `tcepr_shows_panel` on the exploration half. Cheapest kill first: every
   gate rule is in one run, before any fee comparison is written.
-- **s2** (run): dies on any of k1-k4; the whole campaign stops (`stop`),
-  because the main run needs all four. A fork point.
+- **s2** (run): dies on any of k1-k4; then s3 and s4 are skipped
+  (`skip_dependents`), but the run is still a fork point, so a surviving
+  fork can adopt s3-s4 (decision 0015).
 - **s3** (explore task): `explore/0015_shows_main.py`. The main run:
   within artist x month, the log net fee on the seven declared drivers,
   pyfixest `feols` with artist x month fixed effects and errors clustered
@@ -306,12 +307,19 @@ Decided by the planner session on Gabriel's delegation (2026-12-03):
   within-artist spread is probably smaller ("a cheap kill at the gate is
   what he asked for");
 - forks: `max_forks` 3 and `fork_points: all` (the brief), the rest of the
-  envelope and its budget scaled to about 3/5 of the skill's defaults.
+  envelope and its budget scaled to about 3/5 of the skill's defaults,
+  `per_point` 2;
+- `on_kill: skip_dependents` (the default) at s2 and s4, not `stop`, so a
+  killed gate still opens its fork point and a surviving fork can adopt
+  s3-s4 (decision 0015);
+- the budget (`max_model_jobs` 14) and `end_by` 2026-12-17, suggested by
+  Claude Code from `scripts/budget.py`, confirmed by the planner;
+- `referee_not_applicable_ok: [R4, R5]`, as the brief says for a
+  counts-only gate (the main run makes estimates, so its referee should
+  still rate R4).
 
-Suggested by Claude Code, for the planner to confirm: the budget and
-`end_by` above; `per_point` 2; `on_kill: stop` at s2 and s4;
-`referee_not_applicable_ok: [R4, R5]` as the brief says for a counts-only
-gate (the main run makes estimates, so its referee should still rate R4).
+s4's two kill rules stay `confirmed: false` until Gabriel's words on them
+are relayed: PLACEHOLDER.
 
 Closest paper: PLACEHOLDER (Gabriel's answer pending on whether he has
 read Best, Hjort and Szakonyi).
