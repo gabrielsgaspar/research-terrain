@@ -58,10 +58,13 @@ TOLERANCE = 1e-9
 # Reviewed (UF, normalised Tesouro name) -> IBGE code, for names that match neither the IBGE
 # nor the TSE name: old names and spellings the Tesouro files still use, each checked against
 # IBGE's municipality list (servicodados.ibge.gov.br, 2026-12-03) in the same state. From the
-# notes of build run 47221319953.
+# notes of build runs 47221319953 (the first 10) and 47228581658 (the other 39). "renamed":
+# the town has a new name and kept its code. For 12 of the 14 the code sits where the old name
+# falls in IBGE's alphabetical numbering within the state; São Domingos (PB) and Alto Paraíso
+# (PR) are 1990s towns, numbered in the state's later block next to their old names.
 NAME_VARIANTS: dict[tuple[str, str], str] = {
     ("AL", "MAJOR IZIDORO"): "2704401",  # Major Isidoro
-    ("BA", "LIVRAMENTO DO BRUMADO"): "2919504",  # Livramento de Nossa Senhora
+    ("BA", "LIVRAMENTO DO BRUMADO"): "2919504",  # Livramento de Nossa Senhora (renamed)
     ("BA", "MUQUEM DE SAO FRANCISCO"): "2922250",  # Muquém do São Francisco
     ("BA", "SANTA TERESINHA"): "2928505",  # Santa Terezinha
     ("CE", "ITAPAGE"): "2306306",  # Itapajé
@@ -70,6 +73,45 @@ NAME_VARIANTS: dict[tuple[str, str], str] = {
     ("MG", "GOUVEA"): "3127602",  # Gouveia
     ("MG", "ITABIRINHA DE MANTENA"): "3131802",  # Itabirinha
     ("MG", "PONTE CHIQUE"): "3152131",  # Ponto Chique
+    ("MS", "BATAIPORA"): "5002001",  # Batayporã
+    ("MT", "POXOREO"): "5107008",  # Poxoréu
+    ("PB", "PEDRO REGIO"): "2512721",  # Pedro Régis
+    ("PB", "SANTAREM"): "2513653",  # Joca Claudino (renamed)
+    ("PB", "SERIDO"): "2515401",  # São Vicente do Seridó (renamed)
+    ("PB", "SAO BENTO DE POMBAL"): "2513927",  # São Bentinho (renamed)
+    ("PB", "SAO DOMINGOS DE POMBAL"): "2513968",  # São Domingos (renamed)
+    ("PE", "BELEM DE SAO FRANCISCO"): "2601607",  # Belém do São Francisco
+    ("PE", "IGUARACI"): "2606903",  # Iguaracy
+    ("PE", "ITAMARACA"): "2607604",  # Ilha de Itamaracá
+    ("PE", "LAGOA DO ITAENGA"): "2608503",  # Lagoa de Itaenga
+    ("PI", "CAPITAO GERVASIO DE OLIVEIRA"): "2202455",  # Capitão Gervásio Oliveira
+    ("PI", "PAU DARCO"): "2207793",  # Pau D'Arco do Piauí
+    ("PR", "VILA ALTA"): "4128625",  # Alto Paraíso (renamed)
+    ("RJ", "ARMACAO DE BUZIOS"): "3300233",  # Armação dos Búzios
+    ("RJ", "PARATI"): "3303807",  # Paraty
+    ("RJ", "TRAJANO DE MORAIS"): "3305901",  # Trajano de Moraes
+    ("RN", "AUGUSTO SEVERO"): "2401305",  # Campo Grande (renamed)
+    ("RN", "PRESIDENTE JUSCELINO"): "2410306",  # Serra Caiada (renamed)
+    ("RN", "SAO MIGUEL DE TOUROS"): "2412559",  # São Miguel do Gostoso (renamed)
+    ("RO", "ALTO ALEGRE DO PARECIS"): "1100379",  # Alto Alegre dos Parecis
+    ("RO", "JAMARI"): "1101104",  # Itapuã do Oeste (renamed)
+    ("RS", "AGEGUA"): "4300034",  # Aceguá (misspelt)
+    ("RS", "CHIAPETA"): "4305405",  # Chiapetta
+    ("SC", "PICARRAS"): "4212809",  # Balneário Piçarras (renamed)
+    ("SC", "PRESIDENTE CASTELO BRANCO"): "4213906",  # Presidente Castello Branco
+    ("SC", "SAO MIGUEL DOESTE"): "4217204",  # São Miguel do Oeste
+    ("SE", "GRACHO CARDOSO"): "2802601",  # Graccho Cardoso
+    ("SP", "BRODOSQUI"): "3507803",  # Brodowski
+    ("SP", "EMBU"): "3515004",  # Embu das Artes (renamed)
+    ("SP", "FLORINIA"): "3516101",  # Florínea
+    ("SP", "IPAUCU"): "3520905",  # Ipaussu
+    ("SP", "MOJI DAS CRUZES"): "3530607",  # Mogi das Cruzes
+    ("SP", "MOJI GUACU"): "3530706",  # Mogi Guaçu
+    ("SP", "MOJI MIRIM"): "3530805",  # Mogi Mirim
+    ("TO", "COUTO DE MAGALHAES"): "1706001",  # Couto Magalhães
+    ("TO", "FORTALEZA DO TABOCAO"): "1708254",  # Tabocão (renamed)
+    ("TO", "MOSQUITO"): "1713809",  # Palmeiras do Tocantins (renamed)
+    ("TO", "SAO VALERIO DA NATIVIDADE"): "1720499",  # São Valério
 }
 
 # Tesouro files left out, each with the reason (by file name, as the acquire names it). A month
