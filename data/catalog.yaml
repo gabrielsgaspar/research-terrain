@@ -1334,8 +1334,9 @@ datasets:
       Código do Autor da Emenda, Nome do Autor da Emenda, Número da emenda,
       Tipo de Emenda, Ano/Mês, Código do Favorecido, Favorecido, Natureza
       Jurídica, Tipo Favorecido, UF Favorecido, Município Favorecido, Valor
-      Recebido. _Convenios, _Parcerias, _PlanodeTrabalhoParcerias and
-      _PlanodeTrabalhoTransferenciasEspeciais are not used. Código do
+      Recebido. _PlanodeTrabalhoTransferenciasEspeciais (Pix work plans,
+      free text, no object code) is read by amendments_objects.
+      _Convenios, _Parcerias and _PlanodeTrabalhoParcerias are not used. Código do
       Favorecido and Favorecido can identify people: no build may write them
       to derived data, logs or results. The CGU guide says amendments are
       covered from 2014; the first Ano/Mês is unconfirmed and step s4's build
