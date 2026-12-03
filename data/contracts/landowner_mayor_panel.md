@@ -141,8 +141,7 @@ Tesouro checks are all run over every file first, and one error lists every prob
 - Tesouro: a readable year and month in every row; a readable amount in every ITR row; no ITR
   sub-label other than `ITR`, `FUNDEB` and `AJUSTE FUNDEB`; no conflicting copies of a month;
   every month of 2007-2025 present; no name that fits two codes; at most 1% of the files' (UF,
-  name) pairs without a code (`tesouro_names`; the stop names up to 300, the notes up to
-  10).
+  name) pairs without a code (`tesouro_names`; the stop and the notes name up to 300).
 - Farm area: 7-digit codes, variables 183 and 184 only, at least 5,500 numeric areas.
 - The contract's columns and types; one row per municipality and election; no 11-, 12- or
   14-digit number in a text column.
@@ -154,7 +153,7 @@ Counts only, never an amount or an outcome:
 - `farm_area`: municipalities, numeric areas, missing areas.
 - `itr`: files, files left out, rows, ITR rows, ITR rows per sub-label (`(no column)` for the 2018-05
   layout), first and last month, the complete years, months found in two
-  files, name pairs, unmatched names (up to 10, as `UF:NAME`), names matched with the spaces
+  files, name pairs, unmatched names (up to 300, as `UF:NAME`), names matched with the spaces
   removed (all, for review), names matched by variant,
   code-years with two names, code-years below 0, municipalities with a series; and the
   municipalities per year in the files.
