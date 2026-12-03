@@ -354,3 +354,113 @@ def test_real_catalog_and_one_script_per_year():
         assert tcepr.year_url(entry, y).endswith(f"/{y}_PIT_TodosArquivos.zip")
     extra = sorted((REPO / "pipeline" / "acquire").glob("tcepr_shows_*.py"))
     assert len(extra) == len(years)
+
+
+# --- members that cannot be read (a real 2025 file had one) -------------------------
+
+BROKEN_XML = b'<?xml version="1.0" encoding="utf-8"?><root><Empenho a="1"/><Empenho b=</root>'
+
+
+def with_member(muni: dict[str, bytes], topic: str, member: str, data: bytes) -> dict:
+    """The municipality with one XML member of `topic` replaced by `data`."""
+    code6 = next(iter(muni)).split("_")[1]
+    outer = f"{YEAR}_{code6}_{topic}.zip"
+    with zipfile.ZipFile(io.BytesIO(muni[outer])) as zf:
+        members = {n: zf.read(n) for n in zf.namelist()}
+    members[f"{YEAR}_{code6}_{member}"] = data
+    return {**muni, outer: zip_bytes(members)}
+
+
+def three_towns(bad: dict | None = None):
+    towns = [
+        municipality("410010", [empenho("410010", 1, SHOW_A)], links=[("410010001", "L1")]),
+        municipality("410020", [empenho("410020", 1, SHOW_B)], links=[("410020001", "L1")]),
+        municipality("410030", [empenho("410030", 1, SHOW_A)], links=[("410030001", "L1")]),
+    ]
+    if bad is not None:
+        towns[0] = bad(towns[0])
+    return year_zip(*towns)
+
+
+def read_with(tmp_path, data, monkeypatch=None, share=None):
+    if share is not None and monkeypatch is not None:
+        monkeypatch.setattr(tcepr, "MAX_BAD_DESPESA_SHARE", share)
+    p = tmp_path / "y.zip"
+    p.write_bytes(data)
+    unreadable: list[str] = []
+    rows, revenue, counts = tcepr.read_year(p, YEAR, 2, unreadable)
+    return rows, revenue, counts, unreadable
+
+
+def test_bad_despesa_member_stops_above_the_share_and_names_it(tmp_path, monkeypatch):
+    profile = tmp_path / "profile.json"
+    monkeypatch.setenv("TERRAIN_PROFILE_OUT", str(profile))
+    data = three_towns(lambda m: with_member(m, "Despesa", "Empenho.xml", BROKEN_XML))
+    with pytest.raises(tcepr.TceprError) as err:
+        read_with(tmp_path, data)
+    message = str(err.value)
+    assert "1 of 3 municipalities' Despesa files cannot be read (more than 1%)" in message
+    assert "2024_410010_Despesa.zip/2024_410010_Empenho.xml" in message
+    assert '"tcepr_despesa_parse"' in profile.read_text(encoding="utf-8")
+    assert '["2024", "unparseable", 1]' in profile.read_text(encoding="utf-8")
+
+
+def test_bad_despesa_member_below_the_share_skips_the_town(tmp_path, monkeypatch):
+    data = three_towns(lambda m: with_member(m, "Despesa", "Empenho.xml", BROKEN_XML))
+    rows, revenue, counts, unreadable = read_with(tmp_path, data, monkeypatch, 0.5)
+    assert sorted(r["cd_ibge6"] for r in rows) == ["410020", "410030"]
+    assert len(revenue) == 3  # the town keeps its revenue row
+    assert counts["unreadable_despesa"] == 1
+    assert counts["empenhos_read"] == 2  # the partly read file adds no counts
+    assert unreadable == ["2024_410010_Despesa.zip/2024_410010_Empenho.xml"]
+
+
+def test_bad_liquidation_member_counts_as_despesa(tmp_path, monkeypatch):
+    data = three_towns(lambda m: with_member(m, "Despesa", "EmpenhoLiquidacao.xml", BROKEN_XML))
+    rows, _, counts, _ = read_with(tmp_path, data, monkeypatch, 0.5)
+    assert sorted(r["cd_ibge6"] for r in rows) == ["410020", "410030"]
+    assert counts["unreadable_despesa"] == 1
+
+
+def test_bad_licitacao_member_leaves_modality_empty(tmp_path):
+    data = three_towns(lambda m: with_member(m, "Licitacao", "Licitacao.xml", BROKEN_XML))
+    rows, _, counts, unreadable = read_with(tmp_path, data)
+    by_town = {r["cd_ibge6"]: r for r in rows}
+    assert by_town["410010"]["modality"] == "" and by_town["410010"]["no_bid"] is False
+    assert by_town["410020"]["modality"] == "Processo Inexigibilidade"
+    assert counts["unreadable_licitacao"] == 1
+    assert unreadable == ["2024_410010_Licitacao.zip/2024_410010_Licitacao.xml"]
+
+
+def test_bad_revenue_member_leaves_revenue_empty(tmp_path):
+    data = three_towns(lambda m: with_member(m, "Receita", "ReceitasConsolidado.xml", BROKEN_XML))
+    _, revenue, counts, _ = read_with(tmp_path, data)
+    by_town = {r["cd_ibge6"]: r for r in revenue}
+    assert by_town["410010"]["current_revenue"] == ""
+    assert by_town["410020"]["current_revenue"] == 300.0
+    assert counts["unreadable_receita"] == 1 and counts["no_revenue"] == 1
+
+
+def test_topic_zip_that_is_not_a_zip_is_counted(tmp_path):
+    def corrupt(m):
+        return {**m, f"{YEAR}_410010_Relacionamentos.zip": b"not a zip"}
+
+    rows, _, counts, unreadable = read_with(tmp_path, three_towns(corrupt))
+    assert {r["cd_ibge6"] for r in rows} == {"410010", "410020", "410030"}
+    assert counts["unreadable_relacionamentos"] == 1
+    assert unreadable == ["2024_410010_Relacionamentos.zip"]
+
+
+def test_acquire_notes_name_unreadable_members(tmp_path):
+    data = three_towns(lambda m: with_member(m, "Licitacao", "Licitacao.xml", BROKEN_XML))
+    m = acquire(MemoryStore(), FakeFetcher(data), tmp_path)
+    assert "unreadable_licitacao=1" in m["notes"]
+    assert "unreadable_members=2024_410010_Licitacao.zip/2024_410010_Licitacao.xml" in m["notes"]
+    assert not (tmp_path / "dl" / "2024.zip").exists()
+
+
+def test_source_zip_deleted_when_reading_fails(tmp_path):
+    data = three_towns(lambda m: with_member(m, "Despesa", "Empenho.xml", BROKEN_XML))
+    with pytest.raises(tcepr.TceprError):
+        acquire(MemoryStore(), FakeFetcher(data), tmp_path)
+    assert not (tmp_path / "dl" / "2024.zip").exists()

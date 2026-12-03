@@ -116,6 +116,15 @@ CORRENTES", `vlRealizadoDoMes` summed over the months reported; empty if none) a
   profile `tcepr_municipalities` is written and the run stops.
 - At most 1% of the show-like commitments have an unreadable `dtEmpenho`; otherwise the
   profile `tcepr_dt_empenho` is written and the run stops.
+- Members that cannot be read (a topic zip that is not a zip, or an XML file that is not
+  well-formed; the 2025 file had one, data-pipeline run 47128603865): the
+  municipality-topic is skipped and counted (`unreadable_<topic>` in the notes, and the
+  member names in `unreadable_members`). A bad `Despesa` member (`Empenho.xml` or
+  `EmpenhoLiquidacao.xml`) gives that municipality no commitment rows; a bad `Licitacao` or
+  `Relacionamentos` member leaves its `modality` empty; a bad `Receita` member leaves its
+  revenue empty. The run stops only if more than 1% of the municipalities' Despesa files
+  cannot be read, after writing the profile `tcepr_despesa_parse`; the message names up to
+  five members.
 - No identifier-shaped text, as above.
 - Manifest notes: counts per verdict, commitments read, other-year rows, municipalities
   without revenue, distinct `one_show` artists. Counts only, no reais.
