@@ -3,11 +3,12 @@
 Idea 0015 (`research/ideas/0015-same-show-different-price.md`, "Declared before any data" and
 "Design"), campaign `research/campaigns/0018-same-show-different-price/` step s1 (its run is step
 s2), decisions 0001 and 0011 (exploration half; Paraná is in the non-Amazon list). It reads
-`tcepr_shows_panel` (`commitments.parquet` and `coverage.parquet`) and restricts the commitments to
-the exploration half right after reading. It writes counts and shares only: no fee is compared
-across buyers, no fee is transformed and no model is fitted. `results.json` carries the four fields
-that the kill rules of s2 read (`k1.share_single`, `k2.artists_5_in_12`, `k3.matched_share`,
-`power.mde_sigma_1283`). Nothing on the exploration half is a finding.
+`tcepr_shows_panel` (`commitments.parquet`, `towns.parquet` and `coverage.parquet`) and restricts
+the commitments and the towns to the exploration half right after reading. It writes counts and
+shares only: no fee is compared across buyers, no fee is transformed and no model is fitted.
+`results.json` carries the four fields that the kill rules of s2 read (`k1.share_single`,
+`k2.artists_5_in_12`, `k3.matched_share`, `power.mde_sigma_1283`). Nothing on the exploration half
+is a finding.
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ COMMITMENT_COLUMNS = [
     "pre_election",
     "eligible",
 ]
+TOWN_COLUMNS = ["cd_ibge", "year"]
 COVERAGE_COLUMNS = ["year", "reais_unmatched"]
 
 # k1: the single-show attempts that make the denominator of `share_single`.
@@ -72,14 +74,15 @@ def _paths(manifest: str, pattern: str) -> list[str]:
 
 def load(
     read: Callable[[str, list[str]], pl.DataFrame], half: frozenset[str]
-) -> tuple[pl.DataFrame, pl.DataFrame]:
-    """Commitments (restricted to the exploration half on `cd_ibge`) and coverage, as read.
+) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
+    """Commitments and towns (both restricted to the exploration half on `cd_ibge`), and coverage.
 
     Coverage has no `cd_ibge`: its unmatched reais belong to rows whose half is unknown.
     """
     commitments = restrict(read("commitments", COMMITMENT_COLUMNS), half)
+    towns = restrict(read("towns", TOWN_COLUMNS), half)
     coverage = read("coverage", COVERAGE_COLUMNS)
-    return commitments, coverage
+    return commitments, towns, coverage
 
 
 # --- Blocks
@@ -199,8 +202,8 @@ def power(df: pl.DataFrame) -> dict[str, float | int | None]:
     return out
 
 
-def counts(df: pl.DataFrame) -> dict[str, Any]:
-    """Rows, `one_show` rows, buyers with a commitment, and rows per year of `ym`."""
+def counts(df: pl.DataFrame, towns: pl.DataFrame) -> dict[str, Any]:
+    """Rows, `one_show` rows, buyers with a commitment, town-year rows, rows per year of `ym`."""
     per_year = (
         df.filter(pl.col("ym").is_not_null())
         .group_by((pl.col("ym") // 100).alias("year"))
@@ -211,18 +214,19 @@ def counts(df: pl.DataFrame) -> dict[str, Any]:
         "rows": df.height,
         "one_show": df.filter(pl.col("verdict") == "one_show").height,
         "towns": df["cd_ibge"].drop_nulls().n_unique(),
+        "town_rows": towns.height,
         "years": {str(y): n for y, n in per_year.iter_rows()},
     }
 
 
-def build_results(df: pl.DataFrame, coverage: pl.DataFrame) -> dict[str, Any]:
+def build_results(df: pl.DataFrame, towns: pl.DataFrame, coverage: pl.DataFrame) -> dict[str, Any]:
     """Nested dicts, so a kill rule's dotted path (`k1.share_single`) resolves; no key has a dot."""
     return {
         "k1": measurement(df),
         "k2": scale(df),
         "k3": geography(df, coverage),
         "power": power(df),
-        "counts": counts(df),
+        "counts": counts(df, towns),
     }
 
 
@@ -281,7 +285,8 @@ def summarize(results: dict[str, Any]) -> str:
             "",
             "## Counts",
             "",
-            f"- Rows {c['rows']}, one-show rows {c['one_show']}, buyers {c['towns']}.",
+            f"- Rows {c['rows']}, one-show rows {c['one_show']}, buyers {c['towns']}, "
+            f"town-year rows {c['town_rows']}.",
             f"- Rows per year: {years}.",
             "",
             "Nothing on the exploration half is a finding.",
@@ -309,8 +314,8 @@ def main() -> None:
             local.unlink()
             return frame
 
-        commitments, coverage = load(read, half)
-    results = build_results(commitments, coverage)
+        commitments, towns, coverage = load(read, half)
+    results = build_results(commitments, towns, coverage)
     write_results(args.out_dir, summarize(results), results)
 
 

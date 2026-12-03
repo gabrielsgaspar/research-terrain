@@ -122,8 +122,18 @@ COVERAGE = pl.DataFrame(
 )
 
 
-def reader(commitments: pl.DataFrame):
-    frames = {"commitments": commitments, "coverage": COVERAGE}
+# Town-year rows: four exploration towns, two years each, plus one outside both lists.
+TOWNS = pl.DataFrame(
+    {
+        "cd_ibge": [t for t in (T1, T2, T3, T4, OUTSIDER) for _ in range(2)],
+        "year": [2016, 2017] * 5,
+    },
+    schema={"cd_ibge": pl.Utf8, "year": pl.Int64},
+)
+
+
+def reader(commitments: pl.DataFrame, towns: pl.DataFrame = TOWNS):
+    frames = {"commitments": commitments, "towns": towns, "coverage": COVERAGE}
 
     def read(name, columns):
         return frames[name].select(columns)
@@ -133,8 +143,8 @@ def reader(commitments: pl.DataFrame):
 
 def hand_results() -> dict:
     half = exploration_municipalities(store_with_both_lists(), national=True)
-    commitments, coverage = sg.load(reader(frame(hand_rows())), half)
-    return sg.build_results(commitments, coverage)
+    commitments, towns, coverage = sg.load(reader(frame(hand_rows())), half)
+    return sg.build_results(commitments, towns, coverage)
 
 
 def test_every_key_is_there_and_nested():
@@ -154,7 +164,7 @@ def test_every_key_is_there_and_nested():
             "mde_sigma_0_5",
             "mde_sigma_0_7",
         },
-        "counts": {"rows", "one_show", "towns", "years"},
+        "counts": {"rows", "one_show", "towns", "town_rows", "years"},
     }
     assert set(results) == set(expected)
     for block, keys in expected.items():
@@ -227,6 +237,7 @@ def test_counts_by_hand():
     assert c["rows"] == 29
     assert c["one_show"] == 24
     assert c["towns"] == 4
+    assert c["town_rows"] == 8  # the outsider's two rows are dropped
     # the undated CAI row has no year
     assert c["years"] == {"2016": 8, "2017": 4, "2018": 4, "2019": 6, "2020": 1, "2022": 5}
 
@@ -252,7 +263,7 @@ def test_mde_is_99_without_a_mixed_pre_election_cell():
 
 def test_no_rows_gives_no_share_and_mde_99():
     empty = frame([])
-    results = sg.build_results(empty, COVERAGE)
+    results = sg.build_results(empty, TOWNS.clear(), COVERAGE)
     assert results["k1"]["share_single"] is None
     assert results["k2"]["artists_5_in_12"] == 0
     assert results["power"]["mde_sigma_1283"] == 99.0
@@ -265,9 +276,11 @@ def test_restrict_drops_a_municipality_outside_both_lists():
     kept = restrict(df, half)
     assert kept["cd_ibge"].to_list() == [T1]
     # and `load` restricts before anything is counted
-    commitments, coverage = sg.load(reader(df), half)
+    commitments, towns, coverage = sg.load(reader(df), half)
     assert commitments["cd_ibge"].to_list() == [T1]
-    assert sg.build_results(commitments, coverage)["counts"]["rows"] == 1
+    assert OUTSIDER not in towns["cd_ibge"].to_list()
+    assert towns.height == 8
+    assert sg.build_results(commitments, towns, coverage)["counts"]["rows"] == 1
     assert sg.measurement(commitments)["share_strict"] == 1.0
 
 
