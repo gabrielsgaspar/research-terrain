@@ -13,6 +13,7 @@ import polars as pl
 import pytest
 import test_build_mayor_incumbency_panel as world
 
+from terrain import itr
 from terrain.builds import landowner_mayor_panel as lp
 from terrain.builds.landowner_mayor_panel import BuildError, build
 from terrain.manifest import write_manifest
@@ -467,6 +468,24 @@ def test_the_2020_term_is_decided_without_2022(built):
     assert t["itr_post"].null_count() < t.height  # the term mean exists without 2022
     assert t.filter(pl.col("at_risk").fill_null(False))["agree_in_term"].null_count() == 0
     assert "unpublished_months=2022-10, unknown_years=2022," in manifest["notes"]
+
+
+def test_name_variants_are_normalised_state_names_with_ibge_codes():
+    assert lp.NAME_VARIANTS
+    for (uf, name), code in lp.NAME_VARIANTS.items():
+        assert len(uf) == 2 and uf.isupper()
+        assert name == itr.normalise_name(name)
+        assert len(code) == 7 and code.isdigit()
+
+
+def test_a_reviewed_variant_gives_the_code(monkeypatch):
+    monkeypatch.setattr(lp, "NAME_VARIANTS", {("AC", "CIDADE FANTASMA"): C3})
+    pairs = pl.DataFrame(
+        [("AC", "Cidade Fantasma"), ("AC", "Acrelândia")], schema=["uf", "name"], orient="row"
+    )
+    walk, counts = lp.crosswalk(pairs, municipalities(), 0.01)
+    assert dict(walk.select("name", "cd_ibge").iter_rows())["Cidade Fantasma"] == C3
+    assert (counts["by_variant"], counts["unmatched"]) == (1, [])
 
 
 def test_a_stop_on_names_lists_every_unmatched_and_ambiguous_name():

@@ -56,8 +56,21 @@ FARM_AREA, FARM_COUNT = "184", "183"  # SIDRA variables: area (hectares), establ
 TOLERANCE = 1e-9
 
 # Reviewed (UF, normalised Tesouro name) -> IBGE code, for names that match neither the IBGE
-# nor the TSE name (empty until a dry run lists the unmatched names).
-NAME_VARIANTS: dict[tuple[str, str], str] = {}
+# nor the TSE name: old names and spellings the Tesouro files still use, each checked against
+# IBGE's municipality list (servicodados.ibge.gov.br, 2026-12-03) in the same state. From the
+# notes of build run 47221319953.
+NAME_VARIANTS: dict[tuple[str, str], str] = {
+    ("AL", "MAJOR IZIDORO"): "2704401",  # Major Isidoro
+    ("BA", "LIVRAMENTO DO BRUMADO"): "2919504",  # Livramento de Nossa Senhora
+    ("BA", "MUQUEM DE SAO FRANCISCO"): "2922250",  # Muquém do São Francisco
+    ("BA", "SANTA TERESINHA"): "2928505",  # Santa Terezinha
+    ("CE", "ITAPAGE"): "2306306",  # Itapajé
+    ("MA", "LAGOA DOS RODRIGUES"): "2105948",  # Lago dos Rodrigues
+    ("MG", "BRASOPOLIS"): "3108909",  # Brazópolis
+    ("MG", "GOUVEA"): "3127602",  # Gouveia
+    ("MG", "ITABIRINHA DE MANTENA"): "3131802",  # Itabirinha
+    ("MG", "PONTE CHIQUE"): "3152131",  # Ponto Chique
+}
 
 # Tesouro files left out, each with the reason (by file name, as the acquire names it). A month
 # held by two files that disagree still stops the build; a file is listed here only when the
@@ -647,7 +660,7 @@ def build(
         + f", unknown_years={'+'.join(str(y) for y in sorted(itr.UNKNOWN_YEARS))}, "
         f"months_in_two_files={'+'.join(itr_counts['months_twice']) or 'none'}, "
         f"name_pairs={walk_counts['pairs']}, unmatched={len(unmatched)}"
-        f" ({'+'.join(unmatched[:10]) or 'none'}), "
+        f" ({'+'.join(unmatched[:LIST_UNMATCHED]) or 'none'}), "
         f"by_compact={'+'.join(walk_counts['by_compact']) or 'none'}, "
         f"by_variant={walk_counts['by_variant']}, "
         f"code_years_two_names={code_counts['code_years_two_names']}, "
