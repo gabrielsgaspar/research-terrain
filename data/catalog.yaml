@@ -185,6 +185,81 @@ datasets:
       2024 only. Joins to tse_candidates on ANO_ELEICAO, CD_ELEICAO and
       SQ_CANDIDATO.
 
+  - name: tse_assets
+    source: https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_<year>.zip
+    licence: "TSE open data: CC BY (dadosabertos.tse.jus.br)"
+    gcs: data/raw/tse/assets/
+    contract: data/contracts/candidate_rural_assets.md
+    status: planned
+    notes: >
+      Idea 0017. Candidates' declared assets in the municipal elections 2008-2024 (2004 answers
+      404). Facts checked on 2026-12-03 from the zips' directories and the BRASIL members (codes,
+      labels and counts only; no text, value or identifier printed): 28 members each, one per
+      state plus bem_candidato_<year>_BRASIL.csv and leiame.pdf; 39.6, 50.0, 72.9, 81.7 and 44.3
+      MB zipped (2008-2024), Content-Length served; the 2024 file was regenerated on
+      2026-12-03. ;-separated, quoted, Latin-1; 19 columns: ANO_ELEICAO, CD_TIPO_ELEICAO,
+      CD_ELEICAO, SG_UF, SG_UE, NM_UE, SQ_CANDIDATO, NR_ORDEM_CANDIDATO (NR_ORDEM_BEM_CANDIDATO
+      from 2020), CD_TIPO_BEM_CANDIDATO, DS_TIPO_BEM_CANDIDATO, DS_BEM_CANDIDATO (free text),
+      VR_BEM_CANDIDATO (decimal comma, no thousands separator; 2 values below 0 in 2020) and
+      generation and update dates. 791,319 / 895,663 / 977,510 / 1,015,279 / 911,354 rows. In
+      2008 every item has type 99 "Outros bens e direitos"; from 2012 the type codes and labels
+      are the same every year (14 "Terra nua": 30,054 / 28,746 / 23,105 / 19,083 items). No CPF
+      or título; the text is personal data, read in memory only by candidate_rural_assets and
+      never stored outside raw. Fallback: none (TSE is the only publisher).
+    acquire:
+      files:
+        - url: https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_<year>.zip
+          years: [2008, 2012, 2016, 2020, 2024]
+          check: {type: zip, member: "*_BRASIL.csv"}
+
+  - name: tse_platforms
+    source: "TSE open data, propostas de governo (https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/), one zip per state and year"
+    licence: "TSE open data, CC BY (as w-ideas recorded it on 2026-12-03)"
+    gcs: data/raw/tse/platforms/
+    contract: data/contracts/tse_platforms.md
+    status: planned
+    notes: >
+      Idea 0020. The platforms (propostas de governo) filed by executive
+      candidates, one PDF per candidacy and part, named
+      <year><UF><SQ_CANDIDATO>_<part>.pdf; in municipal years these are the
+      mayoral candidacies. 2020: 10.42 GB, 2024: 10.02 GB in 26 state zips
+      each (sizes by HEAD, 2026-12-03); the TSE regenerates the files (2024
+      last modified 2026-12-02). The zips are not stored: one acquire target
+      per year (pipeline/acquire/tse_platforms_<year>.py) streams each state
+      zip, extracts every PDF's text with pypdf (at most 300 pages and 120
+      seconds per PDF) and writes one Parquet file per state with the text
+      and counts, plus zips.json (each zip's size and SHA-256). The text
+      holds both halves, like every raw TSE file; only the build
+      platform_segments splits it. Candidates' names and, on some covers,
+      CPF-shaped numbers may appear in the text; the build masks ID-shaped
+      digits. Fallback: none with the PDFs (2012 and 2016 exist on the same
+      host). AC 2024 check (2026-12-03): 61 of 63 PDF names match a mayoral
+      candidacy of consulta_cand_2024 by SQ_CANDIDATO.
+    platforms:
+      url: https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_<year>_<uf>.zip
+      years: [2020, 2024]
+      ufs: [AC, AL, AM, AP, BA, CE, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
+      min_pdfs: 10000
+
+  - name: platform_segments
+    source: built from tse_platforms (2020, 2024), tse_candidates and municipalities, split by half
+    licence: as its sources (TSE open data, IBGE)
+    derived: data/derived/platform_segments/
+    sealed: sealed/outcomes/platform_segments/
+    contract: data/contracts/platform_segments.md
+    status: planned
+    notes: >
+      Idea 0020. Mayoral candidacies (cd_cargo 11, ordinary election) of 2020
+      and 2024 with their platform's status (text, no_text, unreadable,
+      no_pdf), and each platform with extractable text (at least 150
+      non-space characters per page) cut into segments of one or two
+      sentences, ID-shaped digits masked, with the segment's SHA-256 key
+      (decision 0018). Exploration-half rows (both exploration lists) in
+      derived, with coverage.parquet (counts); all other rows only in sealed
+      (the sealed line is pinned in tests/test_split.py). PDFs that match no
+      mayoral candidacy are counted in the notes and written nowhere. Built
+      by src/terrain/builds/platform_segments.py.
+
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)
     licence: check the repository licence
@@ -833,6 +908,21 @@ datasets:
       and candidate identifiers in the receipts are never read. Built by
       src/terrain/builds/mayor_finance_panel.py.
 
+  - name: candidate_rural_assets
+    source: built from tse_assets and tse_candidates
+    licence: public (TSE), as its sources
+    derived: data/derived/candidate_rural_assets/
+    contract: data/contracts/candidate_rural_assets.md
+    status: planned
+    notes: >
+      Idea 0017: one row per mayoral candidacy of 2008-2024 (every election of the year, both
+      halves; a treatment, not an outcome) with counts and reais of its rural land or cattle
+      items under the rules of src/terrain/ruralassets.py (main rule: type 14 "Terra nua" from
+      2012, or rural words in the text on a property or goods item; alternative rule of
+      Caldeira, Moreira and Silva 2023: farming occupation or more than R$ 500,000 of items
+      naming fazenda, gado, sitio or agropecuaria). No asset text, item value, CPF or título is
+      stored. Built by src/terrain/builds/candidate_rural_assets.py.
+
   - name: amendments_monthly
     source: built from tse_general, cgu_amendments, tse_results, tse_candidates, municipalities and camara_deputies, split by half
     licence: public (TSE, CGU), as its sources
@@ -1175,6 +1265,846 @@ datasets:
       states: [AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
       years: [1991, 2025]
       min_rows: 150000
+
+  - name: tesouro_transfers_2007
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2007/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2007, 58.8 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/179f992f-5fa7-4646-afb6-5e08cc3080c9/download/transferenciamunicipios2007.csv.csv
+          name: Transferencia_Municipios_2007_179f992f.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2008
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2008/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2008, 55.2 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/3a04ddf3-a666-478a-a323-df8e6a163624/download/transferenciamunicipios2008.csv.csv
+          name: Transferencia_Municipios_2008_3a04ddf3.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2009
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2009/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2009, 56.4 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/4910cb4c-73de-49c3-8749-71f3be3f7039/download/transferenciamunicipios2009.csv.csv
+          name: Transferencia_Municipios_2009_4910cb4c.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2010
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2010/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2010, 56.9 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/37d2e747-67df-4fd0-94bc-6e51904a8185/download/transferenciamunicipios2010.csv.csv
+          name: Transferencia_Municipios_2010_37d2e747.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2011
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2011/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2011, 57.5 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/ea55e249-ea5e-4284-ac6a-dd39a44b5256/download/transferenciamunicipios2011.csv.csv
+          name: Transferencia_Municipios_2011_ea55e249.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2012
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2012/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2012, 56.5 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/56666074-64bf-47b1-9d6e-622c444e1d3c/download/transferenciamunicipios2012.csv.csv
+          name: Transferencia_Municipios_2012_56666074.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2013
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2013/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2013, 54.3 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/0c5afa0d-e7dc-4208-b9e5-9fe9b917c316/download/transferenciamunicipios2013.csv.csv
+          name: Transferencia_Municipios_2013_0c5afa0d.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2014
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2014/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2014, 55.5 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/6036b9ff-5121-469c-8677-a3b8c198dd84/download/transferenciamunicipios2014.csv.csv
+          name: Transferencia_Municipios_2014_6036b9ff.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2015
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2015/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 1
+      file(s) named for 2015, 55.7 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/4f2b069c-881a-4669-837e-478fd5730cf7/download/transferenciamunicipios2015.csv.csv
+          name: Transferencia_Municipios_2015_4f2b069c.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2016
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2016/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 6
+      file(s) named for 2016, 56.8 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/4affbddd-851d-4a25-a57d-6c761790f8fb/download/transferenciamensalmunicipios201608.csv.csv
+          name: Transferencia_Mensal_Municipios_201608_4affbddd.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/1aa7c8b2-b5bf-4b96-8bad-510a128213c8/download/transferenciamensalmunicipios201609.csv.csv
+          name: Transferencia_Mensal_Municipios_201609_1aa7c8b2.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/8dbc9bf4-8e67-441b-a661-d074e9872152/download/transferenciamensalmunicipios201610.csv.csv
+          name: Transferencia_Mensal_Municipios_201610_8dbc9bf4.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/d5362dc9-c712-44c8-be4f-a7717fb439ec/download/transferenciamensalmunicipios201611.csv.csv
+          name: Transferencia_Mensal_Municipios_201611_d5362dc9.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/ff0baca1-feed-4417-9990-3288c12d2aad/download/transferenciamensalmunicipios201612.csv.csv
+          name: Transferencia_Mensal_Municipios_201612_ff0baca1.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/4ef2d746-e3ed-4bf3-b874-1e2ceaa67df6/download/transferenciamunicipiosjan-jul2016.csv.csv
+          name: Transferencia_Municipios_jan-jul2016_4ef2d746.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2017
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2017/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 12
+      file(s) named for 2017, 57.7 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2bf14247-27de-44bb-93fd-db59f1c57b1d/download/transferenciamensalmunicipios201701.csv.csv
+          name: Transferencia_Mensal_Municipios_201701_2bf14247.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/737b4b67-ead8-4ec2-b8ac-9b6ad92fced1/download/transferenciamensalmunicipios201702.csv.csv
+          name: Transferencia_Mensal_Municipios_201702_737b4b67.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/49ee86ad-e795-4bc9-8123-7ad505c87783/download/transferenciamensalmunicipios201703.csv.csv
+          name: Transferencia_Mensal_Municipios_201703_49ee86ad.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e26f33fe-5d60-4f47-a7ce-43586aed7555/download/transferenciamensalmunicipios201704.csv.csv
+          name: Transferencia_Mensal_Municipios_201704_e26f33fe.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/22f1f9b9-a0e3-482b-b91f-fc9b150937a5/download/transferenciamensalmunicipios201705.csv.csv
+          name: Transferencia_Mensal_Municipios_201705_22f1f9b9.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f7a2276c-479b-4115-936f-f149c385dd78/download/transferenciamensalmunicipios201706.csv.csv
+          name: Transferencia_Mensal_Municipios_201706_f7a2276c.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/4a3be129-c56d-4e53-8ad7-45d186c834dd/download/transferenciamensalmunicipios201707.csv.csv
+          name: Transferencia_Mensal_Municipios_201707_4a3be129.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/dabd301c-aa48-4b93-841b-db2313c22c97/download/transferenciamensalmunicipios201708.csv.csv
+          name: Transferencia_Mensal_Municipios_201708_dabd301c.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/fc2a0cbe-4bbc-4555-859c-867e7384b36a/download/transferenciamensalmunicipios201709.csv.csv
+          name: Transferencia_Mensal_Municipios_201709_fc2a0cbe.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/cb009d72-6395-413e-965e-503fe617d544/download/transferenciamensalmunicipios201710.csv.csv
+          name: Transferencia_Mensal_Municipios_201710_cb009d72.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/a58af95b-0a13-4619-8a8c-ad24ab2f3ee9/download/transferenciamensalmunicipios201711.csv
+          name: Transferencia_Mensal_Municipios_201711_a58af95b.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/07c02159-9bed-4674-b5c3-57615a6c5b4b/download/transferenciamensalmunicipios201712.csv.csv
+          name: Transferencia_Mensal_Municipios_201712_07c02159.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2018
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2018/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 12
+      file(s) named for 2018, 60.4 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f80c233b-8dab-499f-8c33-16d8d3944789/download/transferenciamensalmunicipios201801.csv.csv
+          name: Transferencia_Mensal_Municipios_201801_f80c233b.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/1d4d7d3f-63d0-4898-b594-4721f2bd9cef/download/transferenciamensalmunicipios201802.csv.csv
+          name: Transferencia_Mensal_Municipios_201802_1d4d7d3f.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/ebd86c3f-fd6d-4dd6-b0fc-07fee84d8347/download/transferenciamensalmunicipios201803.csv.csv
+          name: Transferencia_Mensal_Municipios_201803_ebd86c3f.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/27c11d69-d5f7-4692-a19c-9a3fcde85af2/download/transferenciamensalmunicipios201804.csv.csv
+          name: Transferencia_Mensal_Municipios_201804_27c11d69.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2092c816-62bf-4e88-b11e-4405d25b896c/download/transferenciamensalmunicipios201805.csv.csv
+          name: Transferencia_Mensal_Municipios_201805_2092c816.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e17946f0-f075-424d-be06-e32c997aea28/download/transferenciamensalmunicipios201806.csv.csv
+          name: Transferencia_Mensal_Municipios_201806_e17946f0.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2cae8552-7a0a-4967-b1f4-019d9242f2d6/download/transferenciamensalmunicipios201807.csv.csv
+          name: Transferencia_Mensal_Municipios_201807_2cae8552.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/66c82c73-a4a3-486e-a701-a90270f507a2/download/transferenciamensalmunicipios201808.csv.csv
+          name: Transferencia_Mensal_Municipios_201808_66c82c73.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/11fe52da-514e-4679-ba75-58ebe30781f9/download/transferenciamensalmunicipios201809.csv.csv
+          name: Transferencia_Mensal_Municipios_201809_11fe52da.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/1fab26b1-bf1b-4e00-b0a7-4b33801a8208/download/transferenciamensalmunicipios201810.csv.csv
+          name: Transferencia_Mensal_Municipios_201810_1fab26b1.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2a448648-012e-4711-bc6a-da4b6e41aa07/download/transferenciamensalmunicipios201811.csv.csv
+          name: Transferencia_Mensal_Municipios_201811_2a448648.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/799c7203-5a59-4c52-94a0-434ae8b1c1b9/download/transferenciamensalmunicipios201812.csv.csv
+          name: Transferencia_Mensal_Municipios_201812_799c7203.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2019
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2019/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 12
+      file(s) named for 2019, 60.3 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e91c92bd-6809-4ea5-abdd-012b5817c627/download/transferenciamensalmunicipios201901.csv.csv
+          name: Transferencia_Mensal_Municipios_201901_e91c92bd.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/d0eba1de-cf49-4f6c-9a6d-84efdc0c5c42/download/transferenciamensalmunicipios201902.csv.csv
+          name: Transferencia_Mensal_Municipios_201902_d0eba1de.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/1fa6c2bb-546c-4849-8b18-91894af46af4/download/transferenciamensalmunicipios201903.csv.csv
+          name: Transferencia_Mensal_Municipios_201903_1fa6c2bb.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/8b0ba42a-fb8d-483b-bef0-e759b2dba59d/download/transferenciamensalmunicipios201904.csv.csv
+          name: Transferencia_Mensal_Municipios_201904_8b0ba42a.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/3f9da19a-7a10-4f34-a667-6bed2790e38a/download/transferenciamensalmunicipios201905.csv.csv
+          name: Transferencia_Mensal_Municipios_201905_3f9da19a.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/8b6156b3-a279-4a62-83b0-ce7163697c6d/download/transferenciamensalmunicipios201906.csv.csv
+          name: Transferencia_Mensal_Municipios_201906_8b6156b3.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/9c779fa7-c747-4b6e-bb62-740fa2bc1092/download/transferenciamensalmunicipios201907.csv.csv
+          name: Transferencia_Mensal_Municipios_201907_9c779fa7.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/c2f5f044-9bc7-49db-90c4-7e9611aefd1b/download/transferenciamensalmunicipios201908.csv.csv
+          name: Transferencia_Mensal_Municipios_201908_c2f5f044.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/b78ca64f-f7e0-4e6b-8e46-60160dd67d76/download/transferenciamensalmunicipios201909.csv.csv
+          name: Transferencia_Mensal_Municipios_201909_b78ca64f.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/64018fd4-26ee-40c0-93f1-57281d1ba519/download/transferenciamensalmunicipios201910.csv.csv
+          name: Transferencia_Mensal_Municipios_201910_64018fd4.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/5d12bafd-899b-48fc-b535-f690cd1079ea/download/transferenciamensalmunicipios201911.csv.csv
+          name: Transferencia_Mensal_Municipios_201911_5d12bafd.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2376c39a-caa7-458d-87e4-60c6bf7945cf/download/transferenciamensalmunicipios201912.csv.csv
+          name: Transferencia_Mensal_Municipios_201912_2376c39a.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2020
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2020/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 13
+      file(s) named for 2020, 73.8 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2c5accb9-3258-4340-b46b-fd70af02be8b/download/transferenciamensalmunicipios202001.csv.csv
+          name: Transferencia_Mensal_Municipios_202001_2c5accb9.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e1e8509f-b3b3-422c-bcfe-aef2d57c0b9e/download/transferenciamensalmunicipios202002.csv.csv
+          name: Transferencia_Mensal_Municipios_202002_e1e8509f.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f37c93a7-65c9-44dd-81e0-c8f6a8e2e8ec/download/transferenciamensalmunicipios202003.csv.csv
+          name: Transferencia_Mensal_Municipios_202003_f37c93a7.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/6ef1a42e-80cf-4c42-9f96-2646bc922960/download/transferenciamensalmunicipios202004.csv.csv
+          name: Transferencia_Mensal_Municipios_202004_6ef1a42e.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/15722274-363b-4864-ab6f-b96c918e56bf/download/transferenciamensalmunicipios202005.csv.csv
+          name: Transferencia_Mensal_Municipios_202005_15722274.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/4b3d31ee-2097-482f-9f61-235f64ebffc6/download/transferenciamensalmunicipios202006.csv.csv
+          name: Transferencia_Mensal_Municipios_202006_4b3d31ee.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/7bd77f22-8ad1-44c1-a55d-636935a862ed/download/transferenciamensalmunicipios202007.csv.csv
+          name: Transferencia_Mensal_Municipios_202007_7bd77f22.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f3b459eb-028d-4ad1-ac4b-bb2de1dd4869/download/transferenciamensalmunicipios202007.csv.csv
+          name: Transferencia_Mensal_Municipios_202007_f3b459eb.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2e31e459-112e-473f-a139-8ee9e7dd193f/download/transferenciamensalmunicipios202008.csv.csv
+          name: Transferencia_Mensal_Municipios_202008_2e31e459.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/8d35ad6e-813f-4bba-a9e8-39c60fe6f85e/download/transferenciamensalmunicipios202010.csv.csv
+          name: Transferencia_Mensal_Municipios_202010_8d35ad6e.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/8ce59249-ae27-41b8-bd36-7986d97a4f3d/download/transferenciamensalmunicipios202011.csv.csv
+          name: Transferencia_Mensal_Municipios_202011_8ce59249.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/22eabe39-a325-4353-b430-5d82a8b342bc/download/transferenciamensalmunicipios202012.csv.csv
+          name: Transferencia_Mensal_Municipios_202012_22eabe39.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/bd5038a5-3a72-44d1-a7f1-4ee6ab8f0e36/download/transferenciamensalmunicipios202012.csv.csv
+          name: Transferencia_Mensal_Municipios_202012_bd5038a5.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2021
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2021/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 12
+      file(s) named for 2021, 57.5 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/ebb66b65-b367-4a27-a059-1dcd716f3879/download/transferenciamensalmunicipios202102.csv.csv
+          name: Transferencia_Mensal_Municipios_202101_ebb66b65.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/78d74b71-0a1a-492c-9fce-8d0d5a05c932/download/transferenciamensalmunicipios202103.csv.csv
+          name: Transferencia_Mensal_Municipios_202102_78d74b71.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/d8c0ccd8-70ef-4110-8bab-96830b080d01/download/transferenciamensalmunicipios202104.csv.csv
+          name: Transferencia_Mensal_Municipios_202103_d8c0ccd8.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/8bddf8e6-0787-4747-abda-e60566c39881/download/transferenciamensalmunicipios202105.csv.csv
+          name: Transferencia_Mensal_Municipios_202104_8bddf8e6.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/d91f1847-7417-44a3-8a44-668badca5b2d/download/transferenciamensalmunicipios202106.csv.csv
+          name: Transferencia_Mensal_Municipios_202105_d91f1847.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/c61e0dd3-e96c-48cc-9980-d5fad22de145/download/transferenciamensalmunicipios202107.csv.csv
+          name: Transferencia_Mensal_Municipios_202106_c61e0dd3.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f478d615-7a11-4dcc-baf2-54f6c32760a1/download/transferenciamensalmunicipios202108.csv.csv
+          name: Transferencia_Mensal_Municipios_202107_f478d615.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/8f1cb291-ed64-49a6-ae3d-7ad34897e573/download/transferenciamensalmunicipios202108.csv
+          name: Transferencia_Mensal_Municipios_202108_8f1cb291.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "Ano", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/a0a316a7-af4f-4c40-91d8-87bcb55fce10/download/transferenciamensalmunicipios202109.csv.csv
+          name: Transferencia_Mensal_Municipios_202109_a0a316a7.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/15a1356e-60b8-4c02-8c9d-aafe4e57f7be/download/transferenciamensalmunicipios202110.csv.csv
+          name: Transferencia_Mensal_Municipios_202110_15a1356e.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/46f544ee-39cf-4653-93f8-ebfa265f24ab/download/transferenciamensalmunicipios202111.csv.csv
+          name: Transferencia_Mensal_Municipios_202111_46f544ee.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e99fe70a-c873-4cdc-b9ed-b4224a9afcf1/download/transferenciamensalmunicipios202112.csv.csv
+          name: Transferencia_Mensal_Municipios_202112_e99fe70a.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2022
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2022/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 11
+      file(s) named for 2022, 51.8 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/5c490136-997a-4cf6-bfda-2cb586f7841d/download/transferenciamensalmunicipios202201.csv.csv
+          name: Transferencia_Mensal_Municipios_202201_5c490136.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2d52d3fc-5c0b-4167-89af-02229e808e2c/download/transferenciamensalmunicipios202202.csv.csv
+          name: Transferencia_Mensal_Municipios_202202_2d52d3fc.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/9c02f717-f995-4f93-95ff-d40e18fc480e/download/transferenciamensalmunicipios202203.csv.csv
+          name: Transferencia_Mensal_Municipios_202203_9c02f717.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/0551f02c-b37d-4a8f-8ab7-f83c9887f904/download/transferenciamensalmunicipios202205.csv.csv
+          name: Transferencia_Mensal_Municipios_202204_0551f02c.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/fa956f4b-956d-4867-af92-77b07a901e1a/download/transferenciamensalmunicipios202206.csv.csv
+          name: Transferencia_Mensal_Municipios_202205_fa956f4b.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/c7e94e6a-fa56-48fd-b82f-6ad167135d8b/download/transferenciamensalmunicipios202207.csv.csv
+          name: Transferencia_Mensal_Municipios_202206_c7e94e6a.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/329edebd-6c5c-4efd-992e-2deaac34eccc/download/transferenciamensalmunicipios202208.csv.csv
+          name: Transferencia_Mensal_Municipios_202207_329edebd.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/0646d3c8-d563-4f8b-88b4-bc1e3f7cb69f/download/transferenciamensalmunicipios202209.csv.csv
+          name: Transferencia_Mensal_Municipios_202209_0646d3c8.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/0eb0e2b7-e2a4-4926-83c6-6b5045a09412/download/transferenciamensalmunicipios202210.csv.csv
+          name: Transferencia_Mensal_Municipios_202210_0eb0e2b7.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/3fd1d358-7002-45c9-91d9-51d9fdac8d2c/download/transferenciamensalmunicipios202211.csv
+          name: Transferencia_Mensal_Municipios_202211_3fd1d358.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/71796ab1-366d-43b4-854f-80ad834e153b/download/transferenciamensalmunicipios202212.csv
+          name: Transferencia_Mensal_Municipios_202212_71796ab1.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2023
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2023/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 14
+      file(s) named for 2023, 63.9 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/07f4f479-503d-4b32-8911-2cd418be0698/download/transferenciamensalmunicipios202301.csv
+          name: Transferencia_Mensal_Municipios_202301_07f4f479.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/ad282bd0-9043-4c5d-b6d0-f586576c0bd4/download/transferenciamensalmunicipios202302.csv
+          name: Transferencia_Mensal_Municipios_202302_ad282bd0.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/1e7f22f4-9bac-4f44-a8ab-03d7e5b176a2/download/transferenciamensalmunicipios202303.csv
+          name: Transferencia_Mensal_Municipios_202303_1e7f22f4.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/7aadd080-e2f2-40bb-99e6-803f852055a4/download/transferenciamensalmunicipios202303.csv
+          name: Transferencia_Mensal_Municipios_202303_7aadd080.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e3a5dd79-2a11-48b3-8856-aff08454a238/download/transferenciamensalmunicipios202304.csv.csv
+          name: Transferencia_Mensal_Municipios_202304_e3a5dd79.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/a9c99f0e-fef9-4806-92b3-2e8af3a0a6ee/download/transferenciamensalmunicipios202305.csv.csv
+          name: Transferencia_Mensal_Municipios_202305_a9c99f0e.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/36c9bfab-9c3e-4784-a4e7-7d7f036bfdd9/download/transferenciamensalmunicipios202306.csv.csv
+          name: Transferencia_Mensal_Municipios_202306_36c9bfab.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f81a747c-7b96-4499-af05-afcac970bef2/download/transferenciamensalmunicipios202307.csv.csv
+          name: Transferencia_Mensal_Municipios_202307_f81a747c.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/5f86c2b8-32c0-4794-885b-7eb33ae67932/download/transferenciamensalmunicipios202308.csv.csv
+          name: Transferencia_Mensal_Municipios_202308_5f86c2b8.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/9a91c22d-6a25-4040-9abc-274ace2baa36/download/transferenciamensalmunicipios202309.csv.csv
+          name: Transferencia_Mensal_Municipios_202309_9a91c22d.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/4a2b41cc-ba5b-4a7b-a236-2d2ea3a1e8aa/download/transferenciamensalmunicipios202310.csv.csv
+          name: Transferencia_Mensal_Municipios_202310_4a2b41cc.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/b3eb06a5-869e-4637-80ba-3bc964d94e12/download/transferenciamensalmunicipios202311.csv.csv
+          name: Transferencia_Mensal_Municipios_202311_b3eb06a5.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/27c38682-1b5d-42d5-ad51-cd4cda03de7d/download/transferenciamensalmunicipios202312.csv.csv
+          name: Transferencia_Mensal_Municipios_202312_27c38682.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f38e7cca-761a-4b98-b678-112fb9d37c40/download/transferenciamensalmunicipios202312.csv.csv
+          name: Transferencia_Mensal_Municipios_202312_f38e7cca.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2024
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2024/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 12
+      file(s) named for 2024, 52.2 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e826c916-38e1-4eb5-95ae-28e5a73bdd24/download/transferenciamensalmunicipios202402.csv.csv
+          name: Transferencia_Mensal_Municipios_202402_e826c916.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/71299314-97c9-4b11-921b-e0f7667361c9/download/transferenciamensalmunicipios202403.csv.csv
+          name: Transferencia_Mensal_Municipios_202403_71299314.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/7a1ad098-1771-41e3-bec1-e9bbe71ec370/download/transferenciamensalmunicipios202404.csv.csv
+          name: Transferencia_Mensal_Municipios_202404_7a1ad098.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/00ea4777-2a5b-4a6c-9fb2-69ac2411e96d/download/transferenciamensalmunicipios202405.csv.csv
+          name: Transferencia_Mensal_Municipios_202405_00ea4777.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/c2f5ad0c-4af4-40c0-bad8-f7b4f526d126/download/transferenciamensalmunicipios202406.csv.csv
+          name: Transferencia_Mensal_Municipios_202406_c2f5ad0c.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e1d55480-a613-4193-add3-bcc8f44172fa/download/transferenciamensalmunicipios202407.csv.csv
+          name: Transferencia_Mensal_Municipios_202407_e1d55480.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/98993629-ff4f-41c0-8715-74f56c736efa/download/transferenciamensalmunicipios202408.csv.csv
+          name: Transferencia_Mensal_Municipios_202408_98993629.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f7271cff-7a7e-40b4-b827-8a286d70207b/download/transferenciamensalmunicipios202409.csv.csv
+          name: Transferencia_Mensal_Municipios_202409_f7271cff.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/91cf135e-767f-4f5b-8b87-e87c4d4c33e4/download/transferenciamensalmunicipios202410.csv.csv
+          name: Transferencia_Mensal_Municipios_202410_91cf135e.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/0fbe8f29-cef8-459c-9222-2a78c2390e8e/download/transferenciamensalmunicipios202411.csv.csv
+          name: Transferencia_Mensal_Municipios_202411_0fbe8f29.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/2403f2d8-1659-45cd-a6c9-83393ce6c3c8/download/transferenciamensalmunicipios202412.csv.csv
+          name: Transferencia_Mensal_Municipios_202412_2403f2d8.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/6e59222d-a83d-4b96-8a82-ac2c00fd5310/download/transferenciamensalmunicipios202412.csv.csv
+          name: Transferencia_Mensal_Municipios_202412_6e59222d.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2025
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2025/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 12
+      file(s) named for 2025, 63.5 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/1247bbf0-b802-4b41-b456-460412770ff1/download/transferenciamensalmunicipios202501.csv.csv
+          name: Transferencia_Mensal_Municipios_202502_1247bbf0.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/f153f571-c27b-4d7f-907d-17f00147cb53/download/transferenciamensalmunicipios202502.csv.csv
+          name: Transferencia_Mensal_Municipios_202503_f153f571.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/b24ff6cd-cd3c-407e-bc29-79d16a60beb3/download/transferenciamensalmunicipios202503.csv.csv
+          name: Transferencia_Mensal_Municipios_202504_b24ff6cd.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/409e0947-930b-4ca3-82b1-237672603244/download/transferenciamensalmunicipios202504.csv.csv
+          name: Transferencia_Mensal_Municipios_202505_409e0947.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e1ecf89a-9171-4d0e-b457-0b35e2672fb1/download/transferenciamensalmunicipios202505.csv.csv
+          name: Transferencia_Mensal_Municipios_202506_e1ecf89a.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/b291440d-921c-4233-8f99-b2de0d1878b8/download/transferenciamensalmunicipios202506.csv.csv
+          name: Transferencia_Mensal_Municipios_202507_b291440d.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e4c595bf-b9f8-49b3-b8a0-a40c15d23df9/download/transferenciamensalmunicipios202507.csv.csv
+          name: Transferencia_Mensal_Municipios_202508_e4c595bf.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/087059ec-9e62-4157-a5b3-f4ec0baf1a4e/download/transferenciamensalmunicipios202509.csv.csv
+          name: Transferencia_Mensal_Municipios_202509_087059ec.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/6de0049d-31a0-45f6-af7e-be093be982df/download/transferenciamensalmunicipios202510.csv.csv
+          name: Transferencia_Mensal_Municipios_202510_6de0049d.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/faf6401d-9c5e-4d2b-9390-fed60f640df4/download/transferenciamensalmunicipios202511.csv.csv
+          name: Transferencia_Mensal_Municipios_202511_faf6401d.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/73fd1224-5b60-4c2b-8790-f081b660c21a/download/transferenciamensalmunicipios202512.csv.csv
+          name: Transferencia_Mensal_Municipios_202512_73fd1224.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e16eb0c3-34a3-40fa-b147-75ee1678c460/download/transferenciamensalmunicipios202512.csv.csv
+          name: Transferencia_Mensal_Municipios_202512_e16eb0c3.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: tesouro_transfers_2026
+    source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
+    licence: "Open Data Commons ODbL (as the CKAN dataset states)"
+    gcs: data/raw/tesouro/transfers/2026/
+    contract: data/contracts/tesouro_transfers.md
+    status: planned
+    notes: >
+      Idea 0017. One download batch of the Tesouro municipal transfer files: 9
+      file(s) named for 2026, 51.2 MB by CKAN's sizes. See data/contracts/tesouro_transfers.md
+      for the facts, the batches and why the server needs content_range.
+    acquire:
+      max_failures: 100
+      files:
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/9ae45c47-39c8-43ab-ad82-39aebd38256c/download/transferenciamensalmunicipios202602.csv.csv
+          name: Transferencia_Mensal_Municipios_202602_9ae45c47.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/12995231-daba-4a10-988d-d89ef3968836/download/transferenciamensalmunicipios202603.csv.csv
+          name: Transferencia_Mensal_Municipios_202603_12995231.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/b4b7c379-322f-48b7-8516-a22b49e9c151/download/transferenciamensalmunicipios202604.csv.csv
+          name: Transferencia_Mensal_Municipios_202604_b4b7c379.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e38533b1-27c6-4240-82bc-ec26477798f6/download/transferenciamensalmunicipios202605.csv.csv
+          name: Transferencia_Mensal_Municipios_202605_e38533b1.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/315e91df-109d-41c2-b8c6-820eb3ffe0cd/download/transferenciamensalmunicipios202606.csv.csv
+          name: Transferencia_Mensal_Municipios_202606_315e91df.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/42940901-bfd6-4b83-83a0-283018d27a80/download/transferenciamensalmunicipios202607.csv.csv
+          name: Transferencia_Mensal_Municipios_202607_42940901.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/6c9d098d-5822-45e0-8ce6-aefc046d4bcb/download/transferenciamensalmunicipios202608.csv.csv
+          name: Transferencia_Mensal_Municipios_202608_6c9d098d.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/17336152-2728-4368-9ba2-c3f7821e4acf/download/transferenciamensalmunicipios202609.csv.csv
+          name: Transferencia_Mensal_Municipios_202609_17336152.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+        - url: https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/63b5f470-135f-4431-9158-ca8b7a43f61b/download/transferenciamensalmunicipios202610.csv.csv
+          name: Transferencia_Mensal_Municipios_202610_63b5f470.csv
+          complete_by: content_range
+          check: {type: csv, delimiter: ";", encoding: latin-1, min_rows: 20000, columns: ["Município", "UF", "ANO", "Mês", "Item transferência"]}
+
+  - name: ibge_farm_area_2017
+    source: "IBGE, Censo Agropecuário 2017, SIDRA table 6754 (apisidra.ibge.gov.br), every municipality, all classifications at Total"
+    licence: "public (IBGE open data)"
+    gcs: data/raw/ibge/farm_area_2017/
+    contract: data/contracts/ibge_farm_area_2017.md
+    status: planned
+    notes: >
+      Idea 0017: the fixed denominator of ITR per hectare (planner's decision C, 2026-12-03).
+      Variables 183 (number of agricultural establishments) and 184 (their area, hectares),
+      2017, level N6 (municipality), classifications 829 (tipologia), 221 (condição legal das
+      terras), 12517 (grupos de atividade econômica) and 220 (grupos de área total) at their
+      Total. Checked on 2026-12-03: a JSON array of 11,127 items (a header item, then one per
+      municipality and variable), 5,059,699 bytes, Content-Length on GET; 5,563
+      municipalities; area (hectares) numeric in 5,557 and "X" (suppressed) in 6. The API
+      answers HEAD with a 246-byte page, so the file uses complete_by get_length (no HEAD;
+      downloaded on every run). Not an outcome. Fallback: the same table through the SIDRA
+      web download, or Censo Agro tables in Base dos Dados.
+    acquire:
+      files:
+        - url: https://apisidra.ibge.gov.br/values/t/6754/n6/all/v/183,184/p/2017/c829/46302/c221/111195/c12517/113601/c220/110085
+          name: censo_agro_2017_area.json
+          complete_by: get_length
+          check: {type: json, min_rows: 11000}
 
   - name: tse_receipts
     source: "TSE candidate campaign receipts, via Base dos Dados: basedosdados.br_tse_eleicoes.receitas_candidato; summed by year, municipality, office and donor CNAE"
