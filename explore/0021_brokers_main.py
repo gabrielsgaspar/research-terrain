@@ -87,8 +87,11 @@ def load_votes(
 
 def claimed(cands: pl.DataFrame, votes: pl.DataFrame) -> pl.DataFrame:
     """One row per councillor candidacy 2004-2024: town, cycle, claim flags and votes."""
-    rows = gate.candidacies(cands).filter(
-        (pl.col("cd_cargo") == COUNCIL) & pl.col("ano_eleicao").is_in(YEARS)
+    # Candidacy keys are Int32 in the parquet files and votes may differ: both sides get Int64.
+    rows = (
+        gate.candidacies(cands)
+        .filter((pl.col("cd_cargo") == COUNCIL) & pl.col("ano_eleicao").is_in(YEARS))
+        .cast({"ano_eleicao": pl.Int64, "cd_eleicao": pl.Int64})
     )
     # `classify_rows` keeps row order and drops the key, so the key is joined back by position.
     flags = pl.concat([rows.select(KEY), gate.classify_rows(rows)], how="horizontal")
@@ -259,10 +262,16 @@ def att(frame: pl.DataFrame, outcome: str) -> dict[str, Any]:
 
 
 def event(frame: pl.DataFrame, outcome: str) -> dict[str, dict[str, Any]]:
-    """Treated x (e = k) for k in -12, -8, 0, 4; e = -4 is the reference. No treated row, no key."""
+    """Treated x (e = k) for k in -12, -8, 0, 4; e = -4 is the reference.
+
+    All four keys are always written; an event time with no treated row maps to `{}`.
+    """
     names = [n for n in EVENT_TIMES if frame[f"ev_{n[2:]}"].sum() > 0]
     fits = fit(frame, outcome, [f"ev_{n[2:]}" for n in names])
-    return {n: {k: fits[f"ev_{n[2:]}"][k] for k in ("coef", "se", "p")} for n in names}
+    return {
+        n: {k: fits[f"ev_{n[2:]}"][k] for k in ("coef", "se", "p")} if n in names else {}
+        for n in EVENT_TIMES
+    }
 
 
 def finite_all(estimates: dict[str, Any]) -> bool:

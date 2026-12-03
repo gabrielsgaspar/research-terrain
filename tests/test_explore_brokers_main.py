@@ -29,9 +29,9 @@ CYCLES = [2004, 2008, 2012, 2016, 2020, 2024]
 EFFECT = -0.2  # two of ten candidacies stop claiming health after G
 TOLERANCE = 0.08  # the noise is +-1 claim in ten
 
-CAND_SCHEMA = {
-    "ano_eleicao": pl.Int64,
-    "cd_eleicao": pl.Int64,
+CAND_SCHEMA = {  # key types as in data/contracts/tse_candidates.md: `int` is Int32
+    "ano_eleicao": pl.Int32,
+    "cd_eleicao": pl.Int32,
     "cd_cargo": pl.Utf8,
     "sg_ue": pl.Utf8,
     "sq_candidato": pl.Utf8,
@@ -498,6 +498,33 @@ def test_votes_are_summed_over_zones_and_other_rows_are_dropped():
     votes = bm.load_votes(read_votes, half())
     assert votes.height == 1
     assert votes["votes"].to_list() == [15]
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_event_keys_are_all_there_and_empty_without_a_treated_row(seed):
+    rng = random.Random(seed)
+    rows = [
+        {
+            "cd_ibge": t,
+            "cycle": c,
+            "stack": 2016,
+            "treated": int(t == "T"),
+            "e": c - 2016,
+            "share_health": rng.random(),
+            "ev_m12": 0,
+            "ev_m8": 0,
+            "ev_0": int(t == "T" and c == 2016),
+            "ev_4": 0,
+        }
+        for t in ("T", "C1", "C2", "C3")
+        for c in (2012, 2016)
+    ]
+    frame = pl.DataFrame(rows)
+    out = bm.event(frame, "share_health")
+    assert set(out) == {"e_m12", "e_m8", "e_0", "e_4"}
+    assert out["e_m12"] == {} and out["e_m8"] == {} and out["e_4"] == {}
+    assert set(out["e_0"]) == {"coef", "se", "p"}
+    assert bm.finite_all({"event": {"share_health": out}}) is True  # empty mappings are fine
 
 
 def test_outcomes_by_hand():
