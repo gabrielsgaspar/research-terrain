@@ -1502,3 +1502,7 @@ datasets:
       files one municipality at a time; MiDES (Base dos Dados, BigQuery,
       2003-2021) is not used. Minas Gerais (TCE-MG SICOM open data) is a
       possible later extension.
+    tcepr:
+      url: https://pit.tce.pr.gov.br/Arquivos/<year>_PIT_TodosArquivos.zip
+      years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+      min_municipalities: 300
