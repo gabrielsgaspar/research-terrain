@@ -230,6 +230,7 @@ SEALED = {
     "amendments_monthly": "sealed/outcomes/amendments_monthly/",
     "amendments_objects": "sealed/outcomes/amendments_objects/",
     "tcepr_shows_panel": "sealed/outcomes/tcepr_shows_panel/",
+    "platform_segments": "sealed/outcomes/platform_segments/",
 }
 
 

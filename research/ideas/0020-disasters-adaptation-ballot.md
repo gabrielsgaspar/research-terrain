@@ -6,6 +6,7 @@ created: 2026-12-03
 updated: 2026-12-03
 datasets:
   - tse_platforms
+  - platform_segments
   - tse_candidates
   - tse_results
   - municipalities
