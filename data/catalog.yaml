@@ -185,6 +185,33 @@ datasets:
       2024 only. Joins to tse_candidates on ANO_ELEICAO, CD_ELEICAO and
       SQ_CANDIDATO.
 
+  - name: tse_assets
+    source: https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_<year>.zip
+    licence: "TSE open data: CC BY (dadosabertos.tse.jus.br)"
+    gcs: data/raw/tse/assets/
+    contract: data/contracts/candidate_rural_assets.md
+    status: planned
+    notes: >
+      Idea 0017. Candidates' declared assets in the municipal elections 2008-2024 (2004 answers
+      404). Facts checked on 2026-12-03 from the zips' directories and the BRASIL members (codes,
+      labels and counts only; no text, value or identifier printed): 28 members each, one per
+      state plus bem_candidato_<year>_BRASIL.csv and leiame.pdf; 39.6, 50.0, 72.9, 81.7 and 44.3
+      MB zipped (2008-2024), Content-Length served; the 2024 file was regenerated on
+      2026-12-03. ;-separated, quoted, Latin-1; 19 columns: ANO_ELEICAO, CD_TIPO_ELEICAO,
+      CD_ELEICAO, SG_UF, SG_UE, NM_UE, SQ_CANDIDATO, NR_ORDEM_CANDIDATO (NR_ORDEM_BEM_CANDIDATO
+      from 2020), CD_TIPO_BEM_CANDIDATO, DS_TIPO_BEM_CANDIDATO, DS_BEM_CANDIDATO (free text),
+      VR_BEM_CANDIDATO (decimal comma, no thousands separator; 2 values below 0 in 2020) and
+      generation and update dates. 791,319 / 895,663 / 977,510 / 1,015,279 / 911,354 rows. In
+      2008 every item has type 99 "Outros bens e direitos"; from 2012 the type codes and labels
+      are the same every year (14 "Terra nua": 30,054 / 28,746 / 23,105 / 19,083 items). No CPF
+      or título; the text is personal data, read in memory only by candidate_rural_assets and
+      never stored outside raw. Fallback: none (TSE is the only publisher).
+    acquire:
+      files:
+        - url: https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_<year>.zip
+          years: [2008, 2012, 2016, 2020, 2024]
+          check: {type: zip, member: "*_BRASIL.csv"}
+
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)
     licence: check the repository licence
@@ -832,6 +859,21 @@ datasets:
       only in sealed (the sealed line is pinned in tests/test_split.py). Donor
       and candidate identifiers in the receipts are never read. Built by
       src/terrain/builds/mayor_finance_panel.py.
+
+  - name: candidate_rural_assets
+    source: built from tse_assets and tse_candidates
+    licence: public (TSE), as its sources
+    derived: data/derived/candidate_rural_assets/
+    contract: data/contracts/candidate_rural_assets.md
+    status: planned
+    notes: >
+      Idea 0017: one row per mayoral candidacy of 2008-2024 (every election of the year, both
+      halves; a treatment, not an outcome) with counts and reais of its rural land or cattle
+      items under the rules of src/terrain/ruralassets.py (main rule: type 14 "Terra nua" from
+      2012, or rural words in the text on a property or goods item; alternative rule of
+      Caldeira, Moreira and Silva 2023: farming occupation or more than R$ 500,000 of items
+      naming fazenda, gado, sitio or agropecuaria). No asset text, item value, CPF or título is
+      stored. Built by src/terrain/builds/candidate_rural_assets.py.
 
   - name: amendments_monthly
     source: built from tse_general, cgu_amendments, tse_results, tse_candidates, municipalities and camara_deputies, split by half
