@@ -156,7 +156,7 @@ hectare of farmland, and the agreement as an outcome.
 s2 (`on_kill: skip_dependents`):
 
 - **k1** `counts.races_h < 600`: races with exactly one rural finalist inside h = 0.135, 2012,
-  2016 and 2020 pooled. Feasibility from the build manifest (run 47221319953, counts only):
+  2016 and 2020 pooled. Feasibility from the build manifest (run 47230520439, counts only):
   3,486 exploration-half races of 2012-2020 have exactly one rural finalist (1,192, 1,143 and
   1,151). In the incumbency panel 45% of races are within 10% (campaign 0012's gate: 6,060 of
   13,345), so about 1,570 or more are expected inside 13.5%.
@@ -197,7 +197,7 @@ When a budget runs out, nothing new starts and the tick files the close-out.
 ## New data
 
 None in this campaign. Inputs, all built by owner pull requests before it:
-`landowner_mayor_panel` (run 47221319953, `data/manifests/build/landowner_mayor_panel.json`) and
+`landowner_mayor_panel` (run 47230520439, `data/manifests/build/landowner_mayor_panel.json`) and
 `mayor_incumbency_panel` (`data/manifests/build/mayor_incumbency_panel.json`).
 
 ## What would change the plan
@@ -253,11 +253,14 @@ the planner under Gabriel's delegation of 2026-12-03:
 Probe: not recommended separately; the campaign is probe-sized (four steps, no new data) and its
 gate is the probe.
 
-Builds dry-run: `landowner_mayor_panel` met the real files in four runs on 2026-12-03 instead of
+Builds dry-run: `landowner_mayor_panel` met the real files in six runs on 2026-12-03 instead of
 a local dry run (the planner's decision: GCS reads from the local machine time out). Runs
 47208329364, 47210365545 and 47218688726 stopped before any upload; each stop was fixed in an
-owner PR (#644, #650, #656). Run 47221319953 succeeded: 49 of 5,600 Tesouro names unmatched
-(0.9%, under the 1% limit), 133 files read, one early copy of 2023-03 left out.
+owner PR (#644, #650, #656). Run 47221319953 succeeded with 49 of 5,600 Tesouro names unmatched
+(0.9%, under the 1% limit); the 49 were reviewed against IBGE's municipality list and added as
+name variants (#668 after that run, #672 after run 47228581658). Run 47230520439, the input of
+this campaign: no name unmatched, 5,570 towns with an ITR series, 133 files read, one early copy
+of 2023-03 left out.
 
 Not looked at: no ITR amount and no outcome. Only counts from the build manifests and the
 probes' labels, months and shapes (idea 0017, Provenance).
