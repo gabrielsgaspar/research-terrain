@@ -987,6 +987,22 @@ datasets:
       year the transfer doubled (the agreement). Rules in src/terrain/itr.py. Exploration-half
       rows in derived, the rest sealed. Built by src/terrain/builds/landowner_mayor_panel.py.
 
+  - name: religious_org_panel
+    source: built from receita_cnpj_religious, municipalities, ibge_population_annual and ibge_census_religion_2022, split by half
+    licence: public (Receita Federal, IBGE), as its sources; counts only
+    derived: data/derived/religious_org_panel/
+    sealed: sealed/outcomes/religious_org_panel/
+    contract: data/contracts/religious_org_panel.md
+    status: planned
+    notes: >
+      Idea 0022, campaign 0023: town_year.parquet, one row per municipality and year from
+      1995 to the year before the CNPJ snapshot, with religious establishments opened (all,
+      head offices, natureza 3220, CNAE 9491), closed and in the stock, and the population;
+      town.parquet, one row per municipality with the Censo 2022 religion counts and shares
+      and the 2022 stock. Receita municipality codes matched to IBGE by name and state, with
+      17 reviewed variants in the code. Exploration-half rows in derived, the rest sealed.
+      Built by src/terrain/builds/religious_org_panel.py.
+
   - name: amendments_monthly
     source: built from tse_general, cgu_amendments, tse_results, tse_candidates, municipalities and camara_deputies, split by half
     licence: public (TSE, CGU), as its sources
