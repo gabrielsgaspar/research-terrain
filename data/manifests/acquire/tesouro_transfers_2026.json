@@ -1,0 +1,112 @@
+{
+  "dataset": "tesouro_transfers_2026",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tesouro/transfers/2026/2026-12-03/",
+  "created_at": "2026-12-03T20:12:53.085104+00:00",
+  "code_commit": "a6d461a06c257e950e2df71afbc56ad1df3fc8ca",
+  "sources": [
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/9ae45c47-39c8-43ab-ad82-39aebd38256c/download/transferenciamensalmunicipios202602.csv.csv",
+      "last_modified": "Sun, 08 Feb 2026 11:03:03 GMT",
+      "etag": "\"1770548583.47-5631283\"",
+      "bytes": 5631283
+    },
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/12995231-daba-4a10-988d-d89ef3968836/download/transferenciamensalmunicipios202603.csv.csv",
+      "last_modified": "Sun, 08 Mar 2026 11:03:30 GMT",
+      "etag": "\"1772967810.17-4867636\"",
+      "bytes": 4867636
+    },
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/b4b7c379-322f-48b7-8516-a22b49e9c151/download/transferenciamensalmunicipios202604.csv.csv",
+      "last_modified": "Wed, 08 Apr 2026 11:02:48 GMT",
+      "etag": "\"1775646168.68-4891200\"",
+      "bytes": 4891200
+    },
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/e38533b1-27c6-4240-82bc-ec26477798f6/download/transferenciamensalmunicipios202605.csv.csv",
+      "last_modified": "Fri, 08 May 2026 11:03:08 GMT",
+      "etag": "\"1778238188.08-5431340\"",
+      "bytes": 5431340
+    },
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/315e91df-109d-41c2-b8c6-820eb3ffe0cd/download/transferenciamensalmunicipios202606.csv.csv",
+      "last_modified": "Mon, 08 Jun 2026 11:04:47 GMT",
+      "etag": "\"1780916687.25-7434365\"",
+      "bytes": 7434365
+    },
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/42940901-bfd6-4b83-83a0-283018d27a80/download/transferenciamensalmunicipios202607.csv.csv",
+      "last_modified": "Wed, 08 Jul 2026 11:02:55 GMT",
+      "etag": "\"1783508575.78-4894568\"",
+      "bytes": 4894568
+    },
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/6c9d098d-5822-45e0-8ce6-aefc046d4bcb/download/transferenciamensalmunicipios202608.csv.csv",
+      "last_modified": "Sat, 08 Aug 2026 11:04:01 GMT",
+      "etag": "\"1786187041.58-5576685\"",
+      "bytes": 5576685
+    },
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/17336152-2728-4368-9ba2-c3f7821e4acf/download/transferenciamensalmunicipios202609.csv.csv",
+      "last_modified": "Tue, 08 Sep 2026 11:02:43 GMT",
+      "etag": "\"1788865363.86-4879273\"",
+      "bytes": 4879273
+    },
+    {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/af4e7c47-2132-4d9a-bd7c-34e28a210b03/resource/63b5f470-135f-4431-9158-ca8b7a43f61b/download/transferenciamensalmunicipios202610.csv.csv",
+      "last_modified": "Thu, 08 Oct 2026 11:04:27 GMT",
+      "etag": "\"1791457467.01-7585504\"",
+      "bytes": 7585504
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202602_9ae45c47.csv",
+      "sha256": "87db8d691f3c68fe15e8f9485d8ad07eb7aea2466104b28248f4cea063b1fdac",
+      "bytes": 5631283
+    },
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202603_12995231.csv",
+      "sha256": "408042a5e2f80f91b75d101c788d5a9522b93b3c1b6ca7ad653ecbb88744f96e",
+      "bytes": 4867636
+    },
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202604_b4b7c379.csv",
+      "sha256": "f7980ce23fb01ba1fcb26b0aa30c1a00c75ec0383dcf2db7675c386b97b8aa7a",
+      "bytes": 4891200
+    },
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202605_e38533b1.csv",
+      "sha256": "8c981f705361f35818fe3e656708ced3241f5443b800b2ee8dd9270f2390e116",
+      "bytes": 5431340
+    },
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202606_315e91df.csv",
+      "sha256": "a52f658f22ff5297a239b031293970541b3fe50650b72f7558ab05a3f1ddc283",
+      "bytes": 7434365
+    },
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202607_42940901.csv",
+      "sha256": "a708e470e4e01988705619e57dbac7251037d11886067b0f3c1882a045391468",
+      "bytes": 4894568
+    },
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202608_6c9d098d.csv",
+      "sha256": "ac37f59230f3abe4fd322af72f8b8a8f099dd14023b54d5dfd06eaf961a6a84c",
+      "bytes": 5576685
+    },
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202609_17336152.csv",
+      "sha256": "cecfd56918992ee074dc468627de20e96c0bc031bfc90177bec3f213ad2eb8de",
+      "bytes": 4879273
+    },
+    {
+      "path": "data/raw/tesouro/transfers/2026/2026-12-03/Transferencia_Mensal_Municipios_202610_63b5f470.csv",
+      "sha256": "097638cec48145ac0f509d526be49d40929d177ef3a2ae3b7f77c0acd990cf24",
+      "bytes": 7585504
+    }
+  ],
+  "notes": ""
+}
