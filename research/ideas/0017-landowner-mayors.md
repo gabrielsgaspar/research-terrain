@@ -121,10 +121,22 @@ planner under Gabriel's delegation of 2026-12-03):
 - `tse_assets` (new acquire) and `candidate_rural_assets` (new build): the treatment.
 - `tse_results`, `tse_candidates`, `mayor_incumbency_panel`, `municipalities`,
   `ibge_population_annual`: races, finalists and population.
-- New, in a later owner pull request: the Tesouro Transparente "Transferências Constitucionais
-  para Municípios" files (ITR rows, 2007-2026; licence ODbL) and the Censo Agropecuário 2017
-  farm area per town (IBGE SIDRA table 6754), and the build that joins them to the races, split
-  by half.
+- `tesouro_transfers_2007` to `tesouro_transfers_2026` (acquires; the Tesouro Transparente
+  "Transferências Constitucionais para Municípios" files, licence ODbL) and
+  `ibge_farm_area_2017` (acquire; Censo Agropecuário 2017, SIDRA table 6754).
+- `landowner_mayor_panel` (build, split by half): the races with both finalists' flags, the
+  farm area and the ITR columns; rules in `src/terrain/itr.py`.
+
+## Provenance
+
+- 2026-12-03: while probing the Tesouro files' layout (before any design rule was fixed), a
+  probe script printed the first data rows of some files: CIDE and FPM transfer amounts of one
+  municipality (Acrelândia, AC). No ITR row or amount was seen, and the town's half was not
+  looked at. Probes printed labels and counts only after that. Recorded at the planner's
+  request.
+- All ITR rules (the items summed, the month keys, the agreement jump rule) were fixed in
+  `src/terrain/itr.py` before any ITR amount was read; the probes that settled the item labels
+  printed labels, counts and signs only.
 
 ## Status
 
@@ -133,5 +145,6 @@ planner under Gabriel's delegation of 2026-12-03):
 
 ## Log
 
-- 2026-12-03: idea file, rule-based measure and the asset build (owner pull request
-  "landowner mayors: TSE assets").
+- 2026-12-03: idea file, rule-based measure and the asset build (#589); the ITR and farm-area
+  acquires (#595); the panel build `landowner_mayor_panel` (owner pull request "landowner
+  mayors: the panel").

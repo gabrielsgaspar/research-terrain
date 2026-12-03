@@ -1,0 +1,243 @@
+"""The rural land tax (ITR) transferred to each municipality, from the Tesouro files (idea 0017).
+
+Facts of the files: data/contracts/tesouro_transfers.md. Rules fixed here, before any ITR value
+was read (decided by the planner under Gabriel's delegation of 2026-12-03):
+
+- A row is ITR when `Item transferência` is exactly `ITR`. Its `Transferência` sub-label is
+  `ITR` (the transfer) or `FUNDEB` (the share withheld for FUNDEB); the 2018-05 file has no
+  sub-label column. The gross ITR of a municipality and month is the sum of the three ten-day
+  columns of all its ITR rows. Any other sub-label of an ITR row stops the build.
+- Every row is keyed on the year and month columns inside the file (`ANO` or `Ano`, `Mês`),
+  never on the file's name.
+- A month held by two files must have the same ITR sums per municipality in both; one is kept.
+  Different sums stop the build.
+- A municipality in a month's file with no ITR row received 0 that month.
+- The agreement year (`agreement_year`): the first year t, from 2008, in which the yearly ITR
+  of t and of t+1 are both at least `JUMP` times the median of the yearly ITR of the up to
+  three years before t (at least one known). Under the agreement (Lei 11.250/2005) the
+  municipality keeps 100% of the ITR instead of 50%, so its transfer about doubles; 1.8 leaves
+  room for noise, and the second year rules out a one-year spike. A later return to 50% is not
+  looked for.
+"""
+
+from __future__ import annotations
+
+import statistics
+import unicodedata
+from pathlib import Path
+from typing import Any
+
+import polars as pl
+
+from terrain.builds.polling_place_tenure import BuildError
+
+ITEM = "ITR"
+SUB_LABELS = ("ITR", "FUNDEB")
+JUMP = 1.8
+BASE_YEARS = 3
+FIRST_JUMP_YEAR = 2008
+CHUNK_BYTES = 1 << 24
+MONEY_TOLERANCE = 0.01  # reais: two copies of a month must agree within this
+
+# The columns read, by role: the first name found in the header is used.
+COLUMNS: dict[str, tuple[str, ...]] = {
+    "name": ("Município",),
+    "uf": ("UF",),
+    "year": ("ANO", "Ano"),
+    "month": ("Mês",),
+    "item": ("Item transferência",),
+    "d1": ("1º Decêndio",),
+    "d2": ("2º Decêndio",),
+    "d3": ("3º Decêndio",),
+}
+OPTIONAL: dict[str, tuple[str, ...]] = {"sub": ("Transferência",)}
+DAYS = ("d1", "d2", "d3")
+
+
+def normalise_name(text: str | None) -> str:
+    """Upper case, no accents, apostrophes, hyphens and other signs as spaces, single spaces:
+    the comparison the municipalities build uses for names."""
+    if text is None:
+        return ""
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    kept = "".join(c if c.isalnum() else " " for c in plain.upper())
+    return " ".join(kept.split())
+
+
+def map_columns(header: list[str], name: str) -> dict[str, str]:
+    """{role: header name}; optional roles only when present. Stops naming the missing roles."""
+    found = {role: next((n for n in names if n in header), None) for role, names in COLUMNS.items()}
+    missing = [role for role, col in found.items() if col is None]
+    if missing:
+        raise BuildError(f"{name} lacks columns for {missing}; columns found: {header}")
+    out = {role: str(col) for role, col in found.items()}
+    for role, names in OPTIONAL.items():
+        col = next((n for n in names if n in header), None)
+        if col is not None:
+            out[role] = col
+    return out
+
+
+def amount(column: str) -> pl.Expr:
+    """Reais from the file's text: empty is 0; a comma marks the decimal (then dots group
+    thousands); otherwise a point marks it. Unreadable text is null."""
+    text = pl.col(column).cast(pl.Utf8).str.strip_chars().fill_null("")
+    decimal = (
+        pl.when(text.str.contains(","))
+        .then(text.str.replace_all(r"\.", "").str.replace(",", ".", literal=True))
+        .otherwise(text)
+    )
+    return pl.when(text == "").then(pl.lit(0.0)).otherwise(decimal.cast(pl.Float64, strict=False))
+
+
+def read_file(path: Path, tmp_dir: Path, name: str) -> tuple[pl.DataFrame, pl.DataFrame, dict]:
+    """One Tesouro file: its ITR sums per (uf, name, year, month) and every (uf, name, year,
+    month) it holds. The file is decoded (Latin-1) into a temporary UTF-8 file, read and
+    deleted. Stops (counts only) on an unreadable amount, year or month, or an ITR sub-label
+    outside `SUB_LABELS`."""
+    target = tmp_dir / f"{path.name}.utf8.csv"
+    try:
+        with path.open("rb") as src, target.open("wb") as out:
+            while chunk := src.read(CHUNK_BYTES):
+                out.write(chunk.decode("latin-1").encode("utf-8"))
+        header = pl.read_csv(
+            target, separator=";", quote_char='"', infer_schema=False, n_rows=0
+        ).columns
+        mapping = map_columns(header, name)
+        raw = pl.read_csv(
+            target,
+            separator=";",
+            quote_char='"',
+            infer_schema=False,
+            columns=list(mapping.values()),
+        )
+    finally:
+        target.unlink(missing_ok=True)
+    raw = raw.select(pl.col(col).alias(role) for role, col in mapping.items())
+    rows = raw.with_columns(
+        pl.col("name").str.strip_chars(),
+        pl.col("uf").str.strip_chars().str.to_uppercase(),
+        pl.col("year").str.strip_chars().cast(pl.Int64, strict=False),
+        pl.col("month").str.strip_chars().cast(pl.Int64, strict=False),
+        pl.col("item").str.strip_chars(),
+        *(amount(d).alias(d) for d in DAYS),
+    )
+    bad_period = rows.filter(
+        pl.col("year").is_null() | pl.col("month").is_null() | ~pl.col("month").is_between(1, 12)
+    ).height
+    if bad_period:
+        raise BuildError(f"{name}: {bad_period} rows have no readable year or month")
+    itr = rows.filter(pl.col("item") == ITEM)
+    unread = itr.filter(pl.any_horizontal(pl.col(d).is_null() for d in DAYS)).height
+    if unread:
+        raise BuildError(f"{name}: {unread} ITR rows have an amount that cannot be read")
+    if "sub" in itr.columns:
+        subs = itr.with_columns(pl.col("sub").str.strip_chars())
+        other = subs.filter(~pl.col("sub").is_in(list(SUB_LABELS))).height
+        if other:
+            labels = sorted(set(subs.filter(~pl.col("sub").is_in(list(SUB_LABELS)))["sub"]))
+            raise BuildError(f"{name}: {other} ITR rows have another sub-label: {labels[:5]}")
+    keys = ["uf", "name", "year", "month"]
+    sums = itr.group_by(keys).agg(
+        pl.sum_horizontal(*DAYS).sum().alias("amount"), pl.len().alias("n_rows")
+    )
+    towns = rows.select(keys).unique()
+    counts = {"rows": rows.height, "itr_rows": itr.height}
+    return sums, towns, counts
+
+
+def merge_months(
+    files: list[tuple[str, pl.DataFrame, pl.DataFrame]],
+) -> tuple[pl.DataFrame, pl.DataFrame, dict[str, Any]]:
+    """Keep one copy of each (year, month): the file first by name. Another file holding the
+    same month must have the same ITR sum for every municipality (within MONEY_TOLERANCE), and
+    the same municipalities, or the build stops. Returns the ITR sums, the municipalities of
+    each month and counts (the months held twice, as YYYY-MM)."""
+    owner: dict[tuple[int, int], str] = {}
+    kept_sums, kept_towns = [], []
+    twice: list[str] = []
+    by_name = {name: (sums, towns) for name, sums, towns in files}
+    for name in sorted(by_name):
+        sums, towns = by_name[name]
+        months = sorted(set(towns.select("year", "month").iter_rows()))
+        for ym in months:
+            in_sums = sums.filter((pl.col("year") == ym[0]) & (pl.col("month") == ym[1]))
+            in_towns = towns.filter((pl.col("year") == ym[0]) & (pl.col("month") == ym[1]))
+            if ym not in owner:
+                owner[ym] = name
+                kept_sums.append(in_sums)
+                kept_towns.append(in_towns)
+                continue
+            twice.append(f"{ym[0]}-{ym[1]:02d}")
+            first_sums, first_towns = by_name[owner[ym]]
+            a = first_sums.filter((pl.col("year") == ym[0]) & (pl.col("month") == ym[1]))
+            b = in_sums
+            joined = a.join(b, on=["uf", "name"], how="full", coalesce=True, suffix="_b")
+            differ = joined.filter(
+                (pl.col("amount").fill_null(0.0) - pl.col("amount_b").fill_null(0.0)).abs()
+                > MONEY_TOLERANCE
+            ).height
+            ta = first_towns.filter((pl.col("year") == ym[0]) & (pl.col("month") == ym[1]))
+            towns_differ = (
+                ta.select("uf", "name")
+                .join(in_towns.select("uf", "name"), on=["uf", "name"], how="anti")
+                .height
+                + in_towns.select("uf", "name")
+                .join(ta.select("uf", "name"), on=["uf", "name"], how="anti")
+                .height
+            )
+            if differ or towns_differ:
+                raise BuildError(
+                    f"{ym[0]}-{ym[1]:02d} is in {owner[ym]} and {name} with different ITR for "
+                    f"{differ} municipalities and {towns_differ} municipalities in one only"
+                )
+    sums = pl.concat(kept_sums) if kept_sums else pl.DataFrame()
+    towns = pl.concat(kept_towns) if kept_towns else pl.DataFrame()
+    return sums, towns, {"months_twice": twice, "months": sorted(owner)}
+
+
+def check_months(months: list[tuple[int, int]], first: int, last: int) -> None:
+    """Every month of the years `first` to `last` must be held by some file."""
+    held = set(months)
+    missing = [
+        f"{y}-{m:02d}" for y in range(first, last + 1) for m in range(1, 13) if (y, m) not in held
+    ]
+    if missing:
+        raise BuildError(
+            f"no file holds {len(missing)} months of {first}-{last}: {', '.join(missing[:12])}"
+        )
+
+
+def yearly(sums: pl.DataFrame, towns: pl.DataFrame, complete_years: list[int]) -> pl.DataFrame:
+    """Gross ITR per (uf, name, year) for the complete years: the sum of its months, 0 for a
+    municipality present in a month's file without an ITR row. A municipality in no file of a
+    year has no row for it."""
+    present = (
+        towns.filter(pl.col("year").is_in(complete_years)).select("uf", "name", "year").unique()
+    )
+    totals = (
+        sums.filter(pl.col("year").is_in(complete_years))
+        .group_by("uf", "name", "year")
+        .agg(pl.col("amount").sum().alias("itr"))
+    )
+    return present.join(totals, on=["uf", "name", "year"], how="left").with_columns(
+        pl.col("itr").fill_null(0.0)
+    )
+
+
+def agreement_year(series: dict[int, float | None], *, jump: float = JUMP) -> int | None:
+    """The first year t (from FIRST_JUMP_YEAR) with ITR(t) and ITR(t+1) both at least `jump`
+    times the median of the known ITR of t-3 to t-1, that median above 0; else None. A year
+    whose own, next or every base value is unknown is skipped."""
+    for t in sorted(series):
+        if t < FIRST_JUMP_YEAR:
+            continue
+        now, after = series.get(t), series.get(t + 1)
+        base_values = [series.get(s) for s in range(t - BASE_YEARS, t)]
+        known = [v for v in base_values if v is not None]
+        if now is None or after is None or not known:
+            continue
+        base = statistics.median(known)
+        if base > 0 and now >= jump * base and after >= jump * base:
+            return t
+    return None
