@@ -70,18 +70,40 @@ the first data row):
 - Latin-1, `;`-separated, every line ending in `;`; amounts use a decimal point.
 - The monthly file named for October 2020 has 102,409 data rows.
 
+## Facts found by the first real builds (2026-12-03; months, counts and shapes only)
+
+From the `landowner_mayor_panel` runs 47208329364 and 47210365545 and a probe of the source
+(whole files of 2021-08, 2022-07 to 2022-11, 2023-03 to 2023-05 and 2023-12; the CKAN package
+listing). No amount was printed.
+
+- **ITR sub-labels:** `ITR`, `FUNDEB` and `AJUSTE FUNDEB` (2,048 rows in the 2020-01 file).
+- **`-` for an empty amount:** the 2021-08 file writes `-` in 3,687 ten-day cells of ITR rows.
+- **Names one month late:** CKAN's resource names (and so the catalog's file names) are often
+  one month after the data's month. The files named 202209 and 202210 hold 2022-08 and 2022-09;
+  the one named 202305 holds 2023-04; one of the two named 202312 holds 2023-11.
+- **October 2022 is not published:** none of the dataset's 146 resources holds 2022-10. The
+  resource named 202211 (created 2023-03-30) holds 2022-11.
+- **Three copies of 2023-03:** resource `1e7f22f4` (created 2023-03-30, 57,255 rows), `e3a5dd79`
+  (named 202304, created 2023-04-04, 76,727 rows) and `7aadd080` (named 202303, re-published
+  2025-01-14, 76,727 rows). The last two agree; the first differs from both for every
+  municipality.
+- **Names:** 90 of the 5,600 (UF, name) pairs of the files match neither the IBGE nor the TSE
+  name: old spellings (`CE:ITAPAGE`, `MG:BRASOPOLIS`) and names written without the apostrophe
+  (`GO:SAO JOAO DALIANCA`).
+
 ## Checks (the acquire stops and uploads nothing)
 
 For every file: the size equals the Content-Range total; it decodes as Latin-1; its header has
 `Município`, `UF`, `ANO` (`Ano` in the August 2021 file), `Mês` and `Item transferência`; it
 has at least 20,000 data rows.
 
-## What the build will do (idea 0017's panel, a later pull request)
+## What the build does (idea 0017's panel)
 
 The ITR series per municipality and year is built from the ITR rows (the item labels are fixed
 in that build's code and contract), keyed on `ANO` and `Mês` inside the files, matched to IBGE
 codes by name and UF through the `municipalities` build. It stops if more than 1% of
-municipality names stay unmatched, and on conflicting duplicates.
+municipality names stay unmatched, and on conflicting duplicates
+(`data/contracts/landowner_mayor_panel.md` has the rules).
 
 ## Personal identifiers
 

@@ -122,7 +122,7 @@ def itr_of(town, year):
 
 # (uf, name as the Tesouro writes it, town key); C3 is in no file; a ghost has no IBGE code
 TOWNS = [
-    ("RO", "ALTA FLORESTA D OESTE", "R1"),
+    ("RO", "ALTA FLORESTA DOESTE", "R1"),  # matched with the spaces removed
     ("RO", "Ariquemes", "R2"),
     ("RO", "Cabixi", "R3"),
     ("AC", "Acrelândia", "C1"),
@@ -151,7 +151,8 @@ def month_rows(year, month, *, sub=True, comma=False, pad=True, scale=1.0):
             parts = [("ITR", v * 0.8), ("FUNDEB", v * 0.25), ("AJUSTE FUNDEB", -v * 0.05)]
         for label, d3 in parts:
             text = f"{d3:.4f}".replace(".", ",") if comma else f"{d3:.4f}"
-            row = [name, uf, str(year), mm, "0", "", text, "ITR", label]
+            empty = "-" if comma else ""  # the 2021-08 file writes "-" for an empty column
+            row = [name, uf, str(year), mm, "0", empty, text, "ITR", label]
             out.append(row if sub else row[:-1])
     return out
 
@@ -186,6 +187,10 @@ def tesouro_files(*, drop=None, conflict=False, bad_sub=False):
         [(2023, 3)], scale=2.0 if conflict else 1.0
     )
     files["Transferencia_Mensal_Municipios_202602_eeee.csv"] = tesouro_csv(all_months(2026)[:9])
+    # the real early copy of 2023-03 that EXCLUDED_FILES leaves out: it would conflict if read
+    files["Transferencia_Mensal_Municipios_202303_1e7f22f4.csv"] = tesouro_csv(
+        [(2023, 3)], scale=3.0
+    )
     if bad_sub:
         body = tesouro_csv([(2019, 1)]).replace(b";ITR;FUNDEB;", b";ITR;OUTRO;")
         files["Transferencia_Municipios_2019_aaaa.csv"] = body
@@ -373,10 +378,14 @@ def test_a_spike_zero_itr_and_a_suppressed_area(built):
 def test_itr_notes_count_files_months_and_names(built):
     _, manifest, _ = built
     notes = manifest["notes"]
-    assert "itr: files=19," in notes
+    assert (
+        "itr: files=19, excluded_files=Transferencia_Mensal_Municipios_202303_1e7f22f4.csv,"
+        in notes
+    )
     assert "months=2011-01..2026-09, complete_years=2011-2025" in notes
     assert "months_in_two_files=2023-03" in notes
     assert "name_pairs=6, unmatched=1 (AC:CIDADE FANTASMA)" in notes
+    assert "by_compact=RO:ALTA FLORESTA DOESTE," in notes
     assert "farm_area: municipalities=6, area_numeric=5, area_missing=1" in notes
 
 
@@ -409,6 +418,23 @@ def test_the_notes_count_itr_rows_per_sub_label(tmp_path):
     notes = run(store, inputs, tmp_path)["notes"]
     labels = notes.split("itr_sub_labels=")[1].split(",")[0]
     assert labels.startswith("(no column):") and "AJUSTE FUNDEB:" in labels
+
+
+def test_a_stop_on_names_lists_every_unmatched_and_ambiguous_name():
+    munis = municipalities()
+    twin = pl.DataFrame(
+        [("1100999", "00999", "RO", "Cabixi", "CABIXI")], schema=munis.columns, orient="row"
+    )
+    ghosts = [("AC", f"Fantasma {i:02d}") for i in range(12)]
+    pairs = pl.DataFrame(
+        [("RO", "Cabixi"), ("AC", "Acrelândia"), *ghosts], schema=["uf", "name"], orient="row"
+    )
+    with pytest.raises(BuildError) as err:
+        lp.crosswalk(pairs, pl.concat([munis, twin]), 0.01)
+    message = str(err.value)
+    assert "Tesouro names that fit two municipalities: ['RO:CABIXI']" in message
+    assert "12 of 13 Tesouro municipality names have no IBGE code" in message
+    assert all(f"AC:FANTASMA {i:02d}" in message for i in range(12))
 
 
 def test_too_many_unmatched_names_stop(tmp_path):

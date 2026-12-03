@@ -84,15 +84,17 @@ def map_columns(header: list[str], name: str) -> dict[str, str]:
 
 
 def amount(column: str) -> pl.Expr:
-    """Reais from the file's text: empty is 0; a comma marks the decimal (then dots group
-    thousands); otherwise a point marks it. Unreadable text is null."""
+    """Reais from the file's text: empty or a lone `-` is 0 (the 2021-08 file writes `-` for
+    an empty ten-day column); a comma marks the decimal (then dots group thousands); otherwise a
+    point marks it. Unreadable text is null."""
     text = pl.col(column).cast(pl.Utf8).str.strip_chars().fill_null("")
     decimal = (
         pl.when(text.str.contains(","))
         .then(text.str.replace_all(r"\.", "").str.replace(",", ".", literal=True))
         .otherwise(text)
     )
-    return pl.when(text == "").then(pl.lit(0.0)).otherwise(decimal.cast(pl.Float64, strict=False))
+    empty = (text == "") | (text == "-")
+    return pl.when(empty).then(pl.lit(0.0)).otherwise(decimal.cast(pl.Float64, strict=False))
 
 
 def read_file(path: Path, tmp_dir: Path, name: str) -> tuple[pl.DataFrame, pl.DataFrame, dict]:

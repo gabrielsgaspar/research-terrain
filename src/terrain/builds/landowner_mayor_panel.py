@@ -49,6 +49,7 @@ STEP = 4
 NORTHEAST = frozenset({"MA", "PI", "CE", "RN", "PB", "PE", "AL", "SE", "BA"})
 ITR_YEARS = (2007, 2025)  # every month of these years must be in the Tesouro files
 MAX_UNMATCHED = 0.01  # share of the files' (UF, name) pairs without an IBGE code
+LIST_UNMATCHED = 300  # unmatched names named in a stop, for review
 MAX_MISSING_ASSETS = 0.01  # share of a year's finalists not in candidate_rural_assets
 MIN_FARM_TOWNS = 5500  # municipalities with a numeric farm area in the Censo table
 FARM_AREA, FARM_COUNT = "184", "183"  # SIDRA variables: area (hectares), establishments
@@ -57,6 +58,17 @@ TOLERANCE = 1e-9
 # Reviewed (UF, normalised Tesouro name) -> IBGE code, for names that match neither the IBGE
 # nor the TSE name (empty until a dry run lists the unmatched names).
 NAME_VARIANTS: dict[tuple[str, str], str] = {}
+
+# Tesouro files left out, each with the reason (by file name, as the acquire names it). A month
+# held by two files that disagree still stops the build; a file is listed here only when the
+# publisher's own later copies show which one is superseded.
+EXCLUDED_FILES: dict[str, str] = {
+    "Transferencia_Mensal_Municipios_202303_1e7f22f4.csv": (
+        "an early copy of 2023-03 (CKAN resource 1e7f22f4, created 2023-03-30, 57,255 rows); "
+        "the copy published 2023-04-04 (resource e3a5dd79) and the one re-published 2025-01-14 "
+        "(resource 7aadd080) hold 76,727 rows each and agree with each other"
+    ),
+}
 
 ASSET_COLUMNS = (
     "ano_eleicao",
@@ -298,18 +310,27 @@ def read_farm_area(path: Path, min_towns: int) -> tuple[pl.DataFrame, dict[str, 
 def crosswalk(
     pairs: pl.DataFrame, munis: pl.DataFrame, max_unmatched: float
 ) -> tuple[pl.DataFrame, dict[str, Any]]:
-    """`uf`, `name` (as in the Tesouro files) -> `cd_ibge`, by the normalised IBGE or TSE name
-    in the same state, then NAME_VARIANTS. Stops on a name that fits two codes, or when more
-    than `max_unmatched` of the pairs fit none (the notes list up to 10)."""
+    """`uf`, `name` (as in the Tesouro files) -> `cd_ibge`, within the same state: by the
+    normalised IBGE or TSE name; then by that name with its spaces removed (`SAO JOAO DALIANCA`
+    for `SAO JOAO D ALIANCA`); then NAME_VARIANTS. Stops, naming every problem, on names that
+    fit two codes, or when more than `max_unmatched` of the pairs fit none (up to
+    LIST_UNMATCHED named)."""
     lookup: dict[tuple[str, str], set[str]] = {}
+    compact: dict[tuple[str, str], set[str]] = {}
     for code, uf, name_ibge, name_tse in munis.select(MUNICIPALITY_COLUMNS).iter_rows():
         for name in (name_ibge, name_tse):
             if name:
-                lookup.setdefault((uf, itr.normalise_name(name)), set()).add(code)
-    out, unmatched, ambiguous, by_variant = [], [], [], 0
+                norm = itr.normalise_name(name)
+                lookup.setdefault((uf, norm), set()).add(code)
+                compact.setdefault((uf, norm.replace(" ", "")), set()).add(code)
+    out, unmatched, ambiguous, by_compact, by_variant = [], [], [], [], 0
     for uf, name in pairs.select("uf", "name").unique().sort("uf", "name").iter_rows():
         key = (uf, itr.normalise_name(name))
         codes = lookup.get(key, set())
+        if not codes:
+            codes = compact.get((uf, key[1].replace(" ", "")), set())
+            if len(codes) == 1:
+                by_compact.append(f"{uf}:{key[1]}")
         if len(codes) > 1:
             ambiguous.append(f"{uf}:{key[1]}")
         elif codes:
@@ -319,19 +340,27 @@ def crosswalk(
             by_variant += 1
         else:
             unmatched.append(f"{uf}:{key[1]}")
-    if ambiguous:
-        raise BuildError(f"Tesouro names that fit two municipalities: {ambiguous[:10]}")
     total = len(out) + len(unmatched)
-    counts = {"pairs": total, "unmatched": unmatched, "by_variant": by_variant}
+    counts = {
+        "pairs": total,
+        "unmatched": unmatched,
+        "by_compact": by_compact,
+        "by_variant": by_variant,
+    }
+    problems = []
+    if ambiguous:
+        problems.append(f"Tesouro names that fit two municipalities: {ambiguous}")
     if total and len(unmatched) / total > max_unmatched:
         write_profile(
             "tesouro_names",
             [("all", "ok", len(out)), ("all", "not_in_reference", len(unmatched))],
         )
-        raise BuildError(
+        problems.append(
             f"{len(unmatched)} of {total} Tesouro municipality names have no IBGE code, above "
-            f"{max_unmatched:.0%}: {unmatched[:10]}"
+            f"{max_unmatched:.0%}: {unmatched[:LIST_UNMATCHED]}"
         )
+    if problems:
+        raise BuildError(" | ".join(problems))
     table = pl.DataFrame(
         out, schema={"uf": pl.Utf8, "name": pl.Utf8, "cd_ibge": pl.Utf8}, orient="row"
     )
@@ -431,14 +460,16 @@ def check_table(e: int, table: pl.DataFrame) -> None:
         raise BuildError(f"{e}: a text column holds an 11-, 12- or 14-digit number")
 
 
-def _tesouro_files(manifests: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _tesouro_files(manifests: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """The Tesouro CSV files to read, and the names of those left out (EXCLUDED_FILES)."""
     files = [f for m in manifests for f in m["files"] if f["path"].endswith(".csv")]
     if not files:
         raise BuildError("the Tesouro manifests list no CSV file")
     names = [f["path"].rsplit("/", 1)[1] for f in files]
     if len(set(names)) != len(names):
         raise BuildError("two Tesouro files have the same name")
-    return files
+    kept = [f for f, n in zip(files, names, strict=True) if n not in EXCLUDED_FILES]
+    return kept, sorted(n for n in names if n in EXCLUDED_FILES)
 
 
 def read_itr(
@@ -529,7 +560,7 @@ def build(
     muni_entry = _file(municipalities_manifest, "/municipalities.parquet")
     pop_entry = _file(population_manifest, "/ibge_population_annual.parquet")
     farm_entry = _file(farm_manifest, "/censo_agro_2017_area.json")
-    tesouro = _tesouro_files(tesouro_manifests)
+    tesouro, excluded = _tesouro_files(tesouro_manifests)
     entries = [
         cand_entry,
         asset_entry,
@@ -579,14 +610,17 @@ def build(
     agree = agreements(series)
     unmatched = walk_counts["unmatched"]
     notes.append(
-        f"itr: files={itr_counts['files']}, rows={itr_counts['rows']}, "
+        f"itr: files={itr_counts['files']}, excluded_files={'+'.join(excluded) or 'none'}, "
+        f"rows={itr_counts['rows']}, "
         f"itr_rows={itr_counts['itr_rows']}, itr_sub_labels="
         + "+".join(f"{k}:{n}" for k, n in itr_counts["sub_labels"].items())
         + f", months={itr_counts['first_month']}.."
         f"{itr_counts['last_month']}, complete_years={itr_years[0]}-{itr_years[1]}, "
         f"months_in_two_files={'+'.join(itr_counts['months_twice']) or 'none'}, "
         f"name_pairs={walk_counts['pairs']}, unmatched={len(unmatched)}"
-        f" ({'+'.join(unmatched[:10]) or 'none'}), by_variant={walk_counts['by_variant']}, "
+        f" ({'+'.join(unmatched[:10]) or 'none'}), "
+        f"by_compact={'+'.join(walk_counts['by_compact']) or 'none'}, "
+        f"by_variant={walk_counts['by_variant']}, "
         f"code_years_two_names={code_counts['code_years_two_names']}, "
         f"code_years_below_zero={code_counts['code_years_below_zero']}, "
         f"municipalities_with_series={agree.height}"

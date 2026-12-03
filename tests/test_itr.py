@@ -31,6 +31,8 @@ def test_normalise_name(text, expected):
         ("-35,10", -35.1),
         ("-12.5", -12.5),
         ("", 0.0),
+        ("-", 0.0),
+        (" - ", 0.0),
         (None, 0.0),
         ("abc", None),
     ],

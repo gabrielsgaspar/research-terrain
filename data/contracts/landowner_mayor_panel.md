@@ -88,10 +88,18 @@ election and its run-off code, joined on `sg_ue` and `sq_candidato` without lead
 - **Keys:** the year and month columns inside each file (`ANO` or `Ano`, `Mês`, padded or not),
   never the file's name. A month in two files is kept once if the two have the same ITR per
   municipality (within R$ 0.01) and the same municipalities; else the build stops.
-- **Amounts:** a decimal comma (dots then group thousands) or a decimal point; empty is 0.
+- **Files left out (`EXCLUDED_FILES`):** a file is left out only when the publisher's own later
+  copies show it is superseded, with the reason in the code. One so far: the early copy of
+  2023-03 (CKAN resource `1e7f22f4`, created 2023-03-30, 57,255 rows), which differs from the
+  copies published 2023-04-04 (`e3a5dd79`) and re-published 2025-01-14 (`7aadd080`), 76,727 rows
+  each, which agree with each other (second real build, run 47210365545; the choice used row
+  counts, publication dates and the copies' agreement, never an amount).
+- **Amounts:** a decimal comma (dots then group thousands) or a decimal point; empty or a lone
+  `-` is 0 (the 2021-08 file writes `-`).
 - **Municipalities:** the files name them (and the UF), with no code. A name is matched within
   its state to the normalised IBGE name or the latest TSE name (upper case, no accents, signs as
-  spaces), then to a reviewed variant in `NAME_VARIANTS`. Names of one code are summed.
+  spaces); then to that name with its spaces removed (`SAO JOAO DALIANCA` for `SAO JOAO D
+  ALIANCA`); then to a reviewed variant in `NAME_VARIANTS`. Names of one code are summed.
 - **Agreement year:** the first year t from 2008 whose yearly ITR and that of t+1 are both at
   least 1.8 times the median of the known yearly ITR of t-3 to t-1 (at least one known, median
   above 0). Under the agreement (Lei 11.250/2005) a municipality keeps 100% of the ITR instead of
@@ -115,7 +123,8 @@ Tesouro checks are all run over every file first, and one error lists every prob
 - Tesouro: a readable year and month in every row; a readable amount in every ITR row; no ITR
   sub-label other than `ITR`, `FUNDEB` and `AJUSTE FUNDEB`; no conflicting copies of a month;
   every month of 2007-2025 present; no name that fits two codes; at most 1% of the files' (UF,
-  name) pairs without a code (`tesouro_names`; the notes list up to 10).
+  name) pairs without a code (`tesouro_names`; the stop names up to 300, the notes up to
+  10).
 - Farm area: 7-digit codes, variables 183 and 184 only, at least 5,500 numeric areas.
 - The contract's columns and types; one row per municipality and election; no 11-, 12- or
   14-digit number in a text column.
@@ -125,9 +134,10 @@ Tesouro checks are all run over every file first, and one error lists every prob
 Counts only, never an amount or an outcome:
 
 - `farm_area`: municipalities, numeric areas, missing areas.
-- `itr`: files, rows, ITR rows, ITR rows per sub-label (`(no column)` for the 2018-05
+- `itr`: files, files left out, rows, ITR rows, ITR rows per sub-label (`(no column)` for the 2018-05
   layout), first and last month, the complete years, months found in two
-  files, name pairs, unmatched names (up to 10, as `UF:NAME`), names matched by variant,
+  files, name pairs, unmatched names (up to 10, as `UF:NAME`), names matched with the spaces
+  removed (all, for review), names matched by variant,
   code-years with two names, code-years below 0, municipalities with a series; and the
   municipalities per year in the files.
 - `E<e>`: exploration-half races, races in both halves, finalists not in the asset table (both
