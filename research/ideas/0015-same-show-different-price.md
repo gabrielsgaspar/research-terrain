@@ -1,7 +1,7 @@
 ---
 id: "0015"
 title: "Same show, different price: active and passive waste in municipal hiring of artists"
-status: proposed
+status: exploring
 created: 2026-12-03
 updated: 2026-12-03
 datasets:
@@ -254,6 +254,8 @@ Power, from counts only (no fee read), declared here before the gate:
 ## Status
 
 - 2026-12-03: proposed (Gabriel's planner prompt, 2026-12-03).
+- 2026-12-03: exploring. Campaign 0018 (`research/campaigns/0018-same-show-different-price/`)
+  starts when this pull request merges.
 
 ## Log
 
