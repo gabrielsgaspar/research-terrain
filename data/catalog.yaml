@@ -1376,10 +1376,10 @@ datasets:
       municipality code, natureza, trade name for natureza 3220 only),
       religious_organizations.csv.gz (legal names of natureza-3220 companies; personal-
       adjacent, kept in raw only, decision 0018 labelling input), municipios.csv and
-      source_files.json. The share limits each connection's speed (about 75 KB/s each,
-      0.6 MB/s over 8 from a local session on 2026-12-03, where the local link was the cap);
-      the acquire downloads each file in 64 MB ranges, 8 at once. No GitHub runner has
-      fetched from this host before. Fallback: Base dos Dados, basedosdados.br_me_cnpj
+      source_files.json. The share ignores byte ranges from GitHub's runners (run
+      47214600128), so each file is downloaded whole over one connection, four files at
+      once, unzipped as it arrives and never stored; a dropped stream reads the file again
+      (three reads at most). A local session got about 75 KB/s per connection. Fallback: Base dos Dados, basedosdados.br_me_cnpj
       (BigQuery; the same Receita files, with an id_municipio column).
     cnpj:
       webdav: https://arquivos.receitafederal.gov.br/public.php/webdav/

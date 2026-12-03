@@ -34,23 +34,31 @@ manifest is `data/manifests/acquire/receita_cnpj_religious.json`.
   since Lei 10.825/2003; churches founded before registered as associations (3999), which is
   why CNAE 9491-0/00 is the second rule. In the 14 MB of establishments read, 0.6% of rows
   had main CNAE 9491000.
+- Byte ranges: the share honours them from a local session but ignored them from a GitHub
+  runner (run 47214600128 stopped on "the server ignored the byte range" at the first
+  file). So each file is downloaded whole, over one connection, and must arrive with its
+  Content-Length and listed size; four files are read at once (`WORKERS`). A file whose
+  stream drops is read again from its start, at most three times in all (`MAX_FILE_TRIES`).
 - Speed: from a local session on 2026-12-03 the share gave about 75 KB/s per connection and
-  0.6 MB/s over 8 or 12 at once (the local link was the cap). Each file is downloaded in
-  64 MB byte ranges, 8 at once (`WORKERS`), each range resumed after a dropped link. GitHub
-  runners fetched DATASUS's gov.br host about 10 times faster than the local session.
+  0.6 MB/s over 8 or 12 at once (the local link was the cap). GitHub runners fetched
+  DATASUS's gov.br host about 10 times faster than the local session.
 - Licence: federal open data (Decreto 8.777/2016); the Receita names no other licence.
 - Fallback: Base dos Dados, `basedosdados.br_me_cnpj` (BigQuery), built from the same files.
 
 ## What is read and what is written
 
-1. Pass A reads every Empresas file and keeps the companies of natureza 3220. The Empresas
-   zips stay on disk until pass C.
-2. Pass B reads the Estabelecimentos files one at a time, deleting each after reading it, and
-   keeps an establishment if its company is of natureza 3220 or its main or a secondary
-   CNAE is 9491000. A cheap byte test picks candidate lines; each is then split into
-   fields and checked.
-3. Pass C reads the Empresas files again for the natureza of the companies found only by
-   CNAE, then deletes them.
+No source file is stored, not even on the runner's disk: each zip is unzipped as it
+arrives (`terrain.cnpj.stream_lines`: the local header, the deflated member, then the
+central directory, against which the member's CRC-32 and sizes are checked; zip64 and data
+descriptors are read).
+
+1. Pass A reads every Empresas file. It keeps the companies of natureza 3220 with their
+   names, and every company's (CNPJ básico, natureza) as two compact arrays in memory
+   (about 66 million companies, 6 bytes each).
+2. Pass B reads every Estabelecimentos file and keeps an establishment if its company is of
+   natureza 3220 or its main or a secondary CNAE is 9491000. A cheap byte test picks
+   candidate lines; each is then split into fields and checked. The natureza of a company
+   found only by CNAE comes from pass A's arrays.
 
 The source files hold addresses, phones, e-mails and the legal names of individual
 entrepreneurs (which carry a person's name and sometimes a CPF). None is written.
@@ -80,8 +88,8 @@ Under `data/raw/receita/cnpj_religious/<YYYY-MM>/<YYYY-MM-DD>/` (`<YYYY-MM>` the
 
 `municipios.csv`: `municipio_rf`, `nome`, as in `Municipios.zip`.
 
-`source_files.json`: per source file, its name, bytes, SHA-256, date, ETag, lines read, rows
-kept and lines that did not split into fields.
+`source_files.json`: per source file, its name, bytes, SHA-256, date, ETag, unzipped bytes,
+lines read, rows kept, lines that did not split into fields and how many reads it took.
 
 ## Identifiers and names
 
@@ -96,10 +104,11 @@ kept and lines that did not split into fields.
 
 ## Checks (nothing is uploaded unless all pass)
 
-- Every wanted file is in the month's folder; each download has the listed size; each zip
-  has one member, read to its end (zip CRC checked).
-- In each file, at most 1% of the candidate lines fail to split into the layout's field
-  count (7 or 30); above, a profile `cnpj_line_shape` and a stop.
+- Every wanted file is in the month's folder; each arrives whole at its listed size; each
+  zip has exactly one member, whose CRC-32 and sizes match its central directory.
+- In each file, at most 1% of the lines read (Empresas) or of the candidate lines
+  (Estabelecimentos) fail to split into the layout's field count (7 or 30); above, a
+  profile `cnpj_line_shape` and a stop.
 - At most 1% of the companies found only by CNAE have no Empresas row (`cnpj_company_link`).
 - At least `min_organizations` (20,000) natureza-3220 companies and `min_establishments`
   (100,000) establishments.
