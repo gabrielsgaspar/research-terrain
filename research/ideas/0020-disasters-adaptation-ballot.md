@@ -12,6 +12,8 @@ datasets:
   - municipalities
   - ibge_population_annual
   - mayor_incumbency_panel
+  - chirps_monthly
+  - rain_exposure
 kill_criteria:
   - "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Measure quality (k2): the classifier's cross-validated macro-F1 is under 0.80, or two-pass Cohen's kappa is under 0.70, on the codebook's classes (decided by the planner under Gabriel's delegation of 2026-12-03)."
@@ -119,11 +121,21 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   a platform's segments in each class, and whether it has any
   adaptation-specific segment.
 - **Exposure.** CHIRPS daily precipitation (UCSB-CHG/CHIRPS/DAILY, Earth
-  Engine), monthly municipal means 2008-2024. A town is exposed if any
-  month in the four years before the election is above the town's own
-  99th percentile of monthly precipitation; drought if the 12-month
-  SPI-like anomaly falls below -1.5. The rule is fixed in code before any
-  platform is read.
+  Engine), monthly municipal means 1981-2024 (`chirps_monthly`,
+  `rain_exposure`).
+  - Window: the 48 months that end with the month before the deadline
+    for registering candidacies, because platforms are filed with the
+    registration. 2016: 2012-08 to 2016-07; 2020: 2016-09 to 2020-08;
+    2024: 2020-08 to 2024-07.
+  - Thresholds come from the town's 1981-2010 normal only, so no
+    exposure window sets its own threshold.
+  - Exposed: any month in the window above the town's 99th percentile
+    of its 1981-2010 monthly totals.
+  - Drought: the 12-month anomaly, standardized on the 1981-2010 normal
+    by calendar month, falls below -1.5 in the window.
+  - The rules are fixed in code before any platform is read.
+  - Window and normal decided by the planner under Gabriel's delegation
+    of 2026-12-03.
 - **Comparison.** Town and cycle fixed effects: the same town's platforms
   in an exposed cycle against an unexposed one. Second stage: vote share
   of candidates who promise specific adaptation, exposed against
@@ -141,7 +153,8 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
     the bucket.
   - `platform_segments`: segments of exploration-half mayoral platforms,
     with coverage counts.
-  - CHIRPS municipal monthly precipitation (second owner pull request).
+  - `chirps_monthly` and `rain_exposure`: CHIRPS monthly precipitation
+    1981-2024 and municipal exposure (second owner pull request).
 - Already in the catalog: `tse_candidates`, `tse_results`,
   `municipalities`, `ibge_population_annual`, `mayor_incumbency_panel`.
 - Checked 2026-12-03 on AC 2024 (63 PDFs, 1,166 pages): 61 of 63 PDF

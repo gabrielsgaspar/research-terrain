@@ -1,5 +1,8 @@
 """Acquire MapBiomas code shares from Earth Engine, one GeoTIFF per year.
 
+Also night lights (`log1p_mean`) and monthly precipitation totals (`monthly_sum`, CHIRPS
+daily summed by month on the collection's own lon/lat grid; idea 0020).
+
 Earth Engine sits behind the small `EarthEngine` protocol, so tests use a fake.
 Earth Engine writes each year straight into the dated raw folder; this module
 then checks every file and returns the manifest, which `run_script` writes
@@ -68,6 +71,12 @@ DONE = "COMPLETED"
 STOPPED = ("FAILED", "CANCELLED", "CANCEL_REQUESTED")  # will never write the file
 EXPORTS_NAME = "exports.json"
 _FOLDER = re.compile(r"(\d{4}-\d{2}-\d{2})(?:-(\d+))?")
+# `monthly_sum` (idea 0020, CHIRPS): one file per year on the collection's own lon/lat grid,
+# bands m01..m12 (the month's total x scale) and `valid` (1 where every month has data).
+MONTHLY = "monthly_sum"
+MONTH_BANDS = tuple(f"m{m:02d}" for m in range(1, 13))
+VALID_BAND = "valid"
+SATURATED = 65535  # uint16 ceiling: a value there may have been clipped
 
 
 class EarthEngineError(RuntimeError):
@@ -142,9 +151,47 @@ def _collections(block: dict[str, Any], years: list[int]) -> dict[int, str]:
     return {y: owner[y] for y in years}
 
 
+def monthly_grid(block: dict[str, Any]) -> dict[str, Any]:
+    """The lon/lat grid of a `monthly_sum` block.
+
+    `grid_cells` gives the extent in whole cells of `step_deg` degrees (x: longitude,
+    y: latitude), so the grid's edges are the collection's own (CHIRPS: 0.05 degrees from
+    -180 and 50) and Earth Engine samples the daily images without resampling.
+    """
+    g = block["grid_cells"]
+    x0, x1, y0, y1 = int(g["x0"]), int(g["x1"]), int(g["y0"]), int(g["y1"])
+    if x1 <= x0 or y1 <= y0:
+        raise EarthEngineError("grid_cells must have x1 > x0 and y1 > y0")
+    return {"x0": x0, "x1": x1, "y0": y0, "y1": y1, "step": float(block["step_deg"])}
+
+
+def monthly_params(block: dict[str, Any]) -> dict[str, Any]:
+    g = monthly_grid(block)
+    step = g["step"]
+    years = [int(y) for y in block["years"]]
+    dims = [int(d) for d in block.get("file_dimensions", FILE_DIMENSIONS)]
+    return {
+        "mode": MONTHLY,
+        "asset": str(block["asset"]),
+        "crs": "EPSG:4326",
+        "crs_transform": [step, 0, round(g["x0"] * step, 9), 0, -step, round(g["y1"] * step, 9)],
+        "dimensions": f"{g['x1'] - g['x0']}x{g['y1'] - g['y0']}",
+        "file_dimensions": dims,
+        "min_share_with_data": float(block.get("min_share_with_data", MIN_SHARE_WITH_DATA)),
+        "shard_size": SHARD_SIZE,
+        "years": years,
+        "scale": int(block["scale"]),
+        "bands": {y: str(block["band"]) for y in years},
+        "files": {y: str(block["file"]).replace("<year>", str(y)) for y in years},
+        "shape": (g["y1"] - g["y0"], g["x1"] - g["x0"], len(MONTH_BANDS) + 1),
+    }
+
+
 def export_params(entry: dict[str, Any]) -> dict[str, Any]:
     """Every export parameter, from the entry's `earthengine:` block only."""
     block = entry["earthengine"]
+    if str(block.get("mode", "")) == MONTHLY:
+        return monthly_params(block)
     g = block["grid_km"]
     x0, x1, y0, y1 = g["x0"], g["x1"], g["y0"], g["y1"]
     years = [int(y) for y in block["years"]]
@@ -253,9 +300,42 @@ def check_file(
     return n, short
 
 
+def check_monthly(
+    path: Path, shape: tuple[int, ...], min_share_with_data: float = MIN_SHARE_WITH_DATA
+) -> int:
+    """Raise `EarthEngineError` unless `path` is a valid `monthly_sum` file; return the cells
+    with data.
+
+    The last band is `valid`, 0 or 1. A cell without data holds 0 in every band; no value
+    may sit at the uint16 ceiling.
+    """
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            arr = tifffile.imread(path)
+    except Exception as err:  # tifffile raises several types for bad files
+        raise EarthEngineError(f"{path.name}: cannot be read as a GeoTIFF ({err})") from err
+    if arr.dtype != np.uint16:
+        raise EarthEngineError(f"{path.name}: dtype {arr.dtype}, expected uint16")
+    if arr.shape != tuple(shape):
+        raise EarthEngineError(f"{path.name}: shape {arr.shape}, expected {tuple(shape)}")
+    valid = arr[:, :, -1]
+    if int(valid.max(initial=0)) > 1:
+        raise EarthEngineError(f"{path.name}: the valid band holds a value other than 0 and 1")
+    if bool(arr[valid == 0].any()):
+        raise EarthEngineError(f"{path.name}: a cell without data holds a value")
+    if bool((arr[:, :, :-1] == SATURATED).any()):
+        raise EarthEngineError(f"{path.name}: a value sits at the uint16 ceiling")
+    n = int(valid.sum())
+    if n < min_share_with_data * valid.size:
+        raise EarthEngineError(f"{path.name}: only {n} of {valid.size} cells have data")
+    return n
+
+
 def export_code(params: dict[str, Any]) -> str:
     """Hash of what decides the exported pixels: the image code and every parameter."""
-    image_code = inspect.getsource(RealEarthEngine._image)
+    method = RealEarthEngine._monthly if params["mode"] == MONTHLY else RealEarthEngine._image
+    image_code = inspect.getsource(method)
     return content_hash(image_code + json.dumps(params, sort_keys=True, default=str))
 
 
@@ -372,8 +452,20 @@ def _wait(
 def _check_inputs(ee: EarthEngine, params: dict[str, Any]) -> dict[int, str]:
     """Check bands and images exist; return year -> image id (`log1p_mean` only).
 
-    Raises before any export starts.
+    Raises before any export starts. For `monthly_sum`, every day of each year must have
+    exactly one image (a month summed over missing days would read as a dry month).
     """
+    if params["mode"] == MONTHLY:
+        asset = params["asset"]
+        band = params["bands"][params["years"][0]]
+        if band not in ee.band_names(asset):
+            raise EarthEngineError(f"{asset}: missing band {band}")
+        for year in params["years"]:
+            days = (date(year + 1, 1, 1) - date(year, 1, 1)).days
+            found = len(ee.year_images(asset, year))
+            if found != days:
+                raise EarthEngineError(f"{asset}: {found} images for {year}, expected {days}")
+        return {}
     if params["mode"] != "log1p_mean":
         have = set(ee.band_names(params["asset"]))
         missing = sorted({b for b in params["bands"].values() if b not in have})
@@ -455,15 +547,18 @@ def acquire_mapbiomas(
         remote = prefix + params["files"][year]
         local = tmp_dir / params["files"][year]
         store.download(remote, local)
-        n, short = check_file(
-            local,
-            params["shape"],
-            params["scale"],
-            params["mode"],
-            params["min_share_with_data"],
-        )
+        if params["mode"] == MONTHLY:
+            n, short = check_monthly(local, params["shape"], params["min_share_with_data"]), 0
+        else:
+            n, short = check_file(
+                local,
+                params["shape"],
+                params["scale"],
+                params["mode"],
+                params["min_share_with_data"],
+            )
         files.append({"path": remote, "sha256": sha256_file(local), "bytes": local.stat().st_size})
-        if params["mode"] == "log1p_mean":
+        if params["mode"] in ("log1p_mean", MONTHLY):
             cells.append(f"{year}={n}")
         else:
             cells.append(f"{year}={n} ({short} partly unclassified)")
@@ -554,11 +649,27 @@ class RealEarthEngine:
             .toUint16()
         )
 
+    def _monthly(self, year: int, params: dict[str, Any]) -> Any:
+        ee = self._ee
+        daily = ee.ImageCollection(params["asset"]).select(params["bands"][year])
+        months = []
+        for month, name in enumerate(MONTH_BANDS, start=1):
+            start = ee.Date.fromYMD(year, month, 1)
+            months.append(daily.filterDate(start, start.advance(1, "month")).sum().rename(name))
+        totals = ee.Image.cat(months)
+        # 1 where every month has data (CHIRPS masks the sea), else 0
+        valid = totals.mask().reduce(ee.Reducer.min()).eq(1).rename(VALID_BAND)
+        scaled = totals.multiply(params["scale"]).round().updateMask(valid).unmask(0)
+        return ee.Image.cat([scaled, valid]).toUint16()
+
     def start_export(
         self, year: int, params: dict[str, Any], bucket_prefix: str, description: str
     ) -> str:
         ee = self._ee
-        shares = self._image(year, params)
+        if params["mode"] == MONTHLY:
+            shares = self._monthly(year, params)
+        else:
+            shares = self._image(year, params)
         name = params["files"][year].removesuffix(".tif")
         task = ee.batch.Export.image.toCloudStorage(
             image=shares,
