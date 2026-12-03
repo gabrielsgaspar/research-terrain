@@ -186,23 +186,46 @@ def finalist_keys(
     return keyed.drop("margin_keys")
 
 
-def asset_flags(assets: pl.DataFrame, e: int, main: int) -> pl.DataFrame:
+def asset_flags(assets: pl.DataFrame, e: int, main: int) -> tuple[pl.DataFrame, dict[str, int]]:
     """The mayoral candidacies of `e`'s main election (and its run-off code) in
-    candidate_rural_assets, by normalised keys: `sg_ue_n`, `sq_n`, `declared`, `rural`, `cms`.
-    Stops if a key appears twice."""
+    candidate_rural_assets, by normalised keys: `sg_ue_n`, `sq_n`, `declared`, `rural`, `cms`;
+    and counts of the keys held under both codes (`both`) and of those whose two rows differ
+    (`both_differ`).
+
+    A (unit, `sq_candidato`) key can be held under both `main` and `main + 1`: the same
+    candidacy listed for the run-off (the run-off code is `main` in some years' files and
+    `main + 1` in others), or, before 2012, when the TSE numbered candidates within each
+    municipality (research/lessons.md, 2026-11-02), another candidacy of a supplementary
+    election in the same town. Every finalist is a candidate of the main election, so the row
+    under `main` is used, and the one under `main + 1` only when there is none. Stops if a key
+    repeats under one code."""
     year = assets.filter(
         (pl.col("ano_eleicao").cast(pl.Int64) == e)
         & pl.col("cd_eleicao").cast(pl.Int64).is_in([main, main + 1])
     ).select(
         _norm("sg_ue").alias("sg_ue_n"),
         _norm("sq_candidato").alias("sq_n"),
-        (pl.col("n_items") > 0).alias("declared"),
+        pl.col("cd_eleicao").cast(pl.Int64).alias("code"),
+        pl.col("n_items").cast(pl.Int64),
         pl.col("rural"),
         pl.col("cms_ruralist").alias("cms"),
     )
-    if year.select(pl.struct("sg_ue_n", "sq_n").is_duplicated().any()).item():
-        raise BuildError(f"{e}: a mayoral candidacy appears twice in candidate_rural_assets")
-    return year
+    keys = ["sg_ue_n", "sq_n"]
+    if year.select(pl.struct(*keys, "code").is_duplicated().any()).item():
+        raise BuildError(f"{e}: a mayoral candidacy appears twice under one election code")
+    pairs = year.group_by(keys).agg(
+        pl.len().alias("n"), pl.struct("n_items", "rural", "cms").n_unique().alias("versions")
+    )
+    counts = {
+        "both": pairs.filter(pl.col("n") > 1).height,
+        "both_differ": pairs.filter(pl.col("versions") > 1).height,
+    }
+    flags = (
+        year.sort([*keys, "code"])
+        .unique(subset=keys, keep="first", maintain_order=True)
+        .select(*keys, (pl.col("n_items") > 0).alias("declared"), "rural", "cms")
+    )
+    return flags, counts
 
 
 def race_table(keys: pl.DataFrame, flags: pl.DataFrame) -> tuple[pl.DataFrame, int]:
@@ -650,7 +673,7 @@ def build(
         races = keys.select("cd_ibge").unique().height
         if not min_races <= races <= max_races:
             raise BuildError(f"{e}: {races} races, outside {min_races}-{max_races}")
-        flags = asset_flags(assets, e, ap.main_election(cv))
+        flags, in_both_codes = asset_flags(assets, e, ap.main_election(cv))
         race, missing = race_table(keys, flags)
         check_missing_assets(e, keys.height, missing, max_missing_assets)
         pop = population.filter(pl.col("ano") == e).drop("ano")
@@ -675,6 +698,8 @@ def build(
         notes.append(
             f"E{e}: races={half.height}, races_both_halves={table.height}, "
             f"finalists_not_in_assets={missing}, "
+            f"asset_keys_under_both_codes={in_both_codes['both']} "
+            f"(rows differ {in_both_codes['both_differ']}), "
             f"one_rural={n(pl.col('n_rural') == 1)}, two_rural={n(pl.col('n_rural') == 2)}, "
             f"no_rural={n(pl.col('n_rural') == 0)}, one_cms={n(pl.col('n_cms') == 1)}, "
             f"northeast={n(pl.col('northeast'))}, "
