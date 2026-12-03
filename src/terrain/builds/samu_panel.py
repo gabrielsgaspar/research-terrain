@@ -35,6 +35,11 @@ YEARS = tuple(range(2005, 2025))
 MOBILE_URGENCY = cnes_acquire.MOBILE_URGENCY  # "42"
 REGULATION = "76"  # Central de Regulação das Urgências
 MAX_UNMATCHED_SHARE = 0.01  # of a year's rows whose code matches no municipality
+# The Federal District has one municipality, Brasília (530010), but CNES gives
+# its administrative regions codes of their own (530020-530180: 1,368 rows in
+# December 2005, data-pipeline run 47201579987). Every 53xxxx code is Brasília.
+DF_PREFIX = "53"
+BRASILIA = "530010"
 _YEAR_FILE = re.compile(r"cnes_st_(\d{4})12\.csv\.gz$")
 
 
@@ -84,14 +89,21 @@ def code_map(municipalities: pl.DataFrame) -> pl.DataFrame:
     return table
 
 
-def year_counts(year: int, frame: pl.DataFrame, codes: pl.DataFrame) -> tuple[pl.DataFrame, int]:
-    """Counts per municipality for one year, and the rows whose code matches none.
+def year_counts(
+    year: int, frame: pl.DataFrame, codes: pl.DataFrame
+) -> tuple[pl.DataFrame, int, int]:
+    """Counts per municipality for one year, the rows whose code matches none,
+    and the Federal District rows moved from a region's code to Brasília's.
 
     Stops, after writing a profile, if more than MAX_UNMATCHED_SHARE of the
     year's rows match no municipality.
     """
+    code = pl.col("codufmun")
+    in_region = code.str.starts_with(DF_PREFIX) & (code != BRASILIA)
+    df_regions = int(frame.select(in_region.sum()).item())
+    cd6 = pl.when(in_region).then(pl.lit(BRASILIA)).otherwise(code).alias("cd6")
     counts = (
-        frame.group_by(pl.col("codufmun").alias("cd6"))
+        frame.group_by(cd6)
         .agg(
             n_mobile_urgency=(pl.col("tp_unid") == MOBILE_URGENCY).sum().cast(pl.Int64),
             n_regulation=(pl.col("tp_unid") == REGULATION).sum().cast(pl.Int64),
@@ -113,7 +125,7 @@ def year_counts(year: int, frame: pl.DataFrame, codes: pl.DataFrame) -> tuple[pl
             f"(more than {MAX_UNMATCHED_SHARE:.0%})"
         )
     matched = counts.filter(pl.col("cd_ibge").is_not_null()).drop("cd6")
-    return matched.with_columns(year=pl.lit(year, dtype=pl.Int64)), unmatched
+    return matched.with_columns(year=pl.lit(year, dtype=pl.Int64)), unmatched, df_regions
 
 
 def panel(municipalities: pl.DataFrame, years: dict[int, pl.DataFrame]) -> tuple[pl.DataFrame, str]:
@@ -121,10 +133,11 @@ def panel(municipalities: pl.DataFrame, years: dict[int, pl.DataFrame]) -> tuple
     codes = code_map(municipalities)
     parts, notes = [], []
     for year in sorted(years):
-        counts, unmatched = year_counts(year, years[year], codes)
+        counts, unmatched, df_regions = year_counts(year, years[year], codes)
         parts.append(counts)
         notes.append(
             f"{year}: rows={years[year].height} unmatched_rows={unmatched} "
+            f"df_region_rows={df_regions} "
             f"towns_with_type42={int((counts['n_mobile_urgency'] > 0).sum())} "
             f"type42={int(counts['n_mobile_urgency'].sum())} "
             f"towns_in_cnes={counts.height}"
