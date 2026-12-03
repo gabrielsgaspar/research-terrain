@@ -16,6 +16,20 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-03: Same show, different price: Paraná show data fail three gate rules (idea 0015, issue #576)
+- Tried: campaign 0018 ran one gate (`research/explore-runs/0015/47175180511.md`)
+  on the exploration half: counts and shares only, no fee compared, no model
+  fitted. The main run and its follow-up task did not run.
+- Result: one-show reais are 69.1% of single-show attempts (rule: at least
+  80%). 50 artist keys have 5 one-show commitments in 12 months (rule: at least
+  100). Matching to municipalities is 100.0%. The minimum detectable effect is
+  3.66 ln points at sigma 1.283, against 0.09531 (ln 1.10).
+- Why: there are too few same-artist, same-month comparisons: 3 cells before
+  elections have both kinds of buyer, and a cell has 1.044 buyers on average.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0018-same-show-different-price/report.md`) recommends
+  `dead`, and notes that a market with more repeat artists would be a new idea.
+
 ## 2026-11-30: Why did the incumbency curse reverse in 2020: race type does not explain it, the campaign-fund rival did not run (idea 0012, issue #533)
 - Tried: campaign 0017 ran a rivals script (`research/explore-runs/0012/46453391050.md`)
   and one fork with the finalist's own win as the outcome

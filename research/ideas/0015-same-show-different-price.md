@@ -1,7 +1,7 @@
 ---
 id: "0015"
 title: "Same show, different price: active and passive waste in municipal hiring of artists"
-status: exploring
+status: dead
 created: 2026-12-03
 updated: 2026-12-03
 datasets:
@@ -256,6 +256,11 @@ Power, from counts only (no fee read), declared here before the gate:
 - 2026-12-03: proposed (Gabriel's planner prompt, 2026-12-03).
 - 2026-12-03: exploring. Campaign 0018 (`research/campaigns/0018-same-show-different-price/`)
   starts when this pull request merges.
+- 2026-12-03: dead, the recommendation of campaign 0018's close-out report (`research/campaigns/0018-same-show-different-price/report.md`); Gabriel accepts it by approving this pull request. The gate run met three of four kill rules on the exploration half: one-show reais were 69.1% of single-show attempts, 50 artists had 5 shows in 12 months, and the minimum detectable effect was 3.66 ln points against 0.09531.
+
+## Variants tried
+
+None: no fork was declared (campaign 0018).
 
 ## Log
 
