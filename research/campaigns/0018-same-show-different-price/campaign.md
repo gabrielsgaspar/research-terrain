@@ -328,8 +328,17 @@ through the planner: "Yes, I have read Best, Hjort and Szakonyi".
 Builds dry-run: by the planner's decision (2026-12-03), no local dry run
 (the planner's link to GCS read at about 20 KB/s); instead the real build
 ran on a GitHub runner before this PR (owner PR #573; a build uploads
-only after every check passes). Its manifest notes: PLACEHOLDER (run id
-and notes, counts only). The 13 yearly acquires ran on runners
+only after every check passes): data-pipeline run 47147408030, manifest
+PR #574 (`data/derived/tcepr_shows_panel/10d75af97011f65f/`). Its notes,
+counts only: exploration/sealed rows per year 2013 438/412, 2014 502/501,
+2015 543/556, 2016 454/402, 2017 499/563, 2018 543/599, 2019 662/657,
+2020 158/135, 2021 241/247, 2022 1023/945, 2023 1241/1183, 2024
+1498/1340, 2025 1949/1722; no unmatched municipality code in any year; no
+town without revenue; 12-15 exploration towns a year without eligibility
+in 2013-2024 (none counted for 2025, which has no eligibility); one_show
+artist keys, both halves, 2502 before the key rule and 2293 after;
+exploration half: 9751 commitments, 3481 one_show, 1575 artists, 1479
+artist keys, 199 towns. The 13 yearly acquires ran on runners
 (manifests #559-#572); 2018 and 2025 each skipped unreadable Despesa
 members of 1 and 2 towns (#565).
 
