@@ -1,0 +1,172 @@
+---
+id: "0020"
+title: "Do disasters put adaptation on the ballot? What mayoral platforms promise after floods, landslides and droughts"
+status: exploring
+created: 2026-12-03
+updated: 2026-12-03
+datasets:
+  - tse_platforms
+  - tse_candidates
+  - tse_results
+  - municipalities
+  - ibge_population_annual
+  - mayor_incumbency_panel
+kill_criteria:
+  - "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Measure quality (k2): the classifier's cross-validated macro-F1 is under 0.80, or two-pass Cohen's kappa is under 0.70, on the codebook's classes (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Power (k3): the minimum detectable effect on the adaptation-specific share of segments is above 25% of its mean, computed from design counts and the measure's spread in never-exposed towns, with no exposed-town outcome read (decided by the planner under Gabriel's delegation of 2026-12-03)."
+related: ["0018"]
+---
+
+# 0020: Do disasters put adaptation on the ballot?
+
+## Claim
+
+After a town is hit by extreme rainfall or drought in the four years
+before a municipal election, mayoral candidates commit to adaptation in
+the platforms they file with the TSE, and they do it specifically
+(drainage, slope containment, early warning, Defesa Civil, water
+security, relocation), not only as relief or reconstruction. Candidates
+who promise specific adaptation win more votes in hit towns than in
+others.
+
+## Prediction
+
+Written before any platform or vote was read.
+
+- Supply: the adaptation-specific share of a platform's segments rises in
+  towns exposed in the four years before the election, against the same
+  town in another cycle (town and cycle fixed effects).
+- Relief, not prevention: voters reward relief more than preparedness
+  (Healy and Malhotra 2009), so the reconstruction/relief share may rise
+  more than the specific-adaptation share. A rise in relief only, with no
+  rise in specific adaptation, counts against the "adaptation on the
+  ballot" claim.
+- Demand: the vote share of candidates who promise specific adaptation is
+  higher in exposed towns than in unexposed ones. No difference counts
+  against it.
+- A null on supply in both cycles, with the measure passing k1 and k2 and
+  k3 passing, counts against the idea.
+
+## Why economists would care
+
+- Political supply of public goods after shocks: whether office-seekers
+  answer a salient local risk with prevention (a public good with
+  delayed, invisible returns) or with relief (visible, targeted).
+- Healy and Malhotra (2009, APSR): voters reward relief spending, not
+  preparedness. Filed platforms let us see the supply side of that
+  trade-off before anyone is elected.
+- Climate adaptation and democracy: whether local elections create a
+  demand for adaptation in the places that need it most.
+
+## Closest work
+
+From w-ideas' vetting (2026-12-03), re-checked by the designer (w-adapt)
+on 2026-12-03 with Consensus and web searches in English and Portuguese.
+
+- Le Pennec ("Promises, Policies, and Accountability: Evidence from
+  Brazilian Mayors", CIREQ 2026): 46,000 platforms predict policy. Not
+  about disasters or adaptation.
+- Pianta et al. (2026, AJPS), "Global harms, local profits": large fires
+  in Brazil raise support for green candidates only where the cleared
+  land brings no gain. Votes, not platforms (unverified).
+- Monteiro (FGV working paper, 2024), "Playing with fire": fires and votes
+  for the greenest gubernatorial candidate, a weak negative link. Votes
+  only.
+- Vieira (2025, USP dissertation), "Voting green": disasters in the Atlas
+  of Natural Disasters and party vote shares in the 2012-2020 municipal
+  elections. Votes by party, not platforms; declared disasters, not
+  physical exposure (unverified).
+- Revista Sul-Americana de Ciência Política (UFPel, 2025): climate and
+  environmental proposals in the platforms of mayors elected in 2024 in
+  Rio Grande do Sul towns hit by the floods. Qualitative, winners only,
+  one state (unverified).
+- Greenpeace Brasil and Agência Pública's "Climômetro" (2024): reviews of
+  capital-city platforms; most lacked adaptation proposals. Descriptive.
+- Democracy Reporting International / FGV (2024): social-media posts of
+  candidates; floods raised posting about reconstruction.
+- Birch (2023, EJPR): floods in England reward parties by their
+  environmental positions. Hilbig et al. (2023, JOP): the 2021 German
+  flood barely moved Green support; voters asked for relief.
+- Cooperman (2022, CPS): drought declarations in Brazil are strategic,
+  so exposure here is physical (CHIRPS), never a declaration.
+- Not done, as far as found: what filed platforms promise after physical
+  disasters, nationally, and the vote return to adaptation promises.
+
+## Scores (w-ideas vetting, 2026-12-03)
+
+(1) economic question 4, (2) reach 5 (climate adaptation and democracy),
+(3) novelty 4, (4) data 3 (platforms verified, extraction untested, about
+35 GB for four cycles), (5) speed to a first gate 4. **Total 20.**
+
+## Design
+
+Decided by the planner under Gabriel's delegation of 2026-12-03.
+
+- **Unit.** Mayoral candidacy (platform) in the ordinary municipal
+  elections of 2020 and 2024; town and cycle for the supply side.
+  Exploration half only. 2016 is added only if the gate survives (a fork
+  or a later owner pull request).
+- **Measure (decision 0018).** Platforms are cut into segments of one or
+  two sentences. A model labels at most 15,000 exploration-half segments,
+  stratified by exposure and state, against a written codebook (owner
+  step, outside workflows, only after the planner's go). Classes:
+  adaptation-specific (drainage, slope containment, early warning, Defesa
+  Civil, water security, relocation), adaptation-generic,
+  reconstruction/relief, environment-other, none. A plain classifier
+  trained on the labels is applied to every segment. Outcome: the share of
+  a platform's segments in each class, and whether it has any
+  adaptation-specific segment.
+- **Exposure.** CHIRPS daily precipitation (UCSB-CHG/CHIRPS/DAILY, Earth
+  Engine), monthly municipal means 2008-2024. A town is exposed if any
+  month in the four years before the election is above the town's own
+  99th percentile of monthly precipitation; drought if the 12-month
+  SPI-like anomaly falls below -1.5. The rule is fixed in code before any
+  platform is read.
+- **Comparison.** Town and cycle fixed effects: the same town's platforms
+  in an exposed cycle against an unexposed one. Second stage: vote share
+  of candidates who promise specific adaptation, exposed against
+  unexposed towns.
+- **Gate first.** Counts, coverage, measure quality and power, with no
+  outcome read: k1-k3 in the front matter.
+
+## Data needed
+
+- New, this idea's owner pull requests:
+  - `tse_platforms`: the TSE's `proposta_governo_<year>_<UF>.zip`, one zip
+    per state and year (2020: 10.42 GB; 2024: 10.02 GB; largest zip SP
+    2024, 1.43 GB; sizes by HEAD on 2026-12-03). Streamed one
+    zip at a time; only the text extracted from each PDF and counts reach
+    the bucket.
+  - `platform_segments`: segments of exploration-half mayoral platforms,
+    with coverage counts.
+  - CHIRPS municipal monthly precipitation (second owner pull request).
+- Already in the catalog: `tse_candidates`, `tse_results`,
+  `municipalities`, `ibge_population_annual`, `mayor_incumbency_panel`.
+- Checked 2026-12-03 on AC 2024 (63 PDFs, 1,166 pages): 61 of 63 PDF
+  names match a mayoral candidacy of `consulta_cand_2024` by
+  SQ_CANDIDATO; 59 of 63 PDFs have at least 150 non-space characters of
+  text per page (pypdf). Counts only; no text was read.
+- Owner steps: the PDF library `pypdf` added to `uv.lock` (first owner
+  pull request); hand labels for decision 0018 point 7, which are
+  Gabriel's, needed before any registration.
+
+## Provenance
+
+- The question, theory, closest papers and scores are w-ideas' vetting
+  (`_local/planner/ideas.md`, section 8, 2026-12-03).
+- Cycles, codebook classes, labelling cap, exposure rules, design and kill
+  rules k1-k3 were decided by the planner under Gabriel's delegation of
+  2026-12-03.
+- The novelty re-check, the AC 2024 counts and the data plan are the
+  designer's (w-adapt, 2026-12-03).
+
+## Status
+
+- 2026-12-03: exploring. Data pull requests first; campaign 0021 once
+  the data is built.
+
+## Log
+
+- Owner pull request "Idea 0020 and the platform data (tse_platforms,
+  platform_segments)": this file.
