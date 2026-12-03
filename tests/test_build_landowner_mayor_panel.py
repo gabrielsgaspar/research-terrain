@@ -144,7 +144,12 @@ def month_rows(year, month, *, sub=True, comma=False, pad=True, scale=1.0):
         if town is None:
             continue
         v = itr_of(town, year) / 12 * scale
-        for label, d3 in (("ITR", v * 0.8), ("FUNDEB", v * 0.2)):
+        # January carries an AJUSTE FUNDEB row (as the real 2020-01 file does): the month's
+        # gross ITR is still v only if every ITR row is summed
+        parts = [("ITR", v * 0.8), ("FUNDEB", v * 0.2)]
+        if month == 1:
+            parts = [("ITR", v * 0.8), ("FUNDEB", v * 0.25), ("AJUSTE FUNDEB", -v * 0.05)]
+        for label, d3 in parts:
             text = f"{d3:.4f}".replace(".", ",") if comma else f"{d3:.4f}"
             row = [name, uf, str(year), mm, "0", "", text, "ITR", label]
             out.append(row if sub else row[:-1])
@@ -388,10 +393,22 @@ def test_a_month_in_two_files_that_differ_stops(tmp_path):
         run(store, inputs, tmp_path)
 
 
-def test_an_unknown_itr_sub_label_stops(tmp_path):
+def test_every_tesouro_problem_is_listed_in_one_stop(tmp_path):
+    # an unknown sub-label in January 2019, and the rest of 2019 missing: one stop names both
     store, inputs = stage(tmp_path, tesouro=tesouro_files(bad_sub=True))
-    with pytest.raises(BuildError, match="ITR rows have another sub-label: \\['OUTRO'\\]"):
+    with pytest.raises(BuildError) as err:
         run(store, inputs, tmp_path)
+    message = str(err.value)
+    assert message.startswith("2 Tesouro problems: ")
+    assert "ITR sub-label 'OUTRO' is not in ['ITR', 'FUNDEB', 'AJUSTE FUNDEB']" in message
+    assert "no file holds 11 months of 2011-2025: 2019-02" in message
+
+
+def test_the_notes_count_itr_rows_per_sub_label(tmp_path):
+    store, inputs = stage(tmp_path)
+    notes = run(store, inputs, tmp_path)["notes"]
+    labels = notes.split("itr_sub_labels=")[1].split(",")[0]
+    assert labels.startswith("(no column):") and "AJUSTE FUNDEB:" in labels
 
 
 def test_too_many_unmatched_names_stop(tmp_path):

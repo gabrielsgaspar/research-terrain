@@ -78,9 +78,10 @@ election and its run-off code, joined on `sg_ue` and `sq_candidato` without lead
 ## ITR (`terrain.itr`)
 
 - **Gross ITR of a month:** for each municipality, sum the three ten-day columns over every row
-  whose `Item transferência` is exactly `ITR`. Its sub-labels `ITR` (the transfer) and `FUNDEB`
-  (the share withheld for FUNDEB) are both included; the 2018-05 file has no sub-label column
-  and the same two rows. A month's amounts may be below 0 (adjustments).
+  whose `Item transferência` is exactly `ITR`. Its sub-labels `ITR` (the transfer), `FUNDEB`
+  (the share withheld for FUNDEB) and `AJUSTE FUNDEB` (an adjustment of that share; found by
+  the first real build, run 47208329364, in the 2020-01 file) are all included; the 2018-05 file
+  has no sub-label column. A month's amounts may be below 0 (adjustments).
 - **Gross ITR of a year:** the sum of its 12 months. A municipality in a month's file with no ITR
   row got 0 that month; one in no file of the year has no value. A yearly total below 0 is null.
   Only 2007 to 2025 are used: every month of those years must be in some file.
@@ -102,7 +103,8 @@ Amounts are nominal; the estimate compares races of one election (election fixed
 
 ## Checks the build enforces
 
-Each raises `BuildError` before anything is uploaded (profiles with counts where named).
+Each raises `BuildError` before anything is uploaded (profiles with counts where named). The
+Tesouro checks are all run over every file first, and one error lists every problem found.
 
 - Every finalist of `mayor_year` is found once, with the same margin (to 1e-9).
 - 2008-2020: the exploration half's (`cd_ibge`, `party`) are the incumbency panel's rows and the
@@ -111,9 +113,9 @@ Each raises `BuildError` before anything is uploaded (profiles with counts where
 - At most 1% of an election's finalists missing from `candidate_rural_assets`
   (`finalists_in_assets`); a candidacy key twice in that table stops.
 - Tesouro: a readable year and month in every row; a readable amount in every ITR row; no ITR
-  sub-label other than `ITR` and `FUNDEB`; no conflicting copies of a month; every month of
-  2007-2025 present; no name that fits two codes; at most 1% of the files' (UF, name) pairs
-  without a code (`tesouro_names`; the notes list up to 10).
+  sub-label other than `ITR`, `FUNDEB` and `AJUSTE FUNDEB`; no conflicting copies of a month;
+  every month of 2007-2025 present; no name that fits two codes; at most 1% of the files' (UF,
+  name) pairs without a code (`tesouro_names`; the notes list up to 10).
 - Farm area: 7-digit codes, variables 183 and 184 only, at least 5,500 numeric areas.
 - The contract's columns and types; one row per municipality and election; no 11-, 12- or
   14-digit number in a text column.
@@ -123,7 +125,8 @@ Each raises `BuildError` before anything is uploaded (profiles with counts where
 Counts only, never an amount or an outcome:
 
 - `farm_area`: municipalities, numeric areas, missing areas.
-- `itr`: files, rows, ITR rows, first and last month, the complete years, months found in two
+- `itr`: files, rows, ITR rows, ITR rows per sub-label (`(no column)` for the 2018-05
+  layout), first and last month, the complete years, months found in two
   files, name pairs, unmatched names (up to 10, as `UF:NAME`), names matched by variant,
   code-years with two names, code-years below 0, municipalities with a series; and the
   municipalities per year in the files.
