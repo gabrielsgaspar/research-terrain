@@ -27,6 +27,9 @@ by `src/terrain/tcepr.py`, one target per year: `pipeline/acquire/tcepr_shows_<y
 
 ## Identifiers: nothing personal is written
 
+Gabriel's OK, 2026-12-03 ('yes'): TCE-PR data with CPFs may be processed in memory only;
+nothing personal is written.
+
 The source holds CPFs and names: creditors' documents (`nrDocCredor`, a CPF where
 `sgDocCredor` is `CPF`) and names (`nmCredor`, where MEI firm names can contain the owner's
 CPF), the officials' fields (`nrDocOrdernador`, `nmOrdernador`, `nrDocLiquidante`,
@@ -64,6 +67,10 @@ CPF), the officials' fields (`nrDocOrdernador`, `nmOrdernador`, `nrDocLiquidante
 5. `no_show_item`: neither a show budget item (element 36/39 with item 05, 23 or 99, or
    subfunction 392) nor linked to an inexigibilidade procedure.
 6. `one_show`: everything else. Only these rows are single-show fees.
+
+For the measurement rule, "show reais" are single-show attempts (Gabriel, 'single',
+2026-12-03): `one_show` reais over the reais of `one_show`, `no_artist`, `multi_artist` and
+`no_show_item`; `bundle` and `multi_show` are left out of both.
 
 Profile, 2024, 16 of 399 municipalities (every 27th IBGE code), from a local session on
 2026-12-03, counts only: of 216,848 commitments, 127 rows are written; `one_show` 60 (55
