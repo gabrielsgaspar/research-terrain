@@ -201,8 +201,11 @@ def test_exposure_flags(built):
     assert a2020["months_above_p99"] == 1 and a2020["max_mm"] == pytest.approx(500.0)
     assert (a2020["window_start"], a2020["window_end"]) == ("2016-09", "2020-08")
     c2024 = ex.filter((pl.col("cd_ibge") == C) & (pl.col("election") == 2024)).row(0, named=True)
-    assert c2024["spi12_min"] < rx.DROUGHT_Z and c2024["months_spi12_below"] >= 1
+    assert c2024["spi12_min"] < rx.DROUGHT_Z
+    assert c2024["longest_spi12_run"] >= rx.DROUGHT_MONTHS  # a whole dry year
     assert "2020 window 2016-09 to 2020-08: exposed=1" in m["notes"]
+    assert "drought: at least 6 consecutive window months" in m["notes"]
+    assert "any_month_below=" in m["notes"]
 
 
 def test_spi_like_standardizes_on_the_normal_only():
@@ -249,7 +252,34 @@ def test_exposure_rule_on_random_series(seed):
         assert row["p99_mm"] == pytest.approx(p99)
         assert row["months_above_p99"] == int((precip[i, a:b] > p99).sum())
         assert row["exposed"] == (row["months_above_p99"] > 0)
-        assert row["drought"] == (row["spi12_min"] < rx.DROUGHT_Z)
+        z = rx.spi_like(precip, 1981)[i, a:b] < rx.DROUGHT_Z
+        longest, run = 0, 0
+        for below in z:
+            run = run + 1 if below else 0
+            longest = max(longest, run)
+        assert row["months_spi12_below"] == int(z.sum())
+        assert row["longest_spi12_run"] == longest
+        assert row["drought"] == (longest >= rx.DROUGHT_MONTHS)
+
+
+def test_longest_run():
+    mask = np.array([[1, 1, 0, 1, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1]], bool)
+    assert rx.longest_run(mask).tolist() == [3, 0, 7]
+
+
+@pytest.mark.parametrize(("dry", "drought"), [(5, False), (6, True)])
+def test_drought_needs_six_consecutive_months_below(dry, drought, monkeypatch):
+    # anomalies set directly: -2 for `dry` consecutive window months, -2 again in isolated
+    # months elsewhere (many months below in all, but never 6 in a row unless `dry` is 6)
+    a = rx.month_index(2016, 9, 1981)
+    z = np.zeros((1, 44 * 12))
+    z[0, a + 10 : a + 10 + dry] = -2.0
+    z[0, a + 30 : a + 48 : 2] = -2.0
+    monkeypatch.setattr(rx, "spi_like", lambda precip, first_year: z)
+    precip = np.random.default_rng(3).gamma(2.0, 60.0, size=(1, 44 * 12))
+    row = rx.exposure_rows(["2900108"], precip, 1981, [2020]).row(0, named=True)
+    assert row["months_spi12_below"] == dry + 9 and row["longest_spi12_run"] == dry
+    assert row["drought"] is drought
 
 
 def test_overlap_weights_sum_to_the_area():
