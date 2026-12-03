@@ -971,6 +971,22 @@ datasets:
       naming fazenda, gado, sitio or agropecuaria). No asset text, item value, CPF or título is
       stored. Built by src/terrain/builds/candidate_rural_assets.py.
 
+  - name: landowner_mayor_panel
+    source: built from tse_results, tse_candidates, candidate_rural_assets, mayor_incumbency_panel, municipalities, ibge_population_annual, ibge_farm_area_2017 and tesouro_transfers_2007 to tesouro_transfers_2026, split by half
+    licence: public (TSE, IBGE; Tesouro files ODbL), as its sources
+    derived: data/derived/landowner_mayor_panel/
+    sealed: sealed/outcomes/landowner_mayor_panel/
+    contract: data/contracts/landowner_mayor_panel.md
+    status: planned
+    notes: >
+      Idea 0017, campaign 0019: one row per two-finalist mayoral race of 2008-2024 (the
+      incumbency panel's races, recomputed with its code) with both finalists' rural-asset
+      flags, the landholder's margin where exactly one holds rural land or cattle, the farm
+      area (Censo 2017), and the ITR transferred to the municipality (the year before, the
+      term's mean, a lagged stand-in) with its logs per hectare and per inhabitant and the
+      year the transfer doubled (the agreement). Rules in src/terrain/itr.py. Exploration-half
+      rows in derived, the rest sealed. Built by src/terrain/builds/landowner_mayor_panel.py.
+
   - name: amendments_monthly
     source: built from tse_general, cgu_amendments, tse_results, tse_candidates, municipalities and camara_deputies, split by half
     licence: public (TSE, CGU), as its sources

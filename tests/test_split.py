@@ -231,6 +231,7 @@ SEALED = {
     "amendments_objects": "sealed/outcomes/amendments_objects/",
     "tcepr_shows_panel": "sealed/outcomes/tcepr_shows_panel/",
     "platform_segments": "sealed/outcomes/platform_segments/",
+    "landowner_mayor_panel": "sealed/outcomes/landowner_mayor_panel/",
 }
 
 
