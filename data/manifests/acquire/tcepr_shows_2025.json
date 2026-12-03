@@ -1,0 +1,30 @@
+{
+  "dataset": "tcepr_shows_2025",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tcepr/shows/2025/2026-12-03/",
+  "created_at": "2026-12-03T14:56:59.304770+00:00",
+  "code_commit": "cec7168fe96707f64b4211b204d35f1dfeedddf5",
+  "sources": [
+    {
+      "url": "https://pit.tce.pr.gov.br/Arquivos/2025_PIT_TodosArquivos.zip",
+      "last_modified": "Tue, 10 Nov 2026 18:54:46 GMT",
+      "etag": "\"992f8ef44471dd1:0\"",
+      "bytes": 1404379283,
+      "rule_sha256": "107b8198e2f639670ce1e32513b3641bab6a6600c95c7435186334e9c6424b61"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tcepr/shows/2025/2026-12-03/commitments_2025.csv.gz",
+      "sha256": "7f867f2ecb69e7b2d23ab221d608a0666aaeaaa7ffe781587974360e7bb672bd",
+      "bytes": 77587
+    },
+    {
+      "path": "data/raw/tcepr/shows/2025/2026-12-03/revenue_2025.csv.gz",
+      "sha256": "f696f1d47ebda79d84d87727a32cc6e64711011c5c274701e2ca54f8d6c9897e",
+      "bytes": 3816
+    }
+  ],
+  "notes": "year=2025; municipalities=399; rows=3671; empenhos_read=5061866; unreadable_despesa=2; verdict_bundle=892; verdict_multi_artist=160; verdict_multi_show=341; verdict_no_artist=823; verdict_no_show_item=18; verdict_not_show=287157; verdict_one_show=1437; one_show_artists=791; one_show_with_show_date=946; one_show_no_bid=1180; unreadable_members=2025_411605_Despesa.zip/2025_411605_Empenho.xml,2025_412040_Despesa.zip/2025_412040_Empenho.xml"
+}

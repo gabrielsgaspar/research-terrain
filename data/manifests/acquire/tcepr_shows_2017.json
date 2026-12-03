@@ -1,0 +1,30 @@
+{
+  "dataset": "tcepr_shows_2017",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tcepr/shows/2017/2026-12-03/",
+  "created_at": "2026-12-03T14:49:15.736881+00:00",
+  "code_commit": "85aade01a2b93cf4e1caf31091b62a908afc2397",
+  "sources": [
+    {
+      "url": "https://pit.tce.pr.gov.br/Arquivos/2017_PIT_TodosArquivos.zip",
+      "last_modified": "Sat, 01 Jan 2022 12:12:47 GMT",
+      "etag": "\"ad1d7fe38ffd71:0\"",
+      "bytes": 2026525761,
+      "rule_sha256": "5b2b3145cbdcc09b2397cd619eba64dbe0253f3e11eb0e061631fc7b23a4774f"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tcepr/shows/2017/2026-12-03/commitments_2017.csv.gz",
+      "sha256": "d5721713c45d472bcf1b46431adf1df4a75f9de0062d9b9b336724098dc22c1e",
+      "bytes": 23786
+    },
+    {
+      "path": "data/raw/tcepr/shows/2017/2026-12-03/revenue_2017.csv.gz",
+      "sha256": "75dbd10f20b2c0d2a855f66441c956122fe77da3d10a930a4217ce795a9a759c",
+      "bytes": 3714
+    }
+  ],
+  "notes": "year=2017; municipalities=399; rows=1062; empenhos_read=3977064; verdict_bundle=242; verdict_multi_artist=46; verdict_multi_show=97; verdict_no_artist=290; verdict_no_show_item=4; verdict_not_show=152587; verdict_one_show=383; one_show_artists=238; one_show_with_show_date=210; one_show_no_bid=292"
+}
