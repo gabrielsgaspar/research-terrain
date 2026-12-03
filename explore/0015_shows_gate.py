@@ -202,8 +202,8 @@ def power(df: pl.DataFrame) -> dict[str, float | int | None]:
     return out
 
 
-def counts(df: pl.DataFrame, towns: pl.DataFrame) -> dict[str, Any]:
-    """Rows, `one_show` rows, buyers with a commitment, town-year rows, rows per year of `ym`."""
+def counts(df: pl.DataFrame) -> dict[str, Any]:
+    """Rows, `one_show` rows, buyers with a commitment, rows per year of `ym`."""
     per_year = (
         df.filter(pl.col("ym").is_not_null())
         .group_by((pl.col("ym") // 100).alias("year"))
@@ -214,19 +214,18 @@ def counts(df: pl.DataFrame, towns: pl.DataFrame) -> dict[str, Any]:
         "rows": df.height,
         "one_show": df.filter(pl.col("verdict") == "one_show").height,
         "towns": df["cd_ibge"].drop_nulls().n_unique(),
-        "town_rows": towns.height,
         "years": {str(y): n for y, n in per_year.iter_rows()},
     }
 
 
-def build_results(df: pl.DataFrame, towns: pl.DataFrame, coverage: pl.DataFrame) -> dict[str, Any]:
+def build_results(df: pl.DataFrame, coverage: pl.DataFrame) -> dict[str, Any]:
     """Nested dicts, so a kill rule's dotted path (`k1.share_single`) resolves; no key has a dot."""
     return {
         "k1": measurement(df),
         "k2": scale(df),
         "k3": geography(df, coverage),
         "power": power(df),
-        "counts": counts(df, towns),
+        "counts": counts(df),
     }
 
 
@@ -285,8 +284,7 @@ def summarize(results: dict[str, Any]) -> str:
             "",
             "## Counts",
             "",
-            f"- Rows {c['rows']}, one-show rows {c['one_show']}, buyers {c['towns']}, "
-            f"town-year rows {c['town_rows']}.",
+            f"- Rows {c['rows']}, one-show rows {c['one_show']}, buyers {c['towns']}.",
             f"- Rows per year: {years}.",
             "",
             "Nothing on the exploration half is a finding.",
@@ -314,8 +312,8 @@ def main() -> None:
             local.unlink()
             return frame
 
-        commitments, towns, coverage = load(read, half)
-    results = build_results(commitments, towns, coverage)
+        commitments, _towns, coverage = load(read, half)
+    results = build_results(commitments, coverage)
     write_results(args.out_dir, summarize(results), results)
 
 
