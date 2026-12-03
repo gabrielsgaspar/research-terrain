@@ -105,9 +105,11 @@ together; everything else is descriptive.
 6. **D6 No-bid contract.** The commitment is linked to an inexigibilidade
    procedure (against dispensa, pregão or no link). Hypothesis:
    **positive**.
-7. **D7 Middleman.** The creditor is paid for at least two distinct
-   artists in the data (an empresário or agency, not the artist's own
-   firm). Hypothesis: **positive** (an intermediary's markup).
+7. **D7 Middleman.** The creditor was paid for at least two distinct
+   artists in the commitment's year, across all Paraná municipalities
+   (an empresário or agency, not the artist's own firm). Computed in
+   memory by the acquire; no creditor key is stored (planner decision,
+   2026-12-03). Hypothesis: **positive** (an intermediary's markup).
 
 Against the idea as a whole: the kill criteria above (measurement, scale,
 geography, power). A design that survives them but finds no driver after
@@ -143,8 +145,14 @@ is (a count-free design number, not an outcome test).
 - **Value floor.** R$ 5,000 per commitment (below it, small local acts and
   partial payments dominate). TCE-PR's own panel uses R$ 20,000; the main
   run uses R$ 5,000 and reports the R$ 20,000 version as a check.
-- **Sample.** Exploration-half municipalities only (decision 0001), as
-  buyers. An artist x month cell needs at least two buyers.
+- **Sample.** Exploration-half municipalities only, as buyers. Paraná is
+  outside the Legal Amazon, so its exploration half is in the non-Amazon
+  list of decision 0011 (all 399 Paraná municipalities are in that split);
+  scripts call `exploration_municipalities(store, national=True)`. An
+  artist x month cell needs at least two buyers.
+- **Missing eligibility.** `mayor_incumbency_panel` has no row for a town
+  whose mayoral election had one candidate; such towns have no D1 and D2
+  value and are counted, not imputed.
 
 ## Design
 
