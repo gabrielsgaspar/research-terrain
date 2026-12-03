@@ -95,13 +95,13 @@ steps:
         field: main.d1_realised_mde
         op: ">"
         value: 0.09531
-        confirmed: false
+        confirmed: true
       - id: k2
         says: "Some estimate, standard error or p-value of the main run is not a finite number"
         field: estimates.finite
         op: "!="
         value: true
-        confirmed: false
+        confirmed: true
     on_kill: skip_dependents
 ---
 
@@ -156,7 +156,7 @@ public fees, with drivers declared in advance.
   value the power rule reads: "After controlling for the good being
   purchased and the month of the purchase, the standard deviation of log
   unit prices is 1.283" (section 4.3); the AER version was not checked.
-  Gabriel: PLACEHOLDER (pending: has he read it?).
+  Gabriel, 2026-12-03: "Yes, I have read Best, Hjort and Szakonyi".
 - **Bandiera, Prat and Valletti (2009)**, "Active and Passive Waste in
   Government Spending: Evidence from a Policy Experiment", *AER* 99(4),
   1278-1308. The 2008 working-paper text gives the 90th against 10th
@@ -318,11 +318,12 @@ Decided by the planner session on Gabriel's delegation (2026-12-03):
   counts-only gate (the main run makes estimates, so its referee should
   still rate R4).
 
-s4's two kill rules stay `confirmed: false` until Gabriel's words on them
-are relayed: PLACEHOLDER.
+s4's two kill rules (k1, the realised-power rule, the planner's extension
+of Gabriel's power rule; k2, a non-finite estimate) confirmed by Gabriel on
+2026-12-03, through the planner, in his words: "yes to the s4 rules".
 
-Closest paper: PLACEHOLDER (Gabriel's answer pending on whether he has
-read Best, Hjort and Szakonyi).
+Closest paper: Best, Hjort and Szakonyi (2023). Gabriel, 2026-12-03,
+through the planner: "Yes, I have read Best, Hjort and Szakonyi".
 
 Builds dry-run: PLACEHOLDER (the `tcepr_shows_panel` dry run on the 13
 real acquires, run by the planner; its notes go here).
