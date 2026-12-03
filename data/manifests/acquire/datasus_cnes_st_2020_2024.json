@@ -1,0 +1,51 @@
+{
+  "dataset": "datasus_cnes_st_2020_2024",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/datasus/cnes_st/2020-2024/2026-12-03/",
+  "created_at": "2026-12-03T20:19:10.389699+00:00",
+  "code_commit": "6e9172cb589dd442f38e4ae7728f3846de7b7527",
+  "sources": [
+    {
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/",
+      "last_modified": "20250117140455",
+      "etag": "0e80d1cd84e01ad90b033bf15392805e8c4381625299dcdfdc8b34156a31f74c",
+      "bytes": 88997292,
+      "files": 135,
+      "code_sha256": "ab39d19a16fefede321d1c14cc83b81b5dfa66936e034c7d89a38a6e57a06d72"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/datasus/cnes_st/2020-2024/2026-12-03/cnes_st_202012.csv.gz",
+      "sha256": "db0795fead964a372fc3afedb34c5839e2d665020b58ceb784283a097e0cc696",
+      "bytes": 1699457
+    },
+    {
+      "path": "data/raw/datasus/cnes_st/2020-2024/2026-12-03/cnes_st_202112.csv.gz",
+      "sha256": "df2a834ad679f3e70c37a5222be751e3fb1adf012dc2ddafb0e10100ae9ae3a8",
+      "bytes": 1861965
+    },
+    {
+      "path": "data/raw/datasus/cnes_st/2020-2024/2026-12-03/cnes_st_202212.csv.gz",
+      "sha256": "2ffc785513a1397fa57ca54060522d78c13917ff59189f7415b3f9c6b34c07f7",
+      "bytes": 1979384
+    },
+    {
+      "path": "data/raw/datasus/cnes_st/2020-2024/2026-12-03/cnes_st_202312.csv.gz",
+      "sha256": "52ac1bc62f6849cd1c10e544db733d364f9e26ae50dc9e745f3e131e93a6e6d4",
+      "bytes": 2082136
+    },
+    {
+      "path": "data/raw/datasus/cnes_st/2020-2024/2026-12-03/cnes_st_202412.csv.gz",
+      "sha256": "d46f78dca7a56e88dca4daea81ae2e89568df1038e5be90f39c5a2070ed842ec",
+      "bytes": 2258572
+    },
+    {
+      "path": "data/raw/datasus/cnes_st/2020-2024/2026-12-03/source_files.json",
+      "sha256": "77c87249a419357df6d8be86eba40e3c7eab50aa9afe17cd53c47e51df86d4e1",
+      "bytes": 25842
+    }
+  ],
+  "notes": "files=135; source_bytes=88997292; 2020: rows=332192 type42=4566 municipality_codes=5570; 2021: rows=364917 type42=4794 municipality_codes=5569; 2022: rows=388398 type42=4959 municipality_codes=5569; 2023: rows=407633 type42=5136 municipality_codes=5570; 2024: rows=445306 type42=5376 municipality_codes=5570"
+}
