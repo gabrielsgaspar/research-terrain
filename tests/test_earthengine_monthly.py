@@ -96,8 +96,8 @@ def test_params_from_the_catalog_are_pinned():
     assert p["file_dimensions"] == [1024, 896]
     assert all(d % p["shard_size"] == 0 for d in p["file_dimensions"])
     assert p["file_dimensions"][0] >= 905 and p["file_dimensions"][1] >= 782  # one file a year
-    assert p["years"] == list(range(2008, 2025)) and p["scale"] == 10
-    assert p["bands"][2008] == "precipitation"
+    assert p["years"] == list(range(1981, 2025)) and p["scale"] == 10
+    assert p["bands"][1981] == "precipitation"
     assert p["files"][2024] == "chirps_monthly_2024.tif"
     # the grid's edges are CHIRPS's own: whole 0.05 degree steps from -180 and 50
     for edge in (p["crs_transform"][2], p["crs_transform"][5]):

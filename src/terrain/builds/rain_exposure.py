@@ -11,13 +11,16 @@ Treatment-side data (decisions 0003 and 0011): not split by half.
 - Window: the 48 months that end with the month before the deadline for registering
   candidacies (`REGISTRATION`): platforms are filed with the registration, so the window
   closes before they are written.
-- Extreme rain: the town's own 99th percentile (`P99`, linear interpolation) of its monthly
-  totals over every acquired month, 2008-2024. A town is `exposed` if any month of the
-  window is strictly above it.
-- Drought: the 12-month total ending each month, from December 2008, standardized within
-  the town by calendar month (mean and standard deviation, `ddof` 1, over every year with a
-  total for that month). A town is in `drought` if any month of the window is below
-  `DROUGHT_Z`. A standardized anomaly, not a gamma-fitted SPI: hence "SPI-like".
+- Normal: both thresholds come from the town's 1981-2010 months only (`NORMAL`), so no
+  exposure window (2012-2024) sets its own threshold. The acquire runs 1981-2024.
+- Extreme rain: the town's own 99th percentile (`P99`, linear interpolation) of its 360
+  monthly totals of the normal. A town is `exposed` if any month of the window is strictly
+  above it.
+- Drought: the 12-month total ending each month (from December 1981), minus the town's
+  mean of such totals ending in the same calendar month within the normal, over their
+  standard deviation (`ddof` 1; 30 totals for December, 29 for the other months). A town is
+  in `drought` if any month of the window is below `DROUGHT_Z`. A standardized anomaly, not
+  a gamma-fitted SPI: hence "SPI-like".
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ import json
 import math
 import shutil
 import warnings
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -56,6 +60,7 @@ DROPPED = frozenset({"4300001", "4300002"})  # the lagoons of Rio Grande do Sul
 # Amendment 107/2020 moved it to 26 September).
 REGISTRATION = {2016: date(2016, 8, 15), 2020: date(2020, 9, 26), 2024: date(2024, 8, 15)}
 WINDOW_MONTHS = 48
+NORMAL = (1981, 2010)  # first and last year of the climate normal the thresholds come from
 P99 = 99.0
 DROUGHT_Z = -1.5
 SPI_MONTHS = 12
@@ -185,7 +190,7 @@ def read_year(path: Path, shape: tuple[int, ...]) -> np.ndarray:
 
 def municipal_months(
     years: list[int],
-    arrays: dict[int, np.ndarray],
+    read: Callable[[int], np.ndarray],
     owner: np.ndarray,
     offsets: np.ndarray,
     weights: np.ndarray,
@@ -193,13 +198,15 @@ def municipal_months(
     scale: int,
 ) -> tuple[np.ndarray, np.ndarray]:
     """`(precip, share)`, each (municipalities, months): the weighted mean total in mm (NaN
-    where no overlapping cell has data) and the share of the overlap weight with data."""
+    where no overlapping cell has data) and the share of the overlap weight with data.
+
+    `read(year)` gives the year's file as (cells, 13); one year is held at a time."""
     months = len(years) * 12
     precip = np.full((n, months), np.nan)
     share = np.zeros((n, months))
     total = np.bincount(owner, weights=weights, minlength=n)
     for i, year in enumerate(years):
-        flat = arrays[year][offsets]
+        flat = read(year)[offsets]
         w = weights * flat[:, -1]
         den = np.bincount(owner, weights=w, minlength=n)
         for m in range(12):
@@ -214,10 +221,18 @@ def municipal_months(
 # --- Exposure rules
 
 
-def spi_like(precip: np.ndarray) -> np.ndarray:
-    """12-month totals standardized within each row by calendar end month; NaN before the
-    first full 12 months and where a calendar month's standard deviation is 0."""
+def normal_columns(months: int, first_year: int) -> np.ndarray:
+    """True for the month columns whose year is inside `NORMAL`."""
+    year = first_year + np.arange(months) // 12
+    return (year >= NORMAL[0]) & (year <= NORMAL[1])
+
+
+def spi_like(precip: np.ndarray, first_year: int) -> np.ndarray:
+    """12-month totals standardized within each row by calendar end month, with the mean and
+    standard deviation of the totals ending inside `NORMAL`; NaN before the first full 12
+    months and where a calendar month's standard deviation is 0."""
     n, months = precip.shape
+    normal = normal_columns(months, first_year)
     sums = np.full((n, months), np.nan)
     if months >= SPI_MONTHS:
         csum = np.cumsum(np.concatenate([np.zeros((n, 1)), precip], axis=1), axis=1)
@@ -226,10 +241,11 @@ def spi_like(precip: np.ndarray) -> np.ndarray:
     for cal in range(12):
         cols = np.arange(cal, months, 12)
         block = sums[:, cols]
+        base = block[:, normal[cols]]
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", RuntimeWarning)
-            mean = np.nanmean(block, axis=1, keepdims=True)
-            sd = np.nanstd(block, axis=1, ddof=1, keepdims=True)
+            mean = np.nanmean(base, axis=1, keepdims=True)
+            sd = np.nanstd(base, axis=1, ddof=1, keepdims=True)
         with np.errstate(invalid="ignore", divide="ignore"):
             z[:, cols] = np.where(sd > 0, (block - mean) / sd, np.nan)
     return z
@@ -238,11 +254,15 @@ def spi_like(precip: np.ndarray) -> np.ndarray:
 def exposure_rows(
     codes: list[str], precip: np.ndarray, first_year: int, elections: list[int]
 ) -> pl.DataFrame:
+    months = precip.shape[1]
+    normal = normal_columns(months, first_year)
+    if first_year > NORMAL[0] or first_year + months // 12 - 1 < NORMAL[1]:
+        raise BuildError(f"the acquired months do not cover the {NORMAL[0]}-{NORMAL[1]} normal")
     has = ~np.isnan(precip).any(axis=1)
     p99 = np.full(len(codes), np.nan)
     if has.any():
-        p99[has] = np.percentile(precip[has], P99, axis=1, method="linear")
-    z = spi_like(precip)
+        p99[has] = np.percentile(precip[has][:, normal], P99, axis=1, method="linear")
+    z = spi_like(precip, first_year)
     frames = []
     for election in elections:
         start, end = window(election)
@@ -352,15 +372,16 @@ def build(
     flat_offsets = np.concatenate(offsets)
     flat_weights = np.concatenate(weights)
 
-    arrays: dict[int, np.ndarray] = {}
-    for year, entry in year_entries.items():
-        path = _fetch(store, entry, tmp_dir)
-        arrays[year] = read_year(path, params["shape"])
-        path.unlink(missing_ok=True)
+    def load(year: int) -> np.ndarray:
+        path = _fetch(store, year_entries[year], tmp_dir)
+        try:
+            return read_year(path, params["shape"])
+        finally:
+            path.unlink(missing_ok=True)
+
     precip, share = municipal_months(
-        years, arrays, owner, flat_offsets, flat_weights, len(codes), params["scale"]
+        years, load, owner, flat_offsets, flat_weights, len(codes), params["scale"]
     )
-    del arrays
 
     no_data = [c for c, row in zip(codes, precip, strict=True) if np.isnan(row).all()]
     gaps = [
@@ -402,6 +423,7 @@ def build(
 
     notes = [
         f"municipalities={n}, months={months} ({years[0]}-01 to {years[-1]}-12)",
+        f"thresholds from the {NORMAL[0]}-{NORMAL[1]} normal",
         f"cells_overlapped={len(np.unique(flat_offsets))}",
         f"no_data={len(no_data)} ({', '.join(no_data) or 'none'}), "
         f"some_months_missing={len(gaps)} ({', '.join(gaps) or 'none'})",

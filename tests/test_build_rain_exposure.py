@@ -22,7 +22,7 @@ from terrain.manifest import MANIFEST_NAME, validate_manifest
 from terrain.storage import MemoryStore
 
 DERIVED = "data/derived/rain_exposure/"
-YEARS = list(range(2008, 2025))
+YEARS = list(range(1981, 2025))
 ROWS, COLS = 4, 6
 STEP = 0.05
 X0, Y1 = -1000, -196  # cell (r, c) spans lon -50 + c*0.05 and lat -9.8 - r*0.05 (top)
@@ -55,7 +55,7 @@ def series(code, year, month):
         return 500.0 if (year, month) == (2019, 1) else 100.0 + (year % 3)
     if code == C:
         return 0.0 if year == 2022 else 100.0 + (year % 3)
-    return 200.0 + (year - 2008) * 2
+    return 200.0 + (year % 5) * 2
 
 
 def arrays():
@@ -67,8 +67,8 @@ def arrays():
             arr[0:2, 0:2, m - 1] = round(series(A, y, m) * 10)
             arr[0, 2, m - 1] = round(series(B, y, m) * 10)
             arr[2, 4, m - 1] = round(series(C, y, m) * 10)
-            arr[3, 0, m - 1] = 1000 + (y - 2008) * 10
-            arr[3, 1, m - 1] = 3000 + (y - 2008) * 10
+            arr[3, 0, m - 1] = 1000 + (y % 5) * 10
+            arr[3, 1, m - 1] = 3000 + (y % 5) * 10
         arr[0, 3, :] = 0  # the sea next to B
         out[y] = arr
     return out
@@ -173,14 +173,14 @@ def test_manifest(built):
 def test_monthly_means_weights_and_sea(built):
     store, _, m = built
     mon = read(store, m, "rain_monthly.parquet")
-    assert mon.columns == list(rx.MONTHLY_SCHEMA) and mon.height == 4 * 17 * 12
+    assert mon.columns == list(rx.MONTHLY_SCHEMA) and mon.height == 4 * 44 * 12
     one = mon.filter((pl.col("year") == 2019) & (pl.col("month") == 1))
     got = dict(zip(one["cd_ibge"], one["precip_mm"], strict=True))
     assert got[A] == pytest.approx(500.0)
-    assert got[B] == pytest.approx(200.0 + 11 * 2)  # the sea half-cell does not count
+    assert got[B] == pytest.approx(200.0 + 4 * 2)  # the sea half-cell does not count
     assert got[C] == pytest.approx(100.0)  # 2019 % 3 == 0
-    # D: two cells of one row, same weight: (100 + 11 + 300 + 11) / 2
-    assert got[D] == pytest.approx(211.0)
+    # D: two cells of one row, same weight: (100 + 4 + 300 + 4) / 2
+    assert got[D] == pytest.approx(204.0)
     share = dict(zip(one["cd_ibge"], one["data_share"], strict=True))
     assert share[B] == pytest.approx(1 / 1.5) and share[A] == pytest.approx(1.0)
 
@@ -205,27 +205,47 @@ def test_exposure_flags(built):
     assert "2020 window 2016-09 to 2020-08: exposed=1" in m["notes"]
 
 
-def test_spi_like_matches_a_direct_computation():
+def test_spi_like_standardizes_on_the_normal_only():
     rng = np.random.default_rng(7)
-    precip = rng.gamma(2.0, 50.0, size=(3, 17 * 12))
-    z = rx.spi_like(precip)
-    t = 12 * 10 + 4  # May 2018
-    sums = {s: precip[1, s - 11 : s + 1].sum() for s in range(11, 204)}
-    same = [sums[s] for s in range(11, 204) if s % 12 == t % 12]
-    assert z[1, t] == pytest.approx((sums[t] - np.mean(same)) / np.std(same, ddof=1))
+    precip = rng.gamma(2.0, 50.0, size=(3, 44 * 12))
+    z = rx.spi_like(precip, 1981)
+    sums = {s: precip[1, s - 11 : s + 1].sum() for s in range(11, 44 * 12)}
+    for t in (12 * 37 + 4, 12 * 41 + 11, 12 * 5 + 0):  # May 2018, December 2022, January 1986
+        same = [sums[s] for s in range(11, 30 * 12) if s % 12 == t % 12]  # ends in 1981-2010
+        assert len(same) == (30 if t % 12 == 11 else 29)
+        assert z[1, t] == pytest.approx((sums[t] - np.mean(same)) / np.std(same, ddof=1))
     assert np.isnan(z[:, :11]).all() and not np.isnan(z[:, 11:]).any()
+
+
+def test_a_wetter_window_does_not_raise_its_own_threshold():
+    # 1981-2010 at 100 mm, 2011-2024 at 150 mm: a threshold over every year would be 150 and
+    # nothing would be above it; the normal's threshold is 100, so every window month is.
+    precip = np.full((1, 44 * 12), 100.0)
+    precip[0, 30 * 12 :] = 150.0
+    precip[0, ::7] += 1.0  # spread for the anomaly
+    ex = rx.exposure_rows(["2900108"], precip, 1981, [2020])
+    row = ex.row(0, named=True)
+    assert row["p99_mm"] == pytest.approx(101.0)
+    assert row["exposed"] and row["months_above_p99"] == 48
+    assert row["drought"] is False
+
+
+def test_months_short_of_the_normal_stop():
+    precip = np.random.default_rng(1).gamma(2.0, 60.0, size=(2, 17 * 12))
+    with pytest.raises(BuildError, match="1981-2010 normal"):
+        rx.exposure_rows(["1", "2"], precip, 2008, [2020])
 
 
 @pytest.mark.parametrize("seed", [1, 2, 3, 4, 5])
 def test_exposure_rule_on_random_series(seed):
     rng = np.random.default_rng(seed)
-    precip = rng.gamma(2.0, 60.0, size=(20, 17 * 12))
-    ex = rx.exposure_rows([f"{i:07d}" for i in range(20)], precip, 2008, [2016, 2020, 2024])
+    precip = rng.gamma(2.0, 60.0, size=(20, 44 * 12))
+    ex = rx.exposure_rows([f"{i:07d}" for i in range(20)], precip, 1981, [2016, 2020, 2024])
     for row in ex.iter_rows(named=True):
         i = int(row["cd_ibge"])
         (sy, sm), (ey, em) = rx.window(row["election"])
-        a, b = rx.month_index(sy, sm, 2008), rx.month_index(ey, em, 2008) + 1
-        p99 = np.percentile(precip[i], 99)
+        a, b = rx.month_index(sy, sm, 1981), rx.month_index(ey, em, 1981) + 1
+        p99 = np.percentile(precip[i, : 30 * 12], 99)  # the 1981-2010 normal only
         assert row["p99_mm"] == pytest.approx(p99)
         assert row["months_above_p99"] == int((precip[i, a:b] > p99).sum())
         assert row["exposed"] == (row["months_above_p99"] > 0)

@@ -707,7 +707,8 @@ datasets:
     status: planned
     notes: >
       Idea 0020 (decided by the planner under Gabriel's delegation of
-      2026-12-03). One GeoTIFF per year 2008-2024 on CHIRPS's own 0.05 degree
+      2026-12-03). One GeoTIFF per year 1981-2024 (1981-2010 is the normal
+      the exposure thresholds come from) on CHIRPS's own 0.05 degree
       lon/lat grid (no resampling), extent -74.05 to -28.80 longitude and
       -33.80 to 5.30 latitude (905 x 782 cells, Brazil and its borders).
       Bands m01..m12: the month's total of the daily band precipitation, in
@@ -719,7 +720,7 @@ datasets:
       mode: monthly_sum
       asset: UCSB-CHG/CHIRPS/DAILY
       band: precipitation
-      years: [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+      years: [1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
       scale: 10
       step_deg: 0.05
       grid_cells: {x0: -1481, x1: -576, y0: -676, y1: 106}
@@ -736,12 +737,12 @@ datasets:
     notes: >
       Idea 0020 and decisions 0003 and 0011: treatment-side tables, not split
       by half. rain_monthly.parquet: each municipality's monthly precipitation
-      2008-2024, the area-weighted mean of the CHIRPS cells it overlaps.
+      1981-2024, the area-weighted mean of the CHIRPS cells it overlaps.
       rain_exposure.parquet: per municipality and election (2016, 2020, 2024),
       extreme-rain exposure (a month in the 48 months before candidate
-      registration above the town's own 99th percentile of 2008-2024 monthly
-      totals) and drought (a 12-month standardized anomaly below -1.5 in the
-      same window). Rules fixed in src/terrain/builds/rain_exposure.py before
+      registration above the town's own 99th percentile of its 1981-2010
+      monthly totals) and drought (a 12-month anomaly, standardized on the
+      1981-2010 normal, below -1.5 in the same window). Rules fixed in src/terrain/builds/rain_exposure.py before
       any platform was read.
 
   - name: cell_outcomes
