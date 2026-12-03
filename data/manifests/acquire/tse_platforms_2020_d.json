@@ -1,0 +1,109 @@
+{
+  "dataset": "tse_platforms_2020_d",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tse/platforms/2020/d/2026-12-03/",
+  "created_at": "2026-12-03T23:08:44.875878+00:00",
+  "code_commit": "313d87935c60f87cd989c37630b739a3a93a9b15",
+  "sources": [
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2020_PA.zip",
+      "last_modified": "Mon, 10 Jun 2024 13:29:07 GMT",
+      "etag": "\"1645151b-61a892235ade0\"",
+      "bytes": 373626139,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2020_PR.zip",
+      "last_modified": "Tue, 21 Sep 2021 00:45:13 GMT",
+      "etag": "\"2fb4a37b-5cc76b5de3840\"",
+      "bytes": 800367483,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2020_RN.zip",
+      "last_modified": "Mon, 04 Mar 2024 13:20:17 GMT",
+      "etag": "\"f8cf50c-612d596303722\"",
+      "bytes": 260896012,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2020_RO.zip",
+      "last_modified": "Mon, 10 Jun 2024 13:29:14 GMT",
+      "etag": "\"66bdaea-61a89229fbed2\"",
+      "bytes": 107731690,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2020_RS.zip",
+      "last_modified": "Mon, 29 Apr 2024 13:27:06 GMT",
+      "etag": "\"22ac18c5-6173c35aede2d\"",
+      "bytes": 581703877,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2020_SC.zip",
+      "last_modified": "Mon, 04 Sep 2023 13:44:25 GMT",
+      "etag": "\"170d5688-60488b568cc86\"",
+      "bytes": 386750088,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2020_SE.zip",
+      "last_modified": "Tue, 21 Sep 2021 00:46:01 GMT",
+      "etag": "\"85c4ff4-5cc76b8baa440\"",
+      "bytes": 140267508,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tse/platforms/2020/d/2026-12-03/platforms_2020_PA.parquet",
+      "sha256": "e8d90da703e492d6b8d98f97128ed457cbdb8afba195e78e1d415ea223c4fcd3",
+      "bytes": 4978731
+    },
+    {
+      "path": "data/raw/tse/platforms/2020/d/2026-12-03/platforms_2020_PR.parquet",
+      "sha256": "f888d82921a0a470a823de87f645c0cfda2170b00b0f65ca82b401c311b963b1",
+      "bytes": 8373314
+    },
+    {
+      "path": "data/raw/tse/platforms/2020/d/2026-12-03/platforms_2020_RN.parquet",
+      "sha256": "2b222098ea7657c8a3869f77bf7f4925bb7e9bdcc8bf3e29e238e572b25d9257",
+      "bytes": 3362352
+    },
+    {
+      "path": "data/raw/tse/platforms/2020/d/2026-12-03/platforms_2020_RO.parquet",
+      "sha256": "44729318d4eb44a89fcb598c3fd11ce632c24cc05afc9892fccf01a296607b61",
+      "bytes": 1114056
+    },
+    {
+      "path": "data/raw/tse/platforms/2020/d/2026-12-03/platforms_2020_RS.parquet",
+      "sha256": "17f06c02a6ed0f9c837749b2cbeb79d75ef08023505399fe198a4627ec13ea5d",
+      "bytes": 6785492
+    },
+    {
+      "path": "data/raw/tse/platforms/2020/d/2026-12-03/platforms_2020_SC.parquet",
+      "sha256": "9a917725fc24aa4e099876466af6932d1d35966ebe5da55e94255668e9462b2c",
+      "bytes": 4644961
+    },
+    {
+      "path": "data/raw/tse/platforms/2020/d/2026-12-03/platforms_2020_SE.parquet",
+      "sha256": "cb3f34889f7db48af874eae3671b7529543d9c21e0a70b24d53f00572d03c06c",
+      "bytes": 1734352
+    },
+    {
+      "path": "data/raw/tse/platforms/2020/d/2026-12-03/zips.json",
+      "sha256": "ce958ef9c9377f21bfe545401f6772ce6c0de8f5c058e37e578beeb65d3a3034",
+      "bytes": 1592
+    }
+  ],
+  "notes": "year=2020, block=d, states=PA,PR,RN,RO,RS,SC,SE; extractor=pypdf==7.2.0, max_pages=300, pdf_timeout_s=120, text_dense=at least 150 non-space characters per page; all: pdfs=4878, pages=60276, text_dense=4452, ok=4874, encrypted=0, unreadable=4, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=7; PA: pdfs=590, pages=9265, text_dense=547, ok=589, encrypted=0, unreadable=1, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; PR: pdfs=1257, pages=16649, text_dense=1127, ok=1256, encrypted=0, unreadable=1, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; RN: pdfs=445, pages=6792, text_dense=412, ok=445, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; RO: pdfs=186, pages=2436, text_dense=167, ok=186, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; RS: pdfs=1286, pages=12806, text_dense=1164, ok=1284, encrypted=0, unreadable=2, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; SC: pdfs=888, pages=8812, text_dense=824, ok=888, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; SE: pdfs=226, pages=3516, text_dense=211, ok=226, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1"
+}
