@@ -4,9 +4,13 @@ Facts of the files: data/contracts/tesouro_transfers.md. Rules fixed here, befor
 was read (decided by the planner under Gabriel's delegation of 2026-12-03):
 
 - A row is ITR when `Item transferência` is exactly `ITR`. Its `Transferência` sub-label is
-  `ITR` (the transfer) or `FUNDEB` (the share withheld for FUNDEB); the 2018-05 file has no
-  sub-label column. The gross ITR of a municipality and month is the sum of the three ten-day
-  columns of all its ITR rows. Any other sub-label of an ITR row stops the build.
+  `ITR` (the transfer), `FUNDEB` (the share withheld for FUNDEB) or `AJUSTE FUNDEB` (an
+  adjustment of that share; found by the first real build, run 47208329364, in the 2020-01
+  file); the 2018-05 file has no sub-label column. The gross ITR of a municipality and month is
+  the sum of the three ten-day columns of all its ITR rows. Any other sub-label of an ITR row
+  stops the build.
+- Problems are collected over every file before the build stops, so one run lists them all
+  (`file_problems`); only labels, months, names and counts are named.
 - Every row is keyed on the year and month columns inside the file (`ANO` or `Ano`, `Mês`),
   never on the file's name.
 - A month held by two files must have the same ITR sums per municipality in both; one is kept.
@@ -32,7 +36,8 @@ import polars as pl
 from terrain.builds.polling_place_tenure import BuildError
 
 ITEM = "ITR"
-SUB_LABELS = ("ITR", "FUNDEB")
+SUB_LABELS = ("ITR", "FUNDEB", "AJUSTE FUNDEB")
+NO_SUB = "(no column)"
 JUMP = 1.8
 BASE_YEARS = 3
 FIRST_JUMP_YEAR = 2008
@@ -92,9 +97,10 @@ def amount(column: str) -> pl.Expr:
 
 def read_file(path: Path, tmp_dir: Path, name: str) -> tuple[pl.DataFrame, pl.DataFrame, dict]:
     """One Tesouro file: its ITR sums per (uf, name, year, month) and every (uf, name, year,
-    month) it holds. The file is decoded (Latin-1) into a temporary UTF-8 file, read and
-    deleted. Stops (counts only) on an unreadable amount, year or month, or an ITR sub-label
-    outside `SUB_LABELS`."""
+    month) it holds, and counts: rows, ITR rows, rows without a readable year or month, ITR
+    rows with an unreadable amount, and ITR rows per sub-label (`NO_SUB` where the file has no
+    sub-label column). The file is decoded (Latin-1) into a temporary UTF-8 file, read and
+    deleted. It never stops on its content: `file_problems` judges the counts."""
     target = tmp_dir / f"{path.name}.utf8.csv"
     try:
         with path.open("rb") as src, target.open("wb") as out:
@@ -125,25 +131,50 @@ def read_file(path: Path, tmp_dir: Path, name: str) -> tuple[pl.DataFrame, pl.Da
     bad_period = rows.filter(
         pl.col("year").is_null() | pl.col("month").is_null() | ~pl.col("month").is_between(1, 12)
     ).height
-    if bad_period:
-        raise BuildError(f"{name}: {bad_period} rows have no readable year or month")
     itr = rows.filter(pl.col("item") == ITEM)
     unread = itr.filter(pl.any_horizontal(pl.col(d).is_null() for d in DAYS)).height
-    if unread:
-        raise BuildError(f"{name}: {unread} ITR rows have an amount that cannot be read")
     if "sub" in itr.columns:
-        subs = itr.with_columns(pl.col("sub").str.strip_chars())
-        other = subs.filter(~pl.col("sub").is_in(list(SUB_LABELS))).height
-        if other:
-            labels = sorted(set(subs.filter(~pl.col("sub").is_in(list(SUB_LABELS)))["sub"]))
-            raise BuildError(f"{name}: {other} ITR rows have another sub-label: {labels[:5]}")
+        labels = itr.select(pl.col("sub").str.strip_chars().fill_null("")).to_series()
+        sub_labels = dict(sorted(labels.value_counts().iter_rows()))
+    else:
+        sub_labels = {NO_SUB: itr.height} if itr.height else {}
     keys = ["uf", "name", "year", "month"]
     sums = itr.group_by(keys).agg(
         pl.sum_horizontal(*DAYS).sum().alias("amount"), pl.len().alias("n_rows")
     )
     towns = rows.select(keys).unique()
-    counts = {"rows": rows.height, "itr_rows": itr.height}
+    counts = {
+        "rows": rows.height,
+        "itr_rows": itr.height,
+        "bad_period": bad_period,
+        "unread": unread,
+        "sub_labels": sub_labels,
+    }
     return sums, towns, counts
+
+
+def file_problems(per_file: dict[str, dict[str, Any]]) -> list[str]:
+    """Every problem in the files' counts (`read_file`), as short messages: rows without a
+    readable year or month, ITR rows with an unreadable amount, and ITR sub-labels outside
+    `SUB_LABELS` (with their rows over all files and the number of files)."""
+    out = []
+    for name in sorted(per_file):
+        c = per_file[name]
+        if c["bad_period"]:
+            out.append(f"{name}: {c['bad_period']} rows have no readable year or month")
+        if c["unread"]:
+            out.append(f"{name}: {c['unread']} ITR rows have an amount that cannot be read")
+    other: dict[str, list[int]] = {}
+    for c in per_file.values():
+        for label, n in c["sub_labels"].items():
+            if label not in SUB_LABELS and label != NO_SUB:
+                other.setdefault(label, []).append(n)
+    for label in sorted(other):
+        out.append(
+            f"ITR sub-label {label!r} is not in {list(SUB_LABELS)}: {sum(other[label])} rows in "
+            f"{len(other[label])} files"
+        )
+    return out
 
 
 def merge_months(
@@ -151,11 +182,13 @@ def merge_months(
 ) -> tuple[pl.DataFrame, pl.DataFrame, dict[str, Any]]:
     """Keep one copy of each (year, month): the file first by name. Another file holding the
     same month must have the same ITR sum for every municipality (within MONEY_TOLERANCE), and
-    the same municipalities, or the build stops. Returns the ITR sums, the municipalities of
-    each month and counts (the months held twice, as YYYY-MM)."""
+    the same municipalities. Returns the ITR sums, the municipalities of each month and counts:
+    the months held twice (as YYYY-MM) and `conflicts`, one message per month copy that differs
+    (the caller stops on any)."""
     owner: dict[tuple[int, int], str] = {}
     kept_sums, kept_towns = [], []
     twice: list[str] = []
+    conflicts: list[str] = []
     by_name = {name: (sums, towns) for name, sums, towns in files}
     for name in sorted(by_name):
         sums, towns = by_name[name]
@@ -187,13 +220,13 @@ def merge_months(
                 .height
             )
             if differ or towns_differ:
-                raise BuildError(
+                conflicts.append(
                     f"{ym[0]}-{ym[1]:02d} is in {owner[ym]} and {name} with different ITR for "
                     f"{differ} municipalities and {towns_differ} municipalities in one only"
                 )
     sums = pl.concat(kept_sums) if kept_sums else pl.DataFrame()
     towns = pl.concat(kept_towns) if kept_towns else pl.DataFrame()
-    return sums, towns, {"months_twice": twice, "months": sorted(owner)}
+    return sums, towns, {"months_twice": twice, "months": sorted(owner), "conflicts": conflicts}
 
 
 def check_months(months: list[tuple[int, int]], first: int, last: int) -> None:

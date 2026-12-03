@@ -114,14 +114,73 @@ def test_a_month_in_two_files_is_kept_once_when_they_agree():
     assert counts["months"] == [(2020, 1), (2020, 2)]
 
 
-def test_a_month_in_two_files_that_differ_stops():
+def test_a_month_in_two_files_that_differ_is_a_conflict():
     a = [("AC", "X", 2020, 2, 5.0, 2)]
     b = [("AC", "X", 2020, 2, 6.0, 2)]
-    with pytest.raises(BuildError, match="2020-02 is in a.csv and b.csv"):
-        itr.merge_months([("a.csv", sums(a), towns(a)), ("b.csv", sums(b), towns(b))])
+    _, _, counts = itr.merge_months([("a.csv", sums(a), towns(a)), ("b.csv", sums(b), towns(b))])
+    assert counts["conflicts"] == [
+        "2020-02 is in a.csv and b.csv with different ITR for 1 municipalities and 0 "
+        "municipalities in one only"
+    ]
     c = [("AC", "Y", 2020, 2, 0.0, 0)]
-    with pytest.raises(BuildError, match="1 municipalities in one only|2 municipalities in one"):
-        itr.merge_months([("a.csv", sums(a), towns(a)), ("c.csv", sums(a), towns(a + c))])
+    _, _, counts = itr.merge_months(
+        [("a.csv", sums(a), towns(a)), ("c.csv", sums(a), towns(a + c))]
+    )
+    assert counts["conflicts"] and "1 municipalities in one only" in counts["conflicts"][0]
+    _, _, counts = itr.merge_months([("a.csv", sums(a), towns(a)), ("b.csv", sums(a), towns(a))])
+    assert counts["conflicts"] == []
+
+
+HEADER = "Município;UF;ANO;Mês;1º Decêndio;2º Decêndio;3º Decêndio;Item transferência;Transferência"
+
+
+def write_tesouro(path, lines, *, header=HEADER):
+    path.write_bytes(("\r\n".join([header, *lines]) + "\r\n").encode("latin-1"))
+    return path
+
+
+def test_read_file_sums_every_itr_row_and_counts_its_sub_labels(tmp_path):
+    path = write_tesouro(
+        tmp_path / "f.csv",
+        [
+            "Acrelândia;AC;2020;1;1,00;2,00;3,00;ITR;ITR",
+            "Acrelândia;AC;2020;1;0;0;1.5;ITR;FUNDEB",
+            "Acrelândia;AC;2020;1;;;-0,5;ITR;AJUSTE FUNDEB",
+            "Acrelândia;AC;2020;1;9;9;9;FPM;FPM",
+        ],
+    )
+    sums_, towns_, counts = itr.read_file(path, tmp_path, "f.csv")
+    assert sums_.select("amount", "n_rows").rows() == [(7.0, 3)]
+    assert towns_.height == 1
+    assert counts["sub_labels"] == {"AJUSTE FUNDEB": 1, "FUNDEB": 1, "ITR": 1}
+    assert counts["bad_period"] == 0 and counts["unread"] == 0
+    assert itr.file_problems({"f.csv": counts}) == []
+
+
+def test_read_file_without_a_sub_label_column(tmp_path):
+    header = HEADER.rsplit(";", 1)[0]
+    path = write_tesouro(tmp_path / "g.csv", ["X;AC;2018;5;1;1;1;ITR"], header=header)
+    _, _, counts = itr.read_file(path, tmp_path, "g.csv")
+    assert counts["sub_labels"] == {itr.NO_SUB: 1}
+    assert itr.file_problems({"g.csv": counts}) == []
+
+
+def test_file_problems_lists_every_problem_of_every_file(tmp_path):
+    a = write_tesouro(
+        tmp_path / "a.csv",
+        [
+            "X;AC;2020;13;1;1;1;FPM;FPM",
+            "X;AC;2020;1;abc;1;1;ITR;ITR",
+            "X;AC;2020;1;1;1;1;ITR;OUTRO",
+        ],
+    )
+    b = write_tesouro(tmp_path / "b.csv", ["X;AC;2020;2;1;1;1;ITR;OUTRO"])
+    per_file = {p.name: itr.read_file(p, tmp_path, p.name)[2] for p in (a, b)}
+    assert itr.file_problems(per_file) == [
+        "a.csv: 1 rows have no readable year or month",
+        "a.csv: 1 ITR rows have an amount that cannot be read",
+        "ITR sub-label 'OUTRO' is not in ['ITR', 'FUNDEB', 'AJUSTE FUNDEB']: 2 rows in 2 files",
+    ]
 
 
 def test_yearly_gives_zero_to_a_present_municipality_without_itr():

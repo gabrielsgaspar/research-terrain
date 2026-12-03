@@ -448,27 +448,38 @@ def read_itr(
     years: tuple[int, int],
 ) -> tuple[pl.DataFrame, pl.DataFrame, dict[str, Any]]:
     """Every Tesouro file, merged by month: the yearly ITR per (uf, name) of the complete
-    years, the (uf, name) pairs of the files, and counts."""
+    years, the (uf, name) pairs of the files, counts, and every problem found (the files'
+    content, month copies that differ, missing months), for the caller to stop on."""
     parsed = []
-    rows = itr_rows = 0
+    per_file: dict[str, dict[str, Any]] = {}
     for entry in files:
         path = _fetch(store, entry, tmp_dir)
         try:
             sums, towns, counts = itr.read_file(path, tmp_dir, path.name)
         finally:
             path.unlink(missing_ok=True)
-        rows += counts["rows"]
-        itr_rows += counts["itr_rows"]
+        per_file[path.name] = counts
         parsed.append((path.name, sums, towns))
+    problems = itr.file_problems(per_file)
     sums, towns, merged = itr.merge_months(parsed)
-    itr.check_months(merged["months"], *years)
+    problems.extend(merged["conflicts"])
+    try:
+        itr.check_months(merged["months"], *years)
+    except BuildError as err:
+        problems.append(str(err))
+    labels: dict[str, int] = {}
+    for c in per_file.values():
+        for label, n in c["sub_labels"].items():
+            labels[label] = labels.get(label, 0) + n
     complete = list(range(years[0], years[1] + 1))
     table = itr.yearly(sums, towns, complete)
     per_year = towns.group_by("year").agg(pl.struct("uf", "name").n_unique().alias("n"))
     counts = {
         "files": len(files),
-        "rows": rows,
-        "itr_rows": itr_rows,
+        "rows": sum(c["rows"] for c in per_file.values()),
+        "itr_rows": sum(c["itr_rows"] for c in per_file.values()),
+        "sub_labels": dict(sorted(labels.items())),
+        "problems": problems,
         "months_twice": merged["months_twice"],
         "first_month": "{}-{:02d}".format(*merged["months"][0]),
         "last_month": "{}-{:02d}".format(*merged["months"][-1]),
@@ -557,13 +568,21 @@ def build(
     )
 
     yearly, pairs, itr_counts = read_itr(store, tesouro, tmp_dir, itr_years)
-    walk, walk_counts = crosswalk(pairs, munis, max_unmatched)
+    problems = list(itr_counts["problems"])
+    try:
+        walk, walk_counts = crosswalk(pairs, munis, max_unmatched)
+    except BuildError as err:
+        problems.append(str(err))
+    if problems:
+        raise BuildError(f"{len(problems)} Tesouro problems: " + " | ".join(problems))
     series, code_counts = itr_by_code(yearly, walk)
     agree = agreements(series)
     unmatched = walk_counts["unmatched"]
     notes.append(
         f"itr: files={itr_counts['files']}, rows={itr_counts['rows']}, "
-        f"itr_rows={itr_counts['itr_rows']}, months={itr_counts['first_month']}.."
+        f"itr_rows={itr_counts['itr_rows']}, itr_sub_labels="
+        + "+".join(f"{k}:{n}" for k, n in itr_counts["sub_labels"].items())
+        + f", months={itr_counts['first_month']}.."
         f"{itr_counts['last_month']}, complete_years={itr_years[0]}-{itr_years[1]}, "
         f"months_in_two_files={'+'.join(itr_counts['months_twice']) or 'none'}, "
         f"name_pairs={walk_counts['pairs']}, unmatched={len(unmatched)}"
