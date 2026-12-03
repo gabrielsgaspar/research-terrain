@@ -119,6 +119,16 @@ is (a count-free design number, not an outcome test).
 
 ## Declared before any data
 
+- **"Show reais" in the measurement rule (Gabriel, 'single', 2026-12-03).**
+  Single-show attempts: the numerator is the reais of `one_show`
+  commitments (artist, commitment date and fee all present); the
+  denominator is the reais of `one_show`, `no_artist`, `multi_artist` and
+  `no_show_item` commitments. Bundles and multi-show commitments are left
+  out of both. The gate also writes the bundle share of reais as a
+  declared descriptive field, which no rule reads.
+- **Identifiers (Gabriel, 'yes', 2026-12-03).** TCE-PR data holding CPFs
+  may be processed in memory only; nothing personal is written
+  (`data/contracts/tcepr_shows.md`).
 - **Pricing date and cell (the planner's reading of Gabriel's k1,
   2026-12-03).** The fee is set when the town commits the money, so the
   commitment date (`dtEmpenho`) is the pricing date, and a show's artist x
@@ -207,3 +217,5 @@ step dies if the minimum detectable D1 effect is above 10%.
 
 - Step 1 source report: TCE-PR chosen over the TCE-MG panel and MiDES
   (planner decision, 2026-12-03).
+- 2026-12-03: Gabriel's answers, through the planner: identifiers 'yes';
+  the measurement rule reads 'single'.

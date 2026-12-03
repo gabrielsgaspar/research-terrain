@@ -19,10 +19,13 @@ Six CSVs (`;`-separated, quoted, Latin-1 to be confirmed by the build):
   `Tipo de Emenda`, `Ano/Mês`, `Código do Favorecido`, `Favorecido`,
   `Natureza Jurídica`, `Tipo Favorecido`, `UF Favorecido`,
   `Município Favorecido`, `Valor Recebido`.
-- `_Convenios`, `_Parcerias`, `_PlanodeTrabalhoParcerias` and
-  `_PlanodeTrabalhoTransferenciasEspeciais`: not used.
+- `EmendasParlamentares_PlanodeTrabalhoTransferenciasEspeciais.csv`: the Pix
+  work plans, 11 columns (`Emenda Parlamentar` to `Valor`), free text in
+  `Detalhamento do Objeto`, no object code, IBGE code or year. Read by
+  `amendments_objects` (`data/contracts/amendments_objects.md`).
+- `_Convenios`, `_Parcerias` and `_PlanodeTrabalhoParcerias`: not used.
 
-The build (campaign 0009, step s4) reads the first two. Coverage starts in
+The build `amendments_panel` (campaign 0009, step s4) reads the first two. Coverage starts in
 2014 according to the CGU guide; the first `Ano/Mês` is unconfirmed and the
 build checks it.
 
