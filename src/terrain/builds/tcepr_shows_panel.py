@@ -30,12 +30,13 @@ from __future__ import annotations
 import gzip
 import io
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 import polars as pl
 
-from terrain import tcepr
+from terrain import showtext, tcepr
 from terrain.builds import amendments_panel as ap
 from terrain.builds.amendments_panel import _fetch_frame
 from terrain.builds.cell_outcomes import _upload
@@ -56,12 +57,24 @@ TERMS = (2012, 2016, 2020)  # elections whose terms YEARS cover with eligibility
 PRE_ELECTION_MONTHS = (1, 6)  # January to June of an election year (Lei 9.504/97, art. 75)
 COVID = (202003, 202112)  # commitments in these months, both included, are flagged
 MIDDLEMAN_ARTISTS = 2  # creditor paid for at least this many distinct artists in the year
+# The artist-key rule (declared in idea 0015 before the gate): see `artist_keys`.
+KEY_ARTICLES = frozenset({"A", "O", "OS", "AS"})
+KEY_TAILS = re.compile(
+    r"\s+(E\s+(SUA|SEU|SEUS|SUAS)?\s*(BANDA|GRUPO|CONJUNTO|MUSICOS|CONVIDADOS?)|AO\s+VIVO)$"
+)
+MIN_PREFIX_WORDS = 2  # a shorter key absorbs a longer one only with at least this many words
 PANEL_COLUMNS = ("cd_ibge", "win", "finalist_eligible")
 POPULATION_COLUMNS = ap.POPULATION_COLUMNS
 
-# Every module whose code decides what this build writes: this file, the acquire's rule
-# (its column names), and the modules of `amendments_panel` whose CGU readers it calls.
-CODE_MODULES = (Path(__file__), Path(tcepr.__file__), *ap.CODE_MODULES)
+# Every module whose code decides what this build writes: this file, the acquire's module
+# (its column names), `showtext` (the normalisation behind the artist key), and the modules
+# of `amendments_panel` whose CGU readers it calls.
+CODE_MODULES = (
+    Path(__file__),
+    Path(tcepr.__file__),
+    Path(showtext.__file__),
+    *ap.CODE_MODULES,
+)
 
 COMMITMENT_TYPES: dict[str, Any] = {
     "cd_ibge6": pl.Utf8,
@@ -88,6 +101,7 @@ COMMITMENT_TYPES: dict[str, Any] = {
 }
 ADDED: dict[str, Any] = {
     "cd_ibge": pl.Utf8,
+    "artist_key": pl.Utf8,
     "ym": pl.Int64,
     "vl_net": pl.Float64,
     "fully_reversed": pl.Boolean,
@@ -255,6 +269,48 @@ def pix_per_year(payments: pl.DataFrame, pr: pl.DataFrame) -> pl.DataFrame:
 
 
 # --- The panel
+
+
+def _key_base(artist: str) -> str:
+    """Accents, case and spacing folded, leading articles and 'e banda'-type tails dropped."""
+    words = showtext.normalise(artist).split()
+    while words and words[0] in KEY_ARTICLES:
+        words = words[1:]
+    text = " ".join(words)
+    while True:
+        cut = KEY_TAILS.sub("", text).strip()
+        if cut == text:
+            return text
+        text = cut
+
+
+def artist_keys(artists: list[str]) -> dict[str, str]:
+    """The declared artist-key rule (idea 0015): raw artist -> merged key.
+
+    1. `_key_base`: accents, case and spacing folded; leading articles and 'e banda'-type
+       tails (`KEY_TAILS`) dropped.
+    2. Word-prefix merging: a key whose first words are another key of at least
+       `MIN_PREFIX_WORDS` words takes the shortest such key ("ZECA E JUCA AO VIVO" ->
+       "ZECA E JUCA"). A one-word key never absorbs another.
+
+    Applied once to the artists of every year and town, so the same text always gets the
+    same key. An artist whose base is empty keeps no key (it is left out of the map).
+    """
+    bases = {a: _key_base(a) for a in set(artists) if a}
+    present = {b for b in bases.values() if b}
+    out: dict[str, str] = {}
+    for raw, b in bases.items():
+        if not b:
+            continue
+        words = b.split()
+        key = b
+        for n in range(MIN_PREFIX_WORDS, len(words)):
+            prefix = " ".join(words[:n])
+            if prefix in present:
+                key = prefix
+                break
+        out[raw] = key
+    return out
 
 
 def commitments_table(
@@ -459,6 +515,12 @@ def build(
         revenues.append(r)
     rows = pl.concat(frames)
     revenue = pl.concat(revenues)
+    keys = artist_keys(rows["artist"].drop_nulls().to_list())
+    rows = rows.with_columns(
+        pl.col("artist")
+        .replace_strict(keys, default=None, return_dtype=pl.Utf8)
+        .alias("artist_key")
+    )
     table = commitments_table(rows, pr, elig, population, revenue, pix)
     towns = towns_table(pr, elig, population, revenue, pix, table)
     check_tables(table, towns)
@@ -473,9 +535,15 @@ def build(
         )
     half = table.filter(pl.col("cd_ibge").is_in(explore_ids))
     one = half.filter(pl.col("verdict") == "one_show")
+    every_one = table.filter(pl.col("verdict") == "one_show")
+    notes.append(
+        f"artist keys (one_show, both halves): before={every_one['artist'].n_unique()}, "
+        f"after={every_one['artist_key'].n_unique()}"
+    )
     notes.append(
         f"explore: commitments={half.height}, one_show={one.height}, "
-        f"artists={one['artist'].n_unique()}, towns={half['cd_ibge'].n_unique()}"
+        f"artists={one['artist'].n_unique()}, artist_keys={one['artist_key'].n_unique()}, "
+        f"towns={half['cd_ibge'].n_unique()}"
     )
 
     derived_dir, sealed_dir = tmp_dir / "derived", tmp_dir / "sealed"

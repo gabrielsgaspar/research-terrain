@@ -129,7 +129,7 @@ def commitments_by_year() -> dict[int, list[dict]]:
     by_year: dict[int, list[dict]] = {y: [] for y in panel.YEARS}
     by_year[2016] += [
         commitment(six(T1), 1, 2016, "2016-03-10"),
-        commitment(six(T2), 1, 2016, "2016-03-20"),
+        commitment(six(T2), 1, 2016, "2016-03-20", artist="VENTO NORTE E SUA BANDA"),
         commitment(six(T3), 1, 2016, "2016-03-25"),
         commitment("419999", 1, 2016, "2016-08-01", value=12345.0),  # no such town
     ]
@@ -287,7 +287,59 @@ def test_towns_and_coverage(built):
     assert (c16["rows_explore"], c16["rows_sealed"], c16["rows_unmatched"]) == (2, 2, 1)
     assert c16["reais_unmatched"] == pytest.approx(12345.0)
     assert c16["towns_explore_without_eligibility"] == 0
-    assert "explore: commitments=7, one_show=6, artists=1, towns=2" in m["notes"]
+    notes = m["notes"]
+    assert "explore: commitments=7, one_show=6, artists=2, artist_keys=1, towns=2" in notes
+    assert "artist keys (one_show, both halves): before=2, after=1" in notes
+
+
+def test_artist_key_column(built):
+    store, _, m = built
+    d = read(store, files_by_name(m)["commitments.parquet"])
+    one = d.filter(pl.col("verdict") == "one_show")
+    assert set(one["artist_key"]) == {"VENTO NORTE"}
+    assert d.filter(pl.col("verdict") == "bundle")["artist_key"].to_list() == [None]
+
+
+@pytest.mark.parametrize(
+    ("artists", "expected"),
+    [
+        # tails and articles
+        (["Vento Norte e Banda", "VENTO NORTE"], {"VENTO NORTE"}),
+        (["O Rappa Azul", "RAPPA AZUL e seus músicos"], {"RAPPA AZUL"}),
+        (["Zeca e Juca ao vivo", "ZECA E JUCA"], {"ZECA E JUCA"}),
+        # word-prefix merging only from keys of at least two words
+        (["ZECA E JUCA", "ZECA E JUCA CONVIDA TICO"], {"ZECA E JUCA"}),
+        (["VENTO", "VENTO NORTE"], {"VENTO", "VENTO NORTE"}),
+        # a prefix inside a word is no word prefix
+        (["JOAO E MARIA", "JOAO E MARIANA"], {"JOAO E MARIA", "JOAO E MARIANA"}),
+        # the shortest qualifying key wins
+        (["PEDRA AZUL", "PEDRA AZUL DO SUL", "PEDRA AZUL DO SUL BANDA"], {"PEDRA AZUL"}),
+    ],
+)
+def test_artist_keys(artists, expected):
+    keys = panel.artist_keys(artists)
+    assert set(keys) == set(artists)
+    assert set(keys.values()) == expected
+
+
+def test_artist_key_ignores_empty():
+    assert panel.artist_keys(["", "E BANDA"]) == {"E BANDA": "E BANDA"}
+
+
+@pytest.mark.parametrize("seed", [1, 2, 3, 4, 5])
+def test_artist_keys_random(seed):
+    rng = random.Random(seed)
+    bases = ["VENTO NORTE", "PEDRA AZUL", "ZECA E JUCA", "TICO LIMA", "RIO CLARO"]
+    tails = ["", " E BANDA", " E SUA BANDA", " AO VIVO", " E CONVIDADOS"]
+    artists = []
+    for _ in range(200):
+        b = rng.choice(bases)
+        extra = rng.choice(["", " DO SUL", " CONVIDA X"])
+        artists.append(rng.choice(["", "O "]) + b + extra + rng.choice(tails))
+    keys = panel.artist_keys(artists)
+    for a, k in keys.items():
+        assert k in bases and k in a  # every variant goes back to its two-word base
+    assert set(keys.values()) <= set(bases)
 
 
 def test_second_run_unchanged(built, tmp_path):

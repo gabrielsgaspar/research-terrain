@@ -45,6 +45,20 @@ Decisions 0001 and 0011. Built by `src/terrain/builds/tcepr_shows_panel.py`
   `pix_prev_reais` is the sum of the year before the commitment; `pix_prev_pc` divides it
   by the population of that year.
 - **Middleman:** `middleman` = `creditor_n_artists` >= 2.
+- **Artist key** (`artist_key`, declared in idea 0015 before the gate; planner decision,
+  2026-12-03). The acquire's `artist` is left as it is; the key is built here, once, over
+  the artists of every year and town (both halves; no fee is read), so the same text always
+  gets the same key:
+  1. accents, case and spacing folded (`terrain.showtext.normalise`); leading articles
+     (`A`, `O`, `OS`, `AS`) dropped; trailing "e banda"-type words dropped, repeatedly:
+     `E [SUA|SEU|SEUS|SUAS] BANDA|GRUPO|CONJUNTO|MUSICOS|CONVIDADO(S)` and `AO VIVO`;
+  2. word-prefix merging: a key whose first words are another key of at least 2 words
+     takes the shortest such key ("ZECA E JUCA AO VIVO CONVIDA X" -> "ZECA E JUCA"). A
+     one-word key never absorbs another, and a prefix inside a word does not count.
+  The manifest notes give the number of distinct `one_show` keys before and after (both
+  halves, and the exploration half). 2024 profile, both halves, counts only (planner,
+  2026-12-03): 1,039 `one_show` rows, 604 raw keys, 603 after the tails, 100 word-prefix
+  pairs, 116 one-word keys (212 rows).
 
 ## Output and split
 
@@ -53,7 +67,7 @@ years, terms, window and COVID months, and the source of this build, `terrain.tc
 the modules of `amendments_panel.CODE_MODULES`.
 
 - `commitments.parquet`: the acquire's columns (`data/contracts/tcepr_shows.md`) and
-  `cd_ibge`, `ym`, `vl_net`, `fully_reversed`, `term_election`, `pre_election`, `covid`,
+  `cd_ibge`, `artist_key`, `ym`, `vl_net`, `fully_reversed`, `term_election`, `pre_election`, `covid`,
   `eligible`, `term_limited`, `population`, `revenue_pc`, `pix_prev_reais`, `pix_prev_pc`,
   `middleman`; sorted by `cd_ibge6`, `id_empenho`.
 - `towns.parquet`: one row per Paraná town and year 2013-2025: `cd_ibge`, `year`,
