@@ -1507,3 +1507,22 @@ datasets:
       url: https://pit.tce.pr.gov.br/Arquivos/<year>_PIT_TodosArquivos.zip
       years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
       min_municipalities: 300
+
+  - name: tcepr_shows_panel
+    source: built from tcepr_shows (2013-2025), municipalities, mayor_incumbency_panel, cgu_amendments and ibge_population_annual, split by half
+    licence: as its sources (TCE-PR open data, IBGE, TSE, CGU); only counts and estimates are published
+    derived: data/derived/tcepr_shows_panel/
+    sealed: sealed/outcomes/tcepr_shows_panel/
+    status: planned
+    contract: data/contracts/tcepr_shows_panel.md
+    notes: >
+      Idea 0015. commitments.parquet: every de-identified TCE-PR commitment
+      the acquire kept, with the 7-digit IBGE code, commitment month, net
+      value, the mayor's term and re-election eligibility, the pre-election
+      and COVID flags, population, current revenue per inhabitant, Pix reais
+      of the year before per inhabitant (every Paraná town, 0 where none) and
+      the middleman flag. towns.parquet: one row per Paraná town and year.
+      coverage.parquet (derived only, counts). Exploration-half rows (both
+      exploration lists) in derived; all other rows, and rows whose code
+      matches no municipality, only in sealed (the sealed line is pinned in
+      tests/test_split.py). Built by src/terrain/builds/tcepr_shows_panel.py.

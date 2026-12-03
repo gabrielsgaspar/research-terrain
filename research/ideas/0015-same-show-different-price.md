@@ -155,6 +155,14 @@ is (a count-free design number, not an outcome test).
 - **Value floor.** R$ 5,000 per commitment (below it, small local acts and
   partial payments dominate). TCE-PR's own panel uses R$ 20,000; the main
   run uses R$ 5,000 and reports the R$ 20,000 version as a check.
+- **Artist key (planner decision, 2026-12-03).** Artists are compared by
+  `artist_key`, built by the panel build from the acquire's artist text
+  with one rule applied to every year and town: accents, case and spacing
+  folded; leading articles and "e banda"-type tails dropped; and a key
+  whose first words are another key of at least two words merged into the
+  shortest such key. The rule and its counts before and after are in
+  `data/contracts/tcepr_shows_panel.md`. It was fixed from counts of the
+  2024 keys only (604 keys; 100 word-prefix pairs), with no fee read.
 - **Sample.** Exploration-half municipalities only, as buyers. Paraná is
   outside the Legal Amazon, so its exploration half is in the non-Amazon
   list of decision 0011 (all 399 Paraná municipalities are in that split);
@@ -179,11 +187,45 @@ commitment or do not depend on the fee (mayor eligibility, last year's
 Pix money, population, revenue, the procedure, the creditor's other
 clients).
 
-Power, from counts only (no fee read): the number of artist x month cells
-in election-year windows with both an eligible and a term-limited buyer,
-and buyers per cell, combined with a within-artist log-fee standard
-deviation taken from outside this data and declared in the campaign. The
-step dies if the minimum detectable D1 effect is above 10%.
+Power, from counts only (no fee read), declared here before the gate:
+
+- **Cells.** Artist key x commitment month, over `one_show` commitments of
+  exploration-half buyers with a known eligibility, not fully reversed,
+  outside the COVID months. In cell c, n_E buyers have an eligible mayor
+  and n_T a term-limited one (n = n_E + n_T).
+- **Information.** S = sum over cells of n_E x n_T / n: the precision of a
+  binary regressor with cell fixed effects. S_pre sums the cells in the
+  pre-election window, S_out the other cells (D1 is a difference of the
+  two contrasts).
+- **Minimum detectable effect.** MDE = 3.53 x sigma x sqrt(1/S_pre +
+  1/S_out), where 3.53 = 2.69 (two-sided, alpha 0.05/7, the strictest
+  Holm step over the seven drivers) + 0.84 (80% power). With S_pre or
+  S_out zero, MDE is written as 99.
+- **sigma**, the standard deviation of log fees within artist x month:
+  1.283, the standard deviation of log unit prices after controlling for
+  the good and the month of purchase in Russian public procurement (Best,
+  Hjort and Szakonyi, October 2019 working paper, section 4.3: "After
+  controlling for the good being purchased and the month of the purchase,
+  the standard deviation of log unit prices is 1.283"; the AER 2023
+  version was not checked). Bandiera, Prat and Valletti (2008 working
+  paper) give only unconditional spreads in levels ("for all goods the
+  standard deviation is at least half the mean"). The gate also reports
+  MDE at sigma 0.3, 0.5 and 0.7. Caveat: one artist's shows in one month
+  are probably more alike than Russian items within a good and month, so
+  the spread of log fees is probably smaller than 1.283 and the rule
+  strict; the cited value is kept because thresholds come from the
+  literature, and a cheap kill at the gate is what Gabriel asked for
+  (planner's decision, 2026-12-03).
+- **Rule (Gabriel's, 2026-12-03).** The gate dies if MDE at sigma 1.283 is
+  above ln 1.10 (a 10% election-year premium).
+- **Optimistic.** The formula ignores clustering by buyer: errors are
+  clustered by municipality in the main run, so its real precision is
+  lower. The rule can pass a design that the main run then finds
+  underpowered.
+- **Main run (the planner's extension of Gabriel's power rule,
+  2026-12-03).** The main run dies if the realised MDE of D1, 3.53 x its
+  buyer-clustered standard error, is above ln 1.10: the same threshold,
+  applied to the realised standard error. It reads no estimate.
 
 ## Literature
 
