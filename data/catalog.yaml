@@ -260,6 +260,24 @@ datasets:
       mayoral candidacy are counted in the notes and written nowhere. Built
       by src/terrain/builds/platform_segments.py.
 
+  - name: platform_adaptation
+    source: built from tse_platforms (2020, 2024), tse_candidates and municipalities, with data/reference/platform_adaptation_labels.yaml and its codebook; split by half
+    licence: as its sources (TSE open data, IBGE)
+    derived: data/derived/platform_adaptation/
+    sealed: sealed/outcomes/platform_adaptation/
+    contract: data/contracts/platform_adaptation.md
+    status: planned
+    notes: >
+      Idea 0020 and decision 0018. Every mayoral platform segment of 2020
+      and 2024 (cut by the platform_segments code) gets one of five classes
+      (ADAPT_SPECIFIC, ADAPT_GENERIC, RELIEF, ENV_OTHER, NONE) from a plain
+      classifier trained on model labels of exploration-half segments.
+      Per candidacy: segments by class, class shares and whether any segment
+      is ADAPT_SPECIFIC. Exploration-half rows in derived, with the
+      exploration half's segment classes (keys, no text) and quality.json
+      (two-pass kappa, cross-validated macro-F1); confirmation-half
+      candidacies only in sealed (pinned in tests/test_split.py).
+
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)
     licence: check the repository licence
