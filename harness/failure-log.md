@@ -84,3 +84,11 @@ Written by the campaign tick from the close-out's categorised friction facts. 1 
 | Step | Stop | Cause | Hours lost |
 | --- | --- | --- | --- |
 | s9 | block | the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of 8af83ed10429 ended 'failure' without a verdict (run 47252022696) | 1.2 |
+
+## 2026-12-04: campaign 0022 (Brokers on the ballot: do health-service-claim candidacies ('Zé da Ambulância') fall after a SAMU 192 ambulance is based in town?)
+
+Written by the campaign tick from the close-out's categorised friction facts. 1 plumbing stop, 3.4 hours lost.
+
+| Step | Stop | Cause | Hours lost |
+| --- | --- | --- | --- |
+| s7 | block | the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of f79c9dcf686e ended 'failure' without a verdict (run 47233885033) | 3.4 |

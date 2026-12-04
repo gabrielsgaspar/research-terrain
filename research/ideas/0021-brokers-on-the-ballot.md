@@ -1,9 +1,9 @@
 ---
 id: "0021"
 title: "Brokers on the ballot: does the state crowd out 'Zé da Ambulância'?"
-status: exploring
+status: promising
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 datasets:
   - tse_candidates
   - tse_results
@@ -180,6 +180,12 @@ where marked.
   manifests #603, #604, #606, #607, #639); name rule `terrain.servicenames`
   (#640). Campaign 0022 (`research/campaigns/0022-brokers-on-the-ballot/`)
   designed: gate (k1, k3, k4), then a stacked DiD main run.
+- 2026-12-04: promising, the recommendation of campaign 0022's close-out report (`research/campaigns/0022-brokers-on-the-ballot/report.md`); Gabriel accepts it by approving this pull request. The gate and the main run survived their kill rules, and both forks survived (2 forks tried at s4); the health-claim share rises after the first SAMU unit rather than falling, which is the opposite of the declared prediction, and nothing here is a finding.
+
+## Variants tried
+
+- f1, parent step s4 (measure): health claims exclude names whose health word is ambiguous (POSTO); verdict survived (fork).
+- f2, parent step s4 (spec): the ATT fits add a linear trend for the treated towns of each stack; verdict survived (fork).
 
 ## Log
 

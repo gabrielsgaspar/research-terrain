@@ -1,7 +1,7 @@
 ---
 id: "0022"
 title: "Brokers on the ballot: do health-service-claim candidacies ('Zé da Ambulância') fall after a SAMU 192 ambulance is based in town?"
-status: active
+status: done
 idea: "0021"
 owner: gabrielsgaspar
 created: 2026-12-03
