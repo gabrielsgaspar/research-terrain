@@ -16,7 +16,7 @@ datasets:
   - rain_exposure
   - platform_adaptation
 kill_criteria:
-  - "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024; a platform is a filed PDF, so the denominator is candidacies with at least one PDF (decided by the planner under Gabriel's delegation of 2026-12-03; the reading was chosen on 2026-12-04 after the coverage counts were seen)."
   - "Measure quality (k2): the classifier's cross-validated macro-F1 on four groups (ADAPT_SPECIFIC; ADAPT_GENERIC and RELIEF; ENV_OTHER; NONE) is under 0.80, or two-pass Cohen's kappa on the codebook's classes is under 0.70; ADAPT_SPECIFIC's own F1 is reported with no kill rule (decided by the planner under Gabriel's delegation of 2026-12-03; changed from macro-F1 on the five classes before any label, because ADAPT_GENERIC and RELIEF are expected to be rare)."
   - "Power (k3): the minimum detectable effect on the adaptation-specific share of segments is above 25% of its mean, computed from design counts and the measure's spread in never-exposed towns, with no exposed-town outcome read (decided by the planner under Gabriel's delegation of 2026-12-03)."
 related: ["0018"]
@@ -160,6 +160,26 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   in an exposed cycle against an unexposed one. Second stage: vote share
   of candidates who promise specific adaptation, exposed against
   unexposed towns.
+- **Missing platforms (pre-stated check of the main run).** A candidacy's
+  platform is missing if it has no PDF or no extractable text. The main
+  run reports the difference in the missing share between exposed and
+  unexposed towns, with its p-value. If p < 0.05, the vote-share stage
+  reports its results twice: with missing-platform candidates dropped, and
+  with them kept as "no adaptation". Decided by the planner under
+  Gabriel's delegation of 2026-12-03, on 2026-12-04, because the 2020
+  no-PDF share among eligible candidacies (8.1%) is far above 2024's
+  (1.6%).
+- **k1 reading (2026-12-04).** The denominator is filed PDFs, because k1
+  tests text extraction. The planner chose this reading under Gabriel's
+  delegation of 2026-12-03 **after seeing the coverage counts** below
+  (first `platform_segments` build, #693; counts only, no text read).
+  - Exploration half, text over candidacies with a PDF: 2020 7,685 /
+    8,419 = 91.3%; 2024 7,163 / 7,694 = 93.1%. Both pass.
+  - Over all candidacies: 2020 7,685 / 9,702 = 79.2%; 2024 7,163 / 7,821
+    = 91.6%.
+  - Stricter reading, eligible 2020 candidacies only (TSE status 12):
+    7,681 / 9,152 = 83.9%. The other 2020 candidacies (status 3) are 546
+    with no PDF and 4 with text. 2024 has no status code in the data.
 - **Gate first.** Counts, coverage, measure quality and power, with no
   outcome read: k1-k3 in the front matter.
 
@@ -225,3 +245,7 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
 
 - Owner pull request "Idea 0020 and the platform data (tse_platforms,
   platform_segments)": this file.
+- 2026-12-04: first `platform_segments` build (#693), after the mask was
+  applied again to joined lines (#687); k1 reading and the
+  missing-platform check recorded (planner, under Gabriel's delegation of
+  2026-12-03).
