@@ -1,0 +1,27 @@
+{
+  "dataset": "flood_places",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/flood_places/5cd0554a6832a112/",
+  "created_at": "2026-12-04T20:17:12.396141+00:00",
+  "code_commit": "de1f956797be4533c35c287662a9e184a0f7c75d",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/flood_places/5cd0554a6832a112/flood_places.parquet",
+      "sha256": "27db02ba1e82d4c44919c275d96c9135a1111c984dca2b8f789b428e3156b36e",
+      "bytes": 223946
+    },
+    {
+      "path": "data/derived/flood_places/5cd0554a6832a112/flood_sections.parquet",
+      "sha256": "4ee6c4a331db843c6d9de575f4ae09d0e5961c94da929151c2a4d6044915b46c",
+      "bytes": 194256
+    }
+  ],
+  "notes": "areas_km2: extent=3950, ada=6089, basin=85262, extent_outside_basin=0; features: rhguaiba_sentinel2_agua_obs_06052024_validada=4719, rhguaiba_sentinel2_lama_obs_20240506=108, rhguaiba-sinosgravatai_sentinel2_agua_obs_08052024_validada=1, analise_ada_inundacao_20240506=18479, rhguaiba_bacia=1; 2016: rs_places=8604, no_coordinate=1, panel_id=8542, in_basin=4543, flooded=290, flooded_100m=411, flooded_ada=270; 2020: rs_places=8299, no_coordinate=20, panel_id=8196, in_basin=4391, flooded=290, flooded_100m=406, flooded_ada=260; 2024: rs_places=7926, no_coordinate=0, panel_id=7731, in_basin=4237, flooded=265, flooded_100m=374, flooded_ada=230; 2016: rs_sections=27553, unplaced=0, no_voter_count=0, moved_with_original=0; 2020: rs_sections=27534, unplaced=0, no_voter_count=0, moved_with_original=233; 2024: rs_sections=27612, unplaced=0, no_voter_count=0, moved_with_original=438",
+  "inputs": [
+    "data/raw/ufrgs/cheias_rhguaiba_2024/2026-12-04/_MANIFEST.json",
+    "data/derived/polling_places/d6415bca8080aaa9/_MANIFEST.json",
+    "data/raw/tse/polling_places/2026-11-02/_MANIFEST.json"
+  ]
+}
