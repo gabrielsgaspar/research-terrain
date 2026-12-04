@@ -13,6 +13,7 @@ import polars as pl
 import pytest
 import test_build_mayor_incumbency_panel as world
 
+from terrain import itr
 from terrain.builds import landowner_mayor_panel as lp
 from terrain.builds.landowner_mayor_panel import BuildError, build
 from terrain.manifest import write_manifest
@@ -74,6 +75,9 @@ def asset_table(rows=None):
     data = [(y, EL[y], TSE[m], sq, n, r, c) for y, m, sq, n, r, c in (rows or ASSET_ROWS)]
     # the same unit and sq in a supplementary election: a different candidacy, never read
     data.append((2016, 150, TSE[R3], "m7", 9, False, False))
+    # R1's rural 2020 finalist's key again under the run-off code, with other rows (as in the
+    # real 2008 table, run 47218688726): the row under the main code is the one read
+    data.append((2020, EL[2020] + 1, TSE[R1], "n2", 0, False, False))
     return pl.DataFrame(data, schema=ASSET_SCHEMA, orient="row")
 
 
@@ -329,6 +333,31 @@ def test_a_finalist_missing_from_the_asset_table_leaves_the_race_unclassified(bu
     assert "E2016: races=2, races_both_halves=5, finalists_not_in_assets=1" in manifest["notes"]
 
 
+def test_a_key_under_both_codes_is_one_candidacy(built):
+    store, manifest, _ = built
+    r1 = race(whole(store, manifest, 2020), R1)
+    assert (r1["n_in_assets"], r1["n_declaring"], r1["n_rural"]) == (2, 2, 1)
+    assert "asset_keys_under_both_codes=1 (rows differ 1)," in manifest["notes"]
+
+
+def test_the_main_code_row_is_read_and_the_run_off_code_only_without_it():
+    main = EL[2020]
+    rows = [
+        (2020, main, TSE[R2], "n3", 1, False, False),
+        (2020, main + 1, TSE[R2], "n3", 2, True, False),  # another candidacy of the same key
+        (2020, main + 1, TSE[R2], "n9", 3, True, True),  # only under the run-off code
+    ]
+    flags, counts = lp.asset_flags(
+        pl.DataFrame(rows, schema=ASSET_SCHEMA, orient="row"), 2020, main
+    )
+    got = {r["sq_n"]: (r["declared"], r["rural"], r["cms"]) for r in flags.iter_rows(named=True)}
+    assert got == {"n3": (True, False, False), "n9": (True, True, True)}
+    assert counts == {"both": 1, "both_differ": 1}
+    twice = pl.DataFrame([rows[0], rows[0]], schema=ASSET_SCHEMA, orient="row")
+    with pytest.raises(BuildError, match="appears twice under one election code"):
+        lp.asset_flags(twice, 2020, main)
+
+
 def test_too_many_missing_finalists_stop(tmp_path):
     store, inputs = stage(tmp_path)
     with pytest.raises(BuildError, match="2016: 1 of 10 finalists are not in"):
@@ -439,6 +468,24 @@ def test_the_2020_term_is_decided_without_2022(built):
     assert t["itr_post"].null_count() < t.height  # the term mean exists without 2022
     assert t.filter(pl.col("at_risk").fill_null(False))["agree_in_term"].null_count() == 0
     assert "unpublished_months=2022-10, unknown_years=2022," in manifest["notes"]
+
+
+def test_name_variants_are_normalised_state_names_with_ibge_codes():
+    assert lp.NAME_VARIANTS
+    for (uf, name), code in lp.NAME_VARIANTS.items():
+        assert len(uf) == 2 and uf.isupper()
+        assert name == itr.normalise_name(name)
+        assert len(code) == 7 and code.isdigit()
+
+
+def test_a_reviewed_variant_gives_the_code(monkeypatch):
+    monkeypatch.setattr(lp, "NAME_VARIANTS", {("AC", "CIDADE FANTASMA"): C3})
+    pairs = pl.DataFrame(
+        [("AC", "Cidade Fantasma"), ("AC", "Acrelândia")], schema=["uf", "name"], orient="row"
+    )
+    walk, counts = lp.crosswalk(pairs, municipalities(), 0.01)
+    assert dict(walk.select("name", "cd_ibge").iter_rows())["Cidade Fantasma"] == C3
+    assert (counts["by_variant"], counts["unmatched"]) == (1, [])
 
 
 def test_a_stop_on_names_lists_every_unmatched_and_ambiguous_name():

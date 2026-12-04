@@ -19,8 +19,11 @@ labels and the classifier predicts. The rules, fixed before any platform was rea
    capital, digit, quote or bracket, and after `;` followed by a space and a capital.
 4. Segments (`segments`): a sentence with fewer than `MIN_WORDS` words or `MIN_CHARS`
    non-space characters is dropped. A sentence with fewer than `SHORT_WORDS` words is
-   joined with the next sentence of its unit (so a segment holds one or two sentences). A
-   segment over `MAX_CHARS` characters is cut at the last space before the limit.
+   joined with the next sentence of its unit (so a segment holds one or two sentences).
+   Each segment is masked again, since joining lines and collapsing spaces can make an ID
+   shape the first mask missed (a CPF written "123.456.789 - " at a line's end and "01" on
+   the next). A segment over `MAX_CHARS` characters is then cut at the last space before the
+   limit.
 5. A segment's key is the SHA-256 of its text with spaces collapsed, in capitals, cut at
    `MAX_CHARS` (the same rule as `terrain.pixtext.text_key`): labels are stored by key,
    never with their text (decision 0018, point 3).
@@ -48,8 +51,9 @@ CHARS_PER_PAGE = 150  # non-space characters per page for a platform to have ext
 ID_TOKEN = "[ID]"
 EMAIL_TOKEN = "[EMAIL]"
 _ID_PATTERNS = (
-    re.compile(r"\d{3}\.\d{3}\.\d{3}\s?-\s?\d{2}"),  # CPF
-    re.compile(r"\d{2}\.\d{3}\.\d{3}\s?/\s?\d{4}\s?-\s?\d{2}"),  # CNPJ
+    # Any whitespace, line breaks included, around a CPF's or CNPJ's "-" and "/".
+    re.compile(r"\d{3}\.\d{3}\.\d{3}\s*-\s*\d{2}"),  # CPF
+    re.compile(r"\d{2}\.\d{3}\.\d{3}\s*/\s*\d{4}\s*-\s*\d{2}"),  # CNPJ
     re.compile(r"(?<!\d)\d{4} \d{4} \d{4}(?!\d)"),  # voter ID in three groups
     re.compile(r"\d{11,}"),  # any long run of digits
 )
@@ -180,7 +184,7 @@ def segments(text: str, counts: Counter[str] | None = None) -> list[str]:
                 seg = f"{seg} {kept[i + 1]}"
                 i += 1
             i += 1
-            pieces = _cut(seg)
+            pieces = _cut(mask(seg))
             if len(pieces) > 1:
                 counts["cut_long"] += 1
             out.extend(pieces)

@@ -56,8 +56,63 @@ FARM_AREA, FARM_COUNT = "184", "183"  # SIDRA variables: area (hectares), establ
 TOLERANCE = 1e-9
 
 # Reviewed (UF, normalised Tesouro name) -> IBGE code, for names that match neither the IBGE
-# nor the TSE name (empty until a dry run lists the unmatched names).
-NAME_VARIANTS: dict[tuple[str, str], str] = {}
+# nor the TSE name: old names and spellings the Tesouro files still use, each checked against
+# IBGE's municipality list (servicodados.ibge.gov.br, 2026-12-03) in the same state. From the
+# notes of build runs 47221319953 (the first 10) and 47228581658 (the other 39). "renamed":
+# the town has a new name and kept its code. For 12 of the 14 the code sits where the old name
+# falls in IBGE's alphabetical numbering within the state; São Domingos (PB) and Alto Paraíso
+# (PR) are 1990s towns, numbered in the state's later block next to their old names.
+NAME_VARIANTS: dict[tuple[str, str], str] = {
+    ("AL", "MAJOR IZIDORO"): "2704401",  # Major Isidoro
+    ("BA", "LIVRAMENTO DO BRUMADO"): "2919504",  # Livramento de Nossa Senhora (renamed)
+    ("BA", "MUQUEM DE SAO FRANCISCO"): "2922250",  # Muquém do São Francisco
+    ("BA", "SANTA TERESINHA"): "2928505",  # Santa Terezinha
+    ("CE", "ITAPAGE"): "2306306",  # Itapajé
+    ("MA", "LAGOA DOS RODRIGUES"): "2105948",  # Lago dos Rodrigues
+    ("MG", "BRASOPOLIS"): "3108909",  # Brazópolis
+    ("MG", "GOUVEA"): "3127602",  # Gouveia
+    ("MG", "ITABIRINHA DE MANTENA"): "3131802",  # Itabirinha
+    ("MG", "PONTE CHIQUE"): "3152131",  # Ponto Chique
+    ("MS", "BATAIPORA"): "5002001",  # Batayporã
+    ("MT", "POXOREO"): "5107008",  # Poxoréu
+    ("PB", "PEDRO REGIO"): "2512721",  # Pedro Régis
+    ("PB", "SANTAREM"): "2513653",  # Joca Claudino (renamed)
+    ("PB", "SERIDO"): "2515401",  # São Vicente do Seridó (renamed)
+    ("PB", "SAO BENTO DE POMBAL"): "2513927",  # São Bentinho (renamed)
+    ("PB", "SAO DOMINGOS DE POMBAL"): "2513968",  # São Domingos (renamed)
+    ("PE", "BELEM DE SAO FRANCISCO"): "2601607",  # Belém do São Francisco
+    ("PE", "IGUARACI"): "2606903",  # Iguaracy
+    ("PE", "ITAMARACA"): "2607604",  # Ilha de Itamaracá
+    ("PE", "LAGOA DO ITAENGA"): "2608503",  # Lagoa de Itaenga
+    ("PI", "CAPITAO GERVASIO DE OLIVEIRA"): "2202455",  # Capitão Gervásio Oliveira
+    ("PI", "PAU DARCO"): "2207793",  # Pau D'Arco do Piauí
+    ("PR", "VILA ALTA"): "4128625",  # Alto Paraíso (renamed)
+    ("RJ", "ARMACAO DE BUZIOS"): "3300233",  # Armação dos Búzios
+    ("RJ", "PARATI"): "3303807",  # Paraty
+    ("RJ", "TRAJANO DE MORAIS"): "3305901",  # Trajano de Moraes
+    ("RN", "AUGUSTO SEVERO"): "2401305",  # Campo Grande (renamed)
+    ("RN", "PRESIDENTE JUSCELINO"): "2410306",  # Serra Caiada (renamed)
+    ("RN", "SAO MIGUEL DE TOUROS"): "2412559",  # São Miguel do Gostoso (renamed)
+    ("RO", "ALTO ALEGRE DO PARECIS"): "1100379",  # Alto Alegre dos Parecis
+    ("RO", "JAMARI"): "1101104",  # Itapuã do Oeste (renamed)
+    ("RS", "AGEGUA"): "4300034",  # Aceguá (misspelt)
+    ("RS", "CHIAPETA"): "4305405",  # Chiapetta
+    ("SC", "PICARRAS"): "4212809",  # Balneário Piçarras (renamed)
+    ("SC", "PRESIDENTE CASTELO BRANCO"): "4213906",  # Presidente Castello Branco
+    ("SC", "SAO MIGUEL DOESTE"): "4217204",  # São Miguel do Oeste
+    ("SE", "GRACHO CARDOSO"): "2802601",  # Graccho Cardoso
+    ("SP", "BRODOSQUI"): "3507803",  # Brodowski
+    ("SP", "EMBU"): "3515004",  # Embu das Artes (renamed)
+    ("SP", "FLORINIA"): "3516101",  # Florínea
+    ("SP", "IPAUCU"): "3520905",  # Ipaussu
+    ("SP", "MOJI DAS CRUZES"): "3530607",  # Mogi das Cruzes
+    ("SP", "MOJI GUACU"): "3530706",  # Mogi Guaçu
+    ("SP", "MOJI MIRIM"): "3530805",  # Mogi Mirim
+    ("TO", "COUTO DE MAGALHAES"): "1706001",  # Couto Magalhães
+    ("TO", "FORTALEZA DO TABOCAO"): "1708254",  # Tabocão (renamed)
+    ("TO", "MOSQUITO"): "1713809",  # Palmeiras do Tocantins (renamed)
+    ("TO", "SAO VALERIO DA NATIVIDADE"): "1720499",  # São Valério
+}
 
 # Tesouro files left out, each with the reason (by file name, as the acquire names it). A month
 # held by two files that disagree still stops the build; a file is listed here only when the
@@ -186,23 +241,46 @@ def finalist_keys(
     return keyed.drop("margin_keys")
 
 
-def asset_flags(assets: pl.DataFrame, e: int, main: int) -> pl.DataFrame:
+def asset_flags(assets: pl.DataFrame, e: int, main: int) -> tuple[pl.DataFrame, dict[str, int]]:
     """The mayoral candidacies of `e`'s main election (and its run-off code) in
-    candidate_rural_assets, by normalised keys: `sg_ue_n`, `sq_n`, `declared`, `rural`, `cms`.
-    Stops if a key appears twice."""
+    candidate_rural_assets, by normalised keys: `sg_ue_n`, `sq_n`, `declared`, `rural`, `cms`;
+    and counts of the keys held under both codes (`both`) and of those whose two rows differ
+    (`both_differ`).
+
+    A (unit, `sq_candidato`) key can be held under both `main` and `main + 1`: the same
+    candidacy listed for the run-off (the run-off code is `main` in some years' files and
+    `main + 1` in others), or, before 2012, when the TSE numbered candidates within each
+    municipality (research/lessons.md, 2026-11-02), another candidacy of a supplementary
+    election in the same town. Every finalist is a candidate of the main election, so the row
+    under `main` is used, and the one under `main + 1` only when there is none. Stops if a key
+    repeats under one code."""
     year = assets.filter(
         (pl.col("ano_eleicao").cast(pl.Int64) == e)
         & pl.col("cd_eleicao").cast(pl.Int64).is_in([main, main + 1])
     ).select(
         _norm("sg_ue").alias("sg_ue_n"),
         _norm("sq_candidato").alias("sq_n"),
-        (pl.col("n_items") > 0).alias("declared"),
+        pl.col("cd_eleicao").cast(pl.Int64).alias("code"),
+        pl.col("n_items").cast(pl.Int64),
         pl.col("rural"),
         pl.col("cms_ruralist").alias("cms"),
     )
-    if year.select(pl.struct("sg_ue_n", "sq_n").is_duplicated().any()).item():
-        raise BuildError(f"{e}: a mayoral candidacy appears twice in candidate_rural_assets")
-    return year
+    keys = ["sg_ue_n", "sq_n"]
+    if year.select(pl.struct(*keys, "code").is_duplicated().any()).item():
+        raise BuildError(f"{e}: a mayoral candidacy appears twice under one election code")
+    pairs = year.group_by(keys).agg(
+        pl.len().alias("n"), pl.struct("n_items", "rural", "cms").n_unique().alias("versions")
+    )
+    counts = {
+        "both": pairs.filter(pl.col("n") > 1).height,
+        "both_differ": pairs.filter(pl.col("versions") > 1).height,
+    }
+    flags = (
+        year.sort([*keys, "code"])
+        .unique(subset=keys, keep="first", maintain_order=True)
+        .select(*keys, (pl.col("n_items") > 0).alias("declared"), "rural", "cms")
+    )
+    return flags, counts
 
 
 def race_table(keys: pl.DataFrame, flags: pl.DataFrame) -> tuple[pl.DataFrame, int]:
@@ -624,7 +702,7 @@ def build(
         + f", unknown_years={'+'.join(str(y) for y in sorted(itr.UNKNOWN_YEARS))}, "
         f"months_in_two_files={'+'.join(itr_counts['months_twice']) or 'none'}, "
         f"name_pairs={walk_counts['pairs']}, unmatched={len(unmatched)}"
-        f" ({'+'.join(unmatched[:10]) or 'none'}), "
+        f" ({'+'.join(unmatched[:LIST_UNMATCHED]) or 'none'}), "
         f"by_compact={'+'.join(walk_counts['by_compact']) or 'none'}, "
         f"by_variant={walk_counts['by_variant']}, "
         f"code_years_two_names={code_counts['code_years_two_names']}, "
@@ -650,7 +728,7 @@ def build(
         races = keys.select("cd_ibge").unique().height
         if not min_races <= races <= max_races:
             raise BuildError(f"{e}: {races} races, outside {min_races}-{max_races}")
-        flags = asset_flags(assets, e, ap.main_election(cv))
+        flags, in_both_codes = asset_flags(assets, e, ap.main_election(cv))
         race, missing = race_table(keys, flags)
         check_missing_assets(e, keys.height, missing, max_missing_assets)
         pop = population.filter(pl.col("ano") == e).drop("ano")
@@ -675,6 +753,8 @@ def build(
         notes.append(
             f"E{e}: races={half.height}, races_both_halves={table.height}, "
             f"finalists_not_in_assets={missing}, "
+            f"asset_keys_under_both_codes={in_both_codes['both']} "
+            f"(rows differ {in_both_codes['both_differ']}), "
             f"one_rural={n(pl.col('n_rural') == 1)}, two_rural={n(pl.col('n_rural') == 2)}, "
             f"no_rural={n(pl.col('n_rural') == 0)}, one_cms={n(pl.col('n_cms') == 1)}, "
             f"northeast={n(pl.col('northeast'))}, "

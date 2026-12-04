@@ -1,0 +1,40 @@
+{
+  "dataset": "religious_org_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/religious_org_panel/bff7e1e31e0b6931/",
+  "created_at": "2026-12-03T23:57:07.047719+00:00",
+  "code_commit": "0e1aac4cd65001b9fbe58f6c404f12d7f0702a13",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/religious_org_panel/bff7e1e31e0b6931/town_year.parquet",
+      "sha256": "9baa23ced860b9f0b0912774b1a435284306248b3fa07d25beae718924fb0139",
+      "bytes": 406957
+    },
+    {
+      "path": "data/derived/religious_org_panel/bff7e1e31e0b6931/town.parquet",
+      "sha256": "42a7b2033d33591233655176b4dfd4b0d2de4fb573a373af1c95d4126a0d53b0",
+      "bytes": 91521
+    }
+  ],
+  "notes": "snapshot=2026-11; years=1995-2025; establishments=326872; municipios=5572; codes_ambiguous_without_rows=6, codes_by_name=5549, codes_by_variant=14, codes_unmatched_with_rows=2; abroad=66, unmatched=47, inconsistent_state=0, located=326759; receita_opening_date_bad=0, receita_closing_date_bad=0, closed_before_opened=1; towns=5571, towns_covered=5563, towns_not_covered=8, census_towns=5570, census_null_cells=0; exploration_half: towns=2783, covered=2778, with_census=2782, town_years_with_population=85499 of 86273",
+  "inputs": [
+    "data/raw/receita/cnpj_religious/2026-11/2026-12-03/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json",
+    "data/raw/ibge/population_annual/2026-11-13/_MANIFEST.json",
+    "data/raw/ibge/census_religion_2022/2026-12-03/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/religious_org_panel/bff7e1e31e0b6931/town_year.parquet",
+      "sha256": "d08eef2196c5533eb8c7e634abef8249c29f5f8f4ba606c8855c4ff24c1bd1c0",
+      "bytes": 404144
+    },
+    {
+      "path": "sealed/outcomes/religious_org_panel/bff7e1e31e0b6931/town.parquet",
+      "sha256": "ce5f47ae66b4ea0282bd0170bc468a1d0d3a05c514928c6ef5d7387b8f96d75b",
+      "bytes": 91415
+    }
+  ]
+}

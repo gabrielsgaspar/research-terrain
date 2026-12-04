@@ -1,0 +1,61 @@
+{
+  "dataset": "platform_segments",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/platform_segments/82899d5455e4a530/",
+  "created_at": "2026-12-04T01:28:08.503674+00:00",
+  "code_commit": "b73e8f8303bfbb746b9be47ca2dc0c686f24b670",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/platform_segments/82899d5455e4a530/segments_2020.parquet",
+      "sha256": "da64dea2bda7840b77dda44fdd2d1c667033ed9d69bdef11efc427f3923a1da5",
+      "bytes": 105469872
+    },
+    {
+      "path": "data/derived/platform_segments/82899d5455e4a530/segments_2024.parquet",
+      "sha256": "fb44e7142b1de88e0e53608fe94221b8d194de61ad4d10f242c63e39e0159bcd",
+      "bytes": 106826641
+    },
+    {
+      "path": "data/derived/platform_segments/82899d5455e4a530/candidacies.parquet",
+      "sha256": "a9c6025caf49b3758479a9e5c86bfa2653175f789a6a1489d930132961849b83",
+      "bytes": 208902
+    },
+    {
+      "path": "data/derived/platform_segments/82899d5455e4a530/coverage.parquet",
+      "sha256": "8689926792f005bcaae0e816745e06b893450b81560754f63e301441473fe6a6",
+      "bytes": 5665
+    }
+  ],
+  "notes": "2020 (both halves): pdfs=17432, pdfs_matched=16837, pdfs_unmatched=595, status_text=15353, status_no_text=1476, status_unreadable=8, status_no_pdf=2542, headings=454060, short_dropped=159377, cut_long=7064, texts_in_capitals=377, candidacies_no_town=0, duplicate_candidacies=116, explore_distinct_keys=1196188, explore_segments=1397073; 2024 (both halves): pdfs=15890, pdfs_matched=15587, pdfs_unmatched=303, status_text=14304, status_no_text=996, status_unreadable=3, status_no_pdf=271, headings=455463, short_dropped=173357, cut_long=4430, texts_in_capitals=270, candidacies_no_town=0, duplicate_candidacies=102, explore_distinct_keys=1256755, explore_segments=1463842; 2020 explore: candidacies=9702, with_pdf=8419, text=7685, no_text=731, unreadable=3, no_pdf=1283, segments=1397073; 2024 explore: candidacies=7821, with_pdf=7694, text=7163, no_text=530, unreadable=1, no_pdf=127, segments=1463842",
+  "inputs": [
+    "data/raw/tse/platforms/2020/a/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/b/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/c/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/d/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/a/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/b/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/c/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/d/2026-12-03/_MANIFEST.json",
+    "data/derived/tse_candidates/73af2aca241094a0/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/platform_segments/82899d5455e4a530/segments_2020.parquet",
+      "sha256": "5051cf87cb9133f93ef9d6615be5c52a42305c6f9455fe046ada85302d01e6c5",
+      "bytes": 102802360
+    },
+    {
+      "path": "sealed/outcomes/platform_segments/82899d5455e4a530/segments_2024.parquet",
+      "sha256": "b8595316b4a793346bcbe173b855f206e6c8ddd18cbab3cf55f76d98556ba336",
+      "bytes": 103680471
+    },
+    {
+      "path": "sealed/outcomes/platform_segments/82899d5455e4a530/candidacies.parquet",
+      "sha256": "02da8b4485adc34c2117994118844ad3dc03a3cc911805898a9ebf83caf29b9e",
+      "bytes": 210009
+    }
+  ]
+}

@@ -42,7 +42,14 @@ votes known). The finalists' `sg_ue` and `sq_candidato`, which that code drops, 
 with the same functions (`deciding_round`, `candidacy_votes`, `attributes`,
 `amendments_panel.races`) and joined on (`cd_ibge`, `party`); every finalist must be found once
 with the same margin. Each finalist's flags come from `candidate_rural_assets`, rows of e's main
-election and its run-off code, joined on `sg_ue` and `sq_candidato` without leading zeros.
+election and its run-off code, joined on `sg_ue` and `sq_candidato` without leading zeros. A
+(unit, `sq_candidato`) key can be held under both codes (the third real build, run
+47218688726, stopped on such a key in 2008): the same candidacy listed for the run-off (the
+run-off code is the main one in some years' files and the next in others), or, before 2012,
+when the TSE numbered candidates within each municipality (`research/lessons.md`, 2026-11-02),
+another candidacy of a supplementary election in the same town. Every finalist is a candidate of
+the main election, so the row under the main code is read, and the one under the run-off code
+only when there is none.
 
 ## Columns
 
@@ -130,12 +137,11 @@ Tesouro checks are all run over every file first, and one error lists every prob
   race count of both halves is its manifest's (`panel_rows`).
 - Races per election between 5,000 and 5,600 (both halves).
 - At most 1% of an election's finalists missing from `candidate_rural_assets`
-  (`finalists_in_assets`); a candidacy key twice in that table stops.
+  (`finalists_in_assets`); a candidacy key twice under one election code stops.
 - Tesouro: a readable year and month in every row; a readable amount in every ITR row; no ITR
   sub-label other than `ITR`, `FUNDEB` and `AJUSTE FUNDEB`; no conflicting copies of a month;
   every month of 2007-2025 present; no name that fits two codes; at most 1% of the files' (UF,
-  name) pairs without a code (`tesouro_names`; the stop names up to 300, the notes up to
-  10).
+  name) pairs without a code (`tesouro_names`; the stop and the notes name up to 300).
 - Farm area: 7-digit codes, variables 183 and 184 only, at least 5,500 numeric areas.
 - The contract's columns and types; one row per municipality and election; no 11-, 12- or
   14-digit number in a text column.
@@ -147,11 +153,12 @@ Counts only, never an amount or an outcome:
 - `farm_area`: municipalities, numeric areas, missing areas.
 - `itr`: files, files left out, rows, ITR rows, ITR rows per sub-label (`(no column)` for the 2018-05
   layout), first and last month, the complete years, months found in two
-  files, name pairs, unmatched names (up to 10, as `UF:NAME`), names matched with the spaces
+  files, name pairs, unmatched names (up to 300, as `UF:NAME`), names matched with the spaces
   removed (all, for review), names matched by variant,
   code-years with two names, code-years below 0, municipalities with a series; and the
   municipalities per year in the files.
-- `E<e>`: exploration-half races, races in both halves, finalists not in the asset table (both
+- `E<e>`: exploration-half races, races in both halves, asset keys held under both election
+  codes (and how many of those have rows that differ), finalists not in the asset table (both
   halves), races with one, two and no rural finalist, one CMS finalist, Northeast races, and
   the races with a farm area, population, `itr_pre`, `itr_post`, `itr_lag`,
   `itr_lag_control`, and at risk.

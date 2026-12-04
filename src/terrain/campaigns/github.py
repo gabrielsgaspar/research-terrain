@@ -321,8 +321,12 @@ class GitHub:
             run_workflow = str(run.get("path", ""))
         if FORK_BRANCH.match(head_ref):
             added = self._added_texts(changes, head_sha)
-        elif markers.parse_closeout(issue_body) and FAILURE_LOG_PATH in files:
-            # the gate checks that a close-out only appends its section (closeout.py)
+        elif FAILURE_LOG_PATH in files:
+            # The gate checks that a close-out only appends its section (closeout.py).
+            # Read the log whenever the pull request touches it, not only when the
+            # issue body is at hand: the tick reads task PRs without their issue
+            # (task_pr, with_issue=False) and attaches the body afterwards, so a
+            # close-out's log looked unreadable and every close-out blocked.
             text = self._text_at(FAILURE_LOG_PATH, head_sha)
             added = ((FAILURE_LOG_PATH, text),) if text is not None else ()
         return PullRequest(

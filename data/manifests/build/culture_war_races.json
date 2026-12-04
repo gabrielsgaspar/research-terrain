@@ -1,0 +1,57 @@
+{
+  "dataset": "culture_war_races",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/culture_war_races/b59555b22b6ed052/",
+  "created_at": "2026-12-04T01:51:22.786177+00:00",
+  "code_commit": "84ae168cfc690eba5a726927b2d79af16909b811",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/culture_war_races/b59555b22b6ed052/races_2016.parquet",
+      "sha256": "1f3161d41de5f2e8c5ae1c886a884b188d9e0d7cb9c4ea12e93c706811c69a2c",
+      "bytes": 82309
+    },
+    {
+      "path": "data/derived/culture_war_races/b59555b22b6ed052/races_2020.parquet",
+      "sha256": "32e2187dc858ef33152a15cc79ab19d95d2e94b390517c289b1bc346c8898de0",
+      "bytes": 85133
+    },
+    {
+      "path": "data/derived/culture_war_races/b59555b22b6ed052/coverage.parquet",
+      "sha256": "30529ab14ffd74f71aeaedae33cf8b82112667b2db58a2dbc67ab912cabb8af7",
+      "bytes": 3173
+    }
+  ],
+  "notes": "Y2016 (both halves unless explore_): pdfs=17262, pdfs_runners=14850, runners=15560, runners_with_pdf=14850, status_text=12683, status_no_text=2140, status_unreadable=27, status_no_pdf=710, explore_candidacies=7775, explore_with_pdf=7449, explore_text=6324, explore_no_text=1111, explore_unreadable=14, explore_no_pdf=326; Y2020 (both halves unless explore_): pdfs=17432, pdfs_runners=16748, runners=18110, runners_with_pdf=16748, status_text=15271, status_no_text=1469, status_unreadable=8, status_no_pdf=1362, explore_candidacies=9052, explore_with_pdf=8367, explore_text=7636, explore_no_text=728, explore_unreadable=3, explore_no_pdf=685; Y2024 (both halves unless explore_): pdfs=15890, pdfs_runners=14541, runners=14766, runners_with_pdf=14541, status_text=13601, status_no_text=937, status_unreadable=3, status_no_pdf=225, explore_candidacies=7423, explore_with_pdf=7314, explore_text=6818, explore_no_text=495, explore_unreadable=1, explore_no_pdf=109; E2016 explore: finalists=5342, finalists_text=4363, finalists_cw=77, races=2671, races_one_cw=75, races_one_cw_within_0.135=33, races_two_cw=1, finalists_theme_gender=0, finalists_theme_school=1, finalists_theme_family_religion=12, finalists_theme_abortion=9, finalists_theme_arms=37, finalists_theme_anticommunism=0, finalists_theme_conservative=21; E2016: rows_both_halves=10700, finalists_unlinkable=2, rivals_next_without_party=0; E2020 explore: finalists=5370, finalists_text=4551, finalists_cw=108, races=2685, races_one_cw=92, races_one_cw_within_0.135=39, races_two_cw=8, finalists_theme_gender=2, finalists_theme_school=4, finalists_theme_family_religion=22, finalists_theme_abortion=16, finalists_theme_arms=44, finalists_theme_anticommunism=0, finalists_theme_conservative=30; E2020: rows_both_halves=10734, finalists_unlinkable=0, rivals_next_without_party=0",
+  "inputs": [
+    "data/raw/tse/platforms/2016/a/2026-12-04/_MANIFEST.json",
+    "data/raw/tse/platforms/2016/b/2026-12-04/_MANIFEST.json",
+    "data/raw/tse/platforms/2016/c/2026-12-04/_MANIFEST.json",
+    "data/raw/tse/platforms/2016/d/2026-12-04/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/a/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/b/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/c/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/d/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/a/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/b/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/c/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/d/2026-12-03/_MANIFEST.json",
+    "data/derived/tse_results/6f2af3d28c84af90/_MANIFEST.json",
+    "data/derived/tse_candidates/73af2aca241094a0/_MANIFEST.json",
+    "data/derived/tse_parties/5163c8aeaaebe88c/_MANIFEST.json",
+    "data/derived/mayor_incumbency_panel/ca9d009aa3ce9e02/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/culture_war_races/b59555b22b6ed052/races_2016.parquet",
+      "sha256": "7d05da66c99261556e73a266a13cf9151e8b0c86e73a17e0809042599184e8b2",
+      "bytes": 82433
+    },
+    {
+      "path": "sealed/outcomes/culture_war_races/b59555b22b6ed052/races_2020.parquet",
+      "sha256": "69f4bbf09b0127951bd092dd53c06776c80628c4606d3b779a5b45e8920f9a86",
+      "bytes": 85101
+    }
+  ]
+}

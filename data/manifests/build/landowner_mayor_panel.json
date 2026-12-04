@@ -1,0 +1,93 @@
+{
+  "dataset": "landowner_mayor_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/landowner_mayor_panel/0803fa25c1be0578/",
+  "created_at": "2026-12-03T23:48:12.512255+00:00",
+  "code_commit": "9834edb464c30174a777602b969ad5b6ced7cb91",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/landowner_mayor_panel/0803fa25c1be0578/panel_2008.parquet",
+      "sha256": "0bf8ee2256af2ab00d9c6c884c40e90a2f46be24034b31573300fed54d1b6b89",
+      "bytes": 167380
+    },
+    {
+      "path": "data/derived/landowner_mayor_panel/0803fa25c1be0578/panel_2012.parquet",
+      "sha256": "d2350c12fb0c6426972723d73c8837214ee5f4a809a16d96ea7c3d0458a3adf4",
+      "bytes": 236784
+    },
+    {
+      "path": "data/derived/landowner_mayor_panel/0803fa25c1be0578/panel_2016.parquet",
+      "sha256": "7747cfbc651f946831d318f76cbf856fa9b8d6ae44176ba55f7bad1297ab9012",
+      "bytes": 237649
+    },
+    {
+      "path": "data/derived/landowner_mayor_panel/0803fa25c1be0578/panel_2020.parquet",
+      "sha256": "44080d09b758a581093a0a9fb0b804e48f45e2ccee2c50ab54b7e65a3ec0dd53",
+      "bytes": 241030
+    },
+    {
+      "path": "data/derived/landowner_mayor_panel/0803fa25c1be0578/panel_2024.parquet",
+      "sha256": "5680d25d301efbb7e7085a26c001934638442a184c6a2a0089fd8cfce9e5ff2d",
+      "bytes": 182415
+    }
+  ],
+  "notes": "farm_area: municipalities=5563, area_numeric=5557, area_missing=6; itr: files=133, excluded_files=Transferencia_Mensal_Municipios_202303_1e7f22f4.csv, rows=19322776, itr_rows=2522517, itr_sub_labels=(no column):11138+AJUSTE FUNDEB:32209+FUNDEB:1302157+ITR:1177013, months=2007-01..2026-09, complete_years=2007-2025, unpublished_months=2022-10, unknown_years=2022, months_in_two_files=2020-07+2023-03, name_pairs=5600, unmatched=0 (none), by_compact=GO:SAO JOAO DALIANCA+GO:SITIO DABADIA+MA:OLHO DAGUA DAS CUNHAS+MG:OLHOS DAGUA+MG:PINGO DAGUA+MT:CONQUISTA DOESTE+MT:FIGUEIROPOLIS DOESTE+MT:GLORIA DOESTE+MT:LAMBARI DOESTE+MT:MIRASSOL DOESTE+PA:PAU DARCO+PB:MAE DAGUA+PB:OLHO DAGUA+PI:BARRA DALCANTARA+PI:OLHO DAGUA DO PIAUI+PR:DIAMANTE DOESTE+PR:ITAPEJARA DOESTE+PR:PEROLA DOESTE+PR:RANCHO ALEGRE DOESTE+PR:SAO JORGE DOESTE+RN:LAGOA DANTA+RN:OLHO DAGUA DO BORGES+RO:ALTA FLORESTA DOESTE+RO:ALVORADA DOESTE+RO:ESPIGAO DOESTE+RO:MACHADINHO DOESTE+RO:NOVA BRASILANDIA DOESTE+RO:SANTA LUZIA DOESTE+RO:SAO FELIPE DOESTE+RS:SANTANA DO LIVRAMENTO+SC:HERVAL DOESTE+SE:ITAPORANGA DAJUDA+SP:APARECIDA DOESTE+SP:ESTRELA DOESTE+SP:GUARANI DOESTE+SP:PALMEIRA DOESTE+SP:SANTA BARBARA DOESTE+SP:SANTA CLARA DOESTE+SP:SANTA RITA DOESTE+SP:SAO JOAO DO PAU DALHO+TO:PAU DARCO, by_variant=49, code_years_two_names=33, code_years_below_zero=0, municipalities_with_series=5570; itr_towns_per_year=2007:5564,2008:5564,2009:5564,2010:5564,2011:5564,2012:5564,2013:5569,2014:5569,2015:5569,2016:5572,2017:5572,2018:5569,2019:5569,2020:5569,2021:5596,2022:5569,2023:5569,2024:5569,2025:5570,2026:5570; E2008: races=2625, races_both_halves=5264, finalists_not_in_assets=0, asset_keys_under_both_codes=60 (rows differ 59), one_rural=1225, two_rural=602, no_rural=798, one_cms=671, northeast=846, with_farm_area=2621, with_population=2625, with_itr_pre=2624, with_itr_post=2625, with_itr_lag=0, with_itr_lag_control=0, at_risk=2520; E2012: races=2669, races_both_halves=5334, finalists_not_in_assets=0, asset_keys_under_both_codes=100 (rows differ 98), one_rural=1192, two_rural=502, no_rural=975, one_cms=615, northeast=873, with_farm_area=2665, with_population=2669, with_itr_pre=2666, with_itr_post=2669, with_itr_lag=2666, with_itr_lag_control=2665, at_risk=1648; E2016: races=2671, races_both_halves=5350, finalists_not_in_assets=0, asset_keys_under_both_codes=114 (rows differ 111), one_rural=1143, two_rural=434, no_rural=1094, one_cms=562, northeast=881, with_farm_area=2667, with_population=2671, with_itr_pre=2671, with_itr_post=2671, with_itr_lag=2671, with_itr_lag_control=2667, at_risk=1268; E2020: races=2685, races_both_halves=5367, finalists_not_in_assets=0, asset_keys_under_both_codes=114 (rows differ 110), one_rural=1151, two_rural=394, no_rural=1140, one_cms=584, northeast=878, with_farm_area=2681, with_population=2685, with_itr_pre=2685, with_itr_post=2685, with_itr_lag=2685, with_itr_lag_control=2685, at_risk=1160; E2024: races=2642, races_both_halves=5263, finalists_not_in_assets=0, asset_keys_under_both_codes=102 (rows differ 101), one_rural=1065, two_rural=336, no_rural=1241, one_cms=586, northeast=864, with_farm_area=2637, with_population=2641, with_itr_pre=2641, with_itr_post=0, with_itr_lag=2641, with_itr_lag_control=2641, at_risk=532",
+  "inputs": [
+    "data/derived/tse_results/6f2af3d28c84af90/_MANIFEST.json",
+    "data/derived/tse_candidates/73af2aca241094a0/_MANIFEST.json",
+    "data/derived/candidate_rural_assets/d8f06c27901fb50f/_MANIFEST.json",
+    "data/derived/mayor_incumbency_panel/ca9d009aa3ce9e02/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json",
+    "data/raw/ibge/population_annual/2026-11-13/_MANIFEST.json",
+    "data/raw/ibge/farm_area_2017/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2007/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2008/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2009/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2010/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2011/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2012/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2013/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2014/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2015/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2016/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2017/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2018/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2019/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2020/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2021/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2022/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2023/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2024/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2025/2026-12-03/_MANIFEST.json",
+    "data/raw/tesouro/transfers/2026/2026-12-03/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/landowner_mayor_panel/0803fa25c1be0578/panel_2008.parquet",
+      "sha256": "19e726b6e05f4fc071895f3476298adaccdd9d0096b3bb6a9c7c75f0e740bad1",
+      "bytes": 167725
+    },
+    {
+      "path": "sealed/outcomes/landowner_mayor_panel/0803fa25c1be0578/panel_2012.parquet",
+      "sha256": "8262e127b13df5b125e2e49bf43abf15777b405051e0815f5f9b42eb614f51a4",
+      "bytes": 236167
+    },
+    {
+      "path": "sealed/outcomes/landowner_mayor_panel/0803fa25c1be0578/panel_2016.parquet",
+      "sha256": "1e0fd938c89d6e02b825008c9aab2494f3307423537123add83a04a9d994d197",
+      "bytes": 238440
+    },
+    {
+      "path": "sealed/outcomes/landowner_mayor_panel/0803fa25c1be0578/panel_2020.parquet",
+      "sha256": "6c116b68db1afe08bf4287c18a503f5c356a078cdbe43da1fdce87d590599a7d",
+      "bytes": 240737
+    },
+    {
+      "path": "sealed/outcomes/landowner_mayor_panel/0803fa25c1be0578/panel_2024.parquet",
+      "sha256": "3f24c22bfd5948b8e5a077d5eb731b225a5c6a3649f92185bc27834330b72322",
+      "bytes": 181198
+    }
+  ]
+}
