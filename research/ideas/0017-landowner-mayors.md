@@ -1,9 +1,9 @@
 ---
 id: "0017"
 title: "Landowners in office: do mayors who own rural land tax land less?"
-status: exploring
+status: promising
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 datasets:
   - tse_assets
   - candidate_rural_assets
@@ -153,6 +153,13 @@ planner under Gabriel's delegation of 2026-12-03):
 
 - 2026-12-03: exploring. Designed for campaign 0019 under the planner's delegation of
   2026-12-03; the campaign pull request follows the data pull requests.
+- 2026-12-04: promising, the recommendation of campaign 0019's close-out report (`research/campaigns/0019-landowner-mayors/report.md`); Gabriel accepts it by approving this pull request. The gate and the main run survived, as did three forks, but the year before the election already jumps by 0.233 log points (randomisation p 0.064), and nothing here is a finding.
+
+## Variants tried
+
+- f1, parent step s2: bandwidth h = 0.10 in place of h = 0.135; survived (fork).
+- f2, parent step s2: treatment measure under the CMS rule in place of the rule-based landholder measure; survived (fork).
+- f3, parent step s2: log ITR per inhabitant in place of per hectare in the placebo and power blocks; survived (fork).
 
 ## Log
 
