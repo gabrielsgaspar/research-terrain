@@ -39,6 +39,7 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N017] (design) Before filing a task draft, check that no two of its lines ask for different things of one output, because lines of equal rank that differ cannot be ranked. From: campaign 0017, s5 had two equal-rank lines that conflicted. Added 2026-11-30.
 - [N018] (design) Profile the count that each scale or power rule reads before the campaign is filed, so a gate that cannot pass is found without a run. From: campaign 0018, s3 and s4 did not run after s2 stopped. Added 2026-12-03.
 - [N019] (builder) Before the first commit of a script task, list each rule the issue states and test each one, then run ruff and pytest, because s1 needed 2 fix rounds. From: campaign 0018, s1 had 2 fix rounds. Added 2026-12-03.
+- [N020] (planner) When a plan must be withheld, name the draft line or file-list entry that stops it and the one change that would free it, so the second plan edits only that. From: campaign 0020, s9 planner answered 'withheld' (4.7 hours). Added 2026-12-04.
 
 ## Scoreboard
 
@@ -56,3 +57,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0016 | 6 | 0 | 0 | 0 | 1.4 | 0 | 0 | 0 |
 | 0017 | 8 | 0 | 0 | 0 | 2.7 | 1 | 0 | 0 |
 | 0018 | 4 | 0 | 2 | 0 | 2.4 | 2 | 0 | 0 |
+| 0020 | 10 | 2 | 0 | 0 | 8.8 | 1 | 2 | 1 |
