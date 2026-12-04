@@ -108,3 +108,7 @@ Written by the campaign tick from the close-out's categorised friction facts. 1 
 | Step | Stop | Cause | Hours lost |
 | --- | --- | --- | --- |
 | s7 | block | the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of bdf511ac3519 ended 'failure' without a verdict (run 47320438012) | 1.5 |
+
+## 2026-12-04: campaign 0024 (Smoke and green platforms: did candidates with environmental platforms filed before the September 2024 smoke gain votes where the smoke was thicker?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

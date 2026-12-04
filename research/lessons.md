@@ -16,6 +16,24 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-04: Smoke and green platforms: the gate has the races and the smoke spread but not the power (idea 0023, issue #773)
+- Tried: campaign 0024 ran a gate
+  (`research/explore-runs/0023/47383172440.md`) on the exploration half for
+  2024 mayoral races with one green-platform candidacy (keyword measure) and
+  the 2024-minus-2020 smoke (AOD) difference. Counts only; no 2024 vote read.
+- Result: 689 one-green races (k1 not met), a top-minus-bottom tercile gap of
+  0.2200 AOD (k2 not met), and a minimum detectable effect of 7.062
+  percentage points against a limit of 3 (k3 met, step killed). Steps s3 to
+  s5 never ran; no fork was declared.
+- Why: the green candidate's lead has a spread of 27.135 percentage points in
+  2020, and only 221 and 243 one-green races fall in the top and bottom
+  terciles, so the interaction is too noisy to detect an effect of plausible
+  size.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0024-smoke-green-platforms/report.md`) recommends
+  `dead`: the tick's own estimate is that pooling all 2,139 races still gives
+  an MDE near 4.0 pp.
+
 ## 2026-12-04: Landowners in office: the gate and main run survive, but the year before the election already jumps (idea 0017, issue #731)
 - Tried: campaign 0019 ran a gate
   (`research/explore-runs/0017/47309255719.md`) and a main run
