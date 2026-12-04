@@ -2904,12 +2904,17 @@ datasets:
       union is the flood extent (3,950 km2); the directly affected area of 6
       May (ADA, 18,479 polygons, 6,089 km2); and the Guaíba basin (85,262
       km2). All in EPSG:4326. Layer names differ from the glossary CSV (dates
-      written 06052024 and 08052024). Zenodo sends a Content-Length and
-      answers range requests; downloads drop and resume. No personal data.
+      written 06052024 and 08052024). Zenodo answers range requests;
+      downloads drop and resume. Its HEAD and GET headers differ (run
+      47409370360 stopped on "headers changed between HEAD and GET"), so the
+      file is fetched with complete_by: get_length (no HEAD; the size is the
+      GET's Content-Length) and its completeness is proved by the MD5. No
+      personal data.
     acquire:
       max_failures: 40
       files:
         - url: https://zenodo.org/records/12593168/files/cheias_rhguaiba_2024_db_v11.gpkg
+          complete_by: get_length
           check:
             type: gpkg
             md5: 60e59ed5a6e1e799d8bed240670b80d3
