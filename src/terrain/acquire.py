@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 import re
+import sqlite3
 import tempfile
 import zipfile
 from contextlib import contextmanager
@@ -209,6 +210,33 @@ def _check_json(path: Path, min_rows: int) -> int:
     return len(data)
 
 
+def _check_gpkg(path: Path, layers: list[str], md5: str | None) -> None:
+    """A GeoPackage (SQLite) that passes `PRAGMA quick_check`, lists every `layers` name
+    in `gpkg_contents`, and, with `md5`, has that MD5 (the hash the publisher states, for
+    example a Zenodo record's). Messages give layer names and counts only."""
+    if md5 is not None:
+        h = hashlib.md5(usedforsecurity=False)
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(CHUNK), b""):
+                h.update(chunk)
+        if h.hexdigest() != md5.lower():
+            raise AcquireError(f"{path.name}: MD5 differs from the publisher's")
+    try:
+        con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        try:
+            ok = con.execute("PRAGMA quick_check").fetchone()
+            names = {r[0] for r in con.execute("SELECT table_name FROM gpkg_contents")}
+        finally:
+            con.close()
+    except sqlite3.DatabaseError:
+        raise AcquireError(f"{path.name}: not a readable GeoPackage") from None
+    if ok is None or ok[0] != "ok":
+        raise AcquireError(f"{path.name}: SQLite quick_check failed")
+    missing = [n for n in layers if n not in names]
+    if missing:
+        raise AcquireError(f"{path.name}: missing layers {missing}")
+
+
 def check_file(path: Path, check: dict[str, Any]) -> int | None:
     """Raise `AcquireError` unless `path` passes its catalog check.
 
@@ -235,6 +263,8 @@ def check_file(path: Path, check: dict[str, Any]) -> int | None:
             with gzip.open(path, "rb") as f:
                 while f.read(CHUNK):
                     pass
+        elif kind == "gpkg":
+            _check_gpkg(path, list(check.get("layers", [])), check.get("md5"))
         else:
             raise AcquireError(f"{path.name}: unknown check type {kind}")
     except zipfile.BadZipFile as err:

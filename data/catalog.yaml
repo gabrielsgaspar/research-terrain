@@ -23,8 +23,9 @@
 #                   ufs: [...]          # expands <uf>, if present
 #                   check: {type: zip, member: "*_BRASIL.csv"}
 #             check types: zip (optionally a required member glob), ods,
-#             gzip, csv (columns, forbid_columns, min_rows). Every file is
-#             checked before anything is uploaded.
+#             gzip, csv (columns, forbid_columns, min_rows), gpkg (SQLite
+#             quick_check, required `layers`, optional publisher `md5`).
+#             Every file is checked before anything is uploaded.
 #             A file's size comes from its Content-Length, or from `meta:`
 #             (a JSON record with size and modified). A csv served with
 #             neither may declare `count: {type: wfs_hits, url: ...}`
@@ -2889,3 +2890,70 @@ datasets:
       code, names checked against the IBGE name with 63 reviewed variants in
       the code. Exploration-half rows in derived, the rest sealed. Built by
       src/terrain/builds/culture_spending_panel.py.
+
+  - name: ufrgs_flood_rhguaiba
+    source: "UFRGS, Banco de dados das cheias na Região Hidrográfica do Lago Guaíba em Maio de 2024, v1.1, Zenodo record 12593168 (https://zenodo.org/records/12593168)"
+    licence: CC BY 4.0
+    gcs: data/raw/ufrgs/cheias_rhguaiba_2024/
+    status: planned
+    notes: >
+      Idea 0018. One GeoPackage, 178,106,368 bytes, with the MD5 Zenodo states
+      (checked on download). Layers flood_places uses: the validated
+      Sentinel-2 water of 6 May 2024 (4,719 polygons), the mud of 6 May (108)
+      and the validated Sinos-Gravataí water of 8 May (1 multipolygon), whose
+      union is the flood extent (3,950 km2); the directly affected area of 6
+      May (ADA, 18,479 polygons, 6,089 km2); and the Guaíba basin (85,262
+      km2). All in EPSG:4326. Layer names differ from the glossary CSV (dates
+      written 06052024 and 08052024). Zenodo sends a Content-Length and
+      answers range requests; downloads drop and resume. No personal data.
+    acquire:
+      max_failures: 40
+      files:
+        - url: https://zenodo.org/records/12593168/files/cheias_rhguaiba_2024_db_v11.gpkg
+          check:
+            type: gpkg
+            md5: 60e59ed5a6e1e799d8bed240670b80d3
+            layers:
+              - rhguaiba_sentinel2_agua_obs_06052024_validada
+              - rhguaiba_sentinel2_lama_obs_20240506
+              - rhguaiba-sinosgravatai_sentinel2_agua_obs_08052024_validada
+              - analise_ada_inundacao_20240506
+              - rhguaiba_bacia
+
+  - name: tse_general_sections_rs
+    source: https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_secao/
+    licence: "TSE open data: CC BY (dadosabertos.tse.jus.br)"
+    gcs: data/raw/tse/general_sections_rs/
+    status: planned
+    notes: >
+      Idea 0018's general-election outcomes (PT's presidential share and the
+      governor's party share, 2022 to 2026): votes by section of Rio Grande do
+      Sul in the general elections of 2022 (181,897,570 bytes) and 2026
+      (149,832,038 bytes), checked by HEAD and the zips' directories on
+      2026-12-04. One CSV member each, votacao_secao_<year>_RS.csv,
+      ;-separated, quoted, Latin-1, with the columns of the municipal files
+      (NR_ZONA, NR_SECAO, CD_CARGO, NR_VOTAVEL, QT_VOTOS, NR_LOCAL_VOTACAO,
+      SQ_CANDIDATO). No personal identifiers. The 2026 file can change with
+      court rulings; the dated raw folder is the snapshot. Read only by the
+      registered analysis 0018_flood_blame.
+    acquire:
+      files:
+        - url: https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_secao/votacao_secao_<year>_RS.zip
+          years: [2022, 2026]
+          check: {type: zip, member: "votacao_secao_*_RS.csv"}
+
+  - name: flood_places
+    source: built from ufrgs_flood_rhguaiba, polling_places and tse_polling_places
+    licence: CC BY 4.0 (UFRGS layers) and public (TSE)
+    derived: data/derived/flood_places/
+    contract: data/contracts/flood_places.md
+    status: planned
+    notes: >
+      Idea 0018, treatment only (no vote is read), so not split by half
+      (decision 0003). flood_places.parquet: every Rio Grande do Sul polling
+      place of 2016, 2020 and 2024 with its panel_id and, from its own
+      coordinate, in_basin, flooded (validated Sentinel-2 water and mud of 6
+      and 8 May 2024), flooded_100m and flooded_ada. flood_sections.parquet:
+      the round-1 sections of the same years, with their place, registered
+      voters and, where the TSE records it, the place they were moved from.
+      Built by src/terrain/builds/flood_places.py.
