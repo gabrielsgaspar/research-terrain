@@ -199,3 +199,4 @@ vote was read.
 - 2026-12-04, owner pull request "Idea 0023: k4 is not pre-registered":
   `cv_f1_green` 0.8119 passes k4 by 0.012, a result foreseeable from
   ENV_OTHER's F1 (see Provenance).
+- 2026-12-04: Gabriel accepted k4 (the binary GREEN-class F1 rule, flagged as not pre-registered) in the planner session: "I accept k4." Campaign 0024 set active.
