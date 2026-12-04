@@ -1,0 +1,35 @@
+{
+  "dataset": "tse_general_sections_rs",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tse/general_sections_rs/2026-12-04/",
+  "created_at": "2026-12-04T19:33:35.528955+00:00",
+  "code_commit": "d642cd289ed0bd9fda55a47c39216c70d49ba7e2",
+  "sources": [
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_secao/votacao_secao_2022_RS.zip",
+      "last_modified": "Mon, 22 Jun 2026 14:44:34 GMT",
+      "etag": "\"ad78962-654d8ae5626d2\"",
+      "bytes": 181897570
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_secao/votacao_secao_2026_RS.zip",
+      "last_modified": "Mon, 26 Oct 2026 17:49:05 GMT",
+      "etag": "\"8ee4166-65ec1f234f8e7\"",
+      "bytes": 149832038
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tse/general_sections_rs/2026-12-04/votacao_secao_2022_RS.zip",
+      "sha256": "a6ca495c557673c7ea655bedcde1cf829b4630e916b72da00100589d2d61826a",
+      "bytes": 181897570
+    },
+    {
+      "path": "data/raw/tse/general_sections_rs/2026-12-04/votacao_secao_2026_RS.zip",
+      "sha256": "35f690742c8bb94c40e04762cf51ce0069be1363458e29b276df9aab4c599919",
+      "bytes": 149832038
+    }
+  ],
+  "notes": ""
+}
