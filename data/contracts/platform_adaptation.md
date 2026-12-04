@@ -73,7 +73,9 @@ One row per exploration-half segment: `year` (Int32), `cd_ibge`,
 `label_counts` (by class), `second_pass`, `kappa_classes`, `kappa_groups`,
 `cv_folds`, `cv_accuracy`, `cv_macro_f1`, `cv_f1_by_class`,
 `cv_accuracy_groups`, `cv_macro_f1_groups`, `cv_f1_by_group`,
-`cv_f1_specific` (ADAPT_SPECIFIC's own F1), and the label file's `model`,
+`cv_f1_specific` (ADAPT_SPECIFIC's own F1), `cv_f1_green` (the F1 of the
+merged GREEN class, ADAPT_SPECIFIC, ADAPT_GENERIC and ENV_OTHER, against
+RELIEF and NONE), and the label file's `model`,
 `date`, `codebook_sha256` and `seed`.
 
 The four groups are `SPECIFIC` (ADAPT_SPECIFIC), `OTHER_RISK` (ADAPT_GENERIC
@@ -83,6 +85,13 @@ least 0.70). `cv_f1_specific` is reported, with no kill rule. Decided by the
 planner under Gabriel's delegation of 2026-12-03, before any label: ADAPT_GENERIC
 and RELIEF are expected to be rare, and a macro-F1 over the five classes could
 fail on them alone while ADAPT_SPECIFIC is measured well.
+
+Idea 0023 uses the classes as one binary measure (green: ADAPT_SPECIFIC,
+ADAPT_GENERIC or ENV_OTHER). Its k4 reads `cv_f1_green` (at least 0.80) and
+`kappa_classes` (at least 0.70). The planner set this rule on 2026-12-04,
+under Gabriel's delegation of 2026-12-03, **after** idea 0020's group F1s
+were seen. Under the four-group reading (`cv_macro_f1_groups`, 0.689) the
+measure fails.
 
 ## Checks (the build stops and uploads nothing)
 

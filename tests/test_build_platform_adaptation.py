@@ -209,6 +209,7 @@ def test_quality(built):
     assert q["cv_macro_f1_groups"] > 0.95
     assert set(q["cv_f1_by_group"]) == set(adaptlabels.GROUP_NAMES)
     assert q["cv_f1_specific"] == q["cv_f1_by_class"]["ADAPT_SPECIFIC"]
+    assert q["cv_f1_green"] > 0.95 and "cv_f1_green=" in m["notes"]
     assert q["measure"].startswith("model-only")
     assert q["model"] == "test-model" and q["seed"] == adaptlabels.SEED
     assert m["notes"].startswith("model-only measure")
@@ -281,3 +282,12 @@ def test_a_text_in_an_output_stops(tmp_path):
     )
     with pytest.raises(BuildError, match="holds a segment text"):
         pa.check_no_text([p], ["Construir galerias de drenagem e contenção de encostas"])
+
+
+def test_green_f1_merges_classes():
+    truth = ["ADAPT_SPECIFIC", "ENV_OTHER", "ADAPT_GENERIC", "RELIEF", "NONE", "NONE"]
+    # ADAPT_SPECIFIC read as ENV_OTHER stays green; one green missed, one NONE read as green
+    predicted = ["ENV_OTHER", "ENV_OTHER", "NONE", "RELIEF", "ADAPT_GENERIC", "NONE"]
+    # 2 true positives, 1 false positive, 1 false negative: F1 = 2 * 2 / (2 * 2 + 1 + 1)
+    assert pa.green_f1(truth, predicted) == pytest.approx(4 / 6)
+    assert pa.green_f1(truth, truth) == pytest.approx(1.0)
