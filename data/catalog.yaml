@@ -293,6 +293,26 @@ datasets:
       Model-only measure: no person has labelled a text yet (decision 0018,
       point 7, pending).
 
+  - name: culture_war_races
+    source: built from tse_platforms (2016, 2020, 2024), tse_results, tse_candidates, tse_parties and mayor_incumbency_panel; split by half
+    licence: as its sources (TSE open data)
+    derived: data/derived/culture_war_races/
+    sealed: sealed/outcomes/culture_war_races/
+    contract: data/contracts/culture_war_races.md
+    status: planned
+    notes: >
+      Idea 0024. One row per finalist of the two-finalist mayoral races of
+      2016 and 2020 (the incumbency panel's rows, rebuilt with its code):
+      the finalist's platform status, segments and segments the keyword
+      rule terrain.culturewar flags (with the themes found), and the same
+      counts summed over the rivals at e (other parties, same race) and at
+      e+4 (parties other than the finalist's followed through mergers and
+      federations, the finalist themself left out by CPF or título in
+      memory). Counts only, no text. Exploration-half rows in derived, with
+      coverage.parquet (round-1 candidacies with votes by platform status
+      per year); every other row only in sealed (pinned in
+      tests/test_split.py). Built by src/terrain/builds/culture_war_races.py.
+
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)
     licence: check the repository licence

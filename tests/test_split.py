@@ -234,6 +234,7 @@ SEALED = {
     "platform_adaptation": "sealed/outcomes/platform_adaptation/",
     "landowner_mayor_panel": "sealed/outcomes/landowner_mayor_panel/",
     "religious_org_panel": "sealed/outcomes/religious_org_panel/",
+    "culture_war_races": "sealed/outcomes/culture_war_races/",
 }
 
 
