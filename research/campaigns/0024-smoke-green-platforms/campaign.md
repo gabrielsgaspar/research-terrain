@@ -9,7 +9,7 @@ end_by: 2027-01-03
 budget:
   max_tasks: 2
   max_explore_runs: 3
-  max_pipeline_runs: 3
+  max_pipeline_runs: 0
   max_model_jobs: 12
 referee_not_applicable_ok: [R4, R5]
 self_repair: false
@@ -27,12 +27,7 @@ forks:
     max_explore_runs: 4
     max_pipeline_runs: 4
     max_model_jobs: 27
-datasets:
-  - name: platform_adaptation
-    source: "built from tse_platforms (2020, 2024), tse_candidates and municipalities, with data/reference/platform_adaptation_labels.yaml and its codebook; split by half"
-    licence: "TSE open data (CC BY) and IBGE, as its sources"
-    max_size_gb: 1
-    identifiers: none
+datasets: []
 steps:
   - id: s1
     kind: task
@@ -67,25 +62,19 @@ steps:
         confirmed: true
     on_kill: skip_dependents
   - id: s3
-    kind: pipeline_run
-    stage: build
-    target: platform_adaptation
-    dataset: platform_adaptation
-    after: [s2]
-  - id: s4
     kind: task
     type: explore
-    draft: drafts/s4.md
+    draft: drafts/s3.md
     allowed_paths:
       - explore/0023_smoke_measure.py
       - explore/0023_smoke_main.py
       - tests/test_explore_smoke_measure.py
       - tests/test_explore_smoke_main.py
     after: [s2]
-  - id: s5
+  - id: s4
     kind: explore_run
     script: 0023_smoke_measure
-    after: [s3, s4]
+    after: [s3]
     kill_rules:
       - id: k4
         says: "idea 0020's classifier: cross-validated macro-F1 on its four groups below 0.80"
@@ -104,12 +93,12 @@ steps:
         field: classifier.races_one_green
         op: "<"
         value: 400
-        confirmed: false
+        confirmed: true
     on_kill: skip_dependents
-  - id: s6
+  - id: s5
     kind: explore_run
     script: 0023_smoke_main
-    after: [s5]
+    after: [s4]
     kill_rules:
       - id: k7
         says: "Some estimate, standard error or p-value is not a finite number"
@@ -184,13 +173,9 @@ comparison across 2024 mayoral races.
   2020 and 2024) with exactly one green candidacy (k1). It cuts the AOD
   difference into terciles (k2) and computes the minimum detectable
   effect from 2020 races' spread (k3). Cheapest kill first.
-- **s2** (run): dies on k1, k2 or k3; then s3-s6 are skipped. A fork point
+- **s2** (run): dies on k1, k2 or k3; then s3-s5 are skipped. A fork point
   (decision 0015).
-- **s3** (data): the `platform_adaptation` build (idea 0020's classes). If
-  idea 0020 built it already, the run is `unchanged` at once. It needs
-  idea 0020's labels file on main; without it the build stops and the
-  step blocks until it exists.
-- **s4** (explore task): two scripts and their tests.
+- **s3** (explore task): two scripts and their tests.
   - `0023_smoke_measure`: reads `platform_adaptation`'s `quality.json` (k4,
     k5) and counts races under the classifier measure (k6). It reads no
     vote.
@@ -198,15 +183,23 @@ comparison across 2024 mayoral races.
     green x smoke (continuous and top against bottom tercile), errors by
     town; checks with the 2016-2023 baseline and the keyword measure; the
     secondary incumbent-party change.
-- **s5** (run): dies if idea 0020's measure fails its quality rules (k4,
-  k5: the idea's k4) or too few races remain (k6), before any vote is read. A fork
-  point.
-- **s6** (run): the main estimates; dies only on a non-finite number. A
+- **s4** (run): dies if idea 0020's measure fails its quality rules (k4
+  and k5, together the idea's k4) or too few races remain (k6), before
+  any vote is read. A fork point.
+- **s5** (run): the main estimates; dies only on a non-finite number. A
   fork point.
+
+**Precondition for merging:** `platform_adaptation`'s build manifest
+(`data/manifests/build/platform_adaptation.json`) is on main. That build
+is idea 0020's owner build and needs the owner-step labels, so this
+campaign has no data step of its own (decided by the planner under
+Gabriel's delegation of 2026-12-03). The same holds for `smoke_exposure`
+and `platform_segments`.
 
 ## Kill rules and why
 
-All set by the planner under Gabriel's delegation of 2026-12-03, except k6.
+All set or confirmed by the planner under Gabriel's delegation of
+2026-12-03.
 
 - **s2 k1** `k1.races_one_green < 400`: a within-race design needs races
   with one green and at least one other candidacy; 400 races split in
@@ -219,22 +212,23 @@ All set by the planner under Gabriel's delegation of 2026-12-03, except k6.
   races + 1 / bottom-tercile races). It reads 2020 votes only (before the
   shock), never 2024's. Effects of about 1 pp in Sweden make 3 pp
   already generous.
-- **s5 k4, k5** (the idea's k4): idea 0020's quality rules on the same classifier
-  (`data/contracts/platform_adaptation.md`), copied, not re-chosen.
-- **s5 k6** (suggested by the designer, not yet confirmed): k1 again under
-  the classifier measure, since the main run uses it.
-- **s6 k7** `estimates.finite != true`: the library rule `finite`.
+- **s4 k4, k5** (together the idea's k4): idea 0020's quality rules on the
+  same classifier (`data/contracts/platform_adaptation.md`), copied, not
+  re-chosen.
+- **s4 k6**: k1's 400-race floor again, under the classifier measure the
+  main run uses, before any vote is read (suggested by the designer,
+  confirmed by the planner on 2026-12-04).
+- **s5 k7** `estimates.finite != true`: the library rule `finite`.
 
 No p-value rule, so no rule stops a valid design by chance.
 
 ## Budget and why
 
-`scripts/budget.py` (2026-12-04, 2 tasks, 3 runs, 1 pipeline run)
-suggests 10 model jobs.
+`scripts/budget.py` (2026-12-04, 2 tasks, 3 runs) suggests 10 model jobs.
 
 - `max_tasks` 2, `max_explore_runs` 3: the plan's steps.
-- `max_pipeline_runs` 3: one build and its two retries.
-- `max_model_jobs` 12: two tasks at about 5 jobs each; s4 writes two
+- `max_pipeline_runs` 0: no data step.
+- `max_model_jobs` 12: two tasks at about 5 jobs each; s3 writes two
   scripts, so a fix round there is likely.
 - `end_by` 2027-01-03: 30 days, since the campaign waits for a free active
   slot and for idea 0020's labels.
@@ -244,15 +238,13 @@ campaign 0022.
 
 ## New data
 
-`platform_adaptation` (`data/contracts/platform_adaptation.md`): idea
-0020's segment classes and quality, exploration rows in derived; no text,
-no identifier. Its code is on main; this campaign only runs the build.
-
-Built before this campaign by owner pull requests:
+None inside the campaign. Built before it by owner pull requests:
 
 - `modis_smoke` (#686): MODIS AOD and burned area, no restrictions on use, about 40 MB;
 - `smoke_exposure` (#686), treatment-side;
-- `platform_segments` (idea 0020);
+- `platform_segments` and `platform_adaptation` (idea 0020's owner
+  builds; `data/contracts/platform_adaptation.md`: segment classes and
+  quality, exploration rows in derived, no text, no identifier);
 - the keyword rule `terrain.greenwords` (#688).
 
 ## What would change the plan
@@ -282,7 +274,10 @@ for this campaign and the planner's answers of 2026-12-04):
 - green: the keyword measure at the gate; idea 0020's ENV_OTHER and ADAPT_*
   classes at the measure step; the 75th percentile of 2020 cutoff; k1 also
   reported under "any segment";
-- k1-k4 and their thresholds; forks (`max_forks` 3, `fork_points` all);
+- k1-k5 and their thresholds, and the confirmation of k6 (2026-12-04);
+- no data step: `platform_adaptation` is idea 0020's owner build, and this
+  PR merges only once its manifest is on main (2026-12-04);
+- forks (`max_forks` 3, `fork_points` all);
   campaign PR opened as `draft` (no active slot is free).
 
 Suggested by the designer (w-smoke):
@@ -291,7 +286,6 @@ Suggested by the designer (w-smoke):
 - the gate's race definition (registered candidacies);
 - the MDE formula of k3;
 - k6;
-- the `platform_adaptation` build step;
 - the order of the steps (measure before main);
 - the budget;
 - `referee_not_applicable_ok: [R4, R5]` because the gate and the measure
@@ -300,10 +294,10 @@ Suggested by the designer (w-smoke):
 Seen before this design: treatment-side counts only (the probe's image
 counts). No platform text was read and no vote of 2020 or 2024 was seen.
 
-Closest paper: Hazlett and Mildenberger (2020). The campaign has six
+Closest paper: Hazlett and Mildenberger (2020). The campaign has five
 steps; Gabriel delegated the reading question to the planner on
 2026-12-03.
 
 Builds dry-run: none locally (GCS reads are too slow from this machine).
-`modis_smoke` and `smoke_exposure` ran on GitHub runners before this PR;
-`platform_adaptation` is idea 0020's build.
+`modis_smoke` and `smoke_exposure` run on GitHub runners before this PR
+merges; `platform_adaptation` is idea 0020's build.
