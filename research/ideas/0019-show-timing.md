@@ -1,9 +1,9 @@
 ---
 id: "0019"
 title: "Shows before the three-month cutoff: does an electoral timing rule move spending or cut it?"
-status: exploring
+status: promising
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 datasets:
   - tcepr_shows_panel
 kill_criteria:
@@ -203,6 +203,13 @@ where marked.
 
 - 2026-12-03: exploring. Campaign 0020 (`research/campaigns/0020-show-timing/`)
   starts when this pull request merges.
+- 2026-12-04: promising, the recommendation of campaign 0020's close-out report (`research/campaigns/0020-show-timing/report.md`); Gabriel accepts it by approving this pull request. The gate and the main run survived their kill rules; the pre-cutoff count rose and the count after the cutoff fell, but the yearly total was not higher. One fork survived and two were killed on power.
+
+## Variants tried
+
+- f1 (parent s2): the gate's power block moved to the ln(1 + reais) outcome. Killed (fork).
+- f2 (parent s4): payments dated by the month of the show instead of the commitment month. Killed (fork).
+- f3 (parent s4): the comparison window E-2, E-1 and E instead of E-1, E and E+1. Survived (fork), 1 of 2 forks tried at s4.
 
 ## Log
 

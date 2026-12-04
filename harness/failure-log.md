@@ -72,3 +72,15 @@ Not in campaign 0015's close-out section above: the tick posted no block for it,
 | --- | --- | --- | --- | --- |
 | 0015 s6 (#482, #513) | CI passed on #513, but every Agent review run stopped in its guard: GitHub's activity log for `agent/issue-482` still held the deletion of #483's branch. The guard posts nothing on the PR, so the step showed "in review" and nothing was "Waiting on you". | plumbing | 149 | #522 (review stall block; fresh build branch names) |
 | 0015 close-out (#520) | Three tests from #515 pinned main's notes, Scoreboard and failure log as they were before any close-out, so the close-out's build failed them twice. | plumbing | 1.3 | #523 (the tests check the rules, not main's old state) |
+
+## 2026-12-03: campaign 0018 (Same show, different price: does the gap in fees Paraná towns pay for the same artist follow election incentives, unmonitored money or buyer capacity?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-04: campaign 0020 (Shows before the three-month cutoff: does the electoral timing rule move Paraná towns' show spending earlier in election years, or add to it?)
+
+Written by the campaign tick from the close-out's categorised friction facts. 1 plumbing stop, 1.2 hours lost.
+
+| Step | Stop | Cause | Hours lost |
+| --- | --- | --- | --- |
+| s9 | block | the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of 8af83ed10429 ended 'failure' without a verdict (run 47252022696) | 1.2 |

@@ -1,9 +1,9 @@
 ---
 id: "0020"
 title: "Do disasters put adaptation on the ballot? What mayoral platforms promise after floods, landslides and droughts"
-status: exploring
+status: parked
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 datasets:
   - tse_platforms
   - platform_segments
@@ -16,7 +16,7 @@ datasets:
   - rain_exposure
   - platform_adaptation
 kill_criteria:
-  - "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024; a platform is a filed PDF, so the denominator is candidacies with at least one PDF (decided by the planner under Gabriel's delegation of 2026-12-03; the reading was chosen on 2026-12-04 after the coverage counts were seen)."
   - "Measure quality (k2): the classifier's cross-validated macro-F1 on four groups (ADAPT_SPECIFIC; ADAPT_GENERIC and RELIEF; ENV_OTHER; NONE) is under 0.80, or two-pass Cohen's kappa on the codebook's classes is under 0.70; ADAPT_SPECIFIC's own F1 is reported with no kill rule (decided by the planner under Gabriel's delegation of 2026-12-03; changed from macro-F1 on the five classes before any label, because ADAPT_GENERIC and RELIEF are expected to be rare)."
   - "Power (k3): the minimum detectable effect on the adaptation-specific share of segments is above 25% of its mean, computed from design counts and the measure's spread in never-exposed towns, with no exposed-town outcome read (decided by the planner under Gabriel's delegation of 2026-12-03)."
 related: ["0018"]
@@ -160,6 +160,26 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   in an exposed cycle against an unexposed one. Second stage: vote share
   of candidates who promise specific adaptation, exposed against
   unexposed towns.
+- **Missing platforms (pre-stated check of the main run).** A candidacy's
+  platform is missing if it has no PDF or no extractable text. The main
+  run reports the difference in the missing share between exposed and
+  unexposed towns, with its p-value. If p < 0.05, the vote-share stage
+  reports its results twice: with missing-platform candidates dropped, and
+  with them kept as "no adaptation". Decided by the planner under
+  Gabriel's delegation of 2026-12-03, on 2026-12-04, because the 2020
+  no-PDF share among eligible candidacies (8.1%) is far above 2024's
+  (1.6%).
+- **k1 reading (2026-12-04).** The denominator is filed PDFs, because k1
+  tests text extraction. The planner chose this reading under Gabriel's
+  delegation of 2026-12-03 **after seeing the coverage counts** below
+  (first `platform_segments` build, #693; counts only, no text read).
+  - Exploration half, text over candidacies with a PDF: 2020 7,685 /
+    8,419 = 91.3%; 2024 7,163 / 7,694 = 93.1%. Both pass.
+  - Over all candidacies: 2020 7,685 / 9,702 = 79.2%; 2024 7,163 / 7,821
+    = 91.6%.
+  - Stricter reading, eligible 2020 candidacies only (TSE status 12):
+    7,681 / 9,152 = 83.9%. The other 2020 candidacies (status 3) are 546
+    with no PDF and 4 with text. 2024 has no status code in the data.
 - **Gate first.** Counts, coverage, measure quality and power, with no
   outcome read: k1-k3 in the front matter.
 
@@ -205,6 +225,34 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   - No CLI or API call is made. The texts never enter Git; only keys and
     classes go to `data/reference/platform_adaptation_labels.yaml`, as in
     #470.
+- Labels made (2026-12-04, after the planner's go of that date, under
+  Gabriel's delegation of 2026-12-03): **16,000 model labels**, 15,000
+  texts plus 1,000 second-pass texts, in 160 batches of 100 (150 first
+  pass, 10 second pass), each by a fresh subagent on the route above.
+  - The sample (`scripts/platform_label_sample.py`, run by the planner):
+    2,860,915 exploration-half segments, 2,320,516 distinct keys; 7,500
+    drawn from the 1,416,991 keys of exposed-or-drought towns and 7,500
+    from the 903,525 keys of towns with neither.
+  - The subagents were told to use only the Read and Write tools. The
+    first subagent of one batch (p003) wrote its file with a shell loop
+    instead; its answers were deleted unread and the batch was labelled
+    again by a fresh subagent. Every other batch kept the rule.
+  - Each answer file was checked for one well-formed line per text before
+    the label file was written; the label keys equal the drawn sample, and
+    the second-pass keys equal the drawn second-pass list.
+  - Class shares seen mid-labelling, at 4,000 labels (recorded on the
+    planner's instruction): NONE 3,651 (91.3%), ENV_OTHER 297 (7.4%),
+    ADAPT_SPECIFIC 42 (1.05%), ADAPT_GENERIC 9, RELIEF 1. k2 looked at
+    risk; the planner (under Gabriel's delegation of 2026-12-03) kept the
+    classes, groups and sample as fixed before any label, so a k2 fail
+    stands as a kill and is itself a finding about how rare adaptation
+    promises are.
+  - First-pass counts of the 15,000: NONE 13,726 (91.5%), ENV_OTHER 1,085
+    (7.2%), ADAPT_SPECIFIC 143 (0.95%), ADAPT_GENERIC 37, RELIEF 9. Pooled
+    over the stratified sample, not by exposure.
+  - Two-pass Cohen's kappa on the 1,000: 0.9872 on classes and on the four
+    groups. Both passes are the same model with the same codebook, so this
+    is the model's consistency, not agreement between people.
 
 ## Provenance
 
@@ -220,8 +268,41 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
 
 - 2026-12-03: exploring. Data pull requests first; campaign 0021 once
   the data is built.
+- 2026-12-04: labels made (16,000, model-only). Next: the
+  `platform_adaptation` build and its quality numbers (k2), then the
+  campaign 0021 pull request.
+- 2026-12-04: parked 2026-12-04: measure killed by k2 as pre-stated:
+  cross-validated macro-F1 0.689 on four groups (floor 0.80; SPECIFIC
+  0.687, OTHER_RISK 0.281 on 46 labels, ENVIRONMENT 0.806, NONE 0.982);
+  two-pass kappa 0.987 (same model: consistency only). Model-only measure.
+  - Source: the first `platform_adaptation` build (run 47255679515,
+    manifest PR #706), its `quality.json` as given in the manifest notes.
+    Macro-F1 on the five classes 0.594 (ADAPT_GENERIC 0.296, RELIEF
+    0.200).
+  - Campaign 0021 was designed but not opened: its gate would die on k2,
+    a number already known (planner, under Gabriel's delegation of
+    2026-12-03). No vote and no outcome by exposure was read.
+  - **Finding.** Under 1% of 2020 and 2024 mayoral platform segments carry
+    specific adaptation promises (ADAPT_SPECIFIC 143 of the 15,000
+    labelled segments, 0.95%, in a sample stratified by exposure). Relief
+    and generic risk promises (37 and 9 labels, 46 together) are too rare
+    to measure with 15,000 labels.
+  - **Reopen conditions.** A measure fork chosen by Gabriel knowing these
+    F1s (for example SPECIFIC against the rest), or more labels targeted
+    at the rare classes.
 
 ## Log
 
 - Owner pull request "Idea 0020 and the platform data (tse_platforms,
   platform_segments)": this file.
+- 2026-12-04: first `platform_segments` build (#693), after the mask was
+  applied again to joined lines (#687); k1 reading and the
+  missing-platform check recorded (planner, under Gabriel's delegation of
+  2026-12-03).
+- 2026-12-04: sample drawn by the planner; 16,000 model labels by fresh
+  subagents (owner step, decision 0018); owner pull request "Idea 0020:
+  model labels of platform segments" (#698) adds
+  `data/reference/platform_adaptation_labels.yaml` (keys and classes only).
+- 2026-12-04: first `platform_adaptation` build (run 47255679515, #706);
+  k2 fails (macro-F1 0.689 on four groups); idea parked by the planner
+  under Gabriel's delegation of 2026-12-03; campaign 0021 not opened.

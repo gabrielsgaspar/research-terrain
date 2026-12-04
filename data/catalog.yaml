@@ -2758,3 +2758,104 @@ datasets:
       exploration lists) in derived; all other rows, and rows whose code
       matches no municipality, only in sealed (the sealed line is pinned in
       tests/test_split.py). Built by src/terrain/builds/tcepr_shows_panel.py.
+
+  - name: tesouro_finbra
+    source: "Tesouro Nacional, Tesouro Transparente publication 'FINBRA - Dados Contábeis dos Municípios - 1989 a 2012' (https://www.tesourotransparente.gov.br/publicacoes/finbra-dados-contabeis-dos-municipios-1989-a-2012), files for 2005 to 2012"
+    licence: "Open Data Commons ODbL (Tesouro Transparente's open-data terms; the publication page names no other licence)"
+    gcs: data/raw/tesouro/finbra/
+    contract: data/contracts/tesouro_finbra.md
+    status: planned
+    notes: >
+      Idea 0025. One zip per year, 2005-2012, each holding one Microsoft
+      Access database (.mdb, 36-78 MB unzipped) with the municipal accounts
+      the Tesouro collected before Siconfi; table DSubFuncao is spending by
+      function and subfunction. 69 MB in all. The publication's download
+      links (thot-arquivos.tesouro.gov.br/publicacao/<id>) answer 303 to
+      these cdn.tesouro.gov.br files. No GitHub runner has fetched from
+      cdn.tesouro.gov.br before. Fallback: Base dos Dados br_me_siconfi
+      (built from the same files; BigQuery, not used, see the contract).
+      Facts in data/contracts/tesouro_finbra.md.
+    acquire:
+      files:
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26269_838511/Finbra2005v0809.zip
+          name: finbra_2005.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26268_878023/pge_finbra_2006.zip
+          name: finbra_2006.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26267_852854/pge_finbra_2007.zip
+          name: finbra_2007.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26265_1666072/pge_finbra_2008.zip
+          name: finbra_2008.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26262_900656/pge_finbra_2009.zip
+          name: finbra_2009.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26259_905432/pge_finbra_2010.zip
+          name: finbra_2010.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26256_925516/pge_finbra_2011.zip
+          name: finbra_2011.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26244_879707/pge_finbra_2012.zip
+          name: finbra_2012.zip
+          check: {type: zip, member: "*.mdb"}
+
+  - name: tesouro_siconfi_dca
+    source: "Tesouro Nacional, Siconfi open-data API (https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca), Declaração de Contas Anuais, Anexo I-E (despesas por função), every municipality, 2013-2024"
+    licence: "Open Data Commons ODbL (as the Tesouro Transparente CKAN dataset api-dca-entes states)"
+    gcs: data/raw/tesouro/siconfi_dca/
+    contract: data/contracts/tesouro_siconfi_dca.md
+    status: planned
+    notes: >
+      Idea 0025. Spending by function and subfunction of every municipality,
+      one API call per municipality and year (about 5,570 a year, 30-70 KB
+      each), stored as answered, gzipped JSON lines, one file per year. One
+      acquire target per year, tesouro_siconfi_dca_<year>, each under its own
+      folder. The bulk FINBRA download on siconfi.tesouro.gov.br needs a
+      captcha, so it is not used. Fallback: Base dos Dados
+      br_me_siconfi.municipio_despesas_funcao (BigQuery; a view with no
+      dry-run estimate, so not used). Logic: terrain.siconfi. On 2026-12-04
+      four targets of three years run side by side at 8 threads each (32
+      calls at a time) met HTTP 429 within 3 to 10 minutes; so 2 threads per
+      target, more tries for HTTP 429 only, and one year per target, run one
+      at a time (about 5,570 calls, near 70 minutes at 2 threads).
+    siconfi:
+      base: https://apidatalake.tesouro.gov.br/ords/siconfi/tt
+      anexo: "DCA-Anexo I-E"
+      anexo_by_year: {2013: "Anexo I-E"}
+      workers: 2     # calls at a time
+      tries: 6       # per call, for errors other than HTTP 429
+      tries_429: 12  # per call, for HTTP 429 (each holds every thread)
+      passes: 3      # passes over a year; each retries only the calls given up
+      groups:
+        "2013": [2013]
+        "2014": [2014]
+        "2015": [2015]
+        "2016": [2016]
+        "2017": [2017]
+        "2018": [2018]
+        "2019": [2019]
+        "2020": [2020]
+        "2021": [2021]
+        "2022": [2022]
+        "2023": [2023]
+        "2024": [2024]
+
+  - name: culture_spending_panel
+    source: built from tesouro_finbra, tesouro_siconfi_dca, municipalities and ibge_population_annual, split by half
+    licence: public (Tesouro Nacional, ODbL; IBGE), as its sources
+    derived: data/derived/culture_spending_panel/
+    sealed: sealed/outcomes/culture_spending_panel/
+    contract: data/contracts/culture_spending_panel.md
+    status: planned
+    notes: >
+      Idea 0025: town_year.parquet, one row per municipality and year from 2005
+      to 2024, with committed spending (empenhada, outside the intra-budget
+      part) in total, on function 13 Cultura and on subfunction 13.392 Difusão
+      Cultural, whether the town declared the year, and the population. FINBRA
+      for 2005-2012, Siconfi DCA Annex I-E for 2013-2024. Codes matched by IBGE
+      code, names checked against the IBGE name with 63 reviewed variants in
+      the code. Exploration-half rows in derived, the rest sealed. Built by
+      src/terrain/builds/culture_spending_panel.py.

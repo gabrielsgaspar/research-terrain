@@ -1,7 +1,7 @@
 ---
 id: "0024"
 title: "Does winning normalise culture-war politics? Close mayoral races and what rivals promise next time"
-status: exploring
+status: parked
 created: 2026-12-04
 updated: 2026-12-04
 datasets:
@@ -146,8 +146,72 @@ marked as the designer's.
 
 - 2026-12-04: exploring. Data pull requests first; campaign 0025 once the
   2016 platforms are acquired and the race panel builds.
+- 2026-12-04: parked 2026-12-04 at the counts check: the keyword rule
+  finds ~2% culture-war finalists; 72 exploration-half close races at
+  h=0.135 (167 at any margin) vs k1 floor 400; 2016 extractable text
+  84.9% (k4 85%). No outcome read. Decided by the planner under Gabriel's
+  delegation of 2026-12-03; campaign 0025 was not opened.
+
+### The counts check (2026-12-04)
+
+From the notes of `data/manifests/build/culture_war_races.json` (build
+run 47244273174, manifest PR #696, output
+`data/derived/culture_war_races/b59555b22b6ed052/`). Exploration half
+only; finalist side only; no rival culture-war count and no outcome was
+read.
+
+Finalists and races (two-finalist mayoral races):
+
+| | 2016 | 2020 | Total |
+| --- | --- | --- | --- |
+| Races | 2,671 | 2,685 | 5,356 |
+| Finalists with platform text | 4,363 | 4,551 | 8,914 |
+| Finalists with a culture-war segment | 77 (1.8%) | 108 (2.4%) | 185 (2.1%) |
+| Races with exactly one culture-war finalist | 75 | 92 | 167 |
+| Of those, \|margin\| ≤ 0.135 | 33 | 39 | 72 |
+| Races with two culture-war finalists | 1 | 8 | 9 |
+
+The gate's k1 count (also requiring the other finalist's text and a
+rival platform with text at e+4) is a subset of the 72.
+
+Culture-war finalists by theme (a finalist can carry several):
+
+| Theme | 2016 | 2020 |
+| --- | --- | --- |
+| arms | 37 | 44 |
+| conservative | 21 | 30 |
+| family_religion | 12 | 22 |
+| abortion | 9 | 16 |
+| school | 1 | 4 |
+| gender | 0 | 2 |
+| anticommunism | 0 | 0 |
+
+Coverage: round-1 mayoral candidacies with votes. Text share = text /
+(text + no text + unreadable), the k4 measure.
+
+| Year | Candidacies | With PDF | Text | No text | Unreadable | No PDF | Text share |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2016 | 7,775 | 7,449 | 6,324 | 1,111 | 14 | 326 | 84.9% |
+| 2020 | 9,052 | 8,367 | 7,636 | 728 | 3 | 685 | 91.3% |
+| 2024 | 7,423 | 7,314 | 6,818 | 495 | 1 | 109 | 93.2% |
+
+What would reopen it:
+
+- a stage-2 classifier validated per decision 0018 (macro-F1 ≥ 0.80,
+  kappa ≥ 0.70) that finds at least about 5 times the keyword rule's
+  culture-war finalists (about 9-10% of finalists with text), so that
+  close races could reach the k1 floor of 400; or
+- a design not limited to close races.
+
+The 2016 text share (84.9%) would also need OCR of the scanned 2016
+platforms, or a k4 decision, before 2016 can be used.
 
 ## Log
 
 - Owner pull request "Idea 0024: 2016 platforms acquire": this file and
   the four 2016 targets.
+- Owner pull request #685: the keyword rule `terrain.culturewar` and the
+  race panel build `culture_war_races`; built 2026-12-04 (run
+  47244273174, manifest PR #696).
+- 2026-12-04: parked at the counts check (Status); campaign 0025 drafted
+  but not opened.
