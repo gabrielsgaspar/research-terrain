@@ -228,6 +228,11 @@ All set or confirmed by the planner under Gabriel's delegation of
     group F1s were seen, and before the GREEN F1 was computed. Under the
     four-group reading, the measure fails and this campaign would stop at
     s4. No vote was read.
+  - **The outcome was foreseeable** (planner, 2026-12-04). ENV_OTHER
+    holds 1,085 of the 1,265 green labels, and its F1 was 0.806 when k4
+    was set, so a GREEN F1 near 0.81 was foreseeable. The result is
+    0.8119 (`platform_adaptation` rebuild, run 47262527376), which passes
+    by 0.012. **Gabriel should treat k4 as not pre-registered.**
   - `cv_f1_green` comes from owner PR #708. `platform_adaptation` must be
     rebuilt with it before this campaign merges.
 - **s4 k6**: k1's 400-race floor again, under the classifier measure the
