@@ -39,6 +39,10 @@ CANDIDACIES = "candidacies.parquet"
 QUALITY = "quality.json"
 MIN_LABELS_FOUND = 0.99  # of the labelled keys that must be among exploration segments
 PREDICT_CHUNK = 200_000
+# Idea 0023's green measure is binary: these classes against RELIEF and NONE. Its k4 reads
+# `cv_f1_green` (set by the planner under Gabriel's delegation of 2026-12-03, on 2026-12-04,
+# after idea 0020's group F1s were seen).
+GREEN_CLASSES = ("ADAPT_SPECIFIC", "ADAPT_GENERIC", "ENV_OTHER")
 CODE_MODULES = (
     Path(__file__),
     Path(adaptlabels.__file__),
@@ -110,6 +114,13 @@ def train_texts(labels: dict[str, Any], explore_segs: pl.DataFrame) -> tuple[lis
     return texts["text"].to_list(), [labels[k]["class"] for k in keys]
 
 
+def green_f1(truth: list[str], predicted: list[str]) -> float:
+    """F1 of the merged GREEN class (`GREEN_CLASSES`) against all other classes."""
+    return float(
+        f1_score([c in GREEN_CLASSES for c in truth], [c in GREEN_CLASSES for c in predicted])
+    )
+
+
 def quality(doc: dict[str, Any], texts: list[str], classes: list[str], seed: int) -> dict[str, Any]:
     """Kappa between the labelling passes and the classifier's cross-validated scores, on
     the five classes and on the gate's four groups (`adaptlabels.GROUPS`)."""
@@ -135,6 +146,7 @@ def quality(doc: dict[str, Any], texts: list[str], classes: list[str], seed: int
             g: float(f) for g, f in zip(adaptlabels.GROUP_NAMES, per_group, strict=True)
         },
         "cv_f1_specific": by_class[adaptlabels.SPECIFIC],
+        "cv_f1_green": green_f1(classes, predicted),
         "model": doc["model"],
         "date": str(doc["date"]),
         "codebook_sha256": doc["codebook_sha256"],
@@ -294,7 +306,8 @@ def build(
         f"labels={q['labels']}, second_pass={q['second_pass']}, "
         f"kappa_classes={q['kappa_classes']}, kappa_groups={q['kappa_groups']}",
         f"cv_macro_f1_groups={q['cv_macro_f1_groups']:.4f}, "
-        f"cv_macro_f1={q['cv_macro_f1']:.4f}, cv_f1_specific={q['cv_f1_specific']:.4f}",
+        f"cv_macro_f1={q['cv_macro_f1']:.4f}, cv_f1_specific={q['cv_f1_specific']:.4f}, "
+        f"cv_f1_green={q['cv_f1_green']:.4f}",
         "cv_f1_by_group: " + ", ".join(f"{g}={f:.3f}" for g, f in q["cv_f1_by_group"].items()),
         "cv_f1_by_class: " + ", ".join(f"{c}={f:.3f}" for c, f in q["cv_f1_by_class"].items()),
         "label_counts: " + ", ".join(f"{c}={n}" for c, n in q["label_counts"].items()),

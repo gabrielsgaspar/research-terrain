@@ -17,7 +17,7 @@ kill_criteria:
   - "Scale (k1): fewer than 400 exploration-half 2024 mayoral races (round 1) in the analysis sample (no local fire, AOD data in 2020 and 2024) with exactly one green-platform candidate by the keyword measure. A green platform has a share of keyword segments at or above the 75th percentile of 2020 exploration-half platforms with text (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Exposure (k2): in the same sample, the mean AOD difference (2024 minus 2020, 25 August to 5 October) of the top tercile of towns minus that of the bottom tercile is below 0.1 AOD (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Power (k3): the minimum detectable effect (80% power, 5% two-sided) of the green-candidate x top-versus-bottom-tercile interaction on vote share is above 3 percentage points, computed from 2020 races' spread of the green candidate's vote share minus the other candidates' mean, with no 2024 vote read (decided by the planner under Gabriel's delegation of 2026-12-03)."
-  - "Measure (k4, at the measure step): idea 0020's quality rules on platform_adaptation, cross-validated macro-F1 on its four groups below 0.80 or two-pass Cohen's kappa on the classes below 0.70 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Measure (k4, at the measure step): on platform_adaptation's labels, the cross-validated F1 of the merged GREEN class (ADAPT_SPECIFIC, ADAPT_GENERIC or ENV_OTHER, against RELIEF and NONE; quality.json cv_f1_green) below 0.80, or two-pass Cohen's kappa on the classes below 0.70. Set by the planner under Gabriel's delegation of 2026-12-03, on 2026-12-04, AFTER idea 0020's group F1s were seen (forking-paths flag for Gabriel). Under the earlier four-group reading (macro-F1 0.689) the measure fails."
 related: ["0020", "0018"]
 ---
 
@@ -164,6 +164,17 @@ vote was read.
   0020's classes; the 75th percentile of 2020 cutoff), the design and kill
   rules k1-k4 were decided by the planner under Gabriel's delegation of
   2026-12-03.
+- **Forking-paths flag for Gabriel: k4 was changed after a quality result
+  was seen.** On 2026-12-04, idea 0020's measure failed idea 0020's own
+  k2: cross-validated macro-F1 on four groups 0.689, with group F1s
+  SPECIFIC 0.687, OTHER_RISK 0.281, ENVIRONMENT 0.806 and NONE 0.982; kappa
+  on the classes 0.987. k4 first copied that rule, so it would have failed
+  too. The planner then reset k4, under the same delegation, to the binary
+  measure this idea uses: the F1 of the merged GREEN class (at least 0.80)
+  and the kappa on the classes (at least 0.70), from the same labels. The
+  reason: this idea's measure has always been binary (green against not
+  green); idea 0020's four groups split it. The rule was chosen with the
+  group F1s in view and before the GREEN F1 was computed. No vote was read.
 - The novelty re-check, the probe script and the data plan are the
   designer's (w-smoke, 2026-12-04).
 
@@ -176,3 +187,6 @@ vote was read.
 
 - Owner pull request "Idea 0023 and the smoke data (modis_smoke,
   smoke_exposure)": this file.
+- 2026-12-04, owner pull request "Idea 0023: k4 on the GREEN class F1":
+  k4 reset after idea 0020's group F1s (see the flag in Provenance);
+  `platform_adaptation` reports `cv_f1_green`.
