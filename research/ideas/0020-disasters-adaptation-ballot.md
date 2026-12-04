@@ -1,7 +1,7 @@
 ---
 id: "0020"
 title: "Do disasters put adaptation on the ballot? What mayoral platforms promise after floods, landslides and droughts"
-status: exploring
+status: parked
 created: 2026-12-03
 updated: 2026-12-04
 datasets:
@@ -271,6 +271,25 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
 - 2026-12-04: labels made (16,000, model-only). Next: the
   `platform_adaptation` build and its quality numbers (k2), then the
   campaign 0021 pull request.
+- 2026-12-04: parked 2026-12-04: measure killed by k2 as pre-stated:
+  cross-validated macro-F1 0.689 on four groups (floor 0.80; SPECIFIC
+  0.687, OTHER_RISK 0.281 on 46 labels, ENVIRONMENT 0.806, NONE 0.982);
+  two-pass kappa 0.987 (same model: consistency only). Model-only measure.
+  - Source: the first `platform_adaptation` build (run 47255679515,
+    manifest PR #706), its `quality.json` as given in the manifest notes.
+    Macro-F1 on the five classes 0.594 (ADAPT_GENERIC 0.296, RELIEF
+    0.200).
+  - Campaign 0021 was designed but not opened: its gate would die on k2,
+    a number already known (planner, under Gabriel's delegation of
+    2026-12-03). No vote and no outcome by exposure was read.
+  - **Finding.** Under 1% of 2020 and 2024 mayoral platform segments carry
+    specific adaptation promises (ADAPT_SPECIFIC 143 of the 15,000
+    labelled segments, 0.95%, in a sample stratified by exposure). Relief
+    and generic risk promises (37 and 9 labels, 46 together) are too rare
+    to measure with 15,000 labels.
+  - **Reopen conditions.** A measure fork chosen by Gabriel knowing these
+    F1s (for example SPECIFIC against the rest), or more labels targeted
+    at the rare classes.
 
 ## Log
 
@@ -282,5 +301,8 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   2026-12-03).
 - 2026-12-04: sample drawn by the planner; 16,000 model labels by fresh
   subagents (owner step, decision 0018); owner pull request "Idea 0020:
-  model labels of platform segments" adds
+  model labels of platform segments" (#698) adds
   `data/reference/platform_adaptation_labels.yaml` (keys and classes only).
+- 2026-12-04: first `platform_adaptation` build (run 47255679515, #706);
+  k2 fails (macro-F1 0.689 on four groups); idea parked by the planner
+  under Gabriel's delegation of 2026-12-03; campaign 0021 not opened.

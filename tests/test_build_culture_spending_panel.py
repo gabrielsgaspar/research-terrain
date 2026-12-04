@@ -139,9 +139,8 @@ def world(tmp_path, dca=None, entes=None, drop_year=None):
     entes = entes or [{"cod_ibge": int(cd), "ente": name} for cd, _, name in TOWNS[:4]]
     sic = []
     for group in cp.SICONFI_TARGETS:
-        first, last = (int(x) for x in group.split("_"))
         files = {"entes.json": json.dumps(entes).encode("utf-8")}
-        for y in range(first, last + 1):
+        for y in [int(group)]:
             if y != drop_year:
                 files[f"dca_{y}.jsonl.gz"] = jsonl_gz((dca or {}).get(y) or dca_year(y))
         sic.append(manifest(store, f"data/raw/tesouro/siconfi_dca/{group}/2026-12-04/", files,

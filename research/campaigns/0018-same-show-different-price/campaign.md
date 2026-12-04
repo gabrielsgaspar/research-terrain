@@ -1,7 +1,7 @@
 ---
 id: "0018"
 title: "Same show, different price: does the gap in fees Paraná towns pay for the same artist follow election incentives, unmonitored money or buyer capacity?"
-status: active
+status: done
 idea: "0015"
 owner: gabrielsgaspar
 created: 2026-12-03

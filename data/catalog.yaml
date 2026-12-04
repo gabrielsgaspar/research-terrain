@@ -2811,24 +2811,37 @@ datasets:
     notes: >
       Idea 0025. Spending by function and subfunction of every municipality,
       one API call per municipality and year (about 5,570 a year, 30-70 KB
-      each), stored as answered, gzipped JSON lines, one file per year. Four
-      acquire targets of three years each, tesouro_siconfi_dca_<first>_<last>,
-      each under its own folder. The bulk FINBRA download on
-      siconfi.tesouro.gov.br needs a captcha, so it is not used. No GitHub
-      runner has fetched from apidatalake.tesouro.gov.br before. Fallback:
-      Base dos Dados br_me_siconfi.municipio_despesas_funcao (BigQuery; a
-      view with no dry-run estimate, so not used). Logic: terrain.siconfi.
+      each), stored as answered, gzipped JSON lines, one file per year. One
+      acquire target per year, tesouro_siconfi_dca_<year>, each under its own
+      folder. The bulk FINBRA download on siconfi.tesouro.gov.br needs a
+      captcha, so it is not used. Fallback: Base dos Dados
+      br_me_siconfi.municipio_despesas_funcao (BigQuery; a view with no
+      dry-run estimate, so not used). Logic: terrain.siconfi. On 2026-12-04
+      four targets of three years run side by side at 8 threads each (32
+      calls at a time) met HTTP 429 within 3 to 10 minutes; so 2 threads per
+      target, more tries for HTTP 429 only, and one year per target, run one
+      at a time (about 5,570 calls, near 70 minutes at 2 threads).
     siconfi:
       base: https://apidatalake.tesouro.gov.br/ords/siconfi/tt
       anexo: "DCA-Anexo I-E"
       anexo_by_year: {2013: "Anexo I-E"}
-      workers: 8
-      tries: 6
+      workers: 2     # calls at a time
+      tries: 6       # per call, for errors other than HTTP 429
+      tries_429: 12  # per call, for HTTP 429 (each holds every thread)
+      passes: 3      # passes over a year; each retries only the calls given up
       groups:
-        "2013_2015": [2013, 2014, 2015]
-        "2016_2018": [2016, 2017, 2018]
-        "2019_2021": [2019, 2020, 2021]
-        "2022_2024": [2022, 2023, 2024]
+        "2013": [2013]
+        "2014": [2014]
+        "2015": [2015]
+        "2016": [2016]
+        "2017": [2017]
+        "2018": [2018]
+        "2019": [2019]
+        "2020": [2020]
+        "2021": [2021]
+        "2022": [2022]
+        "2023": [2023]
+        "2024": [2024]
 
   - name: culture_spending_panel
     source: built from tesouro_finbra, tesouro_siconfi_dca, municipalities and ibge_population_annual, split by half

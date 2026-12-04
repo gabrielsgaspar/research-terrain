@@ -1,0 +1,41 @@
+{
+  "dataset": "culture_spending_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/culture_spending_panel/2d738ec553199e55/",
+  "created_at": "2026-12-04T07:51:13.338676+00:00",
+  "code_commit": "14602c58e224bb137adeb5641e8f45dacb948200",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/culture_spending_panel/2d738ec553199e55/town_year.parquet",
+      "sha256": "1c6fc7aa9cb3c459cd85ef55da7b1db6679dbe4ffc91213e367973a498e00c5d",
+      "bytes": 989752
+    }
+  ],
+  "notes": "2005 finbra: declaring=5245, matched=5245, ok=5245, bad_money_rows=0, duplicated_lines=0, no_total=0; 2006 finbra: declaring=5536, matched=5536, ok=5536, bad_money_rows=0, duplicated_lines=0, no_total=0; 2007 finbra: declaring=5522, matched=5522, ok=5522, bad_money_rows=0, duplicated_lines=0, no_total=0; 2008 finbra: declaring=5482, matched=5482, ok=5482, bad_money_rows=0, duplicated_lines=0, no_total=0; 2009 finbra: declaring=5520, matched=5520, ok=5520, bad_money_rows=0, duplicated_lines=0, no_total=0; 2010 finbra: declaring=5495, matched=5495, ok=5495, bad_money_rows=0, duplicated_lines=0, no_total=0; 2011 finbra: declaring=5384, matched=5384, ok=5384, bad_money_rows=0, duplicated_lines=0, no_total=0; 2012 finbra: declaring=5175, matched=5175, ok=5175, bad_money_rows=0, duplicated_lines=0, no_total=0; 2013 siconfi: declaring=5423, matched=5423, ok=5423, bad_money_rows=0, duplicated_lines=0, no_total=42; 2014 siconfi: declaring=5196, matched=5196, ok=5196, bad_money_rows=0, duplicated_lines=0, no_total=2; 2015 siconfi: declaring=5441, matched=5441, ok=5441, bad_money_rows=0, duplicated_lines=0, no_total=1; 2016 siconfi: declaring=5447, matched=5447, ok=5447, bad_money_rows=0, duplicated_lines=0, no_total=3; 2017 siconfi: declaring=5557, matched=5557, ok=5557, bad_money_rows=0, duplicated_lines=0, no_total=0; 2018 siconfi: declaring=5540, matched=5540, ok=5540, bad_money_rows=0, duplicated_lines=0, no_total=1; 2019 siconfi: declaring=5555, matched=5555, ok=5555, bad_money_rows=0, duplicated_lines=0, no_total=2; 2020 siconfi: declaring=5559, matched=5559, ok=5559, bad_money_rows=0, duplicated_lines=0, no_total=0; 2021 siconfi: declaring=5564, matched=5564, ok=5564, bad_money_rows=0, duplicated_lines=0, no_total=0; 2022 siconfi: declaring=5559, matched=5559, ok=5559, bad_money_rows=0, duplicated_lines=0, no_total=0; 2023 siconfi: declaring=5559, matched=5559, ok=5559, bad_money_rows=0, duplicated_lines=0, no_total=0; 2024 siconfi: declaring=5551, matched=5551, ok=5551, bad_money_rows=0, duplicated_lines=0, no_total=0; towns=5571, years=2005-2024, town_years_reported=109310 of 111420; exploration_half: towns=2783, town_years_reported=54582 of 55660, with_population=55609",
+  "inputs": [
+    "data/raw/tesouro/finbra/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2013/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2014/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2015/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2016/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2017/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2018/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2019/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2020/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2021/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2022/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2023/2026-12-04/_MANIFEST.json",
+    "data/raw/tesouro/siconfi_dca/2024/2026-12-04/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json",
+    "data/raw/ibge/population_annual/2026-11-13/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/culture_spending_panel/2d738ec553199e55/town_year.parquet",
+      "sha256": "6030dbe3dddbc2d928dd28387804c8daf0ab73ba0ce4eba2bdefdb34b95b1a9a",
+      "bytes": 993960
+    }
+  ]
+}

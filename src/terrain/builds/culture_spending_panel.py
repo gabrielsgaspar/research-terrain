@@ -152,7 +152,7 @@ DIFUSAO_LINE = re.compile(r"^13\.392\s*-\s")
 AMOUNTS = tuple(FINBRA_COLUMNS)
 MUNICIPALITY_COLUMNS = ("cd_ibge", "uf", "name_ibge")
 POPULATION_COLUMNS = ("ano", "id_municipio", "populacao")
-SICONFI_TARGETS = ("2013_2015", "2016_2018", "2019_2021", "2022_2024")
+SICONFI_TARGETS = tuple(str(y) for y in SICONFI_YEARS)  # one acquire target per year
 TOWN_YEAR_SCHEMA: dict[str, Any] = {
     "cd_ibge": pl.Utf8,
     "uf": pl.Utf8,
