@@ -1,7 +1,7 @@
 ---
 id: "0025"
 title: "Pentecostal mayors and culture: do church-linked parties cut public festivals?"
-status: exploring
+status: dead
 created: 2026-12-04
 updated: 2026-12-04
 datasets:
@@ -128,6 +128,11 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
 
 - 2026-12-04: exploring. Owner data pull requests in preparation (acquires, the reader
   dependency, the panel build); campaign 0026 to follow.
+- 2026-12-04: dead, the recommendation of campaign 0026's close-out report (`research/campaigns/0026-pentecostal-culture/report.md`); Gabriel accepts it by approving this pull request. The gate was killed on power (456 races; minimum detectable effect 0.565 SD against a limit of 0.25 SD), and the one fork (change-form stand-in, 0.721 SD) was killed too.
+
+## Variants tried
+
+- f1 (parent step s2): power stand-in changed to the change in the culture share inside the pre-period (share of years e-2 to e-1 minus the share of year e-3) in place of the level share of e-3 to e-1; killed (fork).
 
 ## Log
 

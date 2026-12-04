@@ -16,6 +16,24 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-04: Pentecostal mayors and culture: the gate lacks the power to test the idea (idea 0025, issue #740)
+- Tried: campaign 0026 ran a gate
+  (`research/explore-runs/0025/47315732714.md`) on the exploration half for
+  close mayoral races with one PRB/Republicanos or PSC finalist, with the
+  culture share of spending before the election standing in for the term
+  outcome. No spending of a term was read. One fork followed
+  (`research/explore-runs/0025/47323875245.md`): the change in the culture
+  share inside the pre-period as the stand-in.
+- Result: 456 races inside the bandwidth (841 in total). Validity omnibus p
+  0.251 and placebo p 0.229 pass. The minimum detectable effect is 0.565 SD
+  against a limit of 0.25 SD, so power fails. In the fork it is 0.721 SD.
+  Both runs were killed (k2).
+- Why: with 456 races the spread of the culture share is too large for an
+  effect of 0.25 SD, and the change form adds noise instead of removing it.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0026-pentecostal-culture/report.md`) recommends
+  `dead`: the plan's path and the one fork both failed on power.
+
 ## 2026-12-04: Churches and office: neither close-race design passes the gate (idea 0022, issue #733)
 - Tried: campaign 0023 ran a gate
   (`research/explore-runs/0022/47310231147.md`) on the exploration half for

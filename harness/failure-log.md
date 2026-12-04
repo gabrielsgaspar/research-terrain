@@ -96,3 +96,7 @@ Written by the campaign tick from the close-out's categorised friction facts. 1 
 ## 2026-12-04: campaign 0023 (Does political power grow churches? Close races of Pentecostal-party mayors and religious-titled councillors, and religious establishments opened in the term)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-04: campaign 0026 (Pentecostal mayors and culture: close races of PRB/Republicanos or PSC finalists and the culture share of municipal spending over the term)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
