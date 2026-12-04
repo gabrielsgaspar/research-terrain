@@ -26,8 +26,9 @@ ENTRY = {
         "base": BASE,
         "anexo": "DCA-Anexo I-E",
         "workers": 3,
-        "rate": 0,
         "tries": 3,
+        "tries_429": 5,
+        "passes": 2,
         "groups": {"2013_2014": [2013, 2014]},
     },
 }
@@ -51,10 +52,11 @@ def row(code: int, year: int, conta: str, valor: float) -> dict:
 class FakeAPI:
     """Answers `entes` and `dca`; `fail` maps (year, code) to failures left."""
 
-    def __init__(self, n: int = 10, *, empty=(), fail=None, paged=(), foreign=()):
+    def __init__(self, n: int = 10, *, empty=(), fail=None, limit=None, paged=(), foreign=()):
         self.codes = [1100000 + 10 * i + 5 for i in range(n)]
         self.empty = set(empty)
-        self.fail = dict(fail or {})
+        self.fail = dict(fail or {})  # (year, code) -> HTTP 503 answers left
+        self.limit = dict(limit or {})  # (year, code) -> HTTP 429 answers left
         self.paged = set(paged)
         self.foreign = set(foreign)
         self.calls: list[str] = []
@@ -74,6 +76,9 @@ class FakeAPI:
         if self.fail.get(key, 0) > 0:
             self.fail[key] -= 1
             raise HTTPStatusError("GET", url, 503, "Service Unavailable")
+        if self.limit.get(key, 0) > 0:
+            self.limit[key] -= 1
+            raise HTTPStatusError("GET", url, 429, "Too Many Requests", retry_after="7")
         if key in self.empty:
             return {"items": [], "hasMore": False}
         rows = [row(code, year, "Despesas Exceto Intraorçamentárias", 100.0)]
@@ -138,9 +143,35 @@ def test_a_failure_is_retried_then_stops_the_acquire(tmp_path):
     store, m = run(FakeAPI(n=6, fail={(2013, 1100015): 2}), tmp_path=tmp_path / "ok")
     assert m["status"] == "created"
     store = MemoryStore()
-    with pytest.raises(siconfi.SiconfiError, match="failed 3 times"):
-        run(FakeAPI(n=6, fail={(2013, 1100015): 3}), store, tmp_path / "bad")
+    # 3 tries a pass, 2 passes: 6 failures in a row stop the acquire
+    with pytest.raises(siconfi.SiconfiError, match=r"1 municipalities still failing after 2"):
+        run(FakeAPI(n=6, fail={(2013, 1100015): 6}), store, tmp_path / "bad")
     assert store.list("data/") == []  # nothing uploaded
+
+
+def test_a_later_pass_fetches_only_what_is_missing(tmp_path, capsys):
+    """Resume: a call given up in pass 1 is retried in pass 2; the others are not fetched again."""
+    api = FakeAPI(n=6, fail={(2013, 1100015): 3})
+    store, m = run(api, tmp_path=tmp_path)
+    assert m["status"] == "created"
+    assert len(read_year(store, m, 2013)) == 18
+    dca_2013 = [u for u in api.calls if "an_exercicio=2013" in u]
+    assert len(dca_2013) == 6 + 3  # each town once, plus the 3 failures of the one given up
+    assert "2013: pass 1 of 2 left 1 municipalities" in capsys.readouterr().out
+
+
+def test_http_429_gets_more_tries_and_honours_retry_after(tmp_path):
+    """4 answers of 429 exceed `tries` (3) but not `tries_429` (5); each holds for Retry-After."""
+    slept = []
+    store = MemoryStore()
+    m = siconfi.acquire_group(
+        store, FakeAPI(n=6, limit={(2013, 1100015): 4}), ENTRY, "2013_2014", date(2026, 12, 4),
+        tmp_path, "abc", sleep=slept.append,
+    )  # fmt: skip
+    assert m["status"] == "created"
+    assert "4 answers asked to slow down (HTTP 429)" in m["notes"]
+    # holds of max(2 s doubling, 7 s): 7, 7, 8, 16 (other threads may wait part of one)
+    assert max(slept) <= 16.0 and sum(s >= 6.9 for s in slept) >= 4
 
 
 def test_too_few_reporting_stops(tmp_path):
@@ -195,7 +226,7 @@ def test_catalog_groups_cover_2013_to_2024_once():
         assert f'run("{group}")' in script.read_text(encoding="utf-8")
 
 
-# --- Pacing (run 47255818245 met HTTP 429 with 8 unpaced threads)
+# --- The hold, the pause and Retry-After (runs 47255818245-47256638249 met HTTP 429)
 
 
 class FakeClock:
@@ -213,41 +244,30 @@ class FakeClock:
         self.now += seconds
 
 
-def test_pacer_spaces_calls_at_the_rate():
-    clock = FakeClock()
-    pacer = siconfi.Pacer(4.0, clock.sleep, clock)
-    for _ in range(5):
-        pacer.wait()
-    assert clock.slept == [0.25] * 4
-    assert clock.now == pytest.approx(101.0)
-
-
-def test_rate_zero_does_not_pace():
-    clock = FakeClock()
-    pacer = siconfi.Pacer(0, clock.sleep, clock)
-    for _ in range(5):
-        pacer.wait()
-    assert clock.slept == []
-
-
-def test_slow_down_answer_holds_every_thread():
-    """A 429 pushes the next call of any thread back; another error only pauses the caller."""
-    clock = FakeClock()
-    pacer = siconfi.Pacer(0, clock.sleep, clock)
-    answers = iter([HTTPStatusError("GET", "u", 429, "Too Many Requests"), {"ok": 1}])
+def answering(*answers):
+    it = iter(answers)
 
     def call():
-        a = next(answers)
+        a = next(it)
         if isinstance(a, Exception):
             raise a
         return a
 
-    assert siconfi.with_retries(call, "x", 3, pacer) == {"ok": 1}
+    return call
+
+
+def too_many(retry_after=""):
+    return HTTPStatusError("GET", "u", 429, "Too Many Requests", retry_after=retry_after)
+
+
+def test_http_429_holds_every_thread():
+    clock = FakeClock()
+    pacer = siconfi.Pacer(clock.sleep, clock)
+    assert siconfi.with_retries(answering(too_many(), {"ok": 1}), "x", 3, 5, pacer) == {"ok": 1}
     assert pacer.slowdowns == 1
     assert clock.slept == [2.0]  # waited out by the next wait(), not by a private sleep
-    pacer.wait()  # another thread right after: no extra hold
+    pacer.wait()  # another thread right after: the hold is over
     assert clock.slept == [2.0]
-
     pacer.back_off(30.0)
     pacer.wait()  # any thread now waits the hold
     assert clock.slept[-1] == pytest.approx(30.0)
@@ -255,34 +275,77 @@ def test_slow_down_answer_holds_every_thread():
 
 def test_other_errors_pause_only_the_caller():
     clock = FakeClock()
-    pacer = siconfi.Pacer(0, clock.sleep, clock)
-    answers = iter([OSError("reset"), HTTPStatusError("GET", "u", 500, "Error"), {"ok": 1}])
-
-    def call():
-        a = next(answers)
-        if isinstance(a, Exception):
-            raise a
-        return a
-
-    assert siconfi.with_retries(call, "x", 3, pacer) == {"ok": 1}
+    pacer = siconfi.Pacer(clock.sleep, clock)
+    call = answering(OSError("reset"), HTTPStatusError("GET", "u", 503, "Unavailable"), {"ok": 1})
+    assert siconfi.with_retries(call, "x", 3, 5, pacer) == {"ok": 1}
     assert pacer.slowdowns == 0
     assert clock.slept == [2.0, 4.0]
 
 
-def test_pause_is_capped():
+def test_http_429_counts_against_its_own_tries():
     clock = FakeClock()
-    pacer = siconfi.Pacer(0, clock.sleep, clock)
+    pacer = siconfi.Pacer(clock.sleep, clock)
+    call = answering(too_many(), too_many(), too_many(), OSError("x"), {"ok": 1})
+    assert siconfi.with_retries(call, "x", 2, 5, pacer) == {"ok": 1}  # 3 x 429 > tries (2)
+    with pytest.raises(siconfi.GaveUp, match=r"failed 5 times \(HTTP 429\)"):
+        siconfi.with_retries(answering(*[too_many()] * 5), "x", 2, 5, pacer)
+    with pytest.raises(siconfi.GaveUp, match=r"failed 2 times \(OSError\)"):
+        siconfi.with_retries(answering(OSError("a"), OSError("b")), "x", 2, 5, pacer)
 
-    def call():
-        raise HTTPStatusError("GET", "u", 429, "Too Many Requests")
 
-    with pytest.raises(siconfi.SiconfiError, match=r"failed 10 times \(HTTP 429\)"):
-        siconfi.with_retries(call, "x", 10, pacer)
+def test_pause_doubles_up_to_the_cap():
+    clock = FakeClock()
+    pacer = siconfi.Pacer(clock.sleep, clock)
+    with pytest.raises(siconfi.GaveUp, match=r"failed 12 times \(HTTP 429\)"):
+        siconfi.with_retries(answering(*[too_many()] * 12), "x", 6, 12, pacer)
+    assert clock.slept[:4] == [2.0, 4.0, 8.0, 16.0]
     assert max(clock.slept) == siconfi.MAX_PAUSE
-    assert pacer.slowdowns == 9
+    assert pacer.slowdowns == 11
 
 
-def test_catalog_paces_the_siconfi_acquire():
+@pytest.mark.parametrize(
+    ("header", "pause"),
+    [
+        ("", 2.0),  # none: the doubling pause
+        ("30", 30.0),  # seconds, longer than the doubling pause
+        ("1", 2.0),  # shorter than the doubling pause: the doubling pause
+        ("900", 300.0),  # capped
+        ("Fri, 04 Dec 2026 03:01:00 GMT", 60.0),  # an HTTP date, 60 s ahead
+        ("soon", 2.0),  # unreadable: ignored
+    ],
+)
+def test_retry_after_is_honoured(header, pause, monkeypatch):
+    real = siconfi.retry_after
+    now = siconfi.datetime(2026, 12, 4, 3, 0, 0, tzinfo=siconfi.UTC)
+    monkeypatch.setattr(siconfi, "retry_after", lambda err: real(err, now))
+    assert siconfi.pause_for(too_many(header), 0) == pytest.approx(pause)
+
+
+def test_urllib_fetcher_keeps_the_retry_after_header(monkeypatch):
+    import email.message
+    import io
+    import urllib.error
+
+    from terrain import http
+
+    headers = email.message.Message()
+    headers["Retry-After"] = "12"
+
+    def refuse(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 429, "Too Many", headers, io.BytesIO())
+
+    monkeypatch.setattr(http.urllib.request, "urlopen", refuse)
+    with pytest.raises(HTTPStatusError) as err:
+        http.UrllibFetcher().json("https://api.example.test/x")
+    assert err.value.status == 429 and err.value.retry_after == "12"
+
+
+def test_catalog_settings_fit_the_workflow():
+    """2 calls at a time; one year a target, about 5,570 calls, fits the job's 180 minutes."""
     cfg = dataset("tesouro_siconfi_dca")["siconfi"]
-    assert 0 < float(cfg["rate"]) <= 5
-    assert int(cfg["tries"]) >= 8
+    assert int(cfg["workers"]) == 2
+    assert int(cfg["tries_429"]) > int(cfg["tries"])
+    assert int(cfg["passes"]) >= 2
+    assert all(len(years) == 1 for years in cfg["groups"].values())
+    # 1.6 s a call seen from runners (8 threads, about 5 calls a second): minutes per target
+    assert 5570 * 1.6 / int(cfg["workers"]) / 60 < 120
