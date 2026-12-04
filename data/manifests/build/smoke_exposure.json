@@ -1,0 +1,27 @@
+{
+  "dataset": "smoke_exposure",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/smoke_exposure/b197a8bcda20db10/",
+  "created_at": "2026-12-04T10:08:26.388713+00:00",
+  "code_commit": "7094d391647a2b9ac6e93c18c69769fd82f4e98e",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/smoke_exposure/b197a8bcda20db10/smoke_years.parquet",
+      "sha256": "b0cd1bf1d625b0e01cac76e32fa6ce670885bc23a3f0d12698abc932ddf805ed",
+      "bytes": 643681
+    },
+    {
+      "path": "data/derived/smoke_exposure/b197a8bcda20db10/smoke_exposure.parquet",
+      "sha256": "23715131517122319fc089a5dd5bdacd1f5424ddc6d9e5be26114842e9e940dc",
+      "bytes": 289022
+    }
+  ],
+  "notes": "municipalities=5571, years=2016-2024, window 08-25 to 10-05; cells_overlapped=286464; towns without AOD data per year: 2016=0, 2017=0, 2018=0, 2019=0, 2020=0, 2021=0, 2022=0, 2023=0, 2024=0; under_50%_of_area_with_AOD_data: 2024=0, 2020=4; local_fire (burned >= 1% of the area in the window): 2024=799, 2020=824, either=1167; without local fire, both halves: aod_2020 p10 0.105, p50 0.180, p90 0.298; aod_2024 p10 0.133, p50 0.266, p90 0.479; aod_diff p10 0.005, p50 0.094, p90 0.217; aod_diff_base p10 0.008, p50 0.113, p90 0.315",
+  "inputs": [
+    "data/raw/modis/smoke/2026-12-04/_MANIFEST.json",
+    "data/raw/ibge/boundaries_2024/2026-11-04/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ]
+}
