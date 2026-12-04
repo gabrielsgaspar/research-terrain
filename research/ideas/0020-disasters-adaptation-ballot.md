@@ -3,7 +3,7 @@ id: "0020"
 title: "Do disasters put adaptation on the ballot? What mayoral platforms promise after floods, landslides and droughts"
 status: exploring
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 datasets:
   - tse_platforms
   - platform_segments
@@ -225,6 +225,34 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   - No CLI or API call is made. The texts never enter Git; only keys and
     classes go to `data/reference/platform_adaptation_labels.yaml`, as in
     #470.
+- Labels made (2026-12-04, after the planner's go of that date, under
+  Gabriel's delegation of 2026-12-03): **16,000 model labels**, 15,000
+  texts plus 1,000 second-pass texts, in 160 batches of 100 (150 first
+  pass, 10 second pass), each by a fresh subagent on the route above.
+  - The sample (`scripts/platform_label_sample.py`, run by the planner):
+    2,860,915 exploration-half segments, 2,320,516 distinct keys; 7,500
+    drawn from the 1,416,991 keys of exposed-or-drought towns and 7,500
+    from the 903,525 keys of towns with neither.
+  - The subagents were told to use only the Read and Write tools. The
+    first subagent of one batch (p003) wrote its file with a shell loop
+    instead; its answers were deleted unread and the batch was labelled
+    again by a fresh subagent. Every other batch kept the rule.
+  - Each answer file was checked for one well-formed line per text before
+    the label file was written; the label keys equal the drawn sample, and
+    the second-pass keys equal the drawn second-pass list.
+  - Class shares seen mid-labelling, at 4,000 labels (recorded on the
+    planner's instruction): NONE 3,651 (91.3%), ENV_OTHER 297 (7.4%),
+    ADAPT_SPECIFIC 42 (1.05%), ADAPT_GENERIC 9, RELIEF 1. k2 looked at
+    risk; the planner (under Gabriel's delegation of 2026-12-03) kept the
+    classes, groups and sample as fixed before any label, so a k2 fail
+    stands as a kill and is itself a finding about how rare adaptation
+    promises are.
+  - First-pass counts of the 15,000: NONE 13,726 (91.5%), ENV_OTHER 1,085
+    (7.2%), ADAPT_SPECIFIC 143 (0.95%), ADAPT_GENERIC 37, RELIEF 9. Pooled
+    over the stratified sample, not by exposure.
+  - Two-pass Cohen's kappa on the 1,000: 0.9872 on classes and on the four
+    groups. Both passes are the same model with the same codebook, so this
+    is the model's consistency, not agreement between people.
 
 ## Provenance
 
@@ -240,6 +268,9 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
 
 - 2026-12-03: exploring. Data pull requests first; campaign 0021 once
   the data is built.
+- 2026-12-04: labels made (16,000, model-only). Next: the
+  `platform_adaptation` build and its quality numbers (k2), then the
+  campaign 0021 pull request.
 
 ## Log
 
@@ -249,3 +280,7 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
   applied again to joined lines (#687); k1 reading and the
   missing-platform check recorded (planner, under Gabriel's delegation of
   2026-12-03).
+- 2026-12-04: sample drawn by the planner; 16,000 model labels by fresh
+  subagents (owner step, decision 0018); owner pull request "Idea 0020:
+  model labels of platform segments" adds
+  `data/reference/platform_adaptation_labels.yaml` (keys and classes only).
