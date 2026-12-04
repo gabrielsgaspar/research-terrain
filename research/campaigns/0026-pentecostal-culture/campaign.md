@@ -1,7 +1,7 @@
 ---
 id: "0026"
 title: "Pentecostal mayors and culture: close races of PRB/Republicanos or PSC finalists and the culture share of municipal spending over the term"
-status: draft            # set active when a slot is free (3 active on 2026-12-04)
+status: active           # set by the planner on 2026-12-04 with Gabriel's permission, in campaign 0022's slot
 idea: "0025"
 owner: gabrielsgaspar
 created: 2026-12-04
