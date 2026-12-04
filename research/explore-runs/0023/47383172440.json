@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "candidacies": {
+      "2020": {
+        "no_pdf": 1283,
+        "no_text": 731,
+        "text": 7685,
+        "unreadable": 3
+      },
+      "2024": {
+        "no_pdf": 127,
+        "no_text": 530,
+        "text": 7163,
+        "unreadable": 1
+      }
+    },
+    "cutoff": 0.06302521008403361,
+    "green_any": {
+      "2020": 7158,
+      "2024": 6784
+    },
+    "green_share": {
+      "2020": 1922,
+      "2024": 2225
+    },
+    "towns_analysis": 2208,
+    "towns_exploration": 2783,
+    "towns_local_fire": 575,
+    "towns_no_aod": 0
+  },
+  "k1": {
+    "races": 2139,
+    "races_by_green": {
+      "0": 1016,
+      "1": 689,
+      "2plus": 434
+    },
+    "races_one_green": 689,
+    "races_one_green_any": 261
+  },
+  "k2": {
+    "mean_bottom": 0.012857453241147558,
+    "mean_top": 0.23286431178318753,
+    "q1": 0.053189214123289065,
+    "q2": 0.13764645356146948,
+    "tercile_gap": 0.22000685854203997,
+    "tercile_gap_base": 0.3208441752495666,
+    "towns_by_tercile": {
+      "bottom": 736,
+      "middle": 736,
+      "top": 736
+    }
+  },
+  "k3": {
+    "mde_pp": 7.06224953679426,
+    "n_bottom": 243,
+    "n_top": 221,
+    "races_2020": 845,
+    "sd_d_2020": 27.13471789641306
+  }
+}
