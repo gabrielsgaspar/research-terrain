@@ -10,6 +10,7 @@ datasets:
   - ibge_population_annual
   - tesouro_finbra
   - tesouro_siconfi_dca
+  - culture_spending_panel
 kill_criteria:
   - "Scale (k1): fewer than 300 exploration-half mayoral close races (decision 0017 bandwidth 0.135, 2008-2020) with exactly one PRB/Republicanos or PSC finalist (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Power (k2): the minimum detectable effect on the culture share of total spending over the term is above 0.25 SD of that share, the SD taken from the pre-period spread only (decided by the planner under Gabriel's delegation of 2026-12-03)."
@@ -131,3 +132,7 @@ Decided by the planner under Gabriel's delegation of 2026-12-03.
 ## Log
 
 - Owner pull request "Idea 0025: FINBRA and Siconfi spending-by-function acquires": this file.
+- Owner pull request #700: the `access-parser` dependency (accepted by the planner under
+  Gabriel's delegation of 2026-12-03).
+- Owner pull request "Idea 0025: culture_spending_panel build": the panel, split by half,
+  with 63 reviewed name variants listed by the designer.
