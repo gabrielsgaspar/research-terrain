@@ -193,4 +193,7 @@ brief w-next of 2026-12-04), except where marked.
 ## Log
 
 - Owner pull request "Idea 0026: municipal neighbours build": this file,
-  the build, its contract and tests.
+  the build, its contract and tests (#775; build run 47381728623,
+  manifest pull request #777).
+- Campaign 0027 pull request (draft): gate (k1 towns after the drop, k2
+  power, k3 placebo, k4 finite), then the main run.
