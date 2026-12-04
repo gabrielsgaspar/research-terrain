@@ -8,7 +8,7 @@ split by half (idea 0025). Build: `src/terrain/builds/culture_spending_panel.py`
 
 - `tesouro_finbra` (acquire): FINBRA Access databases 2005-2012, table `DSubFuncao`, read
   with `access-parser` (`data/contracts/tesouro_finbra.md`).
-- `tesouro_siconfi_dca_2013_2015`, `_2016_2018`, `_2019_2021`, `_2022_2024` (acquire): Siconfi
+- `tesouro_siconfi_dca_2013` to `tesouro_siconfi_dca_2024` (acquire, one target a year): Siconfi
   DCA Annex I-E answers and the `entes` list (`data/contracts/tesouro_siconfi_dca.md`).
 - `municipalities` (build): the 7-digit IBGE codes, states and names.
 - `ibge_population_annual` (acquire): population per municipality and year.

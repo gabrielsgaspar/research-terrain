@@ -26,12 +26,15 @@ class HTTPStatusError(OSError):
     `OSError` (the download loop in `terrain.acquire`) still do.
     """
 
-    def __init__(self, method: str, url: str, status: int, reason: str) -> None:
+    def __init__(
+        self, method: str, url: str, status: int, reason: str, *, retry_after: str = ""
+    ) -> None:
         super().__init__(f"{method} {url}: HTTP {status} {reason}".rstrip())
         self.method = method
         self.url = url
         self.status = status
         self.reason = reason
+        self.retry_after = retry_after  # the Retry-After header as sent, "" if none
 
 
 @dataclass(frozen=True)
@@ -94,9 +97,12 @@ def _urlopen(request: urllib.request.Request) -> urllib.response.addinfourl:
     try:
         return urllib.request.urlopen(request, timeout=TIMEOUT)
     except urllib.error.HTTPError as err:
+        retry_after = (err.headers.get("Retry-After") if err.headers else None) or ""
         err.close()
         method, url = request.get_method(), request.full_url
-        raise HTTPStatusError(method, url, err.code, str(err.reason or "")) from None
+        raise HTTPStatusError(
+            method, url, err.code, str(err.reason or ""), retry_after=retry_after
+        ) from None
 
 
 class UrllibFetcher:
