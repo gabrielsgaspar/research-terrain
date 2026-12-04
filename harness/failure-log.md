@@ -100,3 +100,11 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-04: campaign 0026 (Pentecostal mayors and culture: close races of PRB/Republicanos or PSC finalists and the culture share of municipal spending over the term)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-04: campaign 0019 (Landowners in office: do mayors who own rural land collect less rural land tax? Close races 2012-2020, gate first)
+
+Written by the campaign tick from the close-out's categorised friction facts. 1 plumbing stop, 1.5 hours lost.
+
+| Step | Stop | Cause | Hours lost |
+| --- | --- | --- | --- |
+| s7 | block | the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of bdf511ac3519 ended 'failure' without a verdict (run 47320438012) | 1.5 |

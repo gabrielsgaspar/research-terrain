@@ -16,6 +16,28 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-04: Landowners in office: the gate and main run survive, but the year before the election already jumps (idea 0017, issue #731)
+- Tried: campaign 0019 ran a gate
+  (`research/explore-runs/0017/47309255719.md`) and a main run
+  (`research/explore-runs/0017/47314039292.md`) on the exploration half for
+  close mayoral races of 2012, 2016 and 2020 with one rural-landholding
+  finalist. Three forks followed: h = 0.10
+  (`research/explore-runs/0017/47318793209.md`), the CMS measure
+  (`research/explore-runs/0017/47336808265.md`) and log ITR per inhabitant
+  (`research/explore-runs/0017/47325630668.md`).
+- Result: 1933 races inside the bandwidth, omnibus p 0.156, minimum
+  detectable effect 0.11 log points; no kill rule was met in any run. The
+  placebo jump in log ITR per hectare of year e-1 is 0.233 (randomisation p
+  0.064). The main estimate is H1 b 0.066 (RI p 0.191), against a predicted
+  negative sign. All three forks survived as forks (3 tried at s2).
+- Why: the design has the races and the power, but towns where the landholder
+  narrowly won already differ in the year before the election, so the
+  estimate is hard to read.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0019-landowner-mayors/report.md`) recommends
+  `promising`, with the placebo jump as the open question and no registration
+  yet.
+
 ## 2026-12-04: Pentecostal mayors and culture: the gate lacks the power to test the idea (idea 0025, issue #740)
 - Tried: campaign 0026 ran a gate
   (`research/explore-runs/0025/47315732714.md`) on the exploration half for

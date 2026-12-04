@@ -1,7 +1,7 @@
 ---
 id: "0019"
 title: "Landowners in office: do mayors who own rural land collect less rural land tax? Close races 2012-2020, gate first"
-status: active
+status: done
 idea: "0017"
 owner: gabrielsgaspar
 created: 2026-12-03
