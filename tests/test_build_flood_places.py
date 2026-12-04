@@ -15,7 +15,7 @@ import shapely
 from pyproj import Transformer
 from shapely.geometry import box
 
-from terrain.acquire import AcquireError, check_file
+from terrain.acquire import AcquireError, check_file, expand_urls
 from terrain.builds import flood_places as fp
 from terrain.catalog import dataset
 from terrain.manifest import MANIFEST_NAME, validate_manifest
@@ -344,6 +344,11 @@ def test_catalog_entries():
     (item,) = flood["acquire"]["files"]
     assert item["check"]["type"] == "gpkg"
     assert set(item["check"]["layers"]) == set(fp.LAYERS)
+    assert item["check"]["md5"] == "60e59ed5a6e1e799d8bed240670b80d3"
+    # Zenodo's HEAD and GET headers differ (run 47409370360): no HEAD, size from the GET.
+    assert item["complete_by"] == "get_length"
+    (wanted,) = expand_urls(flood)
+    assert wanted.complete_by == "get_length" and wanted.name == fp.GPKG
     assert dataset("flood_places")["contract"] == "data/contracts/flood_places.md"
     assert [str(y) for y in dataset("tse_general_sections_rs")["acquire"]["files"][0]["years"]] == [
         "2022",
