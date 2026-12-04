@@ -1,7 +1,7 @@
 ---
 id: "0019"
 title: "Landowners in office: do mayors who own rural land collect less rural land tax? Close races 2012-2020, gate first"
-status: draft
+status: active
 idea: "0017"
 owner: gabrielsgaspar
 created: 2026-12-03
@@ -229,8 +229,8 @@ Every design choice below was decided by the planner under Gabriel's delegation 
 - Budget (`max_model_jobs` about 10, `end_by` 2026-12-17) and forks (`max_forks` 3,
   `fork_points: all`): stated by the planner. The other fork numbers are the skill's defaults,
   scaled to 3 forks.
-- `status: draft`: three campaigns are active (0018, 0020, 0022), the limit; the planner leaves
-  this PR open for Gabriel.
+- `status: active`: set by the planner on 2026-12-04 with Gabriel's permission, after campaigns
+  0018 and 0020 closed (the tick's close-out bug was fixed in #728).
 - The data rules found by the first real builds: `AJUSTE FUNDEB` counts as ITR, and 2022 is an
   unknown year (the planner's decision B); recorded in the idea file and the contract.
 
