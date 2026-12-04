@@ -258,7 +258,11 @@ def summarize(results: dict[str, Any]) -> str:
         "numbers are not a test.",
         "- Exploration half only. The later neighbour year (2017 and 2025) is a new mayor's "
         "first year.",
+        "- Carnival months move: Carnival Tuesday fell in February in 2015, 2016, 2017, 2023 and "
+        "2024, and on 4 March in 2025, and payments may be committed the month before. "
+        "February-March is the brief's definition; the monthly profile shows the rest.",
         "- Commitment months, not show dates; no creditor or artist field is read.",
+        "- Paraná only; counts only (no reais outcome).",
     ]
     return "\n".join(lines)
 

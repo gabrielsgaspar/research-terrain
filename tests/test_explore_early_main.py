@@ -194,6 +194,9 @@ def test_results_json_has_every_listed_key(tmp_path):
             node = node[part]
         return node
 
+    limits = summary.split("## Limits")[1]
+    assert limits.index("Forking paths") < limits.index("Carnival months move")
+    assert limits.index("Carnival months move") < limits.index("Paraná only; counts only")
     fit_keys = {"b", "se", "p", "path", "n_obs"}
     for model, terms in (
         ("four", ["early", "bunch", "disp", "after"]),
