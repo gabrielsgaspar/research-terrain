@@ -16,6 +16,27 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-04: Churches and office: neither close-race design passes the gate (idea 0022, issue #733)
+- Tried: campaign 0023 ran a gate
+  (`research/explore-runs/0022/47310231147.md`) on the exploration half for
+  two designs: close mayoral races with one PRB/Republicanos or PSC finalist
+  (A) and close council pairs within 0.50% with one religious-titled
+  candidate (B). No opening of a year after an election was read. One fork
+  followed (`research/explore-runs/0022/47317401432.md`): design B with a
+  1.00% window.
+- Result: design A has 456 races and a minimum detectable effect of 0.619 of
+  the pre-period mean (omnibus p 0.286), so it fails power. Design B has 641
+  pairs (455 in 2008-2016), below its count of 1,000, with an effect share of
+  0.259. The stock of establishments correlates 0.492 with the evangelical
+  share over 2777 towns. In the fork, design B has 901 pairs (626 in
+  2008-2016), still below 1,000, with an effect share of 0.215 and a
+  placebo p of 0.0195. Both runs were killed (k3, k6).
+- Why: the mayoral design has too few races for the spread of openings, and
+  the council design is short of pairs even in the wider window.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0023-churches/report.md`) recommends `parked`: no
+  design passed, 1 fork tried at s2.
+
 ## 2026-12-04: Brokers on the ballot: health-claim candidacies do not fall after a SAMU base (idea 0021, issue #642)
 - Tried: campaign 0022 ran a gate
   (`research/explore-runs/0021/47213147293.md`) and a stacked
