@@ -2818,12 +2818,15 @@ datasets:
       runner has fetched from apidatalake.tesouro.gov.br before. Fallback:
       Base dos Dados br_me_siconfi.municipio_despesas_funcao (BigQuery; a
       view with no dry-run estimate, so not used). Logic: terrain.siconfi.
+      Run the four targets one at a time: on 2026-12-04, groups run side by
+      side at 8 unpaced threads each met HTTP 429 within 3 minutes.
     siconfi:
       base: https://apidatalake.tesouro.gov.br/ords/siconfi/tt
       anexo: "DCA-Anexo I-E"
       anexo_by_year: {2013: "Anexo I-E"}
-      workers: 8
-      tries: 6
+      workers: 6
+      rate: 4      # calls a second, all threads together; 8 threads unpaced met HTTP 429
+      tries: 10
       groups:
         "2013_2015": [2013, 2014, 2015]
         "2016_2018": [2016, 2017, 2018]

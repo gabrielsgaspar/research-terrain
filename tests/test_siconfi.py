@@ -26,6 +26,7 @@ ENTRY = {
         "base": BASE,
         "anexo": "DCA-Anexo I-E",
         "workers": 3,
+        "rate": 0,
         "tries": 3,
         "groups": {"2013_2014": [2013, 2014]},
     },
@@ -192,3 +193,96 @@ def test_catalog_groups_cover_2013_to_2024_once():
     for group in entry["siconfi"]["groups"]:
         script = REPO / "pipeline" / "acquire" / f"tesouro_siconfi_dca_{group}.py"
         assert f'run("{group}")' in script.read_text(encoding="utf-8")
+
+
+# --- Pacing (run 47255818245 met HTTP 429 with 8 unpaced threads)
+
+
+class FakeClock:
+    """A clock that only moves when the code sleeps."""
+
+    def __init__(self) -> None:
+        self.now = 100.0
+        self.slept: list[float] = []
+
+    def __call__(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.slept.append(seconds)
+        self.now += seconds
+
+
+def test_pacer_spaces_calls_at_the_rate():
+    clock = FakeClock()
+    pacer = siconfi.Pacer(4.0, clock.sleep, clock)
+    for _ in range(5):
+        pacer.wait()
+    assert clock.slept == [0.25] * 4
+    assert clock.now == pytest.approx(101.0)
+
+
+def test_rate_zero_does_not_pace():
+    clock = FakeClock()
+    pacer = siconfi.Pacer(0, clock.sleep, clock)
+    for _ in range(5):
+        pacer.wait()
+    assert clock.slept == []
+
+
+def test_slow_down_answer_holds_every_thread():
+    """A 429 pushes the next call of any thread back; another error only pauses the caller."""
+    clock = FakeClock()
+    pacer = siconfi.Pacer(0, clock.sleep, clock)
+    answers = iter([HTTPStatusError("GET", "u", 429, "Too Many Requests"), {"ok": 1}])
+
+    def call():
+        a = next(answers)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+    assert siconfi.with_retries(call, "x", 3, pacer) == {"ok": 1}
+    assert pacer.slowdowns == 1
+    assert clock.slept == [2.0]  # waited out by the next wait(), not by a private sleep
+    pacer.wait()  # another thread right after: no extra hold
+    assert clock.slept == [2.0]
+
+    pacer.back_off(30.0)
+    pacer.wait()  # any thread now waits the hold
+    assert clock.slept[-1] == pytest.approx(30.0)
+
+
+def test_other_errors_pause_only_the_caller():
+    clock = FakeClock()
+    pacer = siconfi.Pacer(0, clock.sleep, clock)
+    answers = iter([OSError("reset"), HTTPStatusError("GET", "u", 500, "Error"), {"ok": 1}])
+
+    def call():
+        a = next(answers)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+    assert siconfi.with_retries(call, "x", 3, pacer) == {"ok": 1}
+    assert pacer.slowdowns == 0
+    assert clock.slept == [2.0, 4.0]
+
+
+def test_pause_is_capped():
+    clock = FakeClock()
+    pacer = siconfi.Pacer(0, clock.sleep, clock)
+
+    def call():
+        raise HTTPStatusError("GET", "u", 429, "Too Many Requests")
+
+    with pytest.raises(siconfi.SiconfiError, match=r"failed 10 times \(HTTP 429\)"):
+        siconfi.with_retries(call, "x", 10, pacer)
+    assert max(clock.slept) == siconfi.MAX_PAUSE
+    assert pacer.slowdowns == 9
+
+
+def test_catalog_paces_the_siconfi_acquire():
+    cfg = dataset("tesouro_siconfi_dca")["siconfi"]
+    assert 0 < float(cfg["rate"]) <= 5
+    assert int(cfg["tries"]) >= 8

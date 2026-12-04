@@ -22,8 +22,13 @@ each: `tesouro_siconfi_dca_2013_2015`, `_2016_2018`, `_2019_2021`, `_2022_2024`.
 The bulk download on siconfi.tesouro.gov.br ("Consultar FINBRA", 2013-2026) needs an
 hCaptcha, so it is not used. Measured from outside GitHub on 2026-12-04: about 1.2 s per
 call, 30-170 KB per answer (110-460 rows), 6.5 calls a second with 8 parallel calls and no
-refusals. A group of three years is about 16,700 calls, about 45 minutes at that rate (the
-workflow allows 180). In a sample of 80 municipalities, 77 reported in 2013 and 78 in 2016
+refusals. From GitHub runners the same rate did not hold: on 2026-12-04 three groups run
+side by side at 8 unpaced threads each stopped on HTTP 429 within 3 to 10 minutes (runs
+47255818245, 47255873371, 47256566398). So the acquire is paced: at most `rate` calls a
+second across its threads (4), and an HTTP 429 or 503 holds every thread's next call for the
+retry pause (2 s doubling, at most 300 s, 10 tries). A group of three years is about 16,700
+calls, about 70 minutes at 4 a second (the workflow allows 180); run the groups one at a
+time. In a sample of 80 municipalities, 77 reported in 2013 and 78 in 2016
 and 2024.
 
 ## Files

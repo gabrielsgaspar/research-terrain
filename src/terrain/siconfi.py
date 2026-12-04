@@ -27,6 +27,7 @@ import hashlib
 import json
 import os
 import tempfile
+import threading
 import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -44,6 +45,8 @@ ENTRY = "tesouro_siconfi_dca"
 PAGE = 5000  # the API's page size
 MIN_MUNICIPALITIES = 5000  # the entes list must hold at least this many municipalities
 MIN_REPORTING_SHARE = 0.80  # of municipalities with a non-empty annex, per year
+MAX_PAUSE = 300.0  # seconds; the longest pause between two tries of one call
+SLOW_DOWN = frozenset({429, 503})  # HTTP statuses that pause every thread
 
 
 class SiconfiError(RuntimeError):
@@ -76,11 +79,48 @@ def dca_url(base: str, anexo: str, year: int, code: int, offset: int = 0) -> str
     return url + (f"&offset={offset}" if offset else "")
 
 
-def with_retries(
-    call: Callable[[], Any], what: str, tries: int, sleep: Callable[[float], None]
-) -> Any:
-    """`call()`, retried on network and HTTP errors with a growing pause."""
+class Pacer:
+    """Paces the calls of every thread of one acquire.
+
+    Calls start at most `rate` a second, across threads. When the server says to slow down
+    (HTTP 429 or 503), `back_off` holds every thread's next call, not only the caller's: from
+    a GitHub runner, 8 threads with only per-call pauses ran into HTTP 429 within 3 minutes
+    (run 47255818245, 2026-12-04).
+    """
+
+    def __init__(
+        self,
+        rate: float,
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self.interval = 1.0 / rate if rate > 0 else 0.0
+        self.sleep, self.clock = sleep, clock
+        self._lock = threading.Lock()
+        self._next = 0.0
+        self.slowdowns = 0  # answers that asked to slow down
+
+    def wait(self) -> None:
+        """Wait for this call's turn."""
+        with self._lock:
+            now = self.clock()
+            start = max(now, self._next)
+            self._next = start + self.interval
+        if start > now:
+            self.sleep(start - now)
+
+    def back_off(self, seconds: float) -> None:
+        """Hold every thread's next call for `seconds` from now."""
+        with self._lock:
+            self._next = max(self._next, self.clock() + seconds)
+            self.slowdowns += 1
+
+
+def with_retries(call: Callable[[], Any], what: str, tries: int, pacer: Pacer) -> Any:
+    """`call()`, paced, retried on network and HTTP errors with a growing pause (2 s doubling,
+    at most MAX_PAUSE); an answer asking to slow down pauses every thread."""
     for attempt in range(tries):
+        pacer.wait()
         try:
             return call()
         except (OSError, ValueError) as err:  # HTTPStatusError is an OSError
@@ -89,13 +129,17 @@ def with_retries(
                     f"HTTP {err.status}" if isinstance(err, HTTPStatusError) else type(err).__name__
                 )
                 raise SiconfiError(f"{what}: failed {tries} times ({kind})") from err
-            sleep(min(60.0, 2.0 * 2**attempt))
+            pause = min(MAX_PAUSE, 2.0 * 2**attempt)
+            if isinstance(err, HTTPStatusError) and err.status in SLOW_DOWN:
+                pacer.back_off(pause)
+            else:
+                pacer.sleep(pause)
     raise AssertionError("unreachable")
 
 
-def municipalities(fetcher: Fetcher, base: str, tries: int, sleep) -> list[dict[str, Any]]:
+def municipalities(fetcher: Fetcher, base: str, tries: int, pacer: Pacer) -> list[dict[str, Any]]:
     """The API's municipalities (esfera "M"), sorted by IBGE code."""
-    body = with_retries(lambda: fetcher.json(f"{base}/entes"), "entes", tries, sleep)
+    body = with_retries(lambda: fetcher.json(f"{base}/entes"), "entes", tries, pacer)
     items = body.get("items") if isinstance(body, dict) else None
     if not isinstance(items, list) or body.get("hasMore"):
         raise SiconfiError("entes: not a complete items list")
@@ -111,14 +155,14 @@ def municipalities(fetcher: Fetcher, base: str, tries: int, sleep) -> list[dict[
 
 
 def fetch_annex(
-    fetcher: Fetcher, base: str, anexo: str, year: int, code: int, tries: int, sleep
+    fetcher: Fetcher, base: str, anexo: str, year: int, code: int, tries: int, pacer: Pacer
 ) -> list[dict[str, Any]]:
     """Every row of one municipality's annex for one year, across pages."""
     rows: list[dict[str, Any]] = []
     offset = 0
     while True:
         url = dca_url(base, anexo, year, code, offset)
-        body = with_retries(lambda u=url: fetcher.json(u), f"{year} {code}", tries, sleep)
+        body = with_retries(lambda u=url: fetcher.json(u), f"{year} {code}", tries, pacer)
         items = body.get("items") if isinstance(body, dict) else None
         if not isinstance(items, list):
             raise SiconfiError(f"{year} {code}: answer has no items list")
@@ -141,12 +185,12 @@ def fetch_year(
     codes: list[int],
     workers: int,
     tries: int,
-    sleep,
+    pacer: Pacer,
 ) -> dict[int, list[dict[str, Any]]]:
     """Each municipality's rows for `year`, keyed by code, in the order of `codes`."""
 
     def one(code: int) -> list[dict[str, Any]]:
-        return fetch_annex(fetcher, base, anexo, year, code, tries, sleep)
+        return fetch_annex(fetcher, base, anexo, year, code, tries, pacer)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         return dict(zip(codes, pool.map(one, codes), strict=True))
@@ -208,8 +252,9 @@ def acquire_group(
 
     base = str(cfg["base"])
     workers, tries = int(cfg["workers"]), int(cfg["tries"])
+    pacer = Pacer(float(cfg["rate"]), sleep)
     tmp_dir.mkdir(parents=True, exist_ok=True)
-    mun = municipalities(fetcher, base, tries, sleep)
+    mun = municipalities(fetcher, base, tries, pacer)
     codes = [int(e["cod_ibge"]) for e in mun]
     entes_path = tmp_dir / "entes.json"
     entes_path.write_text(json.dumps(mun, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -221,7 +266,7 @@ def acquire_group(
     ]
     for year in years:
         anexo = annex_name(cfg, year)
-        by_code = fetch_year(fetcher, base, anexo, year, codes, workers, tries, sleep)
+        by_code = fetch_year(fetcher, base, anexo, year, codes, workers, tries, pacer)
         reporting = check_reporting(year, by_code)
         name = f"dca_{year}.jsonl.gz"
         rows = write_year(by_code, tmp_dir / name)
@@ -239,7 +284,13 @@ def acquire_group(
             f"{year}: {rows} rows; {reporting} of {len(codes)} municipalities reported "
             f"{anexo}, {len(codes) - reporting} empty answers."
         )
+        print(
+            f"{year}: {rows} rows, {reporting} municipalities reporting, "
+            f"{pacer.slowdowns} slow-down answers so far",
+            flush=True,
+        )
 
+    notes.append(f"{pacer.slowdowns} answers asked to slow down (HTTP 429 or 503).")
     prefix = f"{root}{today.isoformat()}/"
     n = 2
     while store.list(prefix):
