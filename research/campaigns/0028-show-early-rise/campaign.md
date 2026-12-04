@@ -1,7 +1,7 @@
 ---
 id: "0028"
 title: "Shows in January-April of an election year: is Paraná towns' early rise in show payments Carnival, or spending moved ahead of the May fiscal rule?"
-status: draft
+status: active           # set by the planner on 2026-12-04 in campaign 0019's slot
 idea: "0027"
 owner: gabrielsgaspar
 created: 2026-12-04
