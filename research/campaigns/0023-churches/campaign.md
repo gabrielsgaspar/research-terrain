@@ -1,7 +1,7 @@
 ---
 id: "0023"
 title: "Does political power grow churches? Close races of Pentecostal-party mayors and religious-titled councillors, and religious establishments opened in the term"
-status: active           # set by the planner on 2026-12-04 with Gabriel's permission (slots freed after #728)
+status: done
 idea: "0022"
 owner: gabrielsgaspar
 created: 2026-12-03

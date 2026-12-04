@@ -1,9 +1,9 @@
 ---
 id: "0022"
 title: "Does political power grow churches? Close races, Pentecostal mayors and the founding of churches"
-status: exploring
+status: parked
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 datasets:
   - mayor_incumbency_panel
   - tse_candidates
@@ -152,6 +152,11 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, except where ma
 
 - 2026-12-03: exploring. Owner data pull requests in preparation (the CNPJ acquire, the
   Census religion acquire, the panel build, the title rule); campaign 0023 to follow.
+- 2026-12-04: parked, the recommendation of campaign 0023's close-out report (`research/campaigns/0023-churches/report.md`); Gabriel accepts it by approving this pull request. The gate was killed on power and on usable designs (design A: 456 races, effect share 0.619; design B: 641 pairs, below its count of 1,000), and the one fork (design B at 1.00%: 901 pairs) was killed too.
+
+## Variants tried
+
+- f1 (parent step s2): design B's window widened from 0.50% to 1.00% of valid votes, for count, validity, placebo and power of design B; killed (fork).
 
 ## Log
 
