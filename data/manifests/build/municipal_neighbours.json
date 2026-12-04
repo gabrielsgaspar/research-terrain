@@ -1,0 +1,21 @@
+{
+  "dataset": "municipal_neighbours",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/municipal_neighbours/ec916f779e8b55ef/",
+  "created_at": "2026-12-04T16:58:24.016328+00:00",
+  "code_commit": "f9ee7b88904749d75f8bca7f1e9cfa3917073d75",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/municipal_neighbours/ec916f779e8b55ef/neighbours.parquet",
+      "sha256": "cc72e14175cdbfde2ac169d762a8a34893424a47adda49a09ca4a6db81bf2c73",
+      "bytes": 115642
+    }
+  ],
+  "notes": "municipalities=5571, touch_degrees=0.0001; pairs (both directions)=33020; with no neighbour=2; invalid polygons (kept)=1; neighbours per town with any: min 1, median 6.0, max 23",
+  "inputs": [
+    "data/raw/ibge/boundaries_2024/2026-11-04/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ]
+}
