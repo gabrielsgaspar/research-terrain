@@ -8,16 +8,29 @@ the gate workflow posts its status with a fixed `gh api` call, and the tick's
 actions are carried out by a separate job that runs no repository code.
 
 GitHub limits how many requests a token may make (an hourly allowance, and
-short "secondary" limits on bursts). An answer that says a limit was reached
-(HTTP 429, or 403 with no allowance left or naming a rate limit) raises
-`RateLimited`, never a crash with a stack trace: the gate then posts
+short "secondary" limits on bursts). Every workflow's job token shares one
+allowance per repository, so a burst of ticks, gate runs and reviews can use
+it up (2026-12-03/04: six times in 14 hours). An answer that says a limit was
+reached (HTTP 429, or 403 with no allowance left or naming a rate limit) is
+tried again after the wait GitHub asks for (`retry-after`, or until
+`x-ratelimit-reset`, or a minute and then two), at most RETRY_TRIES times and
+only while the wait is short (RETRY_MAX_WAIT, RETRY_BUDGET in all). Past that
+it raises `RateLimited`, never a crash with a stack trace: the gate then posts
 `pending` and the tick does nothing this run, and both try again later
 (`scripts/campaign.py`). `GitHub.rate` keeps the allowance the last answer
 reported, which each run prints in its summary.
 
 The tick's snapshot reads only what it needs: issues of active campaigns in
 full, and of finished campaigns only their tracking issue and, while that is
-open, the close-out's pull request.
+open, the close-out's pull request. A closed pull request is read from its
+list entry and its comments only (`_closed_pr`): once closed, its checks,
+statuses, files and approvals no longer change what the tick does. On
+2026-12-04 16 of the 17 pull requests a tick read were merged, and the light
+read took a tick from 184 requests to about 90. The gate still reads every
+pull request in full.
+
+`tick_wait` spaces ticks out: a tick started by an event waits until
+TICK_GAP_MINUTES after the last full tick ended (`scripts/campaign.py wait`).
 """
 
 from __future__ import annotations
@@ -27,6 +40,7 @@ import datetime as dt
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -38,6 +52,7 @@ from terrain import datarule
 from terrain.campaigns import markers, repair
 from terrain.campaigns.closeout import FAILURE_LOG_PATH
 from terrain.campaigns.facts import (
+    REVIEW_RATE_STEP,
     UNBLOCKS_LINE,
     Comment,
     Issue,
@@ -72,14 +87,21 @@ REVIEW_WORKFLOW = "agent-review.yml"
 MAX_FORK_PLAN_FILES = 40  # a fork plan adds at most a few forks' files
 RESTART_LABELS = ("agent-build", "needs-human")  # the label events the tick restarts from
 UNBLOCK_PRS = 50  # recently updated closed pull requests read for `Unblocks #<n>` lines
+RETRY_TRIES = 3  # a rate-limited request is tried at most this often in all
+RETRY_MAX_WAIT = 120  # seconds; GitHub asking for a longer wait ends the run (RateLimited)
+RETRY_BUDGET = 300  # seconds one reader waits for rate limits in all, at most
+TICK_WORKFLOW = "campaign-tick.yml"
+TICK_GAP_MINUTES = 5  # a tick started by an event begins this long after the last one ended
+TICK_RUNS_READ = 50  # the newest tick runs read to find the last full one
 
 
 class RateLimited(RuntimeError):  # noqa: N818 (a state to wait out, not a fault)
     """GitHub answered that a rate limit was reached: try again later."""
 
-    def __init__(self, message: str, rate: Rate | None = None) -> None:
+    def __init__(self, message: str, rate: Rate | None = None, headers: Any = None) -> None:
         super().__init__(message)
         self.rate = rate
+        self.headers = headers  # the answer's headers, for the wait it asks for
 
 
 @dataclass(frozen=True)
@@ -90,11 +112,13 @@ class Rate:
     remaining: int | None = None
     reset: int | None = None  # Unix time when the allowance renews
     used: int = 0  # requests this reader made
+    waited: int = 0  # seconds this reader waited for rate limits
 
     def line(self) -> str:
         """One line for a run's summary, such as `GitHub API: 812 of 1000 requests left ...`."""
+        waited = f" It waited {self.waited} s for rate limits." if self.waited else ""
         if self.remaining is None or self.limit is None:
-            return f"GitHub API: {self.used} requests made; no allowance was reported."
+            return f"GitHub API: {self.used} requests made; no allowance was reported.{waited}"
         when = (
             dt.datetime.fromtimestamp(self.reset, dt.UTC).strftime("%H:%M UTC")
             if self.reset
@@ -102,7 +126,7 @@ class Rate:
         )
         return (
             f"GitHub API: {self.remaining} of {self.limit} requests left this hour "
-            f"(renews at {when}); this run made {self.used}."
+            f"(renews at {when}); this run made {self.used}.{waited}"
         )
 
 
@@ -111,6 +135,53 @@ def _int(value: str | None) -> int | None:
         return int(value) if value is not None else None
     except ValueError:
         return None
+
+
+def retry_wait(headers: Any, now: float, tried: int) -> int | None:
+    """Seconds to wait before trying a rate-limited request again; None: do not wait.
+
+    GitHub's advice: honour `retry-after`; with no allowance left, wait until
+    `x-ratelimit-reset`; otherwise wait at least a minute, longer each time
+    (`tried` is how often the request failed before this answer). A wait over
+    RETRY_MAX_WAIT is not worth a run's time: the caller gives up instead.
+    """
+    get = headers.get if headers is not None else (lambda _k, _d=None: None)
+    after = _int(get("retry-after"))
+    if after is not None:
+        wait = after
+    elif get("x-ratelimit-remaining") == "0":
+        reset = _int(get("x-ratelimit-reset"))
+        if reset is None:
+            return None
+        wait = reset - int(now) + 1
+    else:
+        wait = 60 * 2**tried
+    wait = max(wait, 1)
+    return wait if wait <= RETRY_MAX_WAIT else None
+
+
+def tick_wait(raw_runs: list[dict], run_id: int, now: str, gap_minutes: int) -> int:
+    """Seconds tick run `run_id` waits so it starts `gap_minutes` after the last full tick.
+
+    A full tick is one whose jobs ran: its conclusion is success or failure.
+    Skipped runs (a gate run not started by a review) and cancelled ones (a
+    pending tick replaced by a newer one) do not count. With no full tick in
+    `raw_runs` (the runs API's entries, newest first) there is no wait.
+    """
+    ends = [
+        str(r.get("updated_at") or "")
+        for r in raw_runs
+        if r.get("id") != run_id
+        and r.get("status") == "completed"
+        and r.get("conclusion") in ("success", "failure")
+    ]
+    ends = [e for e in ends if e]
+    if not ends:
+        return 0
+    last = dt.datetime.fromisoformat(max(ends).replace("Z", "+00:00"))
+    at = dt.datetime.fromisoformat(now.replace("Z", "+00:00"))
+    since = (at - last).total_seconds()
+    return max(0, min(gap_minutes * 60, int(gap_minutes * 60 - since)))
 
 
 def rate_limited(code: int, headers: Any, body: str) -> bool:
@@ -151,6 +222,8 @@ class GitHub:
         # the last pull request whose head this reader saw: (number, head sha), so a
         # gate stopped by a rate limit half-way can still post `pending` on it
         self.seen_head: tuple[int, str] | None = None
+        self.sleep = time.sleep  # waits for rate limits; tests replace both
+        self.clock = time.time
 
     def _note_rate(self, headers: Any) -> None:
         """Keep the allowance an answer reports, and count the request."""
@@ -161,6 +234,7 @@ class GitHub:
             remaining=remaining if remaining is not None else self.rate.remaining,
             reset=_int(get("x-ratelimit-reset")) if remaining is not None else self.rate.reset,
             used=self.rate.used + 1,
+            waited=self.rate.waited,
         )
 
     def _refused(self, exc: urllib.error.HTTPError) -> Exception:
@@ -174,6 +248,7 @@ class GitHub:
             return RateLimited(
                 f"GitHub's API rate limit was reached (HTTP {exc.code}); try again later",
                 self.rate,
+                exc.headers,
             )
         return exc
 
@@ -188,6 +263,22 @@ class GitHub:
             raise self._refused(exc) from exc
 
     def _request(self, url: str) -> tuple[Any, str]:
+        """GET `url`: (the JSON answer, its Link header). A rate-limited request is
+        tried again after the wait GitHub asks for, while that wait is short."""
+        tried = 0
+        while True:
+            try:
+                return self._request_once(url)
+            except RateLimited as exc:
+                tried += 1
+                wait = retry_wait(exc.headers, self.clock(), tried - 1)
+                if tried >= RETRY_TRIES or wait is None or self.rate.waited + wait > RETRY_BUDGET:
+                    raise
+                print(f"GitHub's API rate limit was reached; trying again in {wait} s.")
+                self.sleep(wait)
+                self.rate = replace(self.rate, waited=self.rate.waited + wait)
+
+    def _request_once(self, url: str) -> tuple[Any, str]:
         req = urllib.request.Request(url)
         req.add_header("Accept", "application/vnd.github+json")
         req.add_header("X-GitHub-Api-Version", "2022-11-28")
@@ -386,20 +477,58 @@ class GitHub:
                 return None
         return None
 
-    def pr_for_branch(self, branch: str, with_issue: bool = True) -> PullRequest | None:
+    def _closed_pr(self, item: dict) -> PullRequest:
+        """A closed pull request from its entry in the pulls list and its comments.
+
+        The tick's read (see the module docstring): whether and when it merged
+        or closed, its head, labels and the agent review comments (the model-job
+        budget, the referee rows of the close-out, the status page's notes). It
+        has no files, checks, statuses or approvals; the tick reads those only
+        while a pull request is open, and the gate never reads it this way.
+        """
+        number = item["number"]
+        notes = [c for c in self.comments(number) if c.author == REVIEW_BOT]
+        return PullRequest(
+            number=number,
+            author=(item.get("user") or {}).get("login", ""),
+            head_ref=item["head"]["ref"],
+            head_sha=item["head"]["sha"],
+            state=item["state"],
+            merged=bool(item.get("merged_at")),
+            mergeable=None,
+            files=(),
+            ci_test=None,
+            gate_status=None,
+            labels=tuple(lb["name"] for lb in item.get("labels", [])),
+            reviews=tuple(
+                r for c in notes for r in [parse_review(c.body, c.created_at)] if r is not None
+            ),
+            created_at=item.get("created_at", ""),
+            merged_at=item.get("merged_at") or "",
+            closed_at=item.get("closed_at") or "",
+            agent_note=max(notes, key=lambda c: c.created_at) if notes else None,
+        )
+
+    def pr_for_branch(
+        self, branch: str, with_issue: bool = True, closed_in_full: bool = True
+    ) -> PullRequest | None:
+        """The newest pull request from `branch`, or None. With closed_in_full=False
+        (the tick) a closed one is read light (`_closed_pr`)."""
         owner = self.repo.split("/")[0]
         found = self.get("/pulls", state="all", head=f"{owner}:{branch}", per_page=10)
         if not found:
             return None
         newest = max(found, key=lambda p: p["number"])
+        if not closed_in_full and newest.get("state") == "closed" and "head" in newest:
+            return self._closed_pr(newest)
         return self.pull_request(newest["number"], with_issue=with_issue)
 
-    def task_pr(self, number: int) -> PullRequest | None:
+    def task_pr(self, number: int, closed_in_full: bool = True) -> PullRequest | None:
         """Issue `number`'s newest build pull request: from agent/issue-<n>, or from a
         later attempt's agent/issue-<n>-<k> once the one before was closed unmerged."""
         found = None
         for branch in task_branches(number):
-            pr = self.pr_for_branch(branch, with_issue=False)
+            pr = self.pr_for_branch(branch, with_issue=False, closed_in_full=closed_in_full)
             if pr is None:
                 break
             found = pr
@@ -459,9 +588,15 @@ class GitHub:
                 facts[r.id] = scanner.facts()
         return logs
 
-    def review_runs(self, created_since: str) -> dict[str, Run]:
+    def review_runs(
+        self, created_since: str, open_heads: frozenset[str] = frozenset()
+    ) -> dict[str, Run]:
         """The newest Agent review run of each pull request head, by its title, leaving
-        out skipped runs (CI runs twice per push; only one of them starts a review)."""
+        out skipped runs (CI runs twice per push; only one of them starts a review).
+
+        For a failed run whose title is in `open_heads` (the review titles of open
+        pull requests' heads) it also reads the run's jobs: `rate_limited` says it
+        failed at REVIEW_RATE_STEP, before the model ran."""
         raw = self.pages(
             f"/actions/workflows/{REVIEW_WORKFLOW}/runs",
             key="workflow_runs",
@@ -484,10 +619,30 @@ class GitHub:
                 r.get("conclusion"),
                 r["created_at"],
                 r.get("updated_at", ""),
+                attempt=int(r.get("run_attempt") or 1),
             )
             if title not in newest or run.id > newest[title].id:
                 newest[title] = run
+        for title, run in newest.items():
+            if title in open_heads and run.status == "completed" and run.conclusion == "failure":
+                newest[title] = replace(run, rate_limited=self.review_rate_limited(run.id))
         return newest
+
+    def review_rate_limited(self, run_id: int) -> bool:
+        """Did Agent review run `run_id`'s latest attempt fail at REVIEW_RATE_STEP?"""
+        jobs = self.get(f"/actions/runs/{run_id}/jobs", filter="latest", per_page=100)
+        return any(
+            step.get("name") == REVIEW_RATE_STEP and step.get("conclusion") == "failure"
+            for job in (jobs or {}).get("jobs", [])
+            for step in job.get("steps") or []
+        )
+
+    def tick_wait_seconds(self, run_id: int, now: str) -> int:
+        """How long tick run `run_id` waits before it reads GitHub (`tick_wait`)."""
+        raw = self.get(f"/actions/workflows/{TICK_WORKFLOW}/runs", per_page=TICK_RUNS_READ).get(
+            "workflow_runs", []
+        )
+        return tick_wait(raw, run_id, now, TICK_GAP_MINUTES)
 
     # -- restarts and the red-main pause -------------------------------------
 
@@ -594,7 +749,7 @@ class GitHub:
             names = {lb["name"] for lb in raw.get("labels", [])}
             if with_pr and raw["state"] == "open" and names & set(RESTART_LABELS):
                 label_events[number] = self.label_events(number)
-            pr = self.task_pr(number) if with_pr else None
+            pr = self.task_pr(number, closed_in_full=False) if with_pr else None
             if pr is not None:
                 pr = replace(pr, issue_body=body, issue_title=title)
             issues.append(
@@ -617,7 +772,7 @@ class GitHub:
             found = markers.parse_run_title(r.title)
             if not found or (active is not None and found[0] not in active):
                 continue
-            pr = self.pr_for_branch(f"forks/{found[0]}-{found[1]}-{r.id}")
+            pr = self.pr_for_branch(f"forks/{found[0]}-{found[1]}-{r.id}", closed_in_full=False)
             if pr:
                 fork_prs[r.id] = pr
         record_prs: dict[int, PullRequest] = {}
@@ -633,7 +788,7 @@ class GitHub:
             else:
                 parts = r.title.split(" ")  # Data pipeline <stage> <target> campaign ...
                 branch = f"data/{parts[2]}-{parts[3]}-{r.id}"
-            pr = self.pr_for_branch(branch)
+            pr = self.pr_for_branch(branch, closed_in_full=False)
             if pr:
                 record_prs[r.id] = pr
         results: dict[str, object] = {}
@@ -678,6 +833,11 @@ class GitHub:
             run_facts,
             data_rules,
         )
+        open_heads = frozenset(
+            review_run_title(i.pr.head_ref, i.pr.head_sha)
+            for i in issues
+            if i.pr is not None and i.pr.state == "open"
+        )
         return replace(
             snap,
             label_events=label_events,
@@ -685,7 +845,7 @@ class GitHub:
             main_ci=self.main_check(),
             unblocks=self.unblocks(),
             limits=limits,
-            review_runs=self.review_runs(since),
+            review_runs=self.review_runs(since, open_heads),
         )
 
 

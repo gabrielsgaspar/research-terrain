@@ -77,8 +77,47 @@ jobs:
       reason: ${{ steps.guard.outputs.reason || steps.ci.outputs.reason || steps.plan.outputs.reason || steps.diff.outputs.reason || steps.result.outputs.reason }}
       verdict: ${{ steps.result.outputs.verdict }}
       comment: ${{ steps.result.outputs.comment }}
+      rate_limited: ${{ steps.ratelimit.outputs.stopped }}
     steps:
-      # 1. Guard. Runs before anything else; if it fails, no later step runs.
+      # gh, tried again on GitHub's rate limit (2026-12-04: the job token's
+      # allowance ran out six times in 14 hours). A function in a file that the
+      # steps below source; the same text in every job that has it (a test checks).
+      # Before the guard: it only writes this text to a file, and reads nothing.
+      - name: Write the gh retry function
+        run: |
+          cat > "${RUNNER_TEMP}/gh-retry.sh" <<'SH'
+          # gh, tried again when GitHub answers that a rate limit was reached
+          # (HTTP 403 or 429 naming it): after 60, 120 and 240 s. Its output is
+          # printed only from the last try, so a paginated read is never doubled.
+          # Never give it standard input (--input -): a second try would get none.
+          # When it gives up on a rate limit it leaves ${RUNNER_TEMP}/gh-rate-limited.
+          gh() {
+            local try out err
+            out="$(mktemp)"
+            err="$(mktemp)"
+            for try in 1 2 3 4; do
+              if command gh "$@" > "${out}" 2> "${err}"; then
+                cat "${out}"
+                cat "${err}" >&2
+                rm -f "${out}" "${err}"
+                return 0
+              fi
+              grep -qiE 'rate limit|HTTP 429' "${err}" "${out}" || break
+              if [ "${try}" = 4 ]; then
+                : > "${RUNNER_TEMP}/gh-rate-limited"
+                break
+              fi
+              echo "::warning::GitHub's API rate limit was reached; gh tries again in $((30 * 2 ** try)) s." >&2
+              sleep "$((30 * 2 ** try))"
+            done
+            cat "${out}"
+            cat "${err}" >&2
+            rm -f "${out}" "${err}"
+            return 1
+          }
+          SH
+
+      # 1. Guard. Runs before every step that reads; if it fails, no later step runs.
       #    - The CI run was started by our App, or re-run by a person with
       #      admin or write (so a review can be repeated by re-running CI).
       #    - Exactly one open PR from this same-repo branch to the default
@@ -107,6 +146,7 @@ jobs:
           TRIGGERING_ACTOR: ${{ github.event.workflow_run.triggering_actor.login }}
         run: |
           set -euo pipefail
+          . "${RUNNER_TEMP}/gh-retry.sh"  # gh, tried again on rate limits (step above)
           fail() { printf 'reason=%s\n' "$1" >> "${GITHUB_OUTPUT}"; echo "::error::$1"; exit 1; }
           has_write() {
             local permission
@@ -174,6 +214,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          . "${RUNNER_TEMP}/gh-retry.sh"  # gh, tried again on rate limits (step above)
           fail() { printf 'reason=%s\n' "$1" >> "${GITHUB_OUTPUT}"; echo "::error::$1"; exit 1; }
           data="${RUNNER_TEMP}/agent-review/data"
           mkdir -p "${data}"
@@ -215,6 +256,7 @@ jobs:
           PR: ${{ steps.guard.outputs.pr }}
         run: |
           set -euo pipefail
+          . "${RUNNER_TEMP}/gh-retry.sh"  # gh, tried again on rate limits (step above)
           fail() { printf 'reason=%s\n' "$1" >> "${GITHUB_OUTPUT}"; echo "::error::$1"; exit 1; }
           work="${RUNNER_TEMP}/agent-review"
           latest="$(gh api --paginate "repos/${REPO}/issues/${ISSUE}/comments?per_page=100" \
@@ -354,6 +396,7 @@ jobs:
           TASK_TYPE: ${{ steps.plan.outputs.task_type }}
         run: |
           set -euo pipefail
+          . "${RUNNER_TEMP}/gh-retry.sh"  # gh, tried again on rate limits (step above)
           fail() { printf 'reason=%s\n' "$1" >> "${GITHUB_OUTPUT}"; echo "::error::$1"; exit 1; }
           work="${RUNNER_TEMP}/agent-review"
           gh api "repos/${REPO}/compare/${BASE_BRANCH}...${HEAD_SHA}" > "${work}/compare.json" \
@@ -425,6 +468,23 @@ jobs:
           print(f"Changed paths: {json.dumps(paths)}")
           print(f"Outside the plan: {json.dumps(problems)}")
           EOF
+
+      # 4b. A gh call above gave up on GitHub's rate limit (the retry function
+      #     leaves a file behind). Then this step fails, under this exact name,
+      #     which the campaign tick reads (terrain.campaigns.facts.REVIEW_RATE_STEP):
+      #     it runs the failed jobs again later instead of blocking the step, and
+      #     the post job posts nothing. The model has not run at this point.
+      - name: Stopped by GitHub's rate limit
+        id: ratelimit
+        if: failure()
+        run: |
+          set -euo pipefail
+          if [ -f "${RUNNER_TEMP}/gh-rate-limited" ]; then
+            echo "stopped=true" >> "${GITHUB_OUTPUT}"
+            echo "::error::GitHub's API rate limit was reached before the review; the campaign tick runs it again."
+            exit 1
+          fi
+          echo "The failure above was not GitHub's rate limit."
 
       # 5. Sandbox dependencies: the same step as agent-plan, which explains
       #    each part (outer and nested user-namespace checks, the AppArmor
@@ -753,7 +813,7 @@ jobs:
     # after failures, but never for a branch the guard did not match.
     if: ${{ always() && needs.review.outputs.pr != '' }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 5
+    timeout-minutes: 20  # up to 7 minutes per gh call on a rate limit (retry function)
     # GITHUB_TOKEN, which posts as github-actions[bot] and starts no
     # workflows. The docs list Issues write or Pull requests write as enough
     # for the comment and label endpoints (POST .../issues/{n}/comments,
@@ -776,10 +836,48 @@ jobs:
       # A failed guard on a matched PR (for example a push by someone other
       # than our App) leaves no approval standing. No comment, as in the
       # other agent workflows.
+      # gh, tried again on GitHub's rate limit (2026-12-04: the job token's
+      # allowance ran out six times in 14 hours). A function in a file that the
+      # steps below source; the same text in every job that has it (a test checks).
+      - name: Write the gh retry function
+        run: |
+          cat > "${RUNNER_TEMP}/gh-retry.sh" <<'SH'
+          # gh, tried again when GitHub answers that a rate limit was reached
+          # (HTTP 403 or 429 naming it): after 60, 120 and 240 s. Its output is
+          # printed only from the last try, so a paginated read is never doubled.
+          # Never give it standard input (--input -): a second try would get none.
+          # When it gives up on a rate limit it leaves ${RUNNER_TEMP}/gh-rate-limited.
+          gh() {
+            local try out err
+            out="$(mktemp)"
+            err="$(mktemp)"
+            for try in 1 2 3 4; do
+              if command gh "$@" > "${out}" 2> "${err}"; then
+                cat "${out}"
+                cat "${err}" >&2
+                rm -f "${out}" "${err}"
+                return 0
+              fi
+              grep -qiE 'rate limit|HTTP 429' "${err}" "${out}" || break
+              if [ "${try}" = 4 ]; then
+                : > "${RUNNER_TEMP}/gh-rate-limited"
+                break
+              fi
+              echo "::warning::GitHub's API rate limit was reached; gh tries again in $((30 * 2 ** try)) s." >&2
+              sleep "$((30 * 2 ** try))"
+            done
+            cat "${out}"
+            cat "${err}" >&2
+            rm -f "${out}" "${err}"
+            return 1
+          }
+          SH
+
       - name: Remove agent-approved after a failed guard
         if: ${{ needs.review.outputs.guard_ok != 'true' }}
         run: |
           set -euo pipefail
+          . "${RUNNER_TEMP}/gh-retry.sh"  # gh, tried again on rate limits (step above)
           if gh api "repos/${REPO}/issues/${PR}/labels" --jq '.[].name' | grep -qx agent-approved; then
             gh api --method DELETE "repos/${REPO}/issues/${PR}/labels/agent-approved" > /dev/null
             echo "Removed agent-approved from #${PR}."
@@ -788,8 +886,11 @@ jobs:
       # One comment and one label. Skipped if the PR moved on to a newer
       # commit meanwhile, since that commit's CI run starts its own review.
       # Text reaches the comment through env and a file, never the shell.
+      # Nothing is posted after a stop on GitHub's rate limit (step 4b): the
+      # tick runs the review again, and a "stopped" comment with needs-human
+      # would only be noise.
       - name: Post the review and set the label
-        if: ${{ needs.review.outputs.guard_ok == 'true' }}
+        if: ${{ needs.review.outputs.guard_ok == 'true' && needs.review.outputs.rate_limited != 'true' }}
         working-directory: ${{ runner.temp }}
         env:
           REVIEW_RESULT: ${{ needs.review.result }}
@@ -799,6 +900,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
+          . "${RUNNER_TEMP}/gh-retry.sh"  # gh, tried again on rate limits (step above)
           head="$(gh api "repos/${REPO}/pulls/${PR}" --jq .head.sha)"
           if [ "${head}" != "${HEAD_SHA}" ]; then
             echo "::notice::#${PR} has a newer commit than the one reviewed; not posting."
@@ -840,8 +942,10 @@ jobs:
             echo "::error::The comment contains something that looks like a token. Not posting it."
             exit 1
           fi
-          comment_id="$(jq -n --rawfile body comment.md '{body: $body}' \
-            | gh api --method POST "repos/${REPO}/issues/${PR}/comments" --input - --jq .id)"
+          # a file, not standard input, so the retry function can send it again
+          jq -n --rawfile body comment.md '{body: $body}' > comment.json
+          comment_id="$(gh api --method POST "repos/${REPO}/issues/${PR}/comments" --input comment.json --jq .id)"
+          : > "${RUNNER_TEMP}/review-posted"  # the verdict is on the PR: never run this job again
           if [ "${fix:-}" = true ]; then
             issue="${BRANCH#agent/issue-}"
             issue="${issue%%-*}"  # agent/issue-<n>-<k>: a later attempt of issue <n>
@@ -875,3 +979,17 @@ jobs:
           else
             echo "::warning::Could not dispatch campaign-gate for #${PR}; the next tick or sweep will refresh it."
           fi
+
+      # As step 4b, for this job: a gh call gave up on GitHub's rate limit
+      # before the review comment was posted. The tick then runs this job
+      # again (the review job's result is kept); once the comment is posted it
+      # never does, so a verdict is never posted twice.
+      - name: Stopped by GitHub's rate limit
+        if: failure()
+        run: |
+          set -euo pipefail
+          if [ -f "${RUNNER_TEMP}/gh-rate-limited" ] && [ ! -f "${RUNNER_TEMP}/review-posted" ]; then
+            echo "::error::GitHub's API rate limit was reached before the review was posted; the campaign tick runs this job again."
+            exit 1
+          fi
+          echo "The failure above was not GitHub's rate limit before the comment."

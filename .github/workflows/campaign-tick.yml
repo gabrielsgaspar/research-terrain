@@ -15,8 +15,10 @@ name: Campaign tick
 #           issue that carries a task or owner-fix marker, with the reason
 #           not_planned or completed and one comment (decision 0021), and `needs-human` comes off only in an
 #           unblock, after the script reads that the repository owner opened
-#           and merged the pull request that says `Unblocks #<issue>`) and
-#           carries it out. Merges also need the required checks on main, so a wrong
+#           and merged the pull request that says `Unblocks #<issue>`,
+#           `rerun_review` re-runs only the failed jobs of a failed Agent
+#           review run that stopped at its "Stopped by GitHub's rate limit"
+#           step) and carries it out. Merges also need the required checks on main, so a wrong
 #           action cannot merge anything the gate and the ruleset refuse.
 #
 # Set the repository variable CAMPAIGNS_ENABLED to `true` to run; anything
@@ -76,6 +78,16 @@ name: Campaign tick
 # and acts only on what changed, so the one pending run covers every event
 # that arrived while the current one ran.
 #
+# Spacing (2026-12-04). That was not enough: ticks ran back to back, 16 an
+# hour on a quiet morning and 42 an hour in a burst, each reading GitHub
+# about 180 times with the job token, whose hourly allowance every workflow
+# of the repository shares. Six times in 14 hours it ran out, and gate
+# statuses and agent reviews failed. So a tick started by an event or the
+# schedule first waits until 5 minutes after the last full tick ended
+# (`scripts/campaign.py wait`, one read); events that arrive meanwhile
+# replace the pending tick, and this one reads them all. A dispatch by hand
+# does not wait. The next step starts at most 5 minutes later than before.
+#
 # The group keeps ticks apart, but it cannot make one tick's decide job see
 # an issue that the previous tick's act job filed seconds earlier: GitHub's
 # list of `campaign` issues can lag. Campaign 0013's s5 was filed twice that
@@ -116,7 +128,7 @@ jobs:
       github.event.workflow_run.name != 'Campaign gate' ||
       github.event.workflow_run.event == 'pull_request_review')
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    timeout-minutes: 25  # up to 5 minutes of spacing and 5 of rate-limit waits
     permissions:
       contents: read
       issues: read
@@ -136,6 +148,15 @@ jobs:
           enable-cache: false
 
       - run: uv sync --locked
+
+      # See "Spacing" above. Never fails the tick: a read that fails means no wait.
+      - name: Wait until 5 minutes after the last tick
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: uv run python scripts/campaign.py wait --run-id "${RUN_ID}"
 
       - name: Decide
         id: decide
@@ -221,6 +242,11 @@ jobs:
           CHECK_RUNNING = re.compile(r"Required status check .{1,80} is in progress")
           # The repository owner: only their merged pull request may unblock a task.
           OWNER = REPO.split("/")[0]
+          # rerun_review: an Agent review run of a task branch's head, and the step its
+          # review job ends with when a gh call gave up on GitHub's rate limit before
+          # the model ran (terrain.campaigns.facts.REVIEW_RATE_STEP).
+          REVIEW_TITLE = re.compile(r"Agent review agent/issue-[1-9][0-9]{0,8}(-[2-9])? [0-9a-f]{40}")
+          RATE_STEP = "Stopped by GitHub's rate limit"
 
           def call(method, path, body=None):
               req = urllib.request.Request(
@@ -392,6 +418,20 @@ jobs:
                           raise ValueError(f"#{n} is not the agent App's open status issue")
                       call("PATCH", f"/issues/{n}", {"body": a["body"]})
                       print(f"rewrote the body of #{n}")
+                  elif kind == "rerun_review":
+                      # only a failed Agent review run that stopped at RATE_STEP, read here
+                      n = number(a["run"])
+                      run = call("GET", f"/actions/runs/{n}")
+                      if (run.get("path") != ".github/workflows/agent-review.yml"
+                              or run.get("status") != "completed" or run.get("conclusion") != "failure"
+                              or not REVIEW_TITLE.fullmatch(run.get("display_title") or "")):
+                          raise ValueError(f"run {n} is not a failed Agent review run")
+                      jobs = call("GET", f"/actions/runs/{n}/jobs?filter=latest&per_page=100")
+                      if not any(s.get("name") == RATE_STEP and s.get("conclusion") == "failure"
+                                 for j in (jobs or {}).get("jobs", []) for s in j.get("steps") or []):
+                          raise ValueError(f"run {n} did not stop on GitHub's rate limit")
+                      call("POST", f"/actions/runs/{n}/rerun-failed-jobs", {})
+                      print(f"re-ran the failed jobs of Agent review run {n}")
                   else:
                       raise ValueError(f"unknown action type {kind!r}")
               except (ValueError, KeyError, urllib.error.HTTPError, urllib.error.URLError) as exc:

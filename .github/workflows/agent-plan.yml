@@ -19,7 +19,45 @@ jobs:
       contents: read
       issues: write
     steps:
-      # 1. Guard. Runs before anything else; if it fails, no later step runs.
+      # gh, tried again on GitHub's rate limit (2026-12-04: the job token's
+      # allowance ran out six times in 14 hours). A function in a file that the
+      # steps below source; the same text in every job that has it (a test checks).
+      # Before the guard: it only writes this text to a file, and reads nothing.
+      - name: Write the gh retry function
+        run: |
+          cat > "${RUNNER_TEMP}/gh-retry.sh" <<'SH'
+          # gh, tried again when GitHub answers that a rate limit was reached
+          # (HTTP 403 or 429 naming it): after 60, 120 and 240 s. Its output is
+          # printed only from the last try, so a paginated read is never doubled.
+          # Never give it standard input (--input -): a second try would get none.
+          # When it gives up on a rate limit it leaves ${RUNNER_TEMP}/gh-rate-limited.
+          gh() {
+            local try out err
+            out="$(mktemp)"
+            err="$(mktemp)"
+            for try in 1 2 3 4; do
+              if command gh "$@" > "${out}" 2> "${err}"; then
+                cat "${out}"
+                cat "${err}" >&2
+                rm -f "${out}" "${err}"
+                return 0
+              fi
+              grep -qiE 'rate limit|HTTP 429' "${err}" "${out}" || break
+              if [ "${try}" = 4 ]; then
+                : > "${RUNNER_TEMP}/gh-rate-limited"
+                break
+              fi
+              echo "::warning::GitHub's API rate limit was reached; gh tries again in $((30 * 2 ** try)) s." >&2
+              sleep "$((30 * 2 ** try))"
+            done
+            cat "${out}"
+            cat "${err}" >&2
+            rm -f "${out}" "${err}"
+            return 1
+          }
+          SH
+
+      # 1. Guard. Runs before every step that reads; if it fails, no later step runs.
       #    Both the user who added the label and the author of the issue need
       #    admin or write, because the issue text goes to the planner.
       #    `permission` is admin, write, read or none (maintain counts as write,
@@ -39,6 +77,7 @@ jobs:
           APP_BOT: ${{ vars.AGENT_APP_BOT }}
         run: |
           set -euo pipefail
+          . "${RUNNER_TEMP}/gh-retry.sh"  # gh, tried again on rate limits (step above)
           for user in "${ACTOR}" "${AUTHOR}"; do
             if [ -n "${APP_BOT}" ] && [ "${user}" = "${APP_BOT}" ]; then
               echo "User ${user} is the agent App (campaigns, decision 0010)."
@@ -259,6 +298,7 @@ jobs:
           LABELS_JSON: ${{ toJSON(github.event.issue.labels.*.name) }}
         run: |
           set -euo pipefail
+          . "${RUNNER_TEMP}/gh-retry.sh"  # gh, tried again on rate limits (step above)
           # Compose the comment. Any problem (no usable result, a bad file
           # list) produces a short "withheld" notice instead, so the reason
           # shows on the issue, not only in this log. The build refuses a
