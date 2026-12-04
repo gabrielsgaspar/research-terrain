@@ -346,7 +346,7 @@ def test_blocks_refuse_a_state_twice_or_a_bad_name():
 def test_real_catalog_blocks_cover_the_26_states_and_one_script_per_target():
     entry = dataset("tse_platforms")
     years = [int(y) for y in entry["platforms"]["years"]]
-    assert years == [2020, 2024]
+    assert years == [2016, 2020, 2024]
     spec = platforms.blocks(entry)
     assert sorted(spec) == ["a", "b", "c", "d"]
     states = sorted(uf for ufs in spec.values() for uf in ufs)

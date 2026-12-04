@@ -3,7 +3,8 @@
 The text of every platform (proposta de governo) PDF the TSE publishes for a
 municipal election year, one acquire target per year and block of states
 (`pipeline/acquire/tse_platforms_<year>_<block>.py`, logic in
-`src/terrain/platforms.py`), idea 0020. Years: 2020 and 2024.
+`src/terrain/platforms.py`), idea 0020. Years: 2020 and 2024; 2016 added for
+idea 0024 with the same blocks and code.
 
 ## Blocks
 
@@ -29,7 +30,7 @@ unless they hold the 26 states once each.
 `proposta_governo_<year>_<UF>.zip` for the 26 states in the catalog entry
 `tse_platforms` (`platforms.url`, `years`, `blocks`). Each zip holds one PDF
 per candidacy and part, named `<year><UF><SQ_CANDIDATO>_<part>.pdf` (2024) or
-one PDF per candidacy named `<year><UF><SQ_CANDIDATO>.pdf` (2020, read as part
+one PDF per candidacy named `<year><UF><SQ_CANDIDATO>.pdf` (2016 and 2020, read as part
 1), in a folder named after the state. In municipal years these are the
 mayoral candidacies.
 
