@@ -76,3 +76,11 @@ Not in campaign 0015's close-out section above: the tick posted no block for it,
 ## 2026-12-03: campaign 0018 (Same show, different price: does the gap in fees Paraná towns pay for the same artist follow election incentives, unmonitored money or buyer capacity?)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-04: campaign 0020 (Shows before the three-month cutoff: does the electoral timing rule move Paraná towns' show spending earlier in election years, or add to it?)
+
+Written by the campaign tick from the close-out's categorised friction facts. 1 plumbing stop, 1.2 hours lost.
+
+| Step | Stop | Cause | Hours lost |
+| --- | --- | --- | --- |
+| s9 | block | the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of 8af83ed10429 ended 'failure' without a verdict (run 47252022696) | 1.2 |

@@ -16,6 +16,28 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-04: Shows before the three-month cutoff: the pre-cutoff count rises, the yearly total does not (idea 0019, issue #586)
+- Tried: campaign 0020 ran a gate
+  (`research/explore-runs/0019/47188786522.md`) and a main run
+  (`research/explore-runs/0019/47194444515.md`) on the exploration half:
+  Paraná show payments per town and month in 2016 and 2024 against the
+  neighbouring years. Three forks followed: ln(1 + reais) power
+  (`research/explore-runs/0019/47199828914.md`), dating by the show month
+  (`research/explore-runs/0019/47204268555.md`) and a window of the two
+  preceding years (`research/explore-runs/0019/47263869145.md`).
+- Result: the gate and the main run survived their kill rules (118 towns;
+  minimum detectable effect shares 0.1937 and 0.144). Count, main run: pre-cutoff
+  b 0.1466, after the cutoff b -0.3481, total b -0.06364 (p 0.07263);
+  May-June alone b 0.08536 (p 0.2455). The reais fork was killed on power
+  (1.0964 against 0.25) and the show-month fork too (0.2868). The
+  preceding-years fork survived (0.2332, total b -0.07328, p 0.3004).
+- Why: the rise before the cutoff sits in January-April (b 0.183), not in the
+  two months before it, and the total is not higher, so neither declared
+  reading fits. The LRF art. 42 rival and the scope of art. 75 stay open.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0020-show-timing/report.md`) recommends `promising`,
+  weakly: f3 is 1 of 2 forks tried at s4 and its power is close to the rule.
+
 ## 2026-12-03: Same show, different price: Paraná show data fail three gate rules (idea 0015, issue #576)
 - Tried: campaign 0018 ran one gate (`research/explore-runs/0015/47175180511.md`)
   on the exploration half: counts and shares only, no fee compared, no model

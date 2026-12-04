@@ -1,7 +1,7 @@
 ---
 id: "0020"
 title: "Shows before the three-month cutoff: does the electoral timing rule move Paraná towns' show spending earlier in election years, or add to it?"
-status: active
+status: done
 idea: "0019"
 owner: gabrielsgaspar
 created: 2026-12-03
