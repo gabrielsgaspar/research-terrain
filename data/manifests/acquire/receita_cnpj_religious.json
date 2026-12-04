@@ -1,0 +1,42 @@
+{
+  "dataset": "receita_cnpj_religious",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/receita/cnpj_religious/2026-11/2026-12-03/",
+  "created_at": "2026-12-03T23:46:00.177128+00:00",
+  "code_commit": "cbb03e8f9d01499578ac3524d1c3e09c0874bb1b",
+  "sources": [
+    {
+      "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/Dados/Cadastros/CNPJ/2026-11/",
+      "month": "2026-11",
+      "last_modified": "Mon, 16 Nov 2026 10:08:44 GMT",
+      "etag": "05db4d26ae0614a4075916bbeadd1460683b7450af6ff2af9b973d50a5ae73bf",
+      "bytes": 6857692234,
+      "files": 21,
+      "code_sha256": "8a335a15e767e07d60a275d78c95d7750e903b79b54e2216dd7327abfdc1e5d2"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/receita/cnpj_religious/2026-11/2026-12-03/religious_establishments.csv.gz",
+      "sha256": "b51c0995aae795366e57c7259279b1029906d8b5037bb5693f18d92763d50277",
+      "bytes": 29977817
+    },
+    {
+      "path": "data/raw/receita/cnpj_religious/2026-11/2026-12-03/religious_organizations.csv.gz",
+      "sha256": "c1c13ea29da512e99e22d4e0947bbc0b2a1546b38579f9f759e86386e9ea1214",
+      "bytes": 7223105
+    },
+    {
+      "path": "data/raw/receita/cnpj_religious/2026-11/2026-12-03/municipios.csv",
+      "sha256": "2a0ed7afb6593a3a358f4292e936de598e04cbe743d379b947bd2ddba4ffd238",
+      "bytes": 98165
+    },
+    {
+      "path": "data/raw/receita/cnpj_religious/2026-11/2026-12-03/source_files.json",
+      "sha256": "85e704d56ceb0dc98af6ce2263d884ba52e3c4205931602181a63292c4163a6a",
+      "bytes": 7383
+    }
+  ],
+  "notes": "month=2026-11; source_bytes=6857692234; companies=71068586; empresas_lines=71068586; estabelecimentos_lines=74373424; bad_lines=0; rereads=0; organizations_3220=139437; establishments=326872; by_rule=both:208987,natureza_only:1933,cnae_only:115952; cnae_only_companies=99747; cnae_only_without_company=0; names_scrubbed=legal:0,trade:8; municipios=5572"
+}

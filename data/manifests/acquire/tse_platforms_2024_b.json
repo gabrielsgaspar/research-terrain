@@ -1,0 +1,96 @@
+{
+  "dataset": "tse_platforms_2024_b",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tse/platforms/2024/b/2026-12-03/",
+  "created_at": "2026-12-03T23:43:04.029244+00:00",
+  "code_commit": "e8982bd30c603a1c1d38330bb2850e8707619b0a",
+  "sources": [
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2024_AL.zip",
+      "last_modified": "Wed, 02 Dec 2026 07:47:39 GMT",
+      "etag": "\"b8ccbd8-661a1db6ee31b\"",
+      "bytes": 193776600,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2024_AP.zip",
+      "last_modified": "Wed, 02 Dec 2026 07:47:40 GMT",
+      "etag": "\"311e503-661a1db87414d\"",
+      "bytes": 51504387,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2024_CE.zip",
+      "last_modified": "Wed, 02 Dec 2026 07:47:51 GMT",
+      "etag": "\"19b745a3-661a1dc22b986\"",
+      "bytes": 431441315,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2024_PI.zip",
+      "last_modified": "Wed, 02 Dec 2026 07:48:19 GMT",
+      "etag": "\"147fd81f-661a1ddcc8bb6\"",
+      "bytes": 343922719,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2024_SP.zip",
+      "last_modified": "Wed, 02 Dec 2026 07:48:44 GMT",
+      "etag": "\"552561c1-661a1df4a25be\"",
+      "bytes": 1428513217,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    },
+    {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_2024_TO.zip",
+      "last_modified": "Wed, 02 Dec 2026 07:48:45 GMT",
+      "etag": "\"b05f8f9-661a1df5ad337\"",
+      "bytes": 184940793,
+      "rule_sha256": "5de438b5c5a4161634829c7d9916acfbf576e4ec22054edc6a64990139450e46",
+      "extractor": "pypdf==7.2.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tse/platforms/2024/b/2026-12-03/platforms_2024_AL.parquet",
+      "sha256": "28acfb9e79994c0e7c0a677fde537dbf680bf23b0d2c6a2c6b364a581cea7fd3",
+      "bytes": 1769961
+    },
+    {
+      "path": "data/raw/tse/platforms/2024/b/2026-12-03/platforms_2024_AP.parquet",
+      "sha256": "a4478d5577f18c17b79c22adf8c69b51d1ecdaea5507eb13217282a041514842",
+      "bytes": 502110
+    },
+    {
+      "path": "data/raw/tse/platforms/2024/b/2026-12-03/platforms_2024_CE.parquet",
+      "sha256": "3c95c72c38d76cb3050b1997394239b5d8c0171e33b30857e7752e13213020aa",
+      "bytes": 4313494
+    },
+    {
+      "path": "data/raw/tse/platforms/2024/b/2026-12-03/platforms_2024_PI.parquet",
+      "sha256": "6a037830b9c244191f59893a7fbd32afdaf6b7b87849da96b2cd625e6d1187d7",
+      "bytes": 3453305
+    },
+    {
+      "path": "data/raw/tse/platforms/2024/b/2026-12-03/platforms_2024_SP.parquet",
+      "sha256": "636bd3700102a674322a5dc5af2bcb64e33658fda5165b82ead810853c87e38b",
+      "bytes": 18834461
+    },
+    {
+      "path": "data/raw/tse/platforms/2024/b/2026-12-03/platforms_2024_TO.parquet",
+      "sha256": "81c5e7734c4c0c88d1398fed36617e7fd62ebc26e7f915858377853ba115ec12",
+      "bytes": 1985100
+    },
+    {
+      "path": "data/raw/tse/platforms/2024/b/2026-12-03/zips.json",
+      "sha256": "508ec8921a24fe9443e47edfa58aca0c0f7b7702993b5aba8cb04298c1cb7aaa",
+      "bytes": 1365
+    }
+  ],
+  "notes": "year=2024, block=b, states=AL,AP,CE,PI,SP,TO; extractor=pypdf==7.2.0, max_pages=300, pdf_timeout_s=120, text_dense=at least 150 non-space characters per page; all: pdfs=3847, pages=63717, text_dense=3534, ok=3846, encrypted=0, unreadable=1, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=6; AL: pdfs=260, pages=3939, text_dense=243, ok=260, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; AP: pdfs=60, pages=1131, text_dense=50, ok=60, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; CE: pdfs=526, pages=9409, text_dense=456, ok=525, encrypted=0, unreadable=1, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; PI: pdfs=503, pages=7721, text_dense=458, ok=503, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; SP: pdfs=2166, pages=37011, text_dense=2016, ok=2166, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1; TO: pdfs=332, pages=4506, text_dense=311, ok=332, encrypted=0, unreadable=0, timeout=0, pages_capped=0, pages_failed=0, duplicate_sq_part=0, other_pdf=1"
+}

@@ -221,12 +221,18 @@ datasets:
     notes: >
       Idea 0020. The platforms (propostas de governo) filed by executive
       candidates, one PDF per candidacy and part, named
-      <year><UF><SQ_CANDIDATO>_<part>.pdf; in municipal years these are the
-      mayoral candidacies. 2020: 10.42 GB, 2024: 10.02 GB in 26 state zips
-      each (sizes by HEAD, 2026-12-03); the TSE regenerates the files (2024
-      last modified 2026-12-02). The zips are not stored: one acquire target
-      per year (pipeline/acquire/tse_platforms_<year>.py) streams each state
-      zip, extracts every PDF's text with pypdf (at most 300 pages and 120
+      <year><UF><SQ_CANDIDATO>_<part>.pdf in 2024 and
+      <year><UF><SQ_CANDIDATO>.pdf in 2020 (one file per candidacy, read as
+      part 1); in municipal years these are the mayoral candidacies. 2020:
+      10.42 GB, 2024: 10.02 GB in 26 state zips each (sizes by HEAD,
+      2026-12-03); the TSE regenerates the files (2024 last modified
+      2026-12-02). The TSE server gave about 0.7 MB/s, so a whole year took
+      over 180 minutes (runs 47185808559, 47185817292 timed out): one acquire
+      target per year and block of states
+      (pipeline/acquire/tse_platforms_<year>_<block>.py, blocks a-d below,
+      decided by the planner under Gabriel's delegation of 2026-12-03).
+      The zips are not stored: each target streams each state zip of its
+      block, extracts every PDF's text with pypdf (at most 300 pages and 120
       seconds per PDF) and writes one Parquet file per state with the text
       and counts, plus zips.json (each zip's size and SHA-256). The text
       holds both halves, like every raw TSE file; only the build
@@ -235,11 +241,23 @@ datasets:
       digits. Fallback: none with the PDFs (2012 and 2016 exist on the same
       host). AC 2024 check (2026-12-03): 61 of 63 PDF names match a mayoral
       candidacy of consulta_cand_2024 by SQ_CANDIDATO.
+      2016 (idea 0024, decided by the planner under Gabriel's delegation of
+      2026-12-03): 8.47 GB in 26 state zips (HEAD, 2026-12-04; last modified
+      2023-12-13), named <UF>/2016<UF><SQ_CANDIDATO>.pdf like 2020, plus one
+      leiame.pdf per zip (counted as other_pdf). 17,262 PDFs by the zips'
+      central directories: block a 4,187, b 4,189, c 4,174, d 4,712.
     platforms:
       url: https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_<year>_<uf>.zip
-      years: [2020, 2024]
-      ufs: [AC, AL, AM, AP, BA, CE, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
-      min_pdfs: 10000
+      years: [2016, 2020, 2024]
+      # One acquire target per year and block (tse_platforms_<year>_<block>); about 2.6 GB
+      # of zips per block and year (HEAD sizes 2026-12-03), so each job takes about an hour.
+      # Every one of the 26 states (no DF) is in exactly one block.
+      blocks:
+        a: [ES, MG, MS, MT, PE, RR]
+        b: [AL, AP, CE, PI, SP, TO]
+        c: [AC, AM, BA, GO, MA, PB, RJ]
+        d: [PA, PR, RN, RO, RS, SC, SE]
+      min_pdfs: 3000  # per block and year (each block has 3,600 to 4,900)
 
   - name: platform_segments
     source: built from tse_platforms (2020, 2024), tse_candidates and municipalities, split by half
@@ -259,6 +277,46 @@ datasets:
       (the sealed line is pinned in tests/test_split.py). PDFs that match no
       mayoral candidacy are counted in the notes and written nowhere. Built
       by src/terrain/builds/platform_segments.py.
+
+  - name: platform_adaptation
+    source: built from tse_platforms (2020, 2024), tse_candidates and municipalities, with data/reference/platform_adaptation_labels.yaml and its codebook; split by half
+    licence: as its sources (TSE open data, IBGE)
+    derived: data/derived/platform_adaptation/
+    sealed: sealed/outcomes/platform_adaptation/
+    contract: data/contracts/platform_adaptation.md
+    status: planned
+    notes: >
+      Idea 0020 and decision 0018. Every mayoral platform segment of 2020
+      and 2024 (cut by the platform_segments code) gets one of five classes
+      (ADAPT_SPECIFIC, ADAPT_GENERIC, RELIEF, ENV_OTHER, NONE) from a plain
+      classifier trained on model labels of exploration-half segments.
+      Per candidacy: segments by class, class shares and whether any segment
+      is ADAPT_SPECIFIC. Exploration-half rows in derived, with the
+      exploration half's segment classes (keys, no text) and quality.json
+      (two-pass kappa, cross-validated macro-F1); confirmation-half
+      candidacies only in sealed (pinned in tests/test_split.py).
+      Model-only measure: no person has labelled a text yet (decision 0018,
+      point 7, pending).
+
+  - name: culture_war_races
+    source: built from tse_platforms (2016, 2020, 2024), tse_results, tse_candidates, tse_parties and mayor_incumbency_panel; split by half
+    licence: as its sources (TSE open data)
+    derived: data/derived/culture_war_races/
+    sealed: sealed/outcomes/culture_war_races/
+    contract: data/contracts/culture_war_races.md
+    status: planned
+    notes: >
+      Idea 0024. One row per finalist of the two-finalist mayoral races of
+      2016 and 2020 (the incumbency panel's rows, rebuilt with its code):
+      the finalist's platform status, segments and segments the keyword
+      rule terrain.culturewar flags (with the themes found), and the same
+      counts summed over the rivals at e (other parties, same race) and at
+      e+4 (parties other than the finalist's followed through mergers and
+      federations, the finalist themself left out by CPF or título in
+      memory). Counts only, no text. Exploration-half rows in derived, with
+      coverage.parquet (round-1 candidacies with votes by platform status
+      per year); every other row only in sealed (pinned in
+      tests/test_split.py). Built by src/terrain/builds/culture_war_races.py.
 
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)
@@ -790,6 +848,64 @@ datasets:
       monthly totals) and drought (a 12-month anomaly, standardized on the
       1981-2010 normal, below -1.5 in the same window). Rules fixed in src/terrain/builds/rain_exposure.py before
       any platform was read.
+
+  - name: modis_smoke
+    source: NASA LP DAAC MODIS collection 6.1 on Earth Engine, MAIAC aerosol optical depth (MODIS/061/MCD19A2_GRANULES) and burned area (MODIS/061/MCD64A1)
+    licence: >-
+      No restrictions on use, sale or redistribution (LP DAAC data policy, as
+      the Earth Engine catalog states for both). Cite Lyapustin and Wang
+      (2022), doi 10.5067/MODIS/MCD19A2.061, and Giglio et al. (2021), doi
+      10.5067/MODIS/MCD64A1.061.
+    gcs: data/raw/modis/smoke/
+    status: planned
+    notes: >
+      Idea 0023 (rules decided by the planner under Gabriel's delegation of
+      2026-12-03, fixed before any vote is read). One GeoTIFF per year
+      2016-2024 for the same calendar window, 25 August to 5 October (the six
+      weeks before the 6 October 2024 election), on the chirps_monthly grid
+      (0.05 degrees, 905 x 782 cells). Bands, uint16: aod, the mean of each
+      1 km pixel's clear-sky (AOD_QA cloud mask 001) Optical_Depth_055 over
+      the window, averaged over the cell's pixels with one (AOD x 1000);
+      aod_share, the share of those pixels x 10000 (0: no data); burned, the
+      share of the cell's 500 m pixels whose BurnDate is inside the window
+      x 10000. The run stops before any export unless every window day has
+      AOD granules and each month the window touches has one burned-area
+      image (probe of 2026-12-04: 42 of 42 days and 3 images every year).
+      Logic: src/terrain/earthengine_smoke.py. Treatment-side data: not split
+      by half. No identifiers.
+    earthengine:
+      mode: smoke_window
+      asset: MODIS/061/MCD19A2_GRANULES
+      band: Optical_Depth_055
+      qa_band: AOD_QA
+      burned_asset: MODIS/061/MCD64A1
+      burned_band: BurnDate
+      window: {start: "08-25", end: "10-05"}
+      years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+      scale: 10000
+      step_deg: 0.05
+      grid_cells: {x0: -1481, x1: -576, y0: -676, y1: 106}
+      file_dimensions: [1024, 896]
+      min_share_with_data: 0.4
+      file: modis_smoke_<year>.tif
+
+  - name: smoke_exposure
+    source: built from modis_smoke, ibge_boundaries_2024 and municipalities
+    licence: as modis_smoke (no restrictions); IBGE boundaries public
+    derived: data/derived/smoke_exposure/
+    contract: data/contracts/smoke_exposure.md
+    status: planned
+    notes: >
+      Idea 0023 and decisions 0003 and 0011: treatment-side tables, not split
+      by half. smoke_years.parquet: each municipality's mean AOD, AOD data
+      share and burned share in the 25 August to 5 October window of each
+      year 2016-2024 (area-weighted over the modis_smoke cells it overlaps).
+      smoke_exposure.parquet: one row per municipality with the 2024 minus
+      2020 AOD difference, the 2024 minus 2016-2023 mean difference, and
+      local_fire (burned area in the window at least 1% of the town's area in
+      2024 or in 2020), the rule decided by the planner under Gabriel's
+      delegation of 2026-12-03 before any vote is read. Built by
+      src/terrain/builds/smoke_exposure.py.
 
   - name: cell_outcomes
     source: built from mapbiomas_deforestation and grid_cells, split by half
@@ -2642,3 +2758,104 @@ datasets:
       exploration lists) in derived; all other rows, and rows whose code
       matches no municipality, only in sealed (the sealed line is pinned in
       tests/test_split.py). Built by src/terrain/builds/tcepr_shows_panel.py.
+
+  - name: tesouro_finbra
+    source: "Tesouro Nacional, Tesouro Transparente publication 'FINBRA - Dados Contábeis dos Municípios - 1989 a 2012' (https://www.tesourotransparente.gov.br/publicacoes/finbra-dados-contabeis-dos-municipios-1989-a-2012), files for 2005 to 2012"
+    licence: "Open Data Commons ODbL (Tesouro Transparente's open-data terms; the publication page names no other licence)"
+    gcs: data/raw/tesouro/finbra/
+    contract: data/contracts/tesouro_finbra.md
+    status: planned
+    notes: >
+      Idea 0025. One zip per year, 2005-2012, each holding one Microsoft
+      Access database (.mdb, 36-78 MB unzipped) with the municipal accounts
+      the Tesouro collected before Siconfi; table DSubFuncao is spending by
+      function and subfunction. 69 MB in all. The publication's download
+      links (thot-arquivos.tesouro.gov.br/publicacao/<id>) answer 303 to
+      these cdn.tesouro.gov.br files. No GitHub runner has fetched from
+      cdn.tesouro.gov.br before. Fallback: Base dos Dados br_me_siconfi
+      (built from the same files; BigQuery, not used, see the contract).
+      Facts in data/contracts/tesouro_finbra.md.
+    acquire:
+      files:
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26269_838511/Finbra2005v0809.zip
+          name: finbra_2005.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26268_878023/pge_finbra_2006.zip
+          name: finbra_2006.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26267_852854/pge_finbra_2007.zip
+          name: finbra_2007.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26265_1666072/pge_finbra_2008.zip
+          name: finbra_2008.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26262_900656/pge_finbra_2009.zip
+          name: finbra_2009.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26259_905432/pge_finbra_2010.zip
+          name: finbra_2010.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26256_925516/pge_finbra_2011.zip
+          name: finbra_2011.zip
+          check: {type: zip, member: "*.mdb"}
+        - url: https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26244_879707/pge_finbra_2012.zip
+          name: finbra_2012.zip
+          check: {type: zip, member: "*.mdb"}
+
+  - name: tesouro_siconfi_dca
+    source: "Tesouro Nacional, Siconfi open-data API (https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca), Declaração de Contas Anuais, Anexo I-E (despesas por função), every municipality, 2013-2024"
+    licence: "Open Data Commons ODbL (as the Tesouro Transparente CKAN dataset api-dca-entes states)"
+    gcs: data/raw/tesouro/siconfi_dca/
+    contract: data/contracts/tesouro_siconfi_dca.md
+    status: planned
+    notes: >
+      Idea 0025. Spending by function and subfunction of every municipality,
+      one API call per municipality and year (about 5,570 a year, 30-70 KB
+      each), stored as answered, gzipped JSON lines, one file per year. One
+      acquire target per year, tesouro_siconfi_dca_<year>, each under its own
+      folder. The bulk FINBRA download on siconfi.tesouro.gov.br needs a
+      captcha, so it is not used. Fallback: Base dos Dados
+      br_me_siconfi.municipio_despesas_funcao (BigQuery; a view with no
+      dry-run estimate, so not used). Logic: terrain.siconfi. On 2026-12-04
+      four targets of three years run side by side at 8 threads each (32
+      calls at a time) met HTTP 429 within 3 to 10 minutes; so 2 threads per
+      target, more tries for HTTP 429 only, and one year per target, run one
+      at a time (about 5,570 calls, near 70 minutes at 2 threads).
+    siconfi:
+      base: https://apidatalake.tesouro.gov.br/ords/siconfi/tt
+      anexo: "DCA-Anexo I-E"
+      anexo_by_year: {2013: "Anexo I-E"}
+      workers: 2     # calls at a time
+      tries: 6       # per call, for errors other than HTTP 429
+      tries_429: 12  # per call, for HTTP 429 (each holds every thread)
+      passes: 3      # passes over a year; each retries only the calls given up
+      groups:
+        "2013": [2013]
+        "2014": [2014]
+        "2015": [2015]
+        "2016": [2016]
+        "2017": [2017]
+        "2018": [2018]
+        "2019": [2019]
+        "2020": [2020]
+        "2021": [2021]
+        "2022": [2022]
+        "2023": [2023]
+        "2024": [2024]
+
+  - name: culture_spending_panel
+    source: built from tesouro_finbra, tesouro_siconfi_dca, municipalities and ibge_population_annual, split by half
+    licence: public (Tesouro Nacional, ODbL; IBGE), as its sources
+    derived: data/derived/culture_spending_panel/
+    sealed: sealed/outcomes/culture_spending_panel/
+    contract: data/contracts/culture_spending_panel.md
+    status: planned
+    notes: >
+      Idea 0025: town_year.parquet, one row per municipality and year from 2005
+      to 2024, with committed spending (empenhada, outside the intra-budget
+      part) in total, on function 13 Cultura and on subfunction 13.392 Difusão
+      Cultural, whether the town declared the year, and the population. FINBRA
+      for 2005-2012, Siconfi DCA Annex I-E for 2013-2024. Codes matched by IBGE
+      code, names checked against the IBGE name with 63 reviewed variants in
+      the code. Exploration-half rows in derived, the rest sealed. Built by
+      src/terrain/builds/culture_spending_panel.py.

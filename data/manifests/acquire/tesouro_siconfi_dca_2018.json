@@ -1,0 +1,36 @@
+{
+  "dataset": "tesouro_siconfi_dca_2018",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tesouro/siconfi_dca/2018/2026-12-04/",
+  "created_at": "2026-12-04T05:56:17.276077+00:00",
+  "code_commit": "04f97122bf6f2e53787cb13524d816f7e1994b74",
+  "sources": [
+    {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/entes",
+      "last_modified": "",
+      "etag": "",
+      "bytes": null
+    },
+    {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2018&no_anexo=DCA-Anexo%20I-E&id_ente=<cod_ibge>",
+      "last_modified": "",
+      "etag": "",
+      "bytes": null,
+      "rows": 1027949
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tesouro/siconfi_dca/2018/2026-12-04/entes.json",
+      "sha256": "2460b93c2d4b351251f053a65c0e4ab933913bb259e746fd63c0af25c7b01b73",
+      "bytes": 1084688
+    },
+    {
+      "path": "data/raw/tesouro/siconfi_dca/2018/2026-12-04/dca_2018.jsonl.gz",
+      "sha256": "b7e51a3aeaed53f9dd263589d4681b4e7ec4ff4957fd36eac78a5610bb0933ca",
+      "bytes": 10437461
+    }
+  ],
+  "notes": "5570 municipalities in the API's entes list. 2018: 1027949 rows; 5540 of 5570 municipalities reported DCA-Anexo I-E, 30 empty answers. 0 answers asked to slow down (HTTP 429)."
+}
