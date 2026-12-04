@@ -236,6 +236,7 @@ SEALED = {
     "religious_org_panel": "sealed/outcomes/religious_org_panel/",
     "culture_war_races": "sealed/outcomes/culture_war_races/",
     "culture_spending_panel": "sealed/outcomes/culture_spending_panel/",
+    "function_spending_panel": "sealed/outcomes/function_spending_panel/",
 }
 
 
