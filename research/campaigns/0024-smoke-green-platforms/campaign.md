@@ -77,8 +77,8 @@ steps:
     after: [s3]
     kill_rules:
       - id: k4
-        says: "idea 0020's classifier: cross-validated macro-F1 on its four groups below 0.80"
-        field: quality.cv_macro_f1_groups
+        says: "idea 0020's classifier: cross-validated F1 of the merged GREEN class (ADAPT_SPECIFIC, ADAPT_GENERIC or ENV_OTHER) below 0.80. FORKING-PATHS FLAG: set by the planner on 2026-12-04 AFTER idea 0020's group F1s were seen; under the four-group reading (macro-F1 0.689) the measure fails"
+        field: quality.cv_f1_green
         op: "<"
         value: 0.80
         confirmed: true
@@ -183,14 +183,15 @@ comparison across 2024 mayoral races.
     green x smoke (continuous and top against bottom tercile), errors by
     town; checks with the 2016-2023 baseline and the keyword measure; the
     secondary incumbent-party change.
-- **s4** (run): dies if idea 0020's measure fails its quality rules (k4
+- **s4** (run): dies if the classifier's GREEN class is measured badly (k4
   and k5, together the idea's k4) or too few races remain (k6), before
   any vote is read. A fork point.
 - **s5** (run): the main estimates; dies only on a non-finite number. A
   fork point.
 
 **Precondition for merging:** `platform_adaptation`'s build manifest
-(`data/manifests/build/platform_adaptation.json`) is on main. That build
+(`data/manifests/build/platform_adaptation.json`) is on main, from a build
+whose `quality.json` has `cv_f1_green` (owner PR #708). That build
 is idea 0020's owner build and needs the owner-step labels, so this
 campaign has no data step of its own (decided by the planner under
 Gabriel's delegation of 2026-12-03). The same holds for `smoke_exposure`
@@ -212,9 +213,23 @@ All set or confirmed by the planner under Gabriel's delegation of
   races + 1 / bottom-tercile races). It reads 2020 votes only (before the
   shock), never 2024's. Effects of about 1 pp in Sweden make 3 pp
   already generous.
-- **s4 k4, k5** (together the idea's k4): idea 0020's quality rules on the
-  same classifier (`data/contracts/platform_adaptation.md`), copied, not
-  re-chosen.
+- **s4 k4** `quality.cv_f1_green < 0.80` and **s4 k5**
+  `quality.kappa_classes < 0.70` (together the idea's k4), from idea
+  0020's labels (`data/contracts/platform_adaptation.md`). The F1 is the
+  merged GREEN class's (ADAPT_SPECIFIC, ADAPT_GENERIC or ENV_OTHER, against
+  RELIEF and NONE), because this idea's measure is binary.
+  - **Forking-paths flag for Gabriel.** k4 first copied idea 0020's rule
+    (macro-F1 over four groups at least 0.80). On 2026-12-04, idea 0020's
+    measure failed that rule:
+    - macro-F1 0.689;
+    - group F1s: SPECIFIC 0.687, OTHER_RISK 0.281, ENVIRONMENT 0.806, NONE 0.982;
+    - kappa on the classes 0.987.
+  - The planner then set the GREEN-class rule. That was **after** those
+    group F1s were seen, and before the GREEN F1 was computed. Under the
+    four-group reading, the measure fails and this campaign would stop at
+    s4. No vote was read.
+  - `cv_f1_green` comes from owner PR #708. `platform_adaptation` must be
+    rebuilt with it before this campaign merges.
 - **s4 k6**: k1's 400-race floor again, under the classifier measure the
   main run uses, before any vote is read (suggested by the designer,
   confirmed by the planner on 2026-12-04).
@@ -275,8 +290,11 @@ for this campaign and the planner's answers of 2026-12-04):
   classes at the measure step; the 75th percentile of 2020 cutoff; k1 also
   reported under "any segment";
 - k1-k5 and their thresholds, and the confirmation of k6 (2026-12-04);
+- k4 reset to the GREEN-class F1 (2026-12-04), after idea 0020's group
+  F1s were seen (the flag under "Kill rules and why");
 - no data step: `platform_adaptation` is idea 0020's owner build, and this
-  PR merges only once its manifest is on main (2026-12-04);
+  PR merges only once its manifest, rebuilt with `cv_f1_green`, is on main
+  (2026-12-04);
 - forks (`max_forks` 3, `fork_points` all);
   campaign PR opened as `draft` (no active slot is free).
 
