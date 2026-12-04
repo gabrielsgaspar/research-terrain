@@ -1,0 +1,101 @@
+{
+  "dataset": "tesouro_finbra",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/tesouro/finbra/2026-12-04/",
+  "created_at": "2026-12-04T03:00:28.590461+00:00",
+  "code_commit": "4669e58517590c909633548a12e459437e467759",
+  "sources": [
+    {
+      "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26269_838511/Finbra2005v0809.zip",
+      "last_modified": "Thu, 20 Apr 2023 22:52:19 GMT",
+      "etag": "\"0x8DB41F1E5659313\"",
+      "bytes": 5784608
+    },
+    {
+      "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26268_878023/pge_finbra_2006.zip",
+      "last_modified": "Thu, 20 Apr 2023 22:44:15 GMT",
+      "etag": "\"0x8DB41F0C521A35B\"",
+      "bytes": 6077208
+    },
+    {
+      "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26267_852854/pge_finbra_2007.zip",
+      "last_modified": "Thu, 20 Apr 2023 22:52:58 GMT",
+      "etag": "\"0x8DB41F1FCA1B5CB\"",
+      "bytes": 6333739
+    },
+    {
+      "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26265_1666072/pge_finbra_2008.zip",
+      "last_modified": "Thu, 20 Apr 2023 22:44:00 GMT",
+      "etag": "\"0x8DB41F0BBE4CCFA\"",
+      "bytes": 6348738
+    },
+    {
+      "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26262_900656/pge_finbra_2009.zip",
+      "last_modified": "Thu, 20 Apr 2023 22:50:54 GMT",
+      "etag": "\"0x8DB41F1B2AB12D4\"",
+      "bytes": 11027385
+    },
+    {
+      "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26259_905432/pge_finbra_2010.zip",
+      "last_modified": "Thu, 20 Apr 2023 22:51:29 GMT",
+      "etag": "\"0x8DB41F1C7E0B55A\"",
+      "bytes": 11172080
+    },
+    {
+      "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26256_925516/pge_finbra_2011.zip",
+      "last_modified": "Thu, 20 Apr 2023 22:44:08 GMT",
+      "etag": "\"0x8DB41F0C0F97BFC\"",
+      "bytes": 11162086
+    },
+    {
+      "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26244_879707/pge_finbra_2012.zip",
+      "last_modified": "Thu, 20 Apr 2023 22:50:27 GMT",
+      "etag": "\"0x8DB41F1A2DE250A\"",
+      "bytes": 10996653
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/tesouro/finbra/2026-12-04/finbra_2005.zip",
+      "sha256": "56404b78f8f5c8eea5f10da9ddc5d2ae0639b029af1a42ae5a36cd6763d30814",
+      "bytes": 5784608
+    },
+    {
+      "path": "data/raw/tesouro/finbra/2026-12-04/finbra_2006.zip",
+      "sha256": "3b326e7b3fb7f4c24111d6ee8e9a8716b079a1a34884fea403d7b29ebb580baa",
+      "bytes": 6077208
+    },
+    {
+      "path": "data/raw/tesouro/finbra/2026-12-04/finbra_2007.zip",
+      "sha256": "bb74d5b8cb709781fd9649b6bd3b28908c1362d663b2c62278c8e2fe6a1c2800",
+      "bytes": 6333739
+    },
+    {
+      "path": "data/raw/tesouro/finbra/2026-12-04/finbra_2008.zip",
+      "sha256": "6f8145d71cca35ae42bc7bb7944d6b493adc994529eefbfb51d9668e2a87193e",
+      "bytes": 6348738
+    },
+    {
+      "path": "data/raw/tesouro/finbra/2026-12-04/finbra_2009.zip",
+      "sha256": "19a89783856f3dd92a79b7f3de280807ca4a016d560e725aae490eb7104a9413",
+      "bytes": 11027385
+    },
+    {
+      "path": "data/raw/tesouro/finbra/2026-12-04/finbra_2010.zip",
+      "sha256": "a8302bdcb797b6666144f72e79c5dcec8b82eb756bcabbef92905e66fd37867e",
+      "bytes": 11172080
+    },
+    {
+      "path": "data/raw/tesouro/finbra/2026-12-04/finbra_2011.zip",
+      "sha256": "8ba08e2fe58c75b27915294134adbb870abd3084c6a15ec7f29cf476fe4440af",
+      "bytes": 11162086
+    },
+    {
+      "path": "data/raw/tesouro/finbra/2026-12-04/finbra_2012.zip",
+      "sha256": "8f94fc883e85900b67e870b4b70fd216163ea53e59cd83568d0031446234710a",
+      "bytes": 10996653
+    }
+  ],
+  "notes": ""
+}
