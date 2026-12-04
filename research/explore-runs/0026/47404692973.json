@@ -1,0 +1,109 @@
+{
+  "cells": {
+    "2016": {
+      "e_m12": {
+        "control": 320,
+        "treated": 254
+      },
+      "e_m4": {
+        "control": 320,
+        "treated": 254
+      },
+      "e_m8": {
+        "control": 320,
+        "treated": 254
+      }
+    },
+    "2020": {
+      "e_m12": {
+        "control": 179,
+        "treated": 21
+      },
+      "e_m4": {
+        "control": 179,
+        "treated": 21
+      },
+      "e_m8": {
+        "control": 179,
+        "treated": 21
+      }
+    },
+    "2024": {
+      "e_m12": {
+        "control": 179,
+        "treated": 33
+      },
+      "e_m4": {
+        "control": 179,
+        "treated": 33
+      },
+      "e_m8": {
+        "control": 179,
+        "treated": 33
+      }
+    }
+  },
+  "estimates": {
+    "finite": true,
+    "placebo": {
+      "diff": {
+        "coef": 0.0017107566894785649,
+        "n_obs": 2958,
+        "n_towns": 595,
+        "p": 0.19450028223960159,
+        "se": 0.001317134517958244
+      }
+    }
+  },
+  "k1": {
+    "by_cohort": {
+      "2016": {
+        "all": 646,
+        "kept": 255
+      },
+      "2020": {
+        "all": 122,
+        "kept": 21
+      },
+      "2024": {
+        "all": 175,
+        "kept": 33
+      }
+    },
+    "towns_treated_all": 943,
+    "towns_treated_clean": 309
+  },
+  "placebo": {
+    "abs_coef": 0.0017107566894785649,
+    "fail": 0,
+    "p": 0.19450028223960159
+  },
+  "power": {
+    "baseline_share_health": 0.015277102387875139,
+    "mde_level": 0.003687976650283083,
+    "mde_share": 0.24140550718636875,
+    "se_placebo": 0.001317134517958244
+  },
+  "sample": {
+    "controls": {
+      "2016": {
+        "all": 1779,
+        "kept": 320
+      },
+      "2020": {
+        "all": 1604,
+        "kept": 179
+      },
+      "2024": {
+        "all": 1604,
+        "kept": 179
+      }
+    },
+    "n_clusters": 595,
+    "n_obs": 2958,
+    "no_neighbour": 1
+  },
+  "spec": {
+    "treated_trend": false
+  }
+}
