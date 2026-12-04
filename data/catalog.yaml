@@ -241,9 +241,14 @@ datasets:
       digits. Fallback: none with the PDFs (2012 and 2016 exist on the same
       host). AC 2024 check (2026-12-03): 61 of 63 PDF names match a mayoral
       candidacy of consulta_cand_2024 by SQ_CANDIDATO.
+      2016 (idea 0024, decided by the planner under Gabriel's delegation of
+      2026-12-03): 8.47 GB in 26 state zips (HEAD, 2026-12-04; last modified
+      2023-12-13), named <UF>/2016<UF><SQ_CANDIDATO>.pdf like 2020, plus one
+      leiame.pdf per zip (counted as other_pdf). 17,262 PDFs by the zips'
+      central directories: block a 4,187, b 4,189, c 4,174, d 4,712.
     platforms:
       url: https://cdn.tse.jus.br/estatistica/sead/odsele/proposta_governo/proposta_governo_<year>_<uf>.zip
-      years: [2020, 2024]
+      years: [2016, 2020, 2024]
       # One acquire target per year and block (tse_platforms_<year>_<block>); about 2.6 GB
       # of zips per block and year (HEAD sizes 2026-12-03), so each job takes about an hour.
       # Every one of the 26 states (no DF) is in exactly one block.
