@@ -300,3 +300,33 @@ def test_agent_review_names_the_head_and_keeps_its_push_check():
         'select(.actor.login != $bot or (.activity_type != "push" and '
         '.activity_type != "branch_creation"))'
     ) in guard
+
+
+def test_the_reader_reads_the_failure_log_of_a_task_pr_without_its_issue():
+    """The tick reads task PRs with with_issue=False and attaches the issue body
+    afterwards (campaign 0018's close-out blocked on this, 2026-12-03): the head
+    text of harness/failure-log.md must be read all the same."""
+    import base64
+
+    from terrain.campaigns.closeout import FAILURE_LOG_PATH
+
+    text = "# Failure log\n\n## a section\n"
+    pull = _pull(21, "agent/issue-10", "open")
+    gh = FakeGitHub(
+        {
+            "/pulls?head=o%3Aagent%2Fissue-10": [{"number": 21}],
+            "/pulls/21": pull,
+            "/pulls/21/files": [{"filename": FAILURE_LOG_PATH, "status": "modified"}],
+            "/issues/21/comments": [],
+            "/pulls/21/reviews": [],
+            f"/commits/{SHA}/check-runs": {"check_runs": []},
+            f"/commits/{SHA}/statuses": [],
+            f"/contents/{FAILURE_LOG_PATH}": {
+                "encoding": "base64",
+                "content": base64.b64encode(text.encode()).decode(),
+            },
+        }
+    )
+    pr = gh.task_pr(10)
+    assert pr is not None and pr.issue_body == ""
+    assert dict(pr.added_texts).get(FAILURE_LOG_PATH) == text
