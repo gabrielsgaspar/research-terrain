@@ -40,6 +40,7 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N018] (design) Profile the count that each scale or power rule reads before the campaign is filed, so a gate that cannot pass is found without a run. From: campaign 0018, s3 and s4 did not run after s2 stopped. Added 2026-12-03.
 - [N019] (builder) Before the first commit of a script task, list each rule the issue states and test each one, then run ruff and pytest, because s1 needed 2 fix rounds. From: campaign 0018, s1 had 2 fix rounds. Added 2026-12-03.
 - [N020] (planner) When a plan must be withheld, name the draft line or file-list entry that stops it and the one change that would free it, so the second plan edits only that. From: campaign 0020, s9 planner answered 'withheld' (4.7 hours). Added 2026-12-04.
+- [N021] (builder) Before the first commit of a task that adds a fork script, list each rule the issue states for it and test each one, then run ruff and pytest, because a fix round cost one extra review. From: campaign 0022, s3 had 1 fix round. Added 2026-12-04.
 
 ## Scoreboard
 
@@ -58,3 +59,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0017 | 8 | 0 | 0 | 0 | 2.7 | 1 | 0 | 0 |
 | 0018 | 4 | 0 | 2 | 0 | 2.4 | 2 | 0 | 0 |
 | 0020 | 10 | 2 | 0 | 0 | 8.8 | 1 | 2 | 1 |
+| 0022 | 8 | 1 | 1 | 0 | 7.2 | 1 | 1 | 1 |

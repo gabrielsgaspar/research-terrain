@@ -16,6 +16,30 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-04: Brokers on the ballot: health-claim candidacies do not fall after a SAMU base (idea 0021, issue #642)
+- Tried: campaign 0022 ran a gate
+  (`research/explore-runs/0021/47213147293.md`) and a stacked
+  difference-in-differences main run
+  (`research/explore-runs/0021/47222098152.md`) on the exploration half:
+  the share of candidacies whose ballot name claims a health service, after
+  the first SAMU unit is based in town, against other-service claims in the
+  same town. Two forks followed: POSTO left out of the health count
+  (`research/explore-runs/0021/47230836851.md`) and a linear trend for the
+  treated towns (`research/explore-runs/0021/47265270333.md`).
+- Result: the gate met none of its rules (2304 health candidacies in the
+  smallest cycle, 943 towns first treated 2012-2023). Main run: the share of
+  health claims rose, b 0.001429 (p 0.02726), and the difference against other
+  services is b 0.0006294 (p 0.346); the power share is 0.1205. The POSTO fork
+  gives b 0.001571 (p 0.01023, power 0.1323). With the trend, the health
+  share is b -0.000244 (p 0.7777, power 0.1695), and the pre-period
+  coefficients at e=-12 and e=-8 are negative (p 0.03945 and 0.0311).
+- Why: the sign is opposite to the declared prediction, and the treated
+  towns were already on a rising path (trend b 0.0006892, p 0.02883), so the
+  rise may be a trend and not an effect of the unit.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0022-brokers-on-the-ballot/report.md`) recommends
+  `promising`: both forks survived, 2 forks tried at s4.
+
 ## 2026-12-04: Shows before the three-month cutoff: the pre-cutoff count rises, the yearly total does not (idea 0019, issue #586)
 - Tried: campaign 0020 ran a gate
   (`research/explore-runs/0019/47188786522.md`) and a main run
