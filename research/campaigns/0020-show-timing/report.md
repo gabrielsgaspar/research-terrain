@@ -64,7 +64,6 @@ Unexplained differences:
 - Minimum detectable effect share of the pre-cutoff count: 0.1937 in the gate (`research/explore-runs/0019/47188786522.md`) and 0.144 in the main run (`research/explore-runs/0019/47194444515.md`). The gate's own text says its formula is "a little optimistic", which would make it the smaller number, but it is the larger. Not explained by these records: the two numbers use different formulas and samples, and the agent did not compare them further.
 - Payments in the fitted sample: 5976 in `research/explore-runs/0019/47194444515.md`, 5102 in `research/explore-runs/0019/47263869145.md` and 2858 in `research/explore-runs/0019/47204268555.md`. Explained: the windows differ (neighbouring years against the two preceding years), and f2 leaves out payments with no show date.
 - Same quantities in two records: towns with a payment in both 2016 and 2024 is 118 in `research/explore-runs/0019/47188786522.md` and in `research/explore-runs/0019/47199828914.md`, and the share within 1 month is 72.3% in both; payments are 9450 in both. These agree.
-- Payments in 2016: 445 in `research/explore-runs/0019/47188786522.md`, against 454 quoted in the idea file (`research/ideas/0019-show-timing.md`) from campaign 0018's records, which the agent did not open. Not traced; it may be a different filter.
 
 ## Kill rules applied
 
