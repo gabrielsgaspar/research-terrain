@@ -1,7 +1,7 @@
 ---
 id: "0024"
 title: "Smoke and green platforms: did candidates with environmental platforms filed before the September 2024 smoke gain votes where the smoke was thicker?"
-status: active           # set by the planner on 2026-12-04 after Gabriel accepted k4
+status: done
 idea: "0023"
 owner: gabrielsgaspar
 created: 2026-12-04
