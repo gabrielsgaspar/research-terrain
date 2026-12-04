@@ -77,7 +77,9 @@ state (`uf`), and per year over all states (`uf` = `all`): `candidacies`,
 - At most 1% of a year's mayoral candidacies have an `sg_ue` that matches no
   municipality.
 - At least 90% of a year's PDFs match a mayoral candidacy.
-- No segment holds a run of 11 or more digits or a CPF shape after masking.
+- No segment holds a run of 11 or more digits or a CPF shape after masking. Each
+  segment is masked twice: on the PDF's text, and again after lines are joined and
+  spaces collapsed (an ID split by extra spaces or a line break escapes the first mask).
 - `municipalities.cd_tse` is unique; the acquire files hold only their year.
 
 ## Notes
