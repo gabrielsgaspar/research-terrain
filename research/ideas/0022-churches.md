@@ -161,3 +161,5 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, except where ma
   run 47214600128). #653: the religious-title rule (`terrain.religioustitles`).
 - Owner pull request "Idea 0022: religious_org_panel build": the panel, split by half, with
   17 reviewed municipality-name variants (planner, 2026-12-03).
+- Campaign 0023 (`research/campaigns/0023-churches/`), status draft until a slot is free:
+  a gate (both designs: counts, k2a, validity, placebo, power) then the main run.
