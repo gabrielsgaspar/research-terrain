@@ -849,6 +849,64 @@ datasets:
       1981-2010 normal, below -1.5 in the same window). Rules fixed in src/terrain/builds/rain_exposure.py before
       any platform was read.
 
+  - name: modis_smoke
+    source: NASA LP DAAC MODIS collection 6.1 on Earth Engine, MAIAC aerosol optical depth (MODIS/061/MCD19A2_GRANULES) and burned area (MODIS/061/MCD64A1)
+    licence: >-
+      No restrictions on use, sale or redistribution (LP DAAC data policy, as
+      the Earth Engine catalog states for both). Cite Lyapustin and Wang
+      (2022), doi 10.5067/MODIS/MCD19A2.061, and Giglio et al. (2021), doi
+      10.5067/MODIS/MCD64A1.061.
+    gcs: data/raw/modis/smoke/
+    status: planned
+    notes: >
+      Idea 0023 (rules decided by the planner under Gabriel's delegation of
+      2026-12-03, fixed before any vote is read). One GeoTIFF per year
+      2016-2024 for the same calendar window, 25 August to 5 October (the six
+      weeks before the 6 October 2024 election), on the chirps_monthly grid
+      (0.05 degrees, 905 x 782 cells). Bands, uint16: aod, the mean of each
+      1 km pixel's clear-sky (AOD_QA cloud mask 001) Optical_Depth_055 over
+      the window, averaged over the cell's pixels with one (AOD x 1000);
+      aod_share, the share of those pixels x 10000 (0: no data); burned, the
+      share of the cell's 500 m pixels whose BurnDate is inside the window
+      x 10000. The run stops before any export unless every window day has
+      AOD granules and each month the window touches has one burned-area
+      image (probe of 2026-12-04: 42 of 42 days and 3 images every year).
+      Logic: src/terrain/earthengine_smoke.py. Treatment-side data: not split
+      by half. No identifiers.
+    earthengine:
+      mode: smoke_window
+      asset: MODIS/061/MCD19A2_GRANULES
+      band: Optical_Depth_055
+      qa_band: AOD_QA
+      burned_asset: MODIS/061/MCD64A1
+      burned_band: BurnDate
+      window: {start: "08-25", end: "10-05"}
+      years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+      scale: 10000
+      step_deg: 0.05
+      grid_cells: {x0: -1481, x1: -576, y0: -676, y1: 106}
+      file_dimensions: [1024, 896]
+      min_share_with_data: 0.4
+      file: modis_smoke_<year>.tif
+
+  - name: smoke_exposure
+    source: built from modis_smoke, ibge_boundaries_2024 and municipalities
+    licence: as modis_smoke (no restrictions); IBGE boundaries public
+    derived: data/derived/smoke_exposure/
+    contract: data/contracts/smoke_exposure.md
+    status: planned
+    notes: >
+      Idea 0023 and decisions 0003 and 0011: treatment-side tables, not split
+      by half. smoke_years.parquet: each municipality's mean AOD, AOD data
+      share and burned share in the 25 August to 5 October window of each
+      year 2016-2024 (area-weighted over the modis_smoke cells it overlaps).
+      smoke_exposure.parquet: one row per municipality with the 2024 minus
+      2020 AOD difference, the 2024 minus 2016-2023 mean difference, and
+      local_fire (burned area in the window at least 1% of the town's area in
+      2024 or in 2020), the rule decided by the planner under Gabriel's
+      delegation of 2026-12-03 before any vote is read. Built by
+      src/terrain/builds/smoke_exposure.py.
+
   - name: cell_outcomes
     source: built from mapbiomas_deforestation and grid_cells, split by half
     licence: CC-BY-SA 4.0 (MapBiomas)
