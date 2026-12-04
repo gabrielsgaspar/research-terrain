@@ -17,7 +17,7 @@ kill_criteria:
   - "Scale (k1): fewer than 400 exploration-half 2024 mayoral races (round 1) in the analysis sample (no local fire, AOD data in 2020 and 2024) with exactly one green-platform candidate by the keyword measure. A green platform has a share of keyword segments at or above the 75th percentile of 2020 exploration-half platforms with text (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Exposure (k2): in the same sample, the mean AOD difference (2024 minus 2020, 25 August to 5 October) of the top tercile of towns minus that of the bottom tercile is below 0.1 AOD (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Power (k3): the minimum detectable effect (80% power, 5% two-sided) of the green-candidate x top-versus-bottom-tercile interaction on vote share is above 3 percentage points, computed from 2020 races' spread of the green candidate's vote share minus the other candidates' mean, with no 2024 vote read (decided by the planner under Gabriel's delegation of 2026-12-03)."
-  - "Measure (k4, at the measure step): on platform_adaptation's labels, the cross-validated F1 of the merged GREEN class (ADAPT_SPECIFIC, ADAPT_GENERIC or ENV_OTHER, against RELIEF and NONE; quality.json cv_f1_green) below 0.80, or two-pass Cohen's kappa on the classes below 0.70. Set by the planner under Gabriel's delegation of 2026-12-03, on 2026-12-04, AFTER idea 0020's group F1s were seen (forking-paths flag for Gabriel). Under the earlier four-group reading (macro-F1 0.689) the measure fails."
+  - "Measure (k4, at the measure step): on platform_adaptation's labels, the cross-validated F1 of the merged GREEN class (ADAPT_SPECIFIC, ADAPT_GENERIC or ENV_OTHER, against RELIEF and NONE; quality.json cv_f1_green) below 0.80, or two-pass Cohen's kappa on the classes below 0.70. Set by the planner under Gabriel's delegation of 2026-12-03, on 2026-12-04, AFTER idea 0020's group F1s were seen (forking-paths flag for Gabriel). Under the earlier four-group reading (macro-F1 0.689) the measure fails. The result (0.8119) was foreseeable from ENV_OTHER's F1 (0.806): treat k4 as not pre-registered (see Provenance)."
 related: ["0020", "0018"]
 ---
 
@@ -175,6 +175,12 @@ vote was read.
   reason: this idea's measure has always been binary (green against not
   green); idea 0020's four groups split it. The rule was chosen with the
   group F1s in view and before the GREEN F1 was computed. No vote was read.
+  - **The outcome was foreseeable (planner, 2026-12-04).** k4 (binary
+    GREEN F1 >= 0.80) was set after idea 0020's group F1s were seen.
+    ENV_OTHER, with 1,085 of the 1,265 green labels, had F1 0.806 then,
+    so a GREEN F1 near 0.81 was foreseeable. The result, 0.8119 (the
+    `platform_adaptation` build of run 47262527376), passes by 0.012.
+    **Gabriel should treat k4 as not pre-registered.**
 - The novelty re-check, the probe script and the data plan are the
   designer's (w-smoke, 2026-12-04).
 
@@ -190,3 +196,6 @@ vote was read.
 - 2026-12-04, owner pull request "Idea 0023: k4 on the GREEN class F1":
   k4 reset after idea 0020's group F1s (see the flag in Provenance);
   `platform_adaptation` reports `cv_f1_green`.
+- 2026-12-04, owner pull request "Idea 0023: k4 is not pre-registered":
+  `cv_f1_green` 0.8119 passes k4 by 0.012, a result foreseeable from
+  ENV_OTHER's F1 (see Provenance).
