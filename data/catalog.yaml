@@ -2829,3 +2829,20 @@ datasets:
         "2016_2018": [2016, 2017, 2018]
         "2019_2021": [2019, 2020, 2021]
         "2022_2024": [2022, 2023, 2024]
+
+  - name: culture_spending_panel
+    source: built from tesouro_finbra, tesouro_siconfi_dca, municipalities and ibge_population_annual, split by half
+    licence: public (Tesouro Nacional, ODbL; IBGE), as its sources
+    derived: data/derived/culture_spending_panel/
+    sealed: sealed/outcomes/culture_spending_panel/
+    contract: data/contracts/culture_spending_panel.md
+    status: planned
+    notes: >
+      Idea 0025: town_year.parquet, one row per municipality and year from 2005
+      to 2024, with committed spending (empenhada, outside the intra-budget
+      part) in total, on function 13 Cultura and on subfunction 13.392 Difusão
+      Cultural, whether the town declared the year, and the population. FINBRA
+      for 2005-2012, Siconfi DCA Annex I-E for 2013-2024. Codes matched by IBGE
+      code, names checked against the IBGE name with 63 reviewed variants in
+      the code. Exploration-half rows in derived, the rest sealed. Built by
+      src/terrain/builds/culture_spending_panel.py.
