@@ -1,0 +1,24 @@
+{
+  "dataset": "ufrgs_flood_rhguaiba",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/ufrgs/cheias_rhguaiba_2024/2026-12-04/",
+  "created_at": "2026-12-04T20:09:15.701495+00:00",
+  "code_commit": "b7bf86e5a06abda6b77064ac8317a91a678a0100",
+  "sources": [
+    {
+      "url": "https://zenodo.org/records/12593168/files/cheias_rhguaiba_2024_db_v11.gpkg",
+      "last_modified": "",
+      "etag": "",
+      "bytes": 178106368
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/ufrgs/cheias_rhguaiba_2024/2026-12-04/cheias_rhguaiba_2024_db_v11.gpkg",
+      "sha256": "98e5ce87a622a6b1a2a86bad38db580d9f1b0399a9c42d876a11863ee1c25cc7",
+      "bytes": 178106368
+    }
+  ],
+  "notes": ""
+}
