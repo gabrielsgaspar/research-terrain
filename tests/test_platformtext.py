@@ -56,6 +56,17 @@ def test_segments_mask_split_and_drop_short():
     assert not any(pt.ID_SHAPE.search(s) for s in segs)
 
 
+@pytest.mark.parametrize(
+    "gap",
+    [" - \n", "  -  ", "\t\t-", "\u00a0 - ", "-\r\n", " -\n "],
+)
+def test_ids_split_by_spaces_or_line_breaks_are_masked(gap):
+    text = f"Contato do candidato a prefeito CPF 123.456.789{gap}01 para falar com ele."
+    segs = pt.segments(text)
+    assert segs and not any(pt.ID_SHAPE.search(s) for s in segs)
+    assert not any("789" in s for s in segs)
+
+
 def test_short_sentence_joins_the_next_one_only():
     segs = pt.segments(
         "Meta para a saúde. Construir três postos de saúde na zona rural. "
@@ -120,6 +131,8 @@ def test_random_texts_give_bounded_masked_segments(seed):
         "água",
         "escola",
         "123.456.789-00",
+        "123.456.789 -",
+        "  - 00",
         "98765432100",
         "•",
         "1.",
