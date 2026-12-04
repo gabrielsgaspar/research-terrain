@@ -1489,6 +1489,20 @@ datasets:
       outcome: both halves in derived, no sealed folder; explore scripts
       restrict it. Built by src/terrain/builds/samu_panel.py.
 
+  - name: municipal_neighbours
+    source: built from ibge_boundaries_2024 and municipalities
+    licence: public (IBGE boundaries)
+    derived: data/derived/municipal_neighbours/
+    contract: data/contracts/municipal_neighbours.md
+    status: planned
+    notes: >
+      Idea 0026. neighbours.parquet: both directions of every pair of
+      municipalities whose 2024 IBGE polygons come within 0.0001 degrees
+      (about 11 m) of each other: a shared edge or corner. Geography, not an
+      outcome: both halves in derived, no sealed folder; explore scripts
+      restrict the towns they study. Built by
+      src/terrain/builds/municipal_neighbours.py.
+
   - name: receita_cnpj_religious
     source: "Receita Federal, CNPJ open data (Cadastro Nacional da Pessoa Jurídica), monthly snapshot on the public share https://arquivos.receitafederal.gov.br (WebDAV, Dados/Cadastros/CNPJ/<YYYY-MM>/)"
     licence: "federal open data (dados abertos, Decreto 8.777/2016); the Receita names no other licence"
