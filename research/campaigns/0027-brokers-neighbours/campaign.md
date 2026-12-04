@@ -1,7 +1,7 @@
 ---
 id: "0027"
 title: "Brokers on the ballot, follow-up: do health-claim candidacies fall after a SAMU base, once towns served from next door are dropped, in shares and in counts?"
-status: draft
+status: active           # set by the planner on 2026-12-04 in campaign 0026's slot
 idea: "0026"
 owner: gabrielsgaspar
 created: 2026-12-04
