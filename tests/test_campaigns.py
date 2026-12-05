@@ -19,6 +19,7 @@ from terrain.campaigns import markers, tick
 from terrain.campaigns.closeout import NOTE_BANNED, REPORT_OPENING, REPORT_SECTIONS, number_word
 from terrain.campaigns.codeowners import CodeOwners
 from terrain.campaigns.facts import (
+    REVIEW_RATE_STEP,
     Comment,
     Issue,
     LabelEvent,
@@ -1553,9 +1554,16 @@ def test_github_reader_builds_the_facts(tmp_path):
         "/actions/workflows/agent-review.yml/runs": {
             "workflow_runs": [
                 review_run(7, "agent/issue-10", "success", "skipped"),  # CI's push twin
-                review_run(6, "agent/issue-10", "failure"),
+                {**review_run(6, "agent/issue-10", "failure"), "run_attempt": 2},
                 review_run(5, "agent/issue-10", "success"),  # older: the newest run wins
                 {**review_run(4, "agent/issue-9", "failure"), "display_title": "Agent review"},
+            ]
+        },
+        # the failed review of an open PR's head: its jobs say where it stopped
+        "/actions/runs/6/jobs": {
+            "jobs": [
+                {"steps": [{"name": "Guard", "conclusion": "failure"}]},
+                {"steps": [{"name": REVIEW_RATE_STEP, "conclusion": "failure"}]},
             ]
         },
     }
@@ -1569,9 +1577,9 @@ def test_github_reader_builds_the_facts(tmp_path):
     assert [i.number for i in s.issues] == [10] and s.issues[0].pr.number == 20
     assert [r.id for r in s.runs] == [555] and s.record_prs == {}
     # the newest review run of each head that was not skipped; untitled runs are left out
-    assert {t: (r.id, r.conclusion) for t, r in s.review_runs.items()} == {
-        review_run_title("agent/issue-10", SHA): (6, "failure")
-    }
+    assert {
+        t: (r.id, r.conclusion, r.attempt, r.rate_limited) for t, r in s.review_runs.items()
+    } == {review_run_title("agent/issue-10", SHA): (6, "failure", 2, True)}
     assert s.results == {"research/explore-runs/0003/555.json": {"races": {"1pct": 70}}}
     assert s.data_rules == {}
     # a manifest's data-rule notes lines (decision 0016) are read for the close-out
@@ -3701,7 +3709,10 @@ def reader_answering(monkeypatch, answer):
         return Resp(json.dumps(data).encode(), headers)
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    return GitHub("o/r", token="t", api="https://api.github.com")
+    gh = GitHub("o/r", token="t", api="https://api.github.com")
+    gh.slept = []  # waits for rate limits are recorded, never slept
+    gh.sleep = gh.slept.append
+    return gh
 
 
 def test_reader_raises_rate_limited_and_keeps_the_allowance(monkeypatch):

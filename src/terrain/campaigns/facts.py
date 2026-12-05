@@ -147,6 +147,15 @@ class Run:
     conclusion: str | None
     created_at: str
     updated_at: str = ""
+    attempt: int = 1  # GitHub's run_attempt: 2 and up after a re-run
+    # an Agent review run only: it failed at its "Stopped by GitHub's rate limit" step
+    # (REVIEW_RATE_STEP), before the model ran; the tick runs it again
+    rate_limited: bool = False
+
+
+# The step agent-review.yml's review job ends with when a `gh` call gave up on GitHub's
+# rate limit before the model ran. The tick reads it by this exact name.
+REVIEW_RATE_STEP = "Stopped by GitHub's rate limit"
 
 
 @dataclass(frozen=True)
@@ -236,7 +245,8 @@ class Snapshot:
     # recently merged pull requests with an `Unblocks #<n>` line
     unblocks: tuple[Unblock, ...] = ()
     # the newest Agent review run of each pull request head that was not skipped, by its
-    # title (`review_run_title`); runs from before the title named the head are not here
+    # title (`review_run_title`); runs from before the title named the head are not here.
+    # `rate_limited` is read only for failed runs of open pull requests' heads.
     review_runs: dict[str, Run] = field(default_factory=dict)
     # ops/limits.yaml (decision 0020), read at the start of the tick; built by hand
     # (tests), the file of this checkout. Never a default value: a bad file raises.

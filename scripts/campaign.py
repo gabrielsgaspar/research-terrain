@@ -14,6 +14,10 @@
     uv run python scripts/campaign.py decide --out actions.json
         The tick: work out this run's actions for every active campaign,
         and the status page's.
+    uv run python scripts/campaign.py wait --run-id N
+        The tick's first step after an event: sleep until TICK_GAP_MINUTES
+        (5) after the last full tick ended, so a burst of events gives one
+        tick every few minutes, not one after another (reads GitHub once).
     GH_TOKEN=$(gh auth token) uv run python scripts/campaign.py page
         Print the status page as the tick would write it now (reads GitHub).
     uv run python scripts/campaign.py ideation-context --campaign 0007 --step s15 --out DIR
@@ -208,6 +212,31 @@ def _snapshot(root: Path, ctx: GateContext, enabled: bool):  # noqa: ANN202 (a S
         print(gh.rate.line())
 
 
+def cmd_wait(args: argparse.Namespace, sleep=None) -> int:  # noqa: ANN001 (time.sleep)
+    """Sleep until TICK_GAP_MINUTES after the last full tick ended; never fails the tick."""
+    import time
+    import urllib.error
+
+    from terrain.campaigns.github import TICK_GAP_MINUTES, GitHub, RateLimited
+
+    now = dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    gh = GitHub(_env("GITHUB_REPOSITORY"))
+    try:
+        wait = gh.tick_wait_seconds(int(args.run_id), now)
+    except (RateLimited, urllib.error.URLError, OSError, ValueError) as exc:
+        print(f"Could not read the last tick ({exc}); not waiting.")
+        return 0
+    if wait:
+        print(
+            f"The last tick ended less than {TICK_GAP_MINUTES} minutes ago: waiting {wait} s, "
+            "so events that arrive meanwhile are read by this one tick."
+        )
+        (sleep or time.sleep)(wait)
+    else:
+        print("No tick ended in the last few minutes: no wait.")
+    return 0
+
+
 def cmd_decide(root: Path, args: argparse.Namespace) -> int:
     ctx = _context(root)
     enabled = os.environ.get("CAMPAIGNS_ENABLED", "").strip() == "true"
@@ -384,6 +413,8 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--out", required=True)
     d = sub.add_parser("decide")
     d.add_argument("--out", required=True)
+    w = sub.add_parser("wait")
+    w.add_argument("--run-id", required=True)
     sub.add_parser("page")
     i = sub.add_parser("ideation-context")
     i.add_argument("--campaign", required=True)
@@ -414,6 +445,10 @@ def main(argv: list[str] | None = None) -> int:
         if not re.fullmatch(r"\d{1,20}", args.run_id):
             parser.error("--run-id must be a run number")
         return cmd_forks_from_json(root, args)
+    if args.cmd == "wait":
+        if not re.fullmatch(r"\d{1,20}", args.run_id):
+            parser.error("--run-id must be a run number")
+        return cmd_wait(args)
     if args.cmd == "gate":
         if not args.pr and not (args.branch and args.sha):
             parser.error("gate needs --pr, or --branch and --sha")

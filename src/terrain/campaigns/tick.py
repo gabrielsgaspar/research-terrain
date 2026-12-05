@@ -95,6 +95,11 @@ verdict is blocked (`review_stalled`): at once if the head's Agent review run
 ended without one (its guard refused the branch, or it failed), and otherwise
 `review_timeout_hours` after CI passed. Agent review posts nothing on the pull
 request when its guard refuses, so without this the step would wait forever.
+One exception: a run that failed at its "Stopped by GitHub's rate limit" step
+(`terrain.campaigns.facts.REVIEW_RATE_STEP`: a `gh` call before the model gave
+up on the rate limit) is no block. The tick runs its failed jobs again
+(`rerun_review`) REVIEW_RERUN_WAIT_MINUTES after it stopped, at most
+REVIEW_RERUNS times; a run that stops so a third time blocks as before.
 
 While CI's test check failed on main's head commit, the tick merges nothing,
 files nothing, starts no build, restart or run and dispatches no workflow;
@@ -191,6 +196,12 @@ SKIP_DETAIL = "skipped (decision 0021): neither instruction is stricter"
 MAIN_SAME_SHA_WAIT = dt.timedelta(minutes=60)
 MAX_OWNERFIX_PER_TICK = 5
 BLOCK_GRACE = dt.timedelta(hours=24)  # time the owner has to unblock a step before close-out
+# An Agent review run that stopped on GitHub's rate limit before the model ran is run
+# again (only its failed jobs) this long after it stopped, at most REVIEW_RERUNS times;
+# after that its step blocks as for any review that ended without a verdict.
+REVIEW_RERUNS = 2
+REVIEW_RERUN_WAIT_MINUTES = 15
+REVIEW_RERUN_WAIT = dt.timedelta(minutes=REVIEW_RERUN_WAIT_MINUTES)
 # Forks (decision 0015): an ideation job with no result after `ideation_timeout_hours`,
 # or a fork plan pull request not merged `fork_plan_timeout_hours` after the ideation
 # started, means "no forks at this point"; ideation never blocks a campaign.
@@ -313,6 +324,8 @@ class StepState:
     # for a block whose cause names a limit from ops/limits.yaml: the cause in its old
     # fixed wording, which its id hashes instead of `detail` (see the module docstring)
     block_key: str = ""
+    # an Agent review run that stopped on GitHub's rate limit, to run again (its id)
+    rerun_review: Run | None = None
 
     # The issue, pull request, run and repair that the status says are set (`need`).
     @property
@@ -566,6 +579,26 @@ def _review_stall(st: StepState, pr: PullRequest, snap: Snapshot) -> StepState:
         return st
     sha = pr.head_sha[:12]
     run = snap.review_runs.get(review_run_title(pr.head_ref, pr.head_sha))
+    if (
+        run is not None
+        and run.status == "completed"
+        and run.conclusion == "failure"
+        and run.rate_limited
+        and run.attempt <= REVIEW_RERUNS
+    ):
+        # stopped on GitHub's rate limit before the model ran: run it again once the
+        # limit had time to clear, instead of blocking (2026-12-04, runs 47233885033,
+        # 47252022696, 47320438012)
+        finished = run.updated_at or run.created_at
+        if _older(snap.now, finished, REVIEW_RERUN_WAIT):
+            st.rerun_review = run
+            st.detail = f"the agent review of {sha} stopped on GitHub's rate limit; it runs again"
+        else:
+            st.detail = (
+                f"the agent review of {sha} stopped on GitHub's rate limit; it runs again "
+                f"{REVIEW_RERUN_WAIT_MINUTES} minutes after it stopped"
+            )
+        return st
     if run is not None and run.status == "completed" and run.conclusion != "success":
         st.status, st.cause = "blocked", "review_stalled"
         st.detail = (
@@ -2513,6 +2546,15 @@ def _advance(
                         "inputs": {"pr": str(st.need_pr.number)},
                     }
                 )
+            if st.rerun_review is not None:
+                r = st.rerun_review
+                event(
+                    f"{s.id}:review-rerun:{r.id}:{r.attempt}",
+                    f"{s.id}: the agent review of PR #{st.need_pr.number} stopped on GitHub's "
+                    f"rate limit before the model ran (run {r.id}); running it again "
+                    f"({r.attempt} of {REVIEW_RERUNS}).",
+                )
+                doing.append({"type": "rerun_review", "run": r.id})
 
         # forks (decision 0015): fork points, their ideation and fork plans
         points_busy = points_waiting = False
