@@ -41,7 +41,7 @@ steps:
         value: 10
         confirmed: true
       - id: k3
-        says: "The national design cannot detect money explaining half the swing: its MDE (pure-noise stand-in, no outcome read) exceeds 0.108 x the first-stage slope"
+        says: "The national design cannot detect money explaining a third of the swing: its MDE (pure-noise stand-in, no outcome read) exceeds 0.072 x the first-stage slope"
         field: power.shortfall_national
         op: ">"
         value: 0
@@ -95,7 +95,7 @@ money: how much a given sum of amendment money weighs in the town's
 budget, from its 2005-2007 accounts (idea 0031,
 `research/ideas/0031-money-weight-reversal.md`). The gate tests only
 that the exposure predicts money (the first stage) and that the design
-can see half the swing; the main run reads the reversal.
+can see a third of the swing; the main run reads the reversal.
 
 **Post hoc (R-POSTHOC).** The idea was formed after campaigns 0014 and
 0016 looked at the reversal and at two alliance exposures on this half.
@@ -123,7 +123,7 @@ local votes, close races. Klašnja and Titiunik (2017, APSR): the curse.
 ## Read before this runs
 
 - **Litschig and Morrison (2013)**, AEJ: Applied 5(4), 206-240: the
-  money-to-re-election benchmark behind the bar of 0.108. Not asked
+  money-to-re-election benchmark behind the bar of 0.072. Not asked
   (four steps).
 - **Klašnja and Titiunik (2017)**, APSR: the curse this campaign tries
   to explain.
@@ -148,12 +148,14 @@ No data step: both panels are built.
 ## Kill rules and why
 
 Power pre-check (idea 0031, "Power pre-check"): the smallest effect
-worth knowing is half the swing, 0.108, put on E's scale as 0.108 x
-b_fs. MDEs at 80% power, 5% two-sided (2.80 x SE): close races
-2016+2020 0.075 (needs b_fs >= 0.69), close-race triple difference
-0.106 (needs 0.99), national event study 0.036 (needs 0.34), first stage
-0.052. The close-race version cannot be shown powered before the gate,
-so the national event study is the primary, as the brief allows.
+worth knowing is the paper-wide third of the swing, 0.216 / 3 = 0.072
+(as in W1, PR #830, and the dossier, PR #833), put on E's scale as
+0.072 x b_fs. MDEs at 80% power, 5% two-sided (2.80 x SE): close races
+2016+2020 0.0745 (needs b_fs >= 1.03), close-race triple difference
+0.106 (needs 1.48), national event study 0.0363 (needs 0.50), first
+stage 0.052. The close-race version cannot reach power (a lump-sum
+allocation gives b_fs of about 1 at most), so the national event study
+is the primary, as the brief allows.
 
 - **s2 k1** `coverage.e_row_share < 0.95`: rows, because the analysis
   sums rows. FINBRA declares 5,245-5,536 of 5,571 towns a year in
@@ -162,14 +164,14 @@ so the national event study is the primary, as the brief allows.
 - **s2 k2** `first_stage.f_cluster < 10`: the usual weak-instrument
   floor, as campaigns 0011, 0013 and 0015 used it.
 - **s2 k3** `power.shortfall_national > 0`: R-POWER applied to the real
-  b_fs. Shortfall = MDE - 0.108 x max(b_fs, 0).
+  b_fs. Shortfall = MDE - 0.072 x max(b_fs, 0).
 - **s2 k4** and **s4 k2**: the library rule `finite`.
 - **s4 k1** `placebo.lead_fail == 1`: the national design's only
-  pre-period check. It fails when |lead| > 0.054 x b_fs and its clustered
+  pre-period check. It fails when |lead| > 0.036 x b_fs and its clustered
   p < 0.05.
 
 **R-RULES.** No number these rules read has been computed. Set after
-seeing (flagged): the bar 0.108 is half a swing already seen, and the
+seeing (flagged): the bar 0.072 is a third of a swing already seen, and the
 budget-size exposure was chosen after two alliance exposures gave no
 first stage. No p-value rule beyond the lead's.
 
@@ -193,10 +195,10 @@ no identifiers are read.
 ## What would change the plan
 
 - **k2 or k3 met:** budget size does not shift amendment money enough
-  for this design to see half the swing; the report should say that
+  for this design to see a third of the swing; the report should say that
   money is unlikely to explain the reversal through the budget channel
   (Litschig and Morrison's benchmark points the same way).
-- **R1 "against":** money explains less than half the swing in the
+- **R1 "against":** money explains less than a third of the swing in the
   national design; the paper's money link would rest on alliances only,
   which two campaigns could not tie to money.
 - **R1 "supports":** only a reason to register the close-race version
@@ -219,13 +221,16 @@ extended 2026-12-05 (brief w-money, 2026-12-05):
   power, with the close-race version kept for the confirmation half;
 - idea 0031 and campaign 0032, post hoc, status `active`.
 
-Proposed by the designer (w-money), for the planner's confirmation:
+Proposed by the designer (w-money), confirmed by the planner under
+Gabriel's delegation of 2026-12-03 (extended 2026-12-05), with one change
+by the planner: the bar is the paper-wide third of the swing (0.072), not
+half (0.108):
 
 - the exposure E (2005-2007 budget, FINBRA) out of the brief's three
   candidates, because the two alliance candidates already failed to
   predict money (campaigns 0014 S5, 0016 L5) and the budget weight is
   the brief's "size of Pix relative to revenue" fixed before 2008;
-- the bar (half the swing), its scaling by b_fs, and the four gate
+- the bar (a third of the swing), its scaling by b_fs, and the four gate
   rules, the lead rule and their thresholds;
 - R1 national primary, R2 close races Holm with R1, the descriptive
   lines and the readings;

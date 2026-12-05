@@ -8,10 +8,10 @@ datasets:
   - mayor_incumbency_panel
   - culture_spending_panel
 kill_criteria:
-  - "Weak exposure measure (gate): fewer than 95% of the exploration-half race rows of 2008-2020 have the money-weight exposure E (proposed by the designer w-money, decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05)."
+  - "Weak exposure measure (gate): fewer than 95% of the exploration-half race rows of 2008-2020 have the money-weight exposure E (proposed by the designer w-money, confirmed by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05))."
   - "No first stage (gate): E does not predict the weight of individual-amendment money in the town's budget over the term, 2016 and 2020 races: municipality-clustered F below 10 (same source)."
-  - "Too little power (gate): the national design's minimum detectable effect (80% power, 5% two-sided, outcome variance at its 0/1 maximum, no outcome read) is above the effect worth knowing, 0.108 x the first-stage slope per SD of E (same source)."
-  - "Pre-trend (main run): the national event study's lead (2008 against 2012, per SD of E) is larger than half the effect worth knowing and its clustered p is below 0.05 (same source)."
+  - "Too little power (gate): the national design's minimum detectable effect (80% power, 5% two-sided, outcome variance at its 0/1 maximum, no outcome read) is above the effect worth knowing, 0.072 x the first-stage slope per SD of E (same source)."
+  - "Pre-trend (main run): the national event study's lead (2008 against 2012, per SD of E) is larger than half the effect worth knowing (0.036 x b_fs) and its clustered p is below 0.05 (same source)."
 related: ["0014", "0012"]
 ---
 
@@ -85,7 +85,7 @@ would measure no exposure. The prediction is b_fs > 0, F >= 10.
 - **Supports the money link:** R1 > 0 with Holm p < 0.05, and the lead
   did not fail.
 - **Against it:** R1's 95% upper bound is below the effect worth knowing
-  (0.108 x b_fs): money explains less than half of the swing, in this
+  (0.072 x b_fs): money explains less than a third of the swing, in this
   design.
 - **Anything else:** undecided, and the report says so.
 - R2 counts towards "supports" only if the gate found it powered (its
@@ -95,23 +95,24 @@ would measure no exposure. The prediction is b_fs > 0, F >= 10.
 ## Power pre-check (R-POWER, written before any data step)
 
 **(a) Smallest effect worth knowing, stated first.** Money matters for
-Paper 1 only if it explains at least **half the swing: 0.5 x 0.216 =
-0.108** in the probability that the mayor's party wins again. Half is the
-repository's own bar for a link (idea 0014 powered against half the
-personal swing, 0.23 of 0.468), and less than half would leave the
-reversal mostly to other causes (campaign 0017's rivals). Economics says
-even this is a high bar: Litschig and Morrison (AEJ: Applied 2013, 5(4);
-2010 working-paper abstract, unverified for the published number) found
-that about 20% more municipal spending per head raised the incumbent
-party's re-election chance by about 10 points. Individual amendments are
-a few per cent of most municipal budgets, so the money may well explain
-less than half; the design must be able to say so.
+Paper 1 only if it explains at least **one third of the swing: 0.216 / 3
+= 0.072** in the probability that the mayor's party wins again. One
+third is the paper-wide bar (set by the planner for every Paper 1
+workstream, as in W1, PR #830, and the dossier, PR #833): less than a
+third would leave the reversal mostly to other causes (campaign 0017's
+rivals). Economics says even this is a high bar: Litschig and Morrison
+(AEJ: Applied 2013, 5(4); 2010 working-paper abstract, unverified for
+the published number) found that about 20% more municipal spending per
+head raised the incumbent party's re-election chance by about 10
+points. Individual amendments are a few per cent of most municipal
+budgets, so the money may well explain less than a third; the design
+must be able to say so.
 
 To compare towns, the bar must be put on the scale of E. If the swing
 grows in proportion to the money weight, and money explains a share s of
 it, a town one SD above the mean of E has a swing larger by
 s x 0.216 x b_fs. The effect worth knowing per SD of E is therefore
-**0.108 x b_fs**, where b_fs is the first-stage slope (log points per SD
+**0.072 x b_fs**, where b_fs is the first-stage slope (log points per SD
 of E) that the gate measures. Before any data step it is known only to
 be at most about the SD of ln(budget) (about 1, from the spread of town
 sizes), reached only if every town got the same reais.
@@ -119,31 +120,31 @@ sizes), reached only if every town got the same reais.
 **(b) Minimum detectable effects (80% power, 5% two-sided, MDE = 2.80 x
 SE, decision 0007), from non-outcome inputs only.** Formulas as in
 `src/terrain/power.py` (PR #828, not yet merged); the computation is
-repeated in the campaign file.
+repeated in the campaign file. "Needs b_fs" is MDE / 0.072.
 
 | Design | SE per SD of E | Source of the SE | MDE | Needs b_fs of at least |
 | --- | --- | --- | --- | --- |
-| Close races, 2016+2020, `win x E_z` (R2) | 0.0266 | the per-election SEs of the incumbency effect, 2016 0.0379 and 2020 0.0373, pooled (run 45252259366, S1); cross-check: campaign 0016's median-split contrast SE 0.0536 / 2 = 0.0268 (run 46438679466, L1) | 0.075 | 0.69 |
-| Close races, triple difference 2008-2020 (the reversal itself) | 0.0380 | as above, adding 2008 0.0398 and 2012 0.0371 | 0.106 | 0.99 |
-| National event study, `E_z x post` (R1) | 0.0129 | 10,650 races of 2008-2020 on the exploration half (manifest of `mayor_incumbency_panel`: 2625, 2669, 2671, 2685); outcome SD 0.5 (the 0/1 maximum, no outcome read); post share 0.5; 30% of E's variance absorbed by state fixed effects; design effect 1.25 for clustering | 0.036 | 0.34 |
+| Close races, 2016+2020, `win x E_z` (R2) | 0.0266 | the per-election SEs of the incumbency effect, 2016 0.0379 and 2020 0.0373, pooled (run 45252259366, S1); cross-check: campaign 0016's median-split contrast SE 0.0536 / 2 = 0.0268 (run 46438679466, L1) | 0.0745 | 1.03 |
+| Close races, triple difference 2008-2020 (the reversal itself) | 0.0380 | as above, adding 2008 0.0398 and 2012 0.0371 | 0.106 | 1.48 |
+| National event study, `E_z x post` (R1) | 0.0129 | 10,650 races of 2008-2020 on the exploration half (manifest of `mayor_incumbency_panel`: 2625, 2669, 2671, 2685); outcome SD 0.5 (the 0/1 maximum, no outcome read); post share 0.5; 30% of E's variance absorbed by state fixed effects; design effect 1.25 for clustering | 0.0363 | 0.50 |
 | First stage (gate) | 0.019 | 5,356 races of 2016 and 2020; SD of log money 1.02 (campaign 0016's pre-window money per head, run 46432676397); same absorption and design effect | 0.052 | (it is the input) |
 
-**Verdict.** The close-race version cannot be shown to reach power
-before the gate: the triple difference, the estimand that tests the
-reversal, needs b_fs >= 0.99, about the most a lump-sum allocation can
-give; the post-only interaction needs 0.69, which holds only if
-amendment reais hardly rise with town size. So, as the brief asks, the
-design is the **national event study** (needs b_fs >= 0.34), with its
-weaker identification stated below, and the close-race version is kept,
-reported, and saved for the confirmation half. The gate applies the same
-test with the real b_fs: it stops the campaign if the national MDE is
-above 0.108 x b_fs (k3), before any re-election outcome is read.
+**Verdict.** The close-race version cannot reach power: the triple
+difference, the estimand that tests the reversal, needs b_fs >= 1.48 and
+the post-only interaction 1.03, both above what a lump-sum allocation
+can give (about the SD of ln(budget), about 1). So, as the brief asks,
+the design is the **national event study** (needs b_fs >= 0.50, money
+weight about 65% higher per SD of E), with its weaker identification
+stated below, and the close-race version is kept, reported, and saved
+for the confirmation half. The gate applies the same test with the real
+b_fs: it stops the campaign if the national MDE is above 0.072 x b_fs
+(k3), before any re-election outcome is read.
 
 **R-RULES.** No number the gate's rules read (coverage of E, F, b_fs,
 the national MDE) has been computed on any run: no record holds money or
 re-election by budget size (searched `research/explore-runs/` and every
 report, 2026-12-05). Two things were seen first and are flagged **set
-after seeing**: (1) the bar 0.108 is half of the swing already seen
+after seeing**: (1) the bar 0.072 is a third of the swing already seen
 (0.216); (2) the choice of a budget-size exposure was made after two
 alliance exposures failed to predict money (campaigns 0014 S5 and 0016
 L5). The lead rule of the main run reads a number never seen (no
@@ -165,9 +166,12 @@ already overlaps the first mandatory budgets (2015, 2016), which biases
 R1 towards 0. The outcome is the incumbent party's re-election, not the
 close-race incumbency effect; the bar assumes the two move together.
 
-E is close to town size: `ln_pop` is a balance covariate of the
-close-race design, and a size effect on the curse that is not money is
-the main rival; the triple difference and the lead are the checks.
+E is close to town size, so the national design cannot separate money
+exposure from anything else that changed for small towns after 2016,
+above all the ban on corporate campaign donations (2015) and the ban on
+council coalitions (2020); its result is exploratory and goes to the
+Paper 1 confirmation list. `ln_pop` is a balance covariate of the
+close-race design; the triple difference and the lead are the checks.
 
 ## Data needed
 
