@@ -1,0 +1,51 @@
+# Idea 0012, the incumbency curse of mayors' parties. Copied from confirm/specs/TEMPLATE.yaml;
+# plan in confirm/pap/0012-incumbency-curse.md. Registered when merged to main; never edited
+# afterwards (a change is a new file).
+#
+# Where the template's fields need a reading for this design (within what
+# terrain.confirm.load_spec and the analysis's check_spec accept):
+# - treatment.design is close_pair_swap: in confirm-run each (election, municipality) race's
+#   sign is negated on a coin flip seeded by this file's hash, so winner and loser trade
+#   sides before any outcome is read (the same re-flip the randomisation inference uses).
+# - outcome.window is term_years: the outcome is the party's win at the election that ends
+#   the term after e (e+4).
+# - fixed_effects [election] names the per-election intercepts and slopes of the local
+#   linear fit.
+id: 0012-incumbency-curse
+idea: research/ideas/0012-incumbency-curse.md
+registered: 2026-12-05
+hypothesis: >-
+  In close mayoral races (two finalists of the deciding round, |margin| < 0.135, triangular
+  kernel, local linear fit per election), the effect of the party narrowly winning at e on
+  the party winning the mayoralty at e+4 is larger for the 2020 cohort than for the 2008,
+  2012 and 2016 cohorts pooled (party_wins_next, 2020 minus 2008-2016, ledger row h1_diff).
+  Forks tried in campaign 0014: f1 (1). Forks tried in campaign 0017: f1 (1).
+predicted_sign: positive
+sample: confirm
+outcome:
+  dataset: mayor_incumbency_panel
+  variable: party_wins_next
+  window: term_years
+treatment:
+  design: close_pair_swap
+  bandwidth_rule: >-
+    h = 0.135 with a triangular kernel, 1 - |margin|/h on rows with |margin| < h (Klasnja
+    and Titiunik 2017's kernel and bandwidth, fixed in the idea file before any outcome was
+    read, decision 0017); no bandwidth is chosen from data.
+exposure: party_won_race
+fixed_effects: [election]
+inference:
+  method: randomisation
+  draws: 2000
+  cluster: municipality
+seed_policy: >-
+  The shuffle's seed is fixed by this file's hash (terrain.confirm); randomisation inference
+  re-flips races with one sign matrix from numpy default_rng(20261122), logged in the
+  ledger's values.
+analysis: 0012_incumbency_curse
+pap_commit: ac624e6b227e420f24e483d4b851830c4d2217f1
+params:
+  h: 0.135
+  kernel: triangular
+  ri_seed: 20261122
+  alpha: 0.05

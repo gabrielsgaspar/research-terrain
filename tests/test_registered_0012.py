@@ -27,6 +27,7 @@ import yaml
 from terrain import confirm
 from terrain.registered.r0012 import analysis as A
 from terrain.registered.r0012 import frozen as fz
+from terrain.registered.r0012 import frozen_checks as fc
 from terrain.storage import MemoryStore
 
 REPO = Path(__file__).resolve().parents[1]
@@ -57,6 +58,9 @@ def load_explore(name: str, file: str):
 
 MAIN = load_explore("test_reg12_main", "0012_incumbency_main.py")
 GATE = MAIN.gate
+RIVALS = load_explore("test_reg12_rivals", "0012_curse_rivals.py")
+SPEC_FILE = REPO / "confirm" / "specs" / "0012-incumbency-curse.yaml"
+PAP_FILE = REPO / "confirm" / "pap" / "0012-incumbency-curse.md"
 
 
 class Recording(MemoryStore):
@@ -255,10 +259,10 @@ def estimate(output: dict, name: str) -> dict:
     return next(e for e in output["results"]["estimates"] if e["name"] == name)
 
 
-def explore_results(w: World) -> dict:
-    """explore/0012_incumbency_main.py on the confirmation half's rows, same draws."""
+def explore_panel(w: World) -> pl.DataFrame:
+    """The confirmation half's rows with the main run's columns, as the explore scripts read."""
     half = w.confirm_half
-    panel = pl.concat(
+    return pl.concat(
         [
             w.panel.filter((pl.col("election") == e) & pl.col("cd_ibge").is_in(sorted(half)))
             .select(MAIN.MAIN_COLUMNS)
@@ -267,8 +271,30 @@ def explore_results(w: World) -> dict:
         ],
         how="vertical_relaxed",
     )
+
+
+def explore_results(w: World) -> dict:
+    """explore/0012_incumbency_main.py on the confirmation half's rows, same draws."""
+    panel = explore_panel(w)
     draws = GATE.sign_draws(GATE.n_races(panel), DRAWS)
     return MAIN.build_results(panel, draws)[1]
+
+
+def explore_checks(w: World) -> dict:
+    """The rivals script's R2 and R3, the gate's balance and placebo, and H1's contrast on
+    the lagged outcome, on the confirmation half's rows with the same draws."""
+    panel = explore_panel(w)
+    table = GATE.prepare(panel)
+    draws = GATE.sign_draws(GATE.n_races(panel), DRAWS)
+    return GATE._clean(
+        {
+            "r2": RIVALS.r2_outcome(table, "party_wins_next", draws),
+            "r3": RIVALS.r3_estimates(table, draws),
+            "balance": GATE.balance_at(table, draws, GATE.H, GATE.KERNEL),
+            "placebo": GATE.placebo_at(table, draws, GATE.H),
+            "lag": MAIN.h1_difference(table, "party_held_mayor_lag", draws),
+        }
+    )
 
 
 # --- The frozen copies
@@ -300,6 +326,55 @@ def test_frozen_functions_are_verbatim_copies_of_the_explore_scripts():
             ), f"{name} differs from explore/{file}"
             checked += 1
     assert checked == 33
+
+
+def test_frozen_checks_are_verbatim_copies_of_the_explore_scripts():
+    """Same syntax tree as the original, once the rivals script's `main.` prefix is removed."""
+    text = (REPO / "src" / "terrain" / "registered" / "r0012" / "frozen_checks.py").read_text(
+        encoding="utf-8"
+    )
+    frozen = {
+        n.name: n for n in ast.parse(text).body if isinstance(n, ast.FunctionDef | ast.ClassDef)
+    }
+    sections = re.findall(r"# --- From explore/(\S+) at", text)
+    assert sections == ["0012_incumbency_gate.py", "0012_curse_rivals.py"]
+    checked = []
+    for file in sections:
+        source = (REPO / "explore" / file).read_text(encoding="utf-8")
+        originals = {
+            n.name: n
+            for n in ast.parse(source).body
+            if isinstance(n, ast.FunctionDef | ast.ClassDef)
+        }
+        block = text.split(f"# --- From explore/{file} at")[1].split("# --- From explore/")[0]
+        for name in re.findall(r"^(?:def|class) (\w+)", block, flags=re.M):
+            original = re.sub(r"\bmain\.", "", ast.get_source_segment(source, originals[name]))
+            assert ast.dump(ast.parse(original)) == ast.dump(
+                ast.parse(ast.get_source_segment(text, frozen[name]))
+            ), f"{name} differs from explore/{file}"
+            checked.append(name)
+    assert checked == [
+        "_draw_p",
+        "balance_at",
+        "placebo_fail",
+        "placebo_at",
+        "r2_outcome",
+        "r2_estimates",
+        "r3_rows",
+        "incumbent_party_rows",
+        "r3_fits",
+        "r3_estimates",
+        "holm",
+    ]
+    # The functions they call are frozen.py's, checked by the test above.
+
+
+def test_frozen_checks_constants_equal_the_explore_scripts():
+    for name in ("STAND_IN", "PLACEBO_B", "PLACEBO_P", "BALANCE"):
+        assert getattr(fc, name) == getattr(GATE, name), name
+    for name in ("FIELDS", "R3_ELECTIONS", "R3_UNIFORM_H"):
+        assert getattr(fc, name) == getattr(RIVALS, name), name
+    assert (RIVALS.H, RIVALS.KERNEL, RIVALS.SEED) == (fz.H, fz.KERNEL, fz.SEED)
 
 
 def test_frozen_constants_equal_the_explore_scripts():
@@ -380,6 +455,66 @@ def test_every_secondary_estimate_equals_the_exploration_script(world):
         assert estimate(world.real, f"s4_{g}")["estimate"] == pytest.approx(b, abs=1e-6)
 
 
+def test_r2_r3_and_the_validity_checks_equal_the_explore_scripts(world):
+    want = explore_checks(world)
+    pairs = {
+        "r2_2016_minus_pre": want["r2"]["d2016_minus_pre"],
+        "r2_2020_minus_2016": want["r2"]["d2020_minus_2016"],
+        "r3_incumbent_triangular": want["r3"]["incumbent_party"]["triangular"],
+        "r3_incumbent_uniform_10pct": want["r3"]["incumbent_party"]["uniform_10pct"],
+        "r3_all_triangular": want["r3"]["all_rows"]["triangular"],
+        "r3_all_uniform_10pct": want["r3"]["all_rows"]["uniform_10pct"],
+        "placebo_lag_diff": want["lag"],
+        "placebo_lag_pooled": want["placebo"],
+    }
+    pairs |= {f"balance_{k}": v for k, v in want["balance"]["covariates"].items()}
+    for name, w in pairs.items():
+        got = estimate(world.real, name)
+        assert got["confirmatory"] is False, name
+        for field, key in (("estimate", "b"), ("clustered_se", "se"), ("p_value", "ri_p")):
+            if w[key] is None:
+                assert got[field] is None, name
+            else:
+                assert got[field] == pytest.approx(w[key], abs=1e-6), name
+    for k, b in want["r2"]["b"].items():
+        assert estimate(world.real, f"r2_b_{k}")["estimate"] == pytest.approx(b, abs=1e-6)
+    for e, v in want["placebo"]["by_election"].items():
+        assert estimate(world.real, f"placebo_lag_{e}")["estimate"] == pytest.approx(
+            v["b"], abs=1e-6
+        )
+    values, counts = world.real["results"]["values"], world.real["results"]["counts"]
+    assert values["balance_omnibus_p"] == pytest.approx(want["balance"]["omnibus_p"], abs=1e-9)
+    assert counts["placebo_fail"] == want["placebo"]["fail"]
+    assert counts["r3_incumbent_races_no_row"] == want["r3"]["incumbent_party"]["races_no_row"]
+    assert counts["r2_races"] == want["r2"]["d2016_minus_pre"]["n_races"]
+    assert counts["checks_finite"] == 1
+
+
+def test_the_four_declared_secondaries_are_holm_adjusted_together(world):
+    values = world.real["results"]["values"]
+    p = [estimate(world.real, name)["p_value"] for name in A.DECLARED]
+    want = RIVALS.holm(p)
+    assert A.DECLARED == (
+        "s2_diff",
+        "r2_2016_minus_pre",
+        "r2_2020_minus_2016",
+        "r3_incumbent_triangular",
+    )
+    for name, adjusted in zip(A.DECLARED, want, strict=True):
+        assert values[f"holm_{name}"] == pytest.approx(adjusted, abs=1e-9), name
+        assert values[f"holm_{name}"] >= estimate(world.real, name)["p_value"] - 1e-12
+    for name in A.DECLARED:
+        assert any(e["name"] == name for e in world.real["results"]["estimates"])
+
+
+def test_holm_values_are_missing_when_a_declared_p_is_missing():
+    rows = [{"name": n, "p_value": 0.01} for n in A.DECLARED]
+    rows[2]["p_value"] = None
+    assert set(A.holm_values(rows).values()) == {None}
+    rows[2]["p_value"] = 0.04
+    assert A.holm_values(rows) == pytest.approx({f"holm_{n}": 0.04 for n in A.DECLARED}, abs=1e-12)
+
+
 # --- Through confirm-run and unblind
 
 
@@ -388,7 +523,15 @@ def test_only_h1_is_confirmatory_and_the_results_pass_the_runner(world):
         confirmatory = [e["name"] for e in output["results"]["estimates"] if e["confirmatory"]]
         assert confirmatory == ["h1_diff"]
         assert output["results"]["counts"]["estimates_finite"] == 1
-        assert output["results"]["values"] == {"alpha": 0.05, "h": 0.135, "ri_seed": 20261122.0}
+        values = output["results"]["values"]
+        assert {k: values[k] for k in ("alpha", "h", "ri_seed")} == {
+            "alpha": 0.05,
+            "h": 0.135,
+            "ri_seed": 20261122.0,
+        }
+        assert set(values) == {"alpha", "h", "ri_seed", "balance_omnibus_p"} | {
+            f"holm_{n}" for n in A.DECLARED
+        }
 
 
 def test_the_shuffle_swaps_races_and_the_effect_goes_away(world):
@@ -404,7 +547,18 @@ def test_the_shuffle_swaps_races_and_the_effect_goes_away(world):
     assert abs(s["estimate"]) < abs(r["estimate"]) / 2
     assert shuffled["shuffled_check"] == {"alpha": 0.05, "passed": True, "failing": []}
     # Same rows, same races: the shuffle changes sides, never the sample.
-    for key in ("panel_rows", "panel_races", "h1_rows", "h1_races", "h1_null_y"):
+    for key in (
+        "panel_rows",
+        "panel_races",
+        "h1_rows",
+        "h1_races",
+        "h1_null_y",
+        "r2_rows",
+        "r3_incumbent_rows",
+        "r3_all_rows",
+        "placebo_lag_diff_rows",
+        "placebo_lag_pooled_rows",
+    ):
         assert real["results"]["counts"][key] == shuffled["results"]["counts"][key], key
 
 
@@ -510,3 +664,23 @@ def test_the_assignment_table_has_one_row_per_election_and_municipality():
     table = A.assignment_table(frozenset({"3", "1", "2"}))
     assert table.height == 15 and not table.select("election", "cd_ibge").is_duplicated().any()
     assert set(table["sign"].to_list()) == {1.0}
+
+
+# --- The registered specification and its plan
+
+
+def test_the_registered_specification_loads_and_describes_this_analysis():
+    spec = confirm.load_spec(SPEC_FILE.read_bytes())
+    assert spec.id == "0012-incumbency-curse"
+    assert spec.analysis == A.ANALYSIS
+    assert A.check_spec(dict(spec.raw)).draws == 2000
+    hypothesis = " ".join(str(spec.raw["hypothesis"]).split())
+    assert "Forks tried in campaign 0014: f1 (1)." in hypothesis
+    assert "Forks tried in campaign 0017: f1 (1)." in hypothesis
+
+
+def test_the_plan_names_every_declared_secondary_and_the_placebo():
+    text = PAP_FILE.read_text(encoding="utf-8")
+    for name in (*A.DECLARED, "h1_diff", "placebo_lag_diff", "placebo_lag_pooled"):
+        assert f"`{name}`" in text, name
+    assert "confirm/specs/0012-incumbency-curse.yaml" in text

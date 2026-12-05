@@ -247,3 +247,11 @@ data and no build.
 ## Log
 
 - Campaign 0014's pull request: this file, decision 0017 and the campaign.
+- Owner pull request "Register idea 0012 (budget power and incumbency): PAP +
+  spec", 2026-12-05, prepared by a worker for the planner (decided by the
+  planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05);
+  only Gabriel merges it: the plan `confirm/pap/0012-incumbency-curse.md`,
+  the specification `confirm/specs/0012-incumbency-curse.yaml`, and
+  additions to `src/terrain/registered/r0012/` (R2, R3, the balance and
+  lagged-outcome placebo, Holm over four declared secondary estimates). H1
+  is unchanged. Nothing of the confirmation half was read.
