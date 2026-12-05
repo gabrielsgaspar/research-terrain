@@ -112,3 +112,7 @@ Written by the campaign tick from the close-out's categorised friction facts. 1 
 ## 2026-12-04: campaign 0024 (Smoke and green platforms: did candidates with environmental platforms filed before the September 2024 smoke gain votes where the smoke was thicker?)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-05: campaign 0028 (Shows in January-April of an election year: is Paraná towns' early rise in show payments Carnival, or spending moved ahead of the May fiscal rule?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

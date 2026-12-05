@@ -16,6 +16,24 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-05: Shows in January-April: the excess is there, but a placebo year shows it too (idea 0027, issue #792)
+- Tried: campaign 0028 ran a gate (`research/explore-runs/0027/47401418880.md`),
+  a main run (`research/explore-runs/0027/47410230417.md`) and one fork, a
+  placebo in the general-election years 2018 and 2022
+  (`research/explore-runs/0027/47418374413.md`), on the exploration half of
+  Paraná's show payments.
+- Result: the gate and main run passed their rules; `early` (January-April)
+  b 0.183, se 0.06541, p 0.005147. `carn` (February-March) b -0.238, so the
+  excess sits in January (b 0.4077) and April (b 0.2155), not in Carnival,
+  and is as large under term-limited mayors (difference b 0.02765). The
+  placebo gives `early` b 0.1828, p 0.02363 where both readings predicted
+  none, and was killed on power (0.25371517673231514 against 0.25).
+- Why: not known. A rise that also appears in years with no municipal vote
+  may be a calendar or budget pattern, not an electoral one.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0028-show-early-rise/report.md`) recommends `parked`,
+  with no registration.
+
 ## 2026-12-04: Smoke and green platforms: the gate has races and smoke contrast but not the power (idea 0023, issue #773)
 - Tried: campaign 0024 ran a gate (`research/explore-runs/0023/47383172440.md`)
   on the exploration half for 2024 mayoral races, counting races with one

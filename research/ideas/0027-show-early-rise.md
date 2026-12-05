@@ -1,9 +1,9 @@
 ---
 id: "0027"
 title: "Shows in January-April of an election year: Carnival, or spending moved ahead of the May fiscal rule?"
-status: exploring
+status: parked
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 datasets:
   - tcepr_shows_panel
 kill_criteria:
@@ -162,11 +162,18 @@ brief w-next of 2026-12-04), except where marked.
   date alignment (72.3%). No monthly profile, nothing by Carnival month
   and nothing on the January-April term by eligibility was seen.
 
+## Variants tried
+
+- f1 (parent step s4): the comparison windows moved to E in 2018 and 2022
+  (windows 2017-2019 and 2021-2023), in place of 2016 and 2024. Verdict:
+  killed (fork).
+
 ## Status
 
 - 2026-12-04: exploring. Campaign 0028
   (`research/campaigns/0028-show-early-rise/`), as draft until a slot
   frees.
+- 2026-12-05: parked, the recommendation of campaign 0028's close-out report (`research/campaigns/0028-show-early-rise/report.md`); Gabriel accepts it by approving this pull request. The gate and main run passed (`early` b 0.183, p 0.005), but the excess sits in January and April, not Carnival, and a placebo in general-election years shows a similar excess.
 
 ## Log
 
