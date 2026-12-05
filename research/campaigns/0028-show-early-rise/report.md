@@ -62,7 +62,7 @@ Unexplained differences:
   - Payments in the window years: 5976 in `research/explore-runs/0027/47410230417.md` (2015-2017 and 2023-2025) and 4097 in `research/explore-runs/0027/47418374413.md` (2017-2019 and 2021-2023). Different windows by design; the yearly counts in `research/explore-runs/0027/47401418880.md` match.
   - Town-windows with no payment: 23 in `research/explore-runs/0027/47410230417.md` and 27 in `research/explore-runs/0027/47418374413.md`. Different windows by design.
   - Eligible and term-limited town-windows: 266 and 108 in `research/explore-runs/0027/47410230417.md`; 268 and 103 in `research/explore-runs/0027/47418374413.md`. Eligibility is for the next municipal vote and the windows differ, by design.
-  - Towns (199) and town-months (14328) are the same in all three records.
+  - Towns: 199 in all three records. Town-months: 14328 in `research/explore-runs/0027/47410230417.md` and `research/explore-runs/0027/47418374413.md`; the gate record `research/explore-runs/0027/47401418880.md` gives no town-month count.
 
 ## Kill rules applied
 
@@ -104,7 +104,7 @@ fork that survived is one of the number tried at its point, on the exploration h
 - s2: Placebo in general-election years: the January-April term of campaign 0020's model in 2018 and 2022 (neighbours 2017, 20: The envelope allows one question fork, and the ahead/near fork uses the gate's own side result. The 2022 window is also weak: 2021 is a pandemic year with 235 payments and no Ca…
 - s2: Sample fork: the gate or main run on towns above or below the baseline (2013-2014) median of show payments: Every sample fork gets the library rule min_clusters, which is still confirmed: false, so no sample fork can run until Gabriel confirms it.
 - s2: Gate power with a town-clustered variance (each town in both windows): The gate record itself calls its formula a little optimistic. But s4 already checks the realised precision of the same term, so this variant cannot change a decision and would only use fork budget.
-- s4: Carnival dated by its real week: count the Carnival month and the month before it (January-February in 2016 and 2024) in: Only the carn term would change. The inherited rules would read the `early` term of the four-period model, so they would give exactly s4's number and test nothing. As a question fork …
+- s4: Carnival dated by its real week: count the Carnival month and the month before it (January-February in 2016 and 2024) in: Only the carn term would change. The inherited rules read the `early` term of the four-period model, so they would give exactly s4's number and test nothing. As a question fork …
 - s4: Sub-sample by baseline Carnival tradition (towns with February-March show payments in 2013-2014) or by baseline populati: Sample forks need the library rule min_clusters, which is still confirmed: false, so no sample fork can run until Gabriel confirms it.
 - s4: Prior-years window (E-2, E-1, E) for the Carnival split and the monthly profile: Campaign 0020's fork f3 already ran this window on the four-period model. The inherited rules would read exactly that run's early-term precision, so it is a near duplicate.
 - s4: 2020 municipal election as a third window, with COVID controls: It changes both the sample and the specification (the vote moved to November, COVID from March 2020), so it is more than one difference. The plan left 2020 out on purpose.
