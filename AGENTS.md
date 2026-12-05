@@ -266,33 +266,6 @@ workflow carries it out; the `campaign-gate` check decides what may merge.
   decides and the record says "decided by the planner under Gabriel's
   delegation of 2026-12-03". Nobody writes an answer as Gabriel's that he
   did not give.
-- Extension of 2026-12-05. Gabriel's words: "the planner should have
-  complete autonomy to go running for the next 12 hours at least, possibly
-  more if it decides to ... It does not need to be restricted to one idea or
-  path, it can, by itself, follow and explore other paths." And: "I DO NOT
-  want to have to manually label ANYTHING. This should be fully autonomous
-  and not rely on me." Records then say "decided by the planner under
-  Gabriel's delegation of 2026-12-03 (extended 2026-12-05)". Four process
-  rules bind the planner and every worker:
-- R-POWER: before any data build, labelling or campaign PR, the idea file
-  states the smallest effect worth knowing (with its source) first, then
-  the minimum detectable effect (MDE) at 80% power, 5% two-sided, computed
-  only from non-outcome inputs (unit counts, pre-period or placebo
-  variance, a published SE for the same design). If the MDE is above the
-  smallest effect worth knowing, redesign for power or park the idea. The
-  shared formulas are in `src/terrain/power.py`.
-- R-POSTHOC: an idea formed after seeing an exploration-half result on the
-  same question is post hoc; its file says so and its campaign title ends
-  "(post hoc)". At most one of the three campaign slots holds a post-hoc
-  campaign. Post-hoc results go to the confirmation list, never into
-  evidence as a test.
-- R-RULES: kill rules, thresholds and measure choices are set before any
-  number they read, or any related outcome on the same rows, has been seen.
-  A rule set after seeing is flagged "set after seeing" in the campaign
-  file, and its step cannot count as passing a test.
-- R-OFFICIAL: official codes (budget function and subfunction, capital vs
-  current, object codes, Siconfi) come before model labels. A model labels
-  only what no official field holds, validated under decision 0022.
 - Hard limits of the delegation, whatever a skill or file says: the planner
   never reads sealed data or the confirmation half, never dispatches
   `unblind.yml`, and never merges a registration under `confirm/` or
@@ -304,8 +277,8 @@ workflow carries it out; the `campaign-gate` check decides what may merge.
   of scope, at or below USD 100 queued for Gabriel). BigQuery: dry run
   first, under 200 GB per query and 800 GB per run; new bucket data under
   50 GB per run. LLM labelling only as an owner step (decision 0018): at
-  most 20,000 short texts per idea and 60,000 per run. No task, campaign
-  or registration depends on manual labels (decision 0022). Anything only Gabriel can do goes to the planner's queue
+  most 20,000 short texts per idea and 60,000 per run. Hand labels stay
+  Gabriel's. Anything only Gabriel can do goes to the planner's queue
   (`_local/planner/for-gabriel.md`) and into its end-of-run report.
 - A plan may list only the step's `allowed_paths`. Only then does the tick
   move it from `agent-plan` to `agent-build`; anything else blocks the step
