@@ -221,3 +221,11 @@ smaller or more frequent disasters, or in other states.
 
 - Owner pull request "Idea 0018: flood blame, parked at the counts check":
   this file.
+- Owner pull request "Register idea 0018's design (0018_flood_blame)",
+  2026-12-04, at Gabriel's request ("Register RS-floods design"): the plan
+  `confirm/pap/0018-flood-blame.md`, the specification
+  `confirm/specs/0018-flood-blame.yaml` and the registered analysis
+  `src/terrain/registered/r0018/`; data in the owner data pull request
+  (UFRGS layers, RS general-election sections, `flood_places`). The status
+  stays parked: the idea waits for its confirmation run, not for
+  exploration. No vote outcome was read on either half.

@@ -1,0 +1,51 @@
+# Idea 0018, the RS 2024 floods. Copied from confirm/specs/TEMPLATE.yaml; plan in
+# confirm/pap/0018-flood-blame.md. Registered when merged to main; never edited afterwards
+# (a change is a new file).
+#
+# Where the template assumes close races (decision 0008), the fields are filled honestly
+# for this design, within what terrain.confirm.load_spec accepts:
+# - treatment.design is close_pair_swap because it names the runner's only shuffle: in
+#   confirm-run every unit's two sides are swapped on a coin flip. Here a unit is a 2024
+#   polling place of the Guaíba basin and its sides are (flooded, dry), so the shuffled
+#   treatment is independent of the real one. There are no close races.
+# - outcome.window is term_years: the outcome is the vote at the end of the 2021-2024 term,
+#   in which the flood fell, against its start (2020 -> 2024). The placebo uses the term
+#   before (2016 -> 2020).
+# - predicted_sign is two_sided: the plan does not favour blind retrospection (negative)
+#   over rewarding relief (positive).
+id: 0018-flood-blame
+idea: research/ideas/0018-flood-blame.md
+registered: 2026-12-04
+hypothesis: >-
+  Within a town of the Guaíba basin, the change from 2020 to 2024 in the first-round
+  mayoral vote share of the party of the 2020 winner (followed through mergers and 2024
+  federations) at polling places inside the validated Sentinel-2 flood extent of 6 and 8
+  May 2024 differs from the change at dry polling places of the same town. Forks tried:
+  none (no campaign ran on idea 0018).
+predicted_sign: two_sided
+sample: confirm
+outcome:
+  dataset: section_votes
+  variable: mayor_party_share_change
+  window: term_years
+treatment:
+  design: close_pair_swap
+  bandwidth_rule: >-
+    None: no close races. Within-town flooded vs dry polling places, change 2020 -> 2024;
+    a unit is a 2024 polling place of the Guaíba basin with a panel_id also found among
+    the town's 2020 places, in a town with at least one flooded and one dry such place.
+exposure: flooded
+fixed_effects: [municipality]
+inference:
+  method: randomisation
+  draws: 2000
+  cluster: municipality
+seed_policy: >-
+  The shuffle's seed is fixed by this file's hash (terrain.confirm); randomisation
+  inference re-assigns flooded within town with numpy PCG64 seed 20261204, logged in the
+  ledger's values.
+analysis: 0018_flood_blame
+pap_commit: b188bf544ce50c1b858cf1aca54596577834c731
+params:
+  ri_seed: 20261204
+  alpha: 0.05
