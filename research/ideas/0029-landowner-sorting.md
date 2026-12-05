@@ -1,9 +1,9 @@
 ---
 id: "0029"
 title: "Landowner mayors: is the pre-election jump in rural land tax sorting or noise?"
-status: exploring
+status: parked
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 datasets:
   - landowner_mayor_panel
 kill_criteria:
@@ -158,6 +158,14 @@ except where marked "suggested by the designer".
 
 - 2026-12-04: exploring. Campaign 0030 (`research/campaigns/0030-landowner-sorting/`), as draft
   until the planner activates it.
+- 2026-12-05: parked; campaign 0030 stopped before it ran (R-POWER, decided by the planner
+  under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Power pre-check: the
+  smallest effect worth knowing is the 0.15 log-point jump this idea's gate tests (idea 0017's
+  k2 effect size); the minimum detectable jump at 80% power, 5% two-sided, is 2.8016 x 0.123 =
+  0.345 log points, from the e-1 placebo's SE of 0.123 in
+  `research/campaigns/0019-landowner-mayors/report.md`, over twice 0.15. Averaging three
+  correlated lags cannot close that gap. The idea is also post hoc (formed after campaign
+  0019's placebo), and the parent H1 had the wrong sign.
 
 ## Log
 
