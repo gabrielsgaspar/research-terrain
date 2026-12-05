@@ -1,4 +1,6 @@
-"""Idea 0012's registered analysis, `0012_incumbency_curse` (campaign 0014's main run).
+"""Idea 0012's registered analysis, `0012_incumbency_curse`.
+
+Plan: confirm/pap/0012-incumbency-curse.md.
 
 The design is run 45252259366's (`explore/0012_incumbency_main.py`, campaign 0014, step
 s4), ported unchanged through `frozen.py`: close mayoral races, triangular kernel, h =
@@ -14,6 +16,12 @@ municipality (CR1), and randomisation inference by re-flipping races (2,000 draw
   (`finalist_wins_next`, eligible finalists), S3 (party and finalist run again), S4
   (connected parties), S5 (town money), and the run's six robustness fits (their p values
   are clustered, not randomisation, p values).
+- Added with the plan, through `frozen_checks.py`: R2 (the 2016 cohort and 2020 minus 2016)
+  and R3 (like for like with Klasnja and Titiunik) from run 46453391050
+  (`explore/0012_curse_rivals.py`); the gate's balance and lagged-outcome placebo (run
+  45246860634, `explore/0012_incumbency_gate.py`); and the H1 contrast with the lagged
+  outcome as Y (`placebo_lag_diff`). The plan's four declared secondary estimates
+  (`DECLARED`) are Holm-adjusted together; the adjusted p's are the values `holm_<row>`.
 
 Treatment. Idea 0012 is national (decision 0011): the analysis is registered with
 `national=True`, so the runner gives it both confirmation halves. The confirmation half's
@@ -47,6 +55,7 @@ import polars as pl
 
 from terrain import confirm
 from terrain.registered.r0012 import frozen as fz
+from terrain.registered.r0012 import frozen_checks as fc
 
 REPO = Path(__file__).resolve().parents[4]
 MANIFESTS = REPO / "data" / "manifests" / "build"
@@ -66,6 +75,8 @@ SPEC_FIELDS: dict[tuple[str, ...], Any] = {
     ("params",): {"h": fz.H, "kernel": fz.KERNEL, "ri_seed": fz.SEED, "alpha": ALPHA},
 }
 MIN_DRAWS = 100
+# The plan's declared secondary estimates, Holm-adjusted together (section 6).
+DECLARED = ("s2_diff", "r2_2016_minus_pre", "r2_2020_minus_2016", "r3_incumbent_triangular")
 
 
 @dataclass(frozen=True)
@@ -167,6 +178,14 @@ def analyse_panel(panel: pl.DataFrame, draws: int) -> dict[str, Any]:
         for e in fz.ELECTIONS
     }
     results["panel"] = {"rows": int(table.height), "races": int(fz.n_races(table))}
+    results["r2"] = fz._clean(fc.r2_outcome(table, "party_wins_next", signs))
+    results["r3"] = fz._clean(fc.r3_estimates(table, signs))
+    results["balance"] = fz._clean(fc.balance_at(table, signs, fz.H, fz.KERNEL))
+    results["placebo"] = fz._clean(fc.placebo_at(table, signs, fz.H))
+    lag = fz.h1_difference(table, fc.STAND_IN, signs)
+    results["placebo_lag_diff"] = fz._clean(
+        {**fz._fields(lag, fz.DIFF_FIELDS), "b_pre": lag["b_pre"], "b_post": lag["b_post"]}
+    )
     return results
 
 
@@ -240,6 +259,30 @@ def ledger_results(results: dict[str, Any]) -> dict[str, Any]:
         _row(f"s5_{k}", s5[k]) for k in ("e2016_total", "e2020_total", "e2020_pix", "diff_total")
     ]
     est += [_row(f"rob_{k}", v, p="p_cluster") for k, v in results["robustness"].items()]
+    r2, r3 = results["r2"], results["r3"]
+    est.append(_row("r2_2016_minus_pre", r2["d2016_minus_pre"]))
+    est.append(_row("r2_2020_minus_2016", r2["d2020_minus_2016"]))
+    est += [
+        {"name": f"r2_b_{k}", "estimate": _num(b), "p_value": None, "confirmatory": False}
+        for k, b in r2["b"].items()
+    ]
+    for sample, short in (("incumbent_party", "incumbent"), ("all_rows", "all")):
+        est += [_row(f"r3_{short}_{k}", r3[sample][k]) for k in ("triangular", "uniform_10pct")]
+    est.append(_row("placebo_lag_diff", results["placebo_lag_diff"]))
+    placebo = results["placebo"]
+    est.append(_row("placebo_lag_pooled", placebo))
+    est += [
+        {
+            "name": f"placebo_lag_{e}",
+            "estimate": _num(v["b"]),
+            "p_value": None,
+            "confirmatory": False,
+            "clustered_se": _num(v["se"]),
+        }
+        for e, v in placebo["by_election"].items()
+    ]
+    balance = results["balance"]
+    est += [_row(f"balance_{k}", v) for k, v in balance["covariates"].items()]
 
     counts: dict[str, int] = {
         "panel_rows": results["panel"]["rows"],
@@ -255,13 +298,46 @@ def ledger_results(results: dict[str, Any]) -> dict[str, Any]:
         "rob_controls_null": results["robustness"]["controls_fe"]["n_null_controls"],
         "federation_rows_2020": results["counts"]["federation_rows_2020"],
         "estimates_finite": int(bool(results["estimates"]["finite"])),
+        "r2_rows": r2["d2016_minus_pre"]["n_units"],
+        "r2_races": r2["d2016_minus_pre"]["n_races"],
+        "r3_incumbent_rows": r3["incumbent_party"]["triangular"]["n_units"],
+        "r3_incumbent_races_no_row": r3["incumbent_party"]["races_no_row"],
+        "r3_incumbent_races_two_rows": r3["incumbent_party"]["races_two_rows"],
+        "r3_all_rows": r3["all_rows"]["triangular"]["n_units"],
+        "placebo_lag_diff_rows": results["placebo_lag_diff"]["n_units"],
+        "placebo_lag_pooled_rows": placebo["n_units"],
+        "checks_finite": int(
+            all(
+                fz._all_finite(results[k])
+                for k in ("r2", "r3", "balance", "placebo", "placebo_lag_diff")
+            )
+        ),
     }
+    if placebo["fail"] is not None:
+        counts["placebo_fail"] = int(placebo["fail"])
+    counts.update(
+        {f"balance_{k}_rows": int(v["n_units"]) for k, v in balance["covariates"].items()}
+    )
     counts.update({f"races_h_{k}": n for k, n in results["races_h"].items()})
     for key in ("rows_outside_half", "races_swapped", "draws"):
         if key in results:
             counts[key] = int(results[key])
-    values = {"h": fz.H, "alpha": ALPHA, "ri_seed": float(fz.SEED)}
+    values: dict[str, float | None] = {"h": fz.H, "alpha": ALPHA, "ri_seed": float(fz.SEED)}
+    values["balance_omnibus_p"] = _num(balance["omnibus_p"])
+    values.update(holm_values(est))
     return {"estimates": est, "counts": counts, "values": values}
+
+
+def holm_values(estimates: list[dict[str, Any]]) -> dict[str, float | None]:
+    """`holm_<row>`: the Holm-adjusted p of each declared secondary estimate (`DECLARED`).
+
+    The adjustment is the rivals script's `holm`; if any of the four p's is missing, every
+    adjusted p is None.
+    """
+    by_name = {e["name"]: e["p_value"] for e in estimates}
+    p = [by_name[name] for name in DECLARED]
+    adjusted = fc.holm([float("nan") if v is None else v for v in p])
+    return {f"holm_{name}": _num(v) for name, v in zip(DECLARED, adjusted, strict=True)}
 
 
 def check_spec(spec: dict[str, Any]) -> Settings:
