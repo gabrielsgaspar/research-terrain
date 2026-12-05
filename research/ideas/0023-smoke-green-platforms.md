@@ -1,7 +1,7 @@
 ---
 id: "0023"
 title: "Smoke and green platforms in the 2024 municipal election"
-status: exploring
+status: dead
 created: 2026-12-04
 updated: 2026-12-04
 datasets:
@@ -188,6 +188,11 @@ vote was read.
 
 - 2026-12-04: exploring. Data pull requests first; campaign 0024 once the
   data is built.
+- 2026-12-04: dead, the recommendation of campaign 0024's close-out report (`research/campaigns/0024-smoke-green-platforms/report.md`); Gabriel accepts it by approving this pull request. The gate passed the race count (689) and the smoke gap (0.2200 AOD) but the minimum detectable effect was 7.062 pp against a limit of 3 pp (k3), and no fork was declared.
+
+## Variants tried
+
+- None: no fork was declared.
 
 ## Log
 
