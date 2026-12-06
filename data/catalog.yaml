@@ -2921,6 +2921,24 @@ datasets:
       matches no municipality, only in sealed (the sealed line is pinned in
       tests/test_split.py). Built by src/terrain/builds/tcepr_shows_panel.py.
 
+  - name: mides_shows_panel
+    source: built from mides_shows and mides_commitment_counts and the two exploration lists, exploration half only
+    licence: as its sources (Base dos Dados lists no licence; MiDES is published by the World Bank); only counts and estimates are published
+    derived: data/derived/mides_shows_panel/
+    status: planned
+    contract: data/contracts/mides_shows_panel.md
+    notes: >
+      Idea 0034, campaign 0034 (step s2 runs it). Exploration half only
+      (both exploration lists): rows of towns outside them are never written
+      anywhere, so there is no sealed line; an owner build adds the
+      confirmation half later. payments.parquet: MiDES show rows of
+      exploration-half towns of measured states with the payment flag.
+      town_month.parquet: payments per town and month of 2003-2025 with the
+      reported flag. windows.parquet: election windows (E-1 to E+1) covered
+      only if all 36 months are reported. coverage.parquet: counts per state
+      and year. A state with commitment counts but no show row is not
+      measured. Built by src/terrain/builds/mides_shows_panel.py.
+
   - name: tesouro_finbra
     source: "Tesouro Nacional, Tesouro Transparente publication 'FINBRA - Dados Contábeis dos Municípios - 1989 a 2012' (https://www.tesourotransparente.gov.br/publicacoes/finbra-dados-contabeis-dos-municipios-1989-a-2012), files for 2005 to 2012"
     licence: "Open Data Commons ODbL (Tesouro Transparente's open-data terms; the publication page names no other licence)"
