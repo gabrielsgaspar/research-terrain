@@ -1,7 +1,7 @@
 ---
 id: "0033"
 title: "Did rapporteur (RP9) money end the incumbency curse? The 2020 cohort's jump against the RP9 money its town got"
-status: proposed
+status: exploring
 created: 2026-12-06
 updated: 2026-12-06
 datasets:
@@ -271,6 +271,9 @@ variant search on a rival test adds forking paths):
 - 2026-12-06: proposed (brief w-rp9 of the planner, 2026-12-05; decided
   by the planner under Gabriel's delegation of 2026-12-03, extended
   2026-12-05). The campaign waits for the `rp9_panel` run.
+- 2026-12-06: exploring. Campaign 0033 (`research/campaigns/0033-rp9-reversal/`)
+  activated by the planner in campaign 0027's slot, after the `rp9_panel`
+  build (run 47645392707) merged.
 
 ## Log
 
