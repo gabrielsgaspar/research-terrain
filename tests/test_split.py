@@ -229,6 +229,7 @@ SEALED = {
     "mayor_finance_panel": "sealed/outcomes/mayor_finance_panel/",
     "amendments_monthly": "sealed/outcomes/amendments_monthly/",
     "amendments_objects": "sealed/outcomes/amendments_objects/",
+    "rp9_panel": "sealed/outcomes/rp9_panel/",
     "tcepr_shows_panel": "sealed/outcomes/tcepr_shows_panel/",
     "platform_segments": "sealed/outcomes/platform_segments/",
     "platform_adaptation": "sealed/outcomes/platform_adaptation/",
