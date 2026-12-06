@@ -38,12 +38,12 @@ These are exploration-half results, and the idea is post hoc (R-POSTHOC). Nothin
 Limits:
 
 - One half of the municipalities, and a noise stand-in for the outcome, so the real outcome was never read.
-- The idea's pre-check said the national design needs a first-stage slope of at least 0.50. The observed slope, 0.208, is well below that, so the national MDE (0.0297) is about twice the effect worth knowing (0.015). A larger F does not help: F measures how sure the slope is, not how large.
+- The idea's pre-check said the national design needs a first-stage slope far larger than the one observed. The observed slope, 0.208, is well below that, so the national MDE (0.0297) is about twice the effect worth knowing (0.015). A larger F does not help: F measures how sure the slope is, not how large.
 - The close-race and triple designs are further from power (shortfalls 0.0709 and 0.0718).
 
 Unexplained differences:
 
-- None found. The gate is the only run record of this campaign. The pre-check numbers in the idea file (an SE of 0.0129 and 5,356 races) are planning inputs, not run records, so they are limits and not differences.
+- None found. The gate is the only run record of this campaign. The pre-check figures in the idea file (a standard error and a race count) are planning inputs, not run records, so they are limits and not differences.
 
 ## Kill rules applied
 

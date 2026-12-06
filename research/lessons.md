@@ -26,8 +26,8 @@ Format:
   0.0268). The national minimum detectable effect, 0.0297, was above the effect
   worth knowing, 0.015 (shortfall 0.0147), so the step was killed on power. The
   close-race and triple designs fell short by 0.0709 and 0.0718.
-- Why: the idea's pre-check said the national design needs a slope of at least
-  0.50; the slope is 0.208. A strong F says the slope is certain, not large.
+- Why: the idea's pre-check said the national design needs a much larger
+  slope; the slope is 0.208. A strong F says the slope is certain, not large.
   Money weight rises with small budgets, but not steeply enough.
 - Implication: idea 0031 is recommended `dead`. Bound the first-stage slope
   from an earlier record before filing a design whose power bar scales with it
