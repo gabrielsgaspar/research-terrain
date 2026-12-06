@@ -1136,6 +1136,27 @@ datasets:
       pinned in tests/test_split.py). Built by
       src/terrain/builds/amendments_monthly.py.
 
+  - name: rp9_panel
+    source: built from cgu_amendments, municipalities and ibge_population_annual, split by half
+    licence: public (CGU, IBGE), as its sources
+    derived: data/derived/rp9_panel/
+    sealed: sealed/outcomes/rp9_panel/
+    status: planned
+    contract: data/contracts/rp9_panel.md
+    notes: >
+      Idea 0033 (Paper 1, the RP9 rival): one row per municipality and year
+      2020-2024 with the rapporteur-general's (RP9) amendment money, the CGU
+      file's own rows (Tipo de Emenda "Emenda de Relator", Ano da Emenda
+      2020-2022): paid to the town government and to every recipient in the
+      town (CGU PorFavorecido, by payment month, also January-September), the
+      value of RP9 agreements whose place of spending is the town (CGU
+      Convenios, by publication date), the population and three sums per
+      inhabitant. About half of the paid value goes to recipients in the
+      Federal District (banks, Caixa, federal bodies) and names no town; the
+      agreements cover much of it. Exploration-half rows in derived, the rest
+      sealed (the sealed line is pinned in tests/test_split.py). Built by
+      src/terrain/builds/rp9_panel.py.
+
   - name: amendments_objects
     source: built from tse_general, cgu_amendments, tse_results, tse_candidates, municipalities and camara_deputies, with data/reference/pix_object_labels.yaml, split by half
     licence: public (TSE, CGU), as its sources
