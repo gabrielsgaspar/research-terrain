@@ -1,7 +1,7 @@
 ---
 id: "0026"
 title: "Brokers on the ballot, follow-up: health-claim candidacies after a SAMU base, without towns served from next door, in shares and counts"
-status: promising
+status: parked
 created: 2026-12-04
 updated: 2026-12-06
 datasets:
@@ -198,7 +198,7 @@ brief w-next of 2026-12-04), except where marked.
   (`municipal_neighbours`); then campaign 0027
   (`research/campaigns/0027-brokers-neighbours/`), as draft until a slot
   frees.
-- 2026-12-06: promising, the recommendation of campaign 0027's close-out report (`research/campaigns/0027-brokers-neighbours/report.md`); Gabriel accepts it by approving this pull request. The idea as first written met its kill criterion on power in both plan steps (s2 and s4); the two variants (f1, f2) passed their rules on the exploration half, and nothing here is a finding.
+- 2026-12-06: parked, by the planner under Gabriel's delegation (2026-12-03, extended 2026-12-05), instead of the close-out's recommendation (`promising`). Campaign 0027 (`research/campaigns/0027-brokers-neighbours/report.md`): both plan steps were killed on power; the two forks only changed what power is read from. Where power was enough (fork f2, detectable change 0.168 of the baseline) the health count went up, not down (coef 0.08356, se 0.05538), so a fall of that size is not seen. Fork f2's sample (1192 towns) differs from the main run's (595) for a reason the records do not give. The idea is post hoc (designed after campaign 0022's results), so under the 2026-12-05 rule R-POSTHOC it carries no evidence. No registration.
 
 ## Log
 
