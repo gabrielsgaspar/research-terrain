@@ -1,0 +1,29 @@
+{
+  "dataset": "rp9_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/rp9_panel/dd57a3323046c303/",
+  "created_at": "2026-12-06T11:44:33.979531+00:00",
+  "code_commit": "f2ee5a9559bbfd9f9e84f3f9448a62ad84b01df2",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/rp9_panel/dd57a3323046c303/town_year.parquet",
+      "sha256": "fa14ef99f2408265bf9373565796b31f30665fff8902fe77355129dcce7b0a9a",
+      "bytes": 326085
+    }
+  ],
+  "notes": "budget_years=(2020, 2021, 2022), years=2020-2024, towns=5571; rp9_codes=2020:277,2021:31,2022:23, codes_author_8100=331, other_rapporteur_codes=0; rp9_payment_rows=172663, type_mismatch=0, no_month=0, first=2020-01, last=2026-11; rp9_payments_outside_years=2025:907/884231375.01,2026:721/446936443.91; rp9_agreement_rows=8400, agreements=8211, listed_twice=189; rp9_agreements_outside_years=2006:1/146250.00,2007:7/286792830.05,2008:3/45919488.04,2009:5/71139159.36,2010:8/193801436.05,2011:75/3975280434.65,2012:34/2717648019.65,2013:41/3760944393.53,2014:104/2422589004.47,2015:14/216992446.51,2016:26/376782450.08,2017:44/721280533.92,2018:198/622567636.36,2019:87/476076507.78,2026:1/58991596.21; paid_2020: rows=109178, value_brl=6771054381.53, matched_brl=6504592550.11, matched_share=0.9606, df_brl=3257418709.68, gov_brl=745631776.45; paid_2021: rows=41018, value_brl=9957310147.31, matched_brl=9922844583.90, matched_share=0.9965, df_brl=6913192410.40, gov_brl=733226399.37; paid_2022: rows=10839, value_brl=11439397630.43, matched_brl=11420816180.51, matched_share=0.9984, df_brl=8322605845.64, gov_brl=1664279189.44; paid_2023: rows=7332, value_brl=4288394131.81, matched_brl=4278489946.50, matched_share=0.9977, df_brl=494774632.59, gov_brl=2970075885.18; paid_2024: rows=2668, value_brl=1776391284.16, matched_brl=1772486760.64, matched_share=0.9978, df_brl=76840173.75, gov_brl=1468204561.71; agreed_2020: rows=1107, value_brl=2336422751.76, matched_brl=1255251762.36, matched_share=0.5373, df_brl=0.00; agreed_2021: rows=4753, value_brl=5596565552.64, matched_brl=4592309574.15, matched_share=0.8206, df_brl=0.00; agreed_2022: rows=1680, value_brl=2149330706.14, matched_brl=1599988847.89, matched_share=0.7444, df_brl=0.00; agreed_2023: rows=17, value_brl=26822015.00, matched_brl=23672015.00, matched_share=0.8826, df_brl=0.00; agreed_2024: rows=6, value_brl=8714947.41, matched_brl=8714947.41, matched_share=1.0000, df_brl=0.00; paid_dropped_no_municipality=2020:1662,2021:725,2022:132,2023:15,2024:2; paid_dropped_unmatched=2020:186,2021:46,2022:30,2023:26,2024:11; agreed_dropped_no_municipality=2020:288,2021:433,2022:168,2023:3; agreed_dropped_unmatched=2020:3,2021:24,2022:5; floored_to_zero=rp9_gov_paid:0,rp9_gov_paid_jan_sep:1,rp9_all_paid:0,rp9_all_paid_jan_sep:0,rp9_agreed:0,rp9_agreed_jan_sep:0; exploration_half: rows=13915, towns=2783, towns_with_gov_paid=2172, towns_with_all_paid=2301, towns_with_agreed=1663, rows_without_population=5; paid_top_unmatched_2020=PA/SANTA ISABEL DO PARA:34, BA/MUQUEM DE SAO FRANCISCO:30, CE/ITAPAGE:23, PE/IGUARACI:23, RN/PRESIDENTE JUSCELINO:22, SP/EMBU:17, RN/OLHODAGUA DO BORGES:13, PB/SERIDO:7, RN/AUGUSTO SEVERO:6, MT/SANTO ANTONIO DO LEVERGER:4; paid_top_unmatched_2021=SP/EMBU:11, PA/SANTA ISABEL DO PARA:8, BA/MUQUEM DE SAO FRANCISCO:5, BA/SANTA TERESINHA:4, CE/ITAPAGE:3, PE/IGUARACI:3, RN/PRESIDENTE JUSCELINO:3, MG/DONA EUSEBIA:2, MT/SANTO ANTONIO DO LEVERGER:2, PA/ELDORADO DOS CARAJAS:2; paid_top_unmatched_2022=SP/EMBU:4, PA/ELDORADO DOS CARAJAS:3, RN/AUGUSTO SEVERO:3, RN/PRESIDENTE JUSCELINO:3, SE/AMPARO DE SAO FRANCISCO:3, BA/MUQUEM DE SAO FRANCISCO:2, BA/SANTA TERESINHA:2, MG/DONA EUSEBIA:2, PA/SANTA ISABEL DO PARA:2, SP/BIRITIBAMIRIM:2; paid_top_unmatched_2023=SP/BIRITIBAMIRIM:4, PA/SANTA ISABEL DO PARA:3, RN/OLHODAGUA DO BORGES:3, MT/POXOREO:2, RN/AUGUSTO SEVERO:2, RN/PRESIDENTE JUSCELINO:2, SP/EMBU:2, TO/FORTALEZA DO TABOCAO:2, MG/DONA EUSEBIA:1, MG/PASSAVINTE:1; paid_top_unmatched_2024=RN/PRESIDENTE JUSCELINO:2, TO/FORTALEZA DO TABOCAO:2, BA/MUQUEM DE SAO FRANCISCO:1, MG/DONA EUSEBIA:1, MG/SAO THOME DAS LETRAS:1, MT/POXOREO:1, PA/ELDORADO DOS CARAJAS:1, PB/SERIDO:1, SE/AMPARO DE SAO FRANCISCO:1",
+  "inputs": [
+    "data/raw/cgu/amendments/2026-11-16/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json",
+    "data/raw/ibge/population_annual/2026-11-13/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/rp9_panel/dd57a3323046c303/town_year.parquet",
+      "sha256": "e2a033737b1f331804b7b425b4734741472087bb6df377418a7a899c4d218613",
+      "bytes": 317980
+    }
+  ]
+}
