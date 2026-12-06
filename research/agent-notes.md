@@ -43,6 +43,7 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N021] (builder) Before the first commit of a task that adds a fork script, list each rule the issue states for it and test each one, then run ruff and pytest, because a fix round cost one extra review. From: campaign 0022, s3 had 1 fix round. Added 2026-12-04.
 - [N022] (design) Before filing, count the pairs each design gets at the widest window the idea allows, so a count that falls short is found before the run. From: campaign 0023, s3 and s4 did not run after s2 stopped. Added 2026-12-04.
 - [N023] (design) Before declaring a power fork, check that its stand-in can lower the detectable effect at the race count the design has, so the fork is not a repeat of the stop. From: campaign 0026, s3 and s4 not run after s2 stopped. Added 2026-12-04.
+- [N024] (builder) Before the first commit of a task that adds an explore script, list each rule the issue states for it and test each one, then run ruff and pytest, so no fix round is needed. From: campaign 0028, s3 had 1 fix round. Added 2026-12-05.
 
 ## Scoreboard
 
@@ -66,3 +67,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0026 | 6 | 0 | 0 | 0 | 1.6 | 1 | 0 | 0 |
 | 0019 | 10 | 1 | 0 | 0 | 3.6 | 0 | 1 | 1 |
 | 0024 | 5 | 0 | 0 | 0 | 0.8 | 0 | 0 | 0 |
+| 0028 | 6 | 0 | 1 | 0 | 6.0 | 1 | 0 | 0 |
