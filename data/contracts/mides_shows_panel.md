@@ -34,8 +34,9 @@ file without one of the columns above, stops the build.
 - **Net value:** `vl_net` = `value` - `valor_anulacao` (null as 0); `fully_reversed` if
   `vl_net` <= 0.
 - **Element rule** (`element_rule`), per state: `text` if more than half of the state's
-  exploration-half rows have `element_from` = `none`, else `code`. (The rule reads the
-  exploration half only, so no confirmation-half row decides a measure.)
+  rows have `element_from` = `none`, else `code`. The rule counts all of the state's
+  `mides_shows` rows left after `bad_key` and the duplicate drop, before the exploration-half
+  restriction. Only the resulting word (`text` or `code`) is written.
 - **`payment`:** not `fully_reversed` and (`element_rule` = `text`, or `element` in
   ("36", "39"), or `subfunction` = "392").
 - **Measured states:** the states with at least one row in `mides_shows.parquet`. A state

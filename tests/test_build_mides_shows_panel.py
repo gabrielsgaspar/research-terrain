@@ -243,6 +243,34 @@ def test_exactly_half_none_keeps_the_code_rule():
     assert panel.element_rules(prepared(rows)) == {"SP": "code"}
 
 
+def test_element_rule_reads_all_of_the_states_rows_not_only_the_half(tmp_path):
+    none = {"element": "30", "element_from": "none", "subfunction": ""}
+    code = {"element": "30", "element_from": "code", "subfunction": ""}
+    rows = [
+        # SP: the half (A1) has no `none` row, the whole state has 4 of 6 -> text
+        show(muni=A1, n=1, **code),
+        show(muni=A1, n=2, **code),
+        *[show(muni=A3, n=i, **none) for i in range(1, 5)],
+        # MG: the half (M1) has 2 of 2 `none`, the whole state 2 of 6 -> code
+        show(uf="MG", muni=M1, n=1, **none),
+        show(uf="MG", muni=M1, n=2, **none),
+        *[show(uf="MG", muni=OUTSIDE, n=i, **code) for i in range(1, 5)],
+    ]
+    store = MemoryStore()
+    manifests = stage(store, shows=rows, counts=counts_rows("SP", A1) + counts_rows("MG", M1))
+    manifest = run(store, manifests, tmp_path)
+    pay = read(store, files_by_name(manifest)["payments.parquet"])
+    by_state = {
+        uf: (
+            pay.filter(pl.col("sigla_uf") == uf)["element_rule"].unique().to_list(),
+            pay.filter(pl.col("sigla_uf") == uf)["payment"].to_list(),
+        )
+        for uf in ("SP", "MG")
+    }
+    assert by_state["SP"] == (["text"], [True, True])
+    assert by_state["MG"] == (["code"], [False, False])
+
+
 @pytest.mark.parametrize("seed", SEEDS)
 def test_payment_rule_against_an_oracle(seed):
     rng = random.Random(seed)

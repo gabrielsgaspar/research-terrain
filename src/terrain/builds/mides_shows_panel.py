@@ -566,8 +566,9 @@ def build(
         pl.col("ano").is_between(YEARS[0], YEARS[-1]) & pl.col("mes").is_between(1, 12)
     )
 
+    # The rule reads all of a state's rows (after bad_key and dedupe), as the issue words it.
+    rules = element_rules(deduped)
     half = deduped.filter(pl.col("cd_ibge").is_in(sorted(explore)))
-    rules = element_rules(half)
     pay = payments(half, rules)
     town_list = towns(counts, explore, measured)
     tm = town_month(town_list, in_grid, pay)
