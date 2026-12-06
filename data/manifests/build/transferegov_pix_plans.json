@@ -1,0 +1,27 @@
+{
+  "dataset": "transferegov_pix_plans",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/transferegov_pix_plans/e2293b1644f307e1/",
+  "created_at": "2026-12-06T16:34:34.415473+00:00",
+  "code_commit": "3255938dc6ec51224fb30c28f9fac632f7c10f40",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/transferegov_pix_plans/e2293b1644f307e1/plans.parquet",
+      "sha256": "5354d1c77bba4c5a4be9fc84a9d1a4a5a3e33d7077b51e5d349bb1bf939b7b99",
+      "bytes": 2024430
+    }
+  ],
+  "notes": "plans=58990; beneficiaries=5540 (federal_district=1, municipality=5511, state=26, unmatched=2); plans by recipient (federal_district=16, municipality=57287, state=1672, unmatched=15); value_matched_share=0.9997; unread_function_fields=0; executors_of_unknown_plans=0, plans_without_executor=1553, plans_without_work_plan=1510; with_function_by_plan_year: 2020=1627/1629, 2021=4664/4702, 2022=8211/8514, 2023=9183/9273, 2024=10906/10934, 2025=12812/13177, 2026=9460/10761; adpf_legacy_plans=34337; exploration_half: plans=28876, towns=2757",
+  "inputs": [
+    "data/raw/transferegov/especiais/2026-12-06/_MANIFEST.json"
+  ],
+  "sealed_files": [
+    {
+      "path": "sealed/outcomes/transferegov_pix_plans/e2293b1644f307e1/plans.parquet",
+      "sha256": "bfad93467110be915d58e1f56529cd752e9322add6fa254fb8399690b4363d39",
+      "bytes": 2180872
+    }
+  ]
+}
