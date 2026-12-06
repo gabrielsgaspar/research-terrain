@@ -1,0 +1,89 @@
+{
+  "dataset": "transferegov_pix_plans",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/transferegov/especiais/2026-12-06/",
+  "created_at": "2026-12-06T11:58:29.691729+00:00",
+  "code_commit": "f2ee5a9559bbfd9f9e84f3f9448a62ad84b01df2",
+  "sources": [
+    {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/entes",
+      "last_modified": "",
+      "etag": "",
+      "bytes": null
+    },
+    {
+      "url": "https://api-publica.transferegov.gestao.gov.br/especiais/beneficiarios-especiais?pagina=<n>&tamanho_da_pagina=200",
+      "last_modified": "",
+      "etag": "",
+      "bytes": null,
+      "rows": 5540,
+      "total_items": 5540
+    },
+    {
+      "url": "https://api-publica.transferegov.gestao.gov.br/especiais/planos-acao-especiais?pagina=<n>&tamanho_da_pagina=200",
+      "last_modified": "",
+      "etag": "",
+      "bytes": null,
+      "rows": 58990,
+      "total_items": 58990
+    },
+    {
+      "url": "https://api-publica.transferegov.gestao.gov.br/especiais/planos-trabalho-especiais?pagina=<n>&tamanho_da_pagina=200",
+      "last_modified": "",
+      "etag": "",
+      "bytes": null,
+      "rows": 57480,
+      "total_items": 57480
+    },
+    {
+      "url": "https://api-publica.transferegov.gestao.gov.br/especiais/executores-especiais?pagina=<n>&tamanho_da_pagina=200",
+      "last_modified": "",
+      "etag": "",
+      "bytes": null,
+      "rows": 58427,
+      "total_items": 58435
+    },
+    {
+      "url": "https://api-publica.transferegov.gestao.gov.br/especiais/finalidade-especiais?pagina=<n>&tamanho_da_pagina=200",
+      "last_modified": "",
+      "etag": "",
+      "bytes": null,
+      "rows": 94507,
+      "total_items": 94507
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/transferegov/especiais/2026-12-06/entes.json",
+      "sha256": "a8a971880e748f27e59828ee0e12eb510997eef82eec7bb287b43e352d49396b",
+      "bytes": 1090001
+    },
+    {
+      "path": "data/raw/transferegov/especiais/2026-12-06/beneficiarios.jsonl.gz",
+      "sha256": "e9d73842e477e9bd7c7d5fbdb27cc156c8aa0a1ab10c2063df5af66eb8f8d12a",
+      "bytes": 118612
+    },
+    {
+      "path": "data/raw/transferegov/especiais/2026-12-06/planos_acao.jsonl.gz",
+      "sha256": "0ac3b082e1e32c37d7aa929b9c23937b88df3fe1bdabfc5cc0e20bbe1c4d6174",
+      "bytes": 3248927
+    },
+    {
+      "path": "data/raw/transferegov/especiais/2026-12-06/planos_trabalho.jsonl.gz",
+      "sha256": "b01524b776a23a068198d7131732bb44c0d592b79b6a660cc442227de62319b3",
+      "bytes": 5213290
+    },
+    {
+      "path": "data/raw/transferegov/especiais/2026-12-06/executores.jsonl.gz",
+      "sha256": "84c2f3a05bc403218a4b950128bd28e68ce426cab3d31e09ba11aa88cd69c04a",
+      "bytes": 2818680
+    },
+    {
+      "path": "data/raw/transferegov/especiais/2026-12-06/finalidades.jsonl.gz",
+      "sha256": "0b91c8bdac756c5b4c745faa91539b04455c5034f4a0d350adce44b0f8f29d24",
+      "bytes": 550519
+    }
+  ],
+  "notes": "API data date 2026-12-05T00:00:00. Siconfi entes: 5598 (D=1, E=26, M=5570, U=1). beneficiarios: total_items 5540, 5540 rows stored, 0 identical repeats dropped, 0 key conflicts; fields not stored: none; texts stored as keys: none. planos_acao: total_items 58990, 58990 rows stored, 0 identical repeats dropped, 0 key conflicts; fields not stored: codigo_banco_plano_acao, codigo_emenda_parlamentar_formatado_plano_acao, codigo_situacao_dado_bancario_plano_acao, descricao_situacao_dado_bancario_plano_acao, dv_agencia_plano_acao, dv_conta_plano_acao, email_camara, id_agencia_conta, nome_banco_plano_acao, nome_parlamentar_emenda_plano_acao, numero_agencia_plano_acao, numero_conta_plano_acao; texts stored as keys: detalhamento_objeto, descricao_programacao_orcamentaria_plano_acao, motivo_impedimento_plano_acao. planos_trabalho: total_items 57480, 57480 rows stored, 0 identical repeats dropped, 0 key conflicts; fields not stored: none; texts stored as keys: justificativa_prorrogacao_paralizacao_pt. executores: total_items 58435, 58427 rows stored, 8 identical repeats dropped, 0 key conflicts; fields not stored: cnpj_executor, codigo_banco_executor, codigo_situacao_dado_bancario_executor, descricao_situacao_dado_bancario_executor, nome_agencia_executor, nome_banco_executor, nome_executor, numero_agencia_executor, numero_conta_executor, numero_dv_agencia_executor, numero_dv_conta_executor; texts stored as keys: objeto_executor. finalidades: total_items 94507, 94507 rows stored, 0 identical repeats dropped, 0 key conflicts; fields not stored: none; texts stored as keys: none. 0 answers asked to slow down (HTTP 429)."
+}
