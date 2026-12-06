@@ -1,7 +1,7 @@
 ---
 id: "0030"
 title: "Landowner mayors: is the pre-election jump in rural land tax sorting or noise? Joint placebo gate, then H1 with a trend control"
-status: draft
+status: stopped
 idea: "0029"
 owner: gabrielsgaspar
 created: 2026-12-04
@@ -217,3 +217,14 @@ them. No jump in the mean of e-3 to e, in e-5 or in the e-5 to e-1 trend was eve
 Probe: not needed; the campaign is probe-sized (four steps, no new data).
 
 Builds dry-run: none needed (no build; the panel ran in campaign 0019).
+
+## Status
+
+- 2026-12-05: **stopped**. Closed 2026-12-05 by the planner before it ran (R-POWER): campaign
+  0019's placebo SE was 0.123 log points, so the minimum detectable jump is about 2.8 x 0.123 =
+  0.34, over twice the 0.15 the gate tests; averaging three correlated lags cannot close that
+  gap. The idea is post hoc (formed after 0019's placebo), the parent H1 had the wrong sign, and
+  Paper 1 needs the slot. No issue was filed, no step started and no run was made. Decided by
+  the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05). Source of the SE:
+  `research/campaigns/0019-landowner-mayors/report.md` (placebo on log ITR per hectare of year
+  e-1: SE 0.123; MDE = 2.8016 x 0.123 = 0.345 log points at 80% power, 5% two-sided).
