@@ -850,6 +850,51 @@ datasets:
       1981-2010 normal, below -1.5 in the same window). Rules fixed in src/terrain/builds/rain_exposure.py before
       any platform was read.
 
+  - name: munic_risk
+    source: "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2013, 2017, 2020 and 2025, base files (ftp.ibge.gov.br/Perfil_Municipios)"
+    licence: "public (IBGE open data; cite IBGE, MUNIC <year>)"
+    gcs: data/raw/ibge/munic/
+    status: planned
+    notes: >
+      Idea 0036. The four MUNIC editions with a disaster-risk module (sheet
+      "Gestão de riscos" 2013, "Gestão_de_risco" 2017, "Gestão_de_riscos" 2020,
+      "Gestão_de_riscos_e_desastres" 2025); 2011, 2012, 2014, 2015, 2018, 2019,
+      2021, 2023 and 2024 have none (checked 2026-12-06 on the sheet names of
+      every base file; 2024 has only a sheet on the 2024 Rio Grande do Sul
+      floods). ODS files: 2013 and 2017 inside a zip (members base.ods and
+      Base_MUNIC_2017.ods), 2020 and 2025 bare. One row per municipality:
+      5,570 (2013, 2017, 2020) and 5,571 (2025); 2013 gives 6-digit codes
+      (no check digit), the others 7-digit. Sizes on 2026-12-06: 2,159,756,
+      6,702,056, 8,773,078 and 11,223,091 bytes. Survey answers about the
+      municipality's own instruments: no personal identifiers.
+    acquire:
+      files:
+        - url: https://ftp.ibge.gov.br/Perfil_Municipios/2013/base_MUNIC_ods_2013.zip
+          check: {type: zip, member: "base.ods"}
+        - url: https://ftp.ibge.gov.br/Perfil_Municipios/2017/Base_de_Dados/Base_MUNIC_2017_ods.zip
+          check: {type: zip, member: "Base_MUNIC_2017.ods"}
+        - url: https://ftp.ibge.gov.br/Perfil_Municipios/2020/Base_de_Dados/Base_MUNIC_2020.ods
+          check: {type: ods}
+        - url: https://ftp.ibge.gov.br/Perfil_Municipios/2025/Base_de_Dados/Base_MUNIC_2025.ods
+          check: {type: ods}
+
+  - name: munic_risk_panel
+    source: built from munic_risk, municipalities and rain_exposure (rain_monthly.parquet)
+    licence: public (IBGE); CHIRPS public domain
+    derived: data/derived/munic_risk_panel/
+    contract: data/contracts/munic_risk_panel.md
+    status: planned
+    notes: >
+      Idea 0036. munic_risk_items.parquet: 24 disaster-risk instruments asked
+      in all four MUNIC editions (2013, 2017, 2020, 2025), one row per
+      municipality, edition and instrument, held true, false or null, with the
+      raw answer. munic_risk_changes.parquet: per municipality and pair of
+      consecutive editions, instruments newly held, lost and held, and the
+      extreme-rain shock between the two editions (months above the town's
+      own 1981-2010 99th percentile, from rain_monthly). Rules fixed in
+      src/terrain/builds/munic_risk_panel.py before any answer was read by
+      shock. Not split by half: explore scripts restrict.
+
   - name: modis_smoke
     source: NASA LP DAAC MODIS collection 6.1 on Earth Engine, MAIAC aerosol optical depth (MODIS/061/MCD19A2_GRANULES) and burned area (MODIS/061/MCD64A1)
     licence: >-
