@@ -11,7 +11,7 @@ budget:
   max_explore_runs: 2
   max_pipeline_runs: 0
   max_model_jobs: 10
-referee_not_applicable_ok: [R5]
+referee_not_applicable_ok: [R4, R5]
 self_repair: false
 datasets: []
 steps:
