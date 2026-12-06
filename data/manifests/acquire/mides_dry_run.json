@@ -1,0 +1,32 @@
+{
+  "dataset": "mides_dry_run",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/bigquery_dry_runs/mides/2026-12-06/",
+  "created_at": "2026-12-06T11:44:39.237896+00:00",
+  "code_commit": "f2ee5a9559bbfd9f9e84f3f9448a62ad84b01df2",
+  "sources": [
+    {
+      "fonte": "basedosdados-dry-run",
+      "target": "mides_shows",
+      "table": "basedosdados.world_wb_mides.empenho",
+      "main_query_sha256": "84b6c73ae165f5d787a8b33f4a6e3a8d617c2a2f859a54c01fa2d10afb4cb068",
+      "total_bytes_processed": 87147251848
+    },
+    {
+      "fonte": "basedosdados-dry-run",
+      "target": "mides_commitment_counts",
+      "table": "basedosdados.world_wb_mides.empenho",
+      "main_query_sha256": "680c10b1ea64a6ff6b4e873320ea95e39dffc63a629cd5df5612a8c5a6ddd372",
+      "total_bytes_processed": 23219424610
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/bigquery_dry_runs/mides/2026-12-06/dry_run.json",
+      "sha256": "5cb4e4b485c51189ed8cdbe5379edfbb12a76cdeb051ca33a22218e603253102",
+      "bytes": 2285
+    }
+  ],
+  "notes": "mides_shows: main 87.15 GB, limit 100.00 GB, within_limit True; mides_commitment_counts: main 13.02 GB, summary 10.20 GB, limit 40.00 GB, within_limit True"
+}
