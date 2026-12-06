@@ -124,3 +124,7 @@ Written by the campaign tick from the close-out's categorised friction facts. 1 
 | Step | Stop | Cause | Hours lost |
 | --- | --- | --- | --- |
 | s7 | block | the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of 32c08de0823e ended 'failure' without a verdict (run 47419731102) | 16.9 |
+
+## 2026-12-06: campaign 0032 (Paper 1 W2 (post hoc): does the money explain the reversal? Where amendment money weighs more in the town budget, did the mayor's party's re-election rise more after 2015?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

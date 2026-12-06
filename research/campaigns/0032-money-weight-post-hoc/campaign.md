@@ -1,7 +1,7 @@
 ---
 id: "0032"
 title: "Paper 1 W2 (post hoc): does the money explain the reversal? Where amendment money weighs more in the town budget, did the mayor's party's re-election rise more after 2015?"
-status: active
+status: done
 idea: "0031"
 owner: gabrielsgaspar
 created: 2026-12-05
