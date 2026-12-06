@@ -11,11 +11,18 @@ The result is written as `<name>.parquet` and a manifest in a new dated raw
 folder. Nothing is uploaded unless the row count matches the summary query and
 reaches the block's `min_rows`. A repeat with the same query, the same count
 and the same rows per year uploads nothing and reports `unchanged`.
+
+`dry_run` sends the same queries with BigQuery's `dryRun` flag: it reads no
+rows and costs nothing, and records the bytes each query would scan. A catalog
+entry with `dry_run_of: [targets]` names the targets; its acquire script calls
+`run_dry_run`, so the data-pipeline workflow (which holds the credentials) does
+the dry run and the record pull request shows the bytes before any real query.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import tempfile
@@ -26,12 +33,13 @@ from typing import Any
 
 import polars as pl
 
-from terrain.acquire import AcquireError
+from terrain.acquire import AcquireError, _free_prefix, _sha256
 from terrain.bigquery import (
     aggregate_columns,
     build_query,
     build_summary_query,
     default_session,
+    dry_run_query,
     run_query,
 )
 from terrain.catalog import dataset
@@ -216,3 +224,115 @@ def run(name: str) -> None:
     except AcquireError as err:
         raise SystemExit(f"acquire failed: {err}") from err
     print(json.dumps({"status": manifest["status"], "gcs_prefix": manifest["gcs_prefix"]}))
+
+
+# --- dry run --------------------------------------------------------------------
+
+
+def _gb(n: int) -> str:
+    return f"{n / 1e9:.2f}"
+
+
+def _dry_target(session: Any, target: str, project: str) -> dict[str, Any]:
+    """Dry-run the queries the target's acquire runs: bytes only, no rows."""
+    bq = dataset(target).get("bigquery")
+    if not isinstance(bq, dict):
+        raise AcquireError(f"{target} has no bigquery block in the catalog")
+    limit = int(bq["maximum_bytes_billed"])
+    queries = {"main": build_query(bq)}
+    if bq.get("summary", True):
+        queries["summary"] = build_summary_query(bq)
+    out: dict[str, Any] = {"target": target, "table": bq["table"], "maximum_bytes_billed": limit}
+    for kind, query in queries.items():
+        n = dry_run_query(session, bq["endpoint"], project, query, bq["location"], limit)
+        out[f"{kind}_query"] = query
+        out[f"{kind}_query_sha256"] = hashlib.sha256(query.encode("utf-8")).hexdigest()
+        out[f"{kind}_bytes"] = n
+    out["total_bytes"] = sum(out[f"{k}_bytes"] for k in queries)
+    out["within_limit"] = all(out[f"{k}_bytes"] <= limit for k in queries)
+    return out
+
+
+def dry_run(
+    name: str,
+    store: Store,
+    session_factory: Callable[[], Any],
+    project: str | None,
+    today: date,
+    tmp_dir: Path,
+    code_commit: str,
+    entry: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Dry-run every target in the entry's `dry_run_of`; upload `dry_run.json`.
+
+    Returns the manifest. Nothing is read from the tables. A target over its
+    `maximum_bytes_billed` is recorded (`within_limit` false), not raised, so the
+    planner sees the number.
+    """
+    entry = entry or dataset(name)
+    targets = entry.get("dry_run_of")
+    if not isinstance(targets, list) or not targets:
+        raise AcquireError(f"{name} lists no dry_run_of targets in the catalog")
+    if not project:
+        raise AcquireError("GOOGLE_CLOUD_PROJECT is not set")
+    session = session_factory()
+    report = [_dry_target(session, str(t), project) for t in targets]
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    out = tmp_dir / "dry_run.json"
+    out.write_text(json.dumps({"targets": report}, indent=2) + "\n", encoding="utf-8")
+    prefix = _free_prefix(store, entry["gcs"], today)
+    store.create(prefix + out.name, out)
+    notes = "; ".join(
+        f"{r['target']}: main {_gb(r['main_bytes'])} GB"
+        + (f", summary {_gb(r['summary_bytes'])} GB" if "summary_bytes" in r else "")
+        + f", limit {_gb(r['maximum_bytes_billed'])} GB, within_limit {r['within_limit']}"
+        for r in report
+    )
+    sources = [
+        {
+            "fonte": "basedosdados-dry-run",
+            "target": r["target"],
+            "table": r["table"],
+            "main_query_sha256": r["main_query_sha256"],
+            "total_bytes_processed": r["total_bytes"],
+        }
+        for r in report
+    ]
+    return build_manifest(
+        dataset=name,
+        stage="acquire",
+        status="created",
+        gcs_prefix=prefix,
+        files=[{"path": prefix + out.name, "sha256": _sha256(out), "bytes": out.stat().st_size}],
+        sources=sources,
+        notes=notes,
+        code_commit=code_commit,
+    )
+
+
+def run_dry_run(name: str) -> None:
+    """Entry point for a dry-run target, `pipeline/acquire/<name>.py`. Prints the bytes."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manifest-out", required=True, type=Path)
+    args = parser.parse_args()
+
+    entry = dataset(name)
+    # every target reads the same API; the scope comes from the first one's block
+    scope = dataset(str(entry["dry_run_of"][0]))["bigquery"]["scope"]
+    store = GCSStore(os.environ["TERRAIN_BUCKET"])
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = dry_run(
+                name,
+                store,
+                lambda: default_session(scope),
+                os.environ.get("GOOGLE_CLOUD_PROJECT"),
+                datetime.now(UTC).date(),
+                Path(tmp),
+                os.environ.get("CODE_COMMIT", ""),
+                entry,
+            )
+            write_manifest(manifest, store, args.manifest_out)
+    except AcquireError as err:
+        raise SystemExit(f"acquire failed: {err}") from err
+    print(json.dumps({"status": manifest["status"], "notes": manifest["notes"]}))

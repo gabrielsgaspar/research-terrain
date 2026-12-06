@@ -12,7 +12,7 @@ import polars as pl
 import pytest
 
 from terrain.acquire import AcquireError
-from terrain.basedosdados import execute
+from terrain.basedosdados import dry_run, execute
 from terrain.bigquery import aggregate_columns, build_query, build_summary_query
 from terrain.catalog import dataset
 from terrain.storage import MemoryStore
@@ -331,3 +331,58 @@ def test_tse_receipts_refuses_a_donor_identifier(column):
     summed["aggregate"]["sums"].append(column)
     with pytest.raises(AcquireError):
         build_query(summed)
+
+
+# --- dry run ----------------------------------------------------------------------
+
+
+class DrySession:
+    """Answers each dry run with a byte count chosen from the query text; reads no rows."""
+
+    def __init__(self, bytes_for):
+        self.bytes_for = bytes_for
+        self.bodies = []
+
+    def post(self, url, json=None, timeout=None):
+        self.bodies.append(json)
+        return FakeResponse({"jobComplete": True, "totalBytesProcessed": self.bytes_for(json)})
+
+    def get(self, url, params=None, timeout=None):
+        raise AssertionError("a dry run never pages")
+
+
+def test_mides_dry_run_records_bytes_for_each_query_and_reads_no_rows(tmp_path):
+    store = RecordingStore()
+    session = DrySession(lambda body: "120000000000" if "descricao" in body["query"] else "9000")
+    manifest = dry_run(
+        "mides_dry_run", store, lambda: session, "proj", TODAY, tmp_path / "w", "abc123"
+    )
+    assert all(b["dryRun"] is True for b in session.bodies)
+    # mides_shows runs its main query only (summary false); the counts also run a summary
+    assert len(session.bodies) == 3
+    assert manifest["status"] == "created"
+    assert manifest["dataset"] == "mides_dry_run"
+    prefix = "data/raw/bigquery_dry_runs/mides/2026-11-13/"
+    assert store.created == [prefix + "dry_run.json"]
+    report = json.loads(store.read_bytes(prefix + "dry_run.json"))["targets"]
+    shows, counts = report
+    assert shows["target"] == "mides_shows"
+    assert shows["main_bytes"] == 120000000000
+    assert "summary_bytes" not in shows
+    assert shows["within_limit"] is False  # 120 GB against 100 GB: recorded, not raised
+    assert shows["main_query"] == build_query(dataset("mides_shows")["bigquery"])
+    assert counts["main_bytes"] == counts["summary_bytes"] == 9000
+    assert counts["total_bytes"] == 18000
+    assert counts["within_limit"] is True
+    assert "mides_shows: main 120.00 GB, limit 100.00 GB, within_limit False" in manifest["notes"]
+    assert [s["total_bytes_processed"] for s in manifest["sources"]] == [120000000000, 18000]
+
+
+def test_dry_run_needs_targets_and_a_project(tmp_path):
+    store = RecordingStore()
+    session = DrySession(lambda body: "1")
+    with pytest.raises(AcquireError, match="dry_run_of"):
+        dry_run("sim_homicides", store, lambda: session, "proj", TODAY, tmp_path, "c", sim_entry())
+    with pytest.raises(AcquireError, match="GOOGLE_CLOUD_PROJECT"):
+        dry_run("mides_dry_run", store, lambda: session, None, TODAY, tmp_path, "c")
+    assert store.created == []

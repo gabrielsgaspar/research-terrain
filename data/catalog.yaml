@@ -1604,6 +1604,87 @@ datasets:
       years: [1991, 2025]
       min_rows: 150000
 
+  - name: mides_shows
+    source: "World Bank, Microdados de Despesas de Entes Subnacionais (MiDES), municipal commitments (empenhos) from state audit courts, via Base dos Dados: basedosdados.world_wb_mides.empenho"
+    licence: "Base dos Dados lists no licence for the table; MiDES is published by the World Bank. Only counts and estimates are published."
+    gcs: data/raw/mides/shows/
+    contract: data/contracts/mides_shows.md
+    status: planned
+    notes: >
+      Idea 0034. Commitments of the municipalities of MG, SP, RS, CE, PB, PE,
+      RJ, PR and SC, 2003-2025 (each state's own years), whose description
+      names a show word and whose value reaches R$ 5,000, classified by the
+      single-show rule (terrain.showtext). The table has 359,805,416 rows and
+      105 GB (Base dos Dados metadata, GraphQL API, 2026-12-05); its 25
+      columns hold no creditor document or name, but the description
+      (descricao) is free text and may: it is read in memory only, page by
+      page, and never written. elemento_despesa, funcao and subfuncao are
+      labels whose form differs by state (codes or names); they are stored
+      as received, with the element, item and subfunction parsed from them.
+      One query, no separate count query (summary false): the client checks
+      the rows received against totalRows. Dry run first:
+      pipeline/acquire/mides_dry_run.py. Paraná rows were seen through
+      tcepr_shows (campaigns 0020 and 0028) and stay out of idea 0034's main
+      contrast.
+    bigquery:
+      endpoint: https://bigquery.googleapis.com/bigquery/v2/
+      scope: https://www.googleapis.com/auth/bigquery
+      page: https://basedosdados.org/dataset/d3874769-bcbd-4ece-a38a-157ba1021514
+      table: basedosdados.world_wb_mides.empenho
+      location: US
+      maximum_bytes_billed: 100000000000
+      summary: false
+      columns: [sigla_uf, id_municipio, ano, mes, data, id_empenho_bd, orgao, id_unidade_gestora, elemento_despesa, funcao, subfuncao, modalidade, modalidade_licitacao, valor_inicial, valor_final, valor_anulacao, descricao]
+      order_by: [ano, sigla_uf, id_municipio, id_empenho_bd]
+      states: [CE, MG, PB, PE, PR, RJ, RS, SC, SP]
+      years: [2003, 2025]
+      filters:
+        - column: descricao
+          matches: 'SHOW|APRESENTAC|CACHE|ARTISTIC|ESPETACUL|CONTRATACAO\s+D[AEO]S?\s+(CANTOR|DUPLA|BANDA|GRUPO|ARTISTA|CONJUNTO|TRIO)'
+        - columns: [valor_inicial, valor_final]
+          at_least: 5000
+      min_rows: 20000
+
+  - name: mides_commitment_counts
+    source: "World Bank, MiDES municipal commitments, via Base dos Dados: basedosdados.world_wb_mides.empenho; counted per municipality and month in BigQuery"
+    licence: "Base dos Dados lists no licence for the table; MiDES is published by the World Bank. Only counts are stored."
+    gcs: data/raw/mides/commitment_counts/
+    contract: data/contracts/mides_commitment_counts.md
+    status: planned
+    notes: >
+      Idea 0034. Every commitment of the same states and years as
+      mides_shows, counted per year, month, state and municipality, with the
+      sum of valor_final: which town-months report any commitment at all
+      (coverage), so a month without a show can be told from a month
+      without data. Only counts and sums are downloaded.
+    bigquery:
+      endpoint: https://bigquery.googleapis.com/bigquery/v2/
+      scope: https://www.googleapis.com/auth/bigquery
+      page: https://basedosdados.org/dataset/d3874769-bcbd-4ece-a38a-157ba1021514
+      table: basedosdados.world_wb_mides.empenho
+      location: US
+      maximum_bytes_billed: 40000000000
+      states: [CE, MG, PB, PE, PR, RJ, RS, SC, SP]
+      years: [2003, 2025]
+      aggregate:
+        group_by: [ano, mes, sigla_uf, id_municipio]
+        count: n_empenhos
+        sums: [valor_final]
+      min_rows: 100000
+
+  - name: mides_dry_run
+    source: "BigQuery dry runs (no rows read, no cost) of the mides_shows and mides_commitment_counts queries"
+    licence: "not applicable: the file holds query texts and byte counts only"
+    gcs: data/raw/bigquery_dry_runs/mides/
+    status: planned
+    notes: >
+      Idea 0034. pipeline/acquire/mides_dry_run.py sends each target's
+      queries with dryRun true and writes dry_run.json (query, SHA-256,
+      bytes each would scan, the target's maximum_bytes_billed, within_limit)
+      and a manifest whose notes give the bytes in GB. Run it, read the
+      record pull request, then run the acquires.
+    dry_run_of: [mides_shows, mides_commitment_counts]
+
   - name: tesouro_transfers_2007
     source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
     licence: "Open Data Commons ODbL (as the CKAN dataset states)"
