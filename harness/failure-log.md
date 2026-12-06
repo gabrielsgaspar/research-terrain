@@ -128,3 +128,7 @@ Written by the campaign tick from the close-out's categorised friction facts. 1 
 ## 2026-12-06: campaign 0032 (Paper 1 W2 (post hoc): does the money explain the reversal? Where amendment money weighs more in the town budget, did the mayor's party's re-election rise more after 2015?)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-06: campaign 0033 (Paper 1 W4: did rapporteur (RP9) money end the incumbency curse? The 2020 cohort's jump against the RP9 money its town hall got)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
