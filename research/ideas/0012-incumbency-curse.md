@@ -3,7 +3,7 @@ id: "0012"
 title: "Did the incumbency curse of Brazilian mayors' parties lift in 2020?"
 status: promising
 created: 2026-11-22
-updated: 2026-11-30
+updated: 2026-12-05
 datasets:
   - mayor_incumbency_panel
 kill_criteria:
@@ -210,6 +210,114 @@ inhabitant), and the same among those who ran (selected, descriptive).
 **Not tested here:** pandemic transfers to town halls during the
 2021-2024 term; the end of council coalitions beyond R4; a 2000 cohort.
 
+## Power pre-check 2026-12-05, W1
+
+The campaign-fund rival (Pair B above), redesigned for Paper 1 (worker
+W1, planner run of 2026-12-05). Two questions: (a) does winning bring
+more public campaign money (FEFC) to the party's candidacy four years
+later, 2020 cohort against 2016 (the 2008 and 2012 cohorts' outcomes,
+2012 and 2016, had no FEFC, so their FEFC is 0 by construction)? (b)
+does the reversal scale with the FEFC the party receives per candidate?
+Process rules R-POWER, R-POSTHOC and R-RULES of the planner run. Only
+non-outcome inputs are used below: race counts, recorded standard
+errors of the same design, counts in a build manifest, and published
+numbers. No FEFC value was read.
+
+**Smallest effect worth knowing (stated first).** The rival matters if
+it could carry at least one third of the reversal: 0.216 / 3 = 0.072
+in the probability that the party wins at e+4 (H1 swing,
+`research/explore-runs/0012/45252259366.md`). Then amendments explain
+at most two thirds, and the paper must say so. Money can plausibly move
+win chances that much: in Brazil's 2016 mayoral races, a spending cap
+about 25% higher raised mean spending by 8.5% to 11.7% and incumbents'
+re-election by 11 percentage points (Avis, Ferraz, Finan and Varjão,
+NBER WP 23508, Table 6, panel A; published in *AEJ: Applied* 14(4),
+2022), about 1.1 points of win probability per 1% of spending. In the
+units of each question:
+
+- (a) A difference in the FEFC jump (2020 minus 2016 cohort) of 0.072 /
+  1.1 = 0.065 log points of campaign money; at least 0.065 log points in
+  Y = ln(1 + FEFC reais per inhabitant), more if FEFC is only part of
+  the money (0.13 if half).
+- (b) With a linear dose (the jump is c times the party's FEFC per
+  candidate Z), a third of the swing needs c × (mean Z of the 2020
+  cohort minus the pre-period mean) = 0.072. The 2016 cohort is 0.317 of
+  the pre-period rows and its FEFC per mayoral candidacy is 0.334 of the
+  2020 cohort's (R$2.03 bn over 18,110 candidacies with votes in 2020,
+  R$4.96 bn over 14,766 in 2024: TSE totals; counts from
+  `data/manifests/build/mayor_finance_panel.json`). So the effect of one
+  within-cohort SD of Z must be 0.072 / 0.894 × CV = 0.0805 × CV, where
+  CV is Z's coefficient of variation across rows inside h.
+
+**Minimum detectable effect** (decision 0007: MDE = 2.8 × SE; 80% power,
+5% two-sided). SEs are recorded ones of the same design (h = 0.135,
+triangular, clustered by municipality):
+
+- (a) The 2020-minus-2016 contrast of `party_wins_next` has SE 0.0532
+  (`research/explore-runs/0012/46453391050.md`, R2), on an outcome with
+  SD 0.434 (mean 0.25, `research/explore-runs/0012/45252259366.md`), so
+  0.123 SD per unit of outcome SD. MDE = 0.344 × SD(Y). It meets 0.065
+  only if SD(Y) is at most 0.19 log points (0.38 if FEFC is half the
+  money). It cannot: Y is 0 wherever the party did not run at e+4, which
+  is 53% of 2016 rows and 55% of 2020 rows (2,486 of 5,342 and 2,424 of
+  5,370 ran; manifest counts), so SD(Y) is at least 0.5 × the runners'
+  mean Y, and that bound stays under 0.38 only if a typical runner gets
+  under about R$1.1 of FEFC per inhabitant, while a small town's mayoral
+  spending cap in 2024 was R$159.8 thousand (R$16 per inhabitant at
+  10,000 inhabitants; Câmara news, 2024). Pooling 2016 and 2020 (level
+  jump, SE 0.0266) halves the MDE to 0.172 × SD(Y) but no longer tests
+  the reversal: both cohorts are FEFC-era, and the curse turned between
+  them. **(a) fails.**
+- (b) Z varies within a cohort only across parties. With cohort-specific
+  jumps, the 2020 cohort gives the slope (jump SE 0.0373), and the 2016
+  cohort adds little (jump SE 0.0379, Z a third as large): SE of the
+  effect per SD of Z = 0.0354, MDE = 0.099, before any cost of the Z
+  main effect and slopes. Passing needs 0.0805 × CV ≥ 0.099, a CV of at
+  least 1.23 (0.82 for half the swing, 0.41 for all of it). The fund
+  goes by formula with Chamber seats and votes (PL, PT, União, PSD, PP
+  and MDB held 66% of the 2024 fund; Senado news, 2024), and these
+  parties also field many of the mayoral candidates and fill most rows
+  inside h, so money per candidate differs across rows by a factor of a
+  few, not by more than its mean; a CV above 1.2 is implausible (not
+  computed here: it needs each party's candidacy count).
+  Worse, Z takes about 30 values (one per party), so the effective
+  number of independent units is the number of parties, and an honest
+  party-level inference would widen the SE well beyond 0.0354. Splitting
+  into high- and low-FEFC parties instead roughly doubles the SE
+  (compare R1's split, SE 0.087). **(b) fails.**
+
+**Redesign for power, once.** The continuous FEFC-per-candidate
+interaction over all races inside h, cohorts pooled, is already the
+redesign of the split version, and it fails above. The other levers do
+not apply: h and the kernel are fixed by decision 0017, both FEFC-era
+cohorts are already pooled, and a national design would add only the
+confirmation half, which exploration may not read. **Result: R-POWER
+fails; no campaign 0031 is filed.** The campaign-fund rival stays
+untested on this design. It could be tested with a source of FEFC
+variation across municipalities that is fixed before the race (none is
+in the catalog), or on both halves at registration.
+
+**R-POSTHOC.** The FEFC rival was declared in campaign 0017
+(`research/campaigns/0017-curse-rivals/campaign.md`, 2026-11-30), after
+campaign 0014's main run but before any FEFC number existed: s5 (#542,
+PR #545, closed unmerged on 2026-12-02) and s6 never ran; no explore
+run of `0012_campaign_fund` exists (explore-run workflow list,
+2026-12-05); no record under `research/explore-runs/` holds a FEFC
+value (search for "fefc" and "fund": only the regime table of
+`research/explore-runs/0012/46453391050.md`); and the build manifest
+holds counts only. So the FEFC questions are **not post hoc**. Question
+(b)'s outcome, `party_wins_next`, and its jump by cohort were read in
+campaigns 0014 and 0017; only its variation with FEFC was not.
+
+**R-RULES.** No kill rule or threshold is set, since nothing is filed.
+The lagged-outcome placebo (`party_held_mayor_lag`) was already
+estimated by cohort in campaign 0014's gate
+(`research/explore-runs/0012/45246860634.md`: 2016 and 2020 rows of its
+placebo table), so any threshold on its 2016 or 2020 jump would be "set
+after seeing". Its interaction with FEFC per candidate has never been
+estimated and could be set in advance. The ln_pop placebo of 0017's s5
+is dropped: it is zero by construction.
+
 ## Literature
 
 - Klašnja and Titiunik (2017), "The Incumbency Curse: Weak Parties, Term
@@ -220,6 +328,10 @@ inhabitant), and the same among those who ran (selected, descriptive).
 - Calonico, Cattaneo and Titiunik (2014), *Econometrica* 82(6): the
   MSE-optimal bandwidth behind Klašnja and Titiunik's choice (web,
   unverified).
+- Avis, Ferraz, Finan and Varjão (2022), "Money and Politics: The
+  Effects of Campaign Spending Limits on Political Entry and
+  Competition", *AEJ: Applied* 14(4), 167-199; numbers above from NBER
+  WP 23508 (2017), Table 6, read on 2026-12-05.
 - Idea 0011 (`research/ideas/0011-who-gains-from-pix.md`) and its
   literature.
 
@@ -247,3 +359,4 @@ data and no build.
 ## Log
 
 - Campaign 0014's pull request: this file, decision 0017 and the campaign.
+- 2026-12-05: power pre-check for the campaign-fund rival (W1 of the planner run): R-POWER fails for both questions, so no campaign 0031 (section "Power pre-check 2026-12-05, W1").
