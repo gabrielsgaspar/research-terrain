@@ -16,6 +16,27 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-06: Brokers on the ballot, without towns served from next door: both plan steps killed on power, both forks survive (idea 0026, issue #785)
+- Tried: campaign 0027 ran a gate (`research/explore-runs/0026/47395777638.md`)
+  and a main run (`research/explore-runs/0026/47411876177.md`) on the
+  exploration half, after dropping towns that border a town with an earlier
+  SAMU unit, then two forks: a gate placebo without the treated trend
+  (`research/explore-runs/0026/47404692973.md`) and a main run with power read
+  from the health-claim count (`research/explore-runs/0026/47545792756.md`).
+- Result: 309 treated towns kept (limit 300). The gate was killed on power:
+  minimum detectable effect 0.4494 of the baseline share 0.01528 (limit
+  0.25). The main run was killed on power too: 0.2565. Fork f1 gave 0.2414 and
+  survived; fork f2 gave 0.1677 and survived. The main estimate on `diff` is
+  near zero in both main runs (b -0.0001419, p 0.9193; b 0.0005038, p
+  0.5944).
+- Why: the drop leaves few treated towns and a baseline near one health claim
+  per town and cycle, so the share has little power. The two main records also
+  differ in sample (595 and 1192 towns) for a reason neither record states.
+- Implication: nothing here is a finding. The report
+  (`research/campaigns/0027-brokers-neighbours/report.md`) recommends
+  `promising` only because the forks survived; the idea as first written met
+  its kill criterion.
+
 ## 2026-12-05: Shows in January-April: the excess is there, but a placebo year shows it too (idea 0027, issue #792)
 - Tried: campaign 0028 ran a gate (`research/explore-runs/0027/47401418880.md`),
   a main run (`research/explore-runs/0027/47410230417.md`) and one fork, a

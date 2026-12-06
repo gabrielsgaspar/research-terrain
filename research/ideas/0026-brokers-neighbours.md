@@ -1,9 +1,9 @@
 ---
 id: "0026"
 title: "Brokers on the ballot, follow-up: health-claim candidacies after a SAMU base, without towns served from next door, in shares and counts"
-status: exploring
+status: parked
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 datasets:
   - tse_candidates
   - municipalities
@@ -183,12 +183,22 @@ brief w-next of 2026-12-04), except where marked.
   No neighbour-based count, no count outcome and nothing after the drop
   was seen.
 
+## Variants tried
+
+- f1 (parent step s2, spec): the gate's placebo fit drops the regressor
+  `trend_treated`; sample, neighbour drop and outcome unchanged. Survived
+  (fork). One fork tried at s2.
+- f2 (parent step s4, measure): the outcome on which the main run's power
+  is computed is the Poisson count of health-claim candidacies, as a
+  proportional effect. Survived (fork). One fork tried at s4.
+
 ## Status
 
 - 2026-12-04: exploring. Owner data pull request first
   (`municipal_neighbours`); then campaign 0027
   (`research/campaigns/0027-brokers-neighbours/`), as draft until a slot
   frees.
+- 2026-12-06: parked, by the planner under Gabriel's delegation (2026-12-03, extended 2026-12-05), instead of the close-out's recommendation (`promising`). Campaign 0027 (`research/campaigns/0027-brokers-neighbours/report.md`): both plan steps were killed on power; the two forks only changed what power is read from. Where power was enough (fork f2, detectable change 0.168 of the baseline) the health count went up, not down (coef 0.08356, se 0.05538), so a fall of that size is not seen. Fork f2's sample (1192 towns) differs from the main run's (595) for a reason the records do not give. The idea is post hoc (designed after campaign 0022's results), so under the 2026-12-05 rule R-POSTHOC it carries no evidence. No registration.
 
 ## Log
 
