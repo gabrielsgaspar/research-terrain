@@ -1,9 +1,9 @@
 ---
 id: "0026"
 title: "Brokers on the ballot, follow-up: health-claim candidacies after a SAMU base, without towns served from next door, in shares and counts"
-status: exploring
+status: promising
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 datasets:
   - tse_candidates
   - municipalities
@@ -183,12 +183,22 @@ brief w-next of 2026-12-04), except where marked.
   No neighbour-based count, no count outcome and nothing after the drop
   was seen.
 
+## Variants tried
+
+- f1 (parent step s2, spec): the gate's placebo fit drops the regressor
+  `trend_treated`; sample, neighbour drop and outcome unchanged. Survived
+  (fork). One fork tried at s2.
+- f2 (parent step s4, measure): the outcome on which the main run's power
+  is computed is the Poisson count of health-claim candidacies, as a
+  proportional effect. Survived (fork). One fork tried at s4.
+
 ## Status
 
 - 2026-12-04: exploring. Owner data pull request first
   (`municipal_neighbours`); then campaign 0027
   (`research/campaigns/0027-brokers-neighbours/`), as draft until a slot
   frees.
+- 2026-12-06: promising, the recommendation of campaign 0027's close-out report (`research/campaigns/0027-brokers-neighbours/report.md`); Gabriel accepts it by approving this pull request. The idea as first written met its kill criterion on power in both plan steps (s2 and s4); the two variants (f1, f2) passed their rules on the exploration half, and nothing here is a finding.
 
 ## Log
 

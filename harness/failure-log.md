@@ -116,3 +116,11 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-05: campaign 0028 (Shows in January-April of an election year: is Paraná towns' early rise in show payments Carnival, or spending moved ahead of the May fiscal rule?)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-06: campaign 0027 (Brokers on the ballot, follow-up: do health-claim candidacies fall after a SAMU base, once towns served from next door are dropped, in shares and in counts?)
+
+Written by the campaign tick from the close-out's categorised friction facts. 1 plumbing stop, 16.9 hours lost.
+
+| Step | Stop | Cause | Hours lost |
+| --- | --- | --- | --- |
+| s7 | block | the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of 32c08de0823e ended 'failure' without a verdict (run 47419731102) | 16.9 |
