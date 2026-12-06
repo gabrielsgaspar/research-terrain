@@ -17,6 +17,7 @@ kill_criteria:
   - "Plan coverage (k2b): more than 50% of exploration-half Pix value 2020-2024 has no matched work plan (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Power (k3): the minimum detectable effect on beta_saude (health spending per real declared for health), from the spread of function-10 spending in 2013-2019, is above 0.5 (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Measure (k4): the cross-validated F1 of the saude class in amendments_objects' measurement.parquet is below 0.75 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Measure (k4b): on exploration-half single-function plans 2020-2024 with out-of-sample texts, the count-weighted F1 of v_saude against the official function code (transferegov_pix_plans) is below 0.75; then the model class is not used for health (decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05))."
 related: ["0013", "0016"]
 ---
 
@@ -202,12 +203,18 @@ standard error of its recall is at most sqrt(0.25/(8,000·s)): 0.040 at s = 2%, 
 s = 5%. So a class F1 can be told from 0.75 by 0.10 when the class holds at least 2% of the
 rows. The class shares are not known here and were not read.
 
-**Proposed kill rule (k4b), for the planner to confirm before the run.** The main
-count-weighted F1 of `v_saude` is below 0.75 (the k4 threshold, now against the official
-code): the class measure does not carry the health result. Under R-OFFICIAL, with official
-functions on 0.97-1.00 of each year's plan value 2020-2024 (idea 0032), the treatment of this
-idea could take the official functions directly and use the model classes only where no
-function is listed; that is the planner's choice.
+**Kill rule k4b (confirmed).** The main count-weighted F1 of `v_saude` against the official
+function code is below 0.75: then the model class is not used for health. Confirmed on
+2026-12-06, before any score was computed; decided by the planner under Gabriel's delegation
+of 2026-12-03 (extended 2026-12-05).
+
+**Official codes are the primary measure (R-OFFICIAL).** What a Pix plan buys is measured by
+the official function and subfunction codes the town listed, and by its current and capital
+reais (`transferegov_pix_plans`), which cover 0.97-1.00 of each year's plan value 2020-2024
+(idea 0032). The model classes of `amendments_objects` are used only for plans that list no
+function, and only as a refinement validated under decision 0022 as above; agreement between
+two model families is consistency, never accuracy. Decided by the planner under Gabriel's
+delegation of 2026-12-03 (extended 2026-12-05).
 
 **Where it runs.** A later owner build (planned name `pix_object_validation`), because it
 reads the CGU texts of the raw zip, which only a build may read: it restricts to the
@@ -263,7 +270,11 @@ the label file and codebook, the exploration lists.
   built in an owner pull request; the validation plan above written before
   any score (decision 0022). Planner's brief w-tgov, decided by the planner
   under Gabriel's delegation of 2026-12-03 (extended 2026-12-05); the map
-  merge, the scoring rows and the metrics are the worker's.
+  merge, the scoring rows and the metrics are the worker's. Kill rule k4b
+  confirmed, and the official codes made the primary measure (model
+  classes only for plans with no function), decided by the planner under
+  Gabriel's delegation of 2026-12-03 (extended 2026-12-05), before any
+  score was computed.
 
 ## Log
 
