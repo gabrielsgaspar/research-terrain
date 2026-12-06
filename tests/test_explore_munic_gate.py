@@ -285,9 +285,10 @@ def test_outcome_columns_change_nothing(seed):
 # --- Done when 7: results keys, finite
 
 
-def test_results_keys_and_json():
+@pytest.mark.parametrize("seed", SEEDS)
+def test_results_keys_and_json(seed):
     half = frozenset(codes(8))
-    rng = np.random.default_rng(7)
+    rng = np.random.default_rng(seed)
     flags = {t: [bool(x) for x in rng.integers(0, 2, 3)] for t in codes(8)}
     flags[codes(8)[0]] = [True, False, True]
     flags[codes(8)[1]] = [False, True, False]
