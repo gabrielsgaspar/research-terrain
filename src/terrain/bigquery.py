@@ -1,7 +1,9 @@
 """A minimal BigQuery REST client, for acquire scripts that read Base dos Dados.
 
 The endpoint, scope, table and columns come from a catalog entry's `bigquery:`
-block. The query is built from that block only. Personal identifiers are
+block. The query is built from that block only: the WHERE clause is the block's
+states, years and `filters`, each checked here (plain identifiers, values of a
+fixed shape), so no catalog text is pasted into SQL unchecked. Personal identifiers are
 never selected: the builder refuses names that start with `cpf_cnpj` or
 `nome`, and `geometria` and `telefone`, even if the catalog lists them. The
 one exception is `ALLOWED_BY_TABLE`, fixed here and not in the catalog: the
@@ -29,6 +31,10 @@ TABLE = re.compile(r"[a-z0-9_-]+\.[a-z0-9_]+\.[a-z0-9_]+")
 STATE = re.compile(r"[A-Z]{2}")
 FILTER_VALUE = re.compile(r"[A-Za-z0-9_]{1,20}")
 PROJECT = re.compile(r"[A-Za-z0-9][A-Za-z0-9:._-]*")
+# A `matches` pattern: upper-case letters, digits, |, (), [], ?, +, * and \s only.
+# No quote, no backslash but in \s, no lower case: it is pasted into r'...'.
+MATCH_PATTERN = re.compile(r"(?:[A-Z0-9|()\[\]?+*]|\\s){1,400}")
+MAX_AT_LEAST_COLUMNS = 4
 FORBIDDEN_PREFIXES = ("cpf_cnpj", "nome")
 FORBIDDEN_NAMES = ("geometria", "telefone")
 # Columns a table may select although FORBIDDEN_PREFIXES refuses them, because
@@ -53,6 +59,8 @@ class QueryResult:
     total_bytes_processed: int
     job_id: str
     location: str
+    # Rows the job returned. Equal to len(rows) unless a `keep` function dropped some.
+    rows_received: int = -1
 
 
 def _identifier(name: object, allowed: frozenset[str] = frozenset()) -> str:
@@ -96,8 +104,87 @@ def _filter_value(value: object) -> str:
     return value
 
 
+FILTER_KINDS = ("in", "prefix_between", "matches", "at_least")
+
+
+def _folded(column: str) -> str:
+    """SQL for the column's text upper-cased with accents removed, like `showtext.normalise`."""
+    return f"UPPER(REGEXP_REPLACE(NORMALIZE(IFNULL({column}, ''), NFKD), r'\\p{{M}}', ''))"
+
+
+def _number(value: object) -> str:
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, int | float)
+        or value != value  # NaN
+        or value in (float("inf"), float("-inf"))
+        or value < 0
+    ):
+        raise AcquireError("bigquery: at_least needs a finite number of at least 0")
+    return str(int(value)) if float(value).is_integer() else repr(float(value))
+
+
+def _filter(item: dict[str, Any], allowed: frozenset[str]) -> str:
+    kinds = [k for k in FILTER_KINDS if k in item]
+    if len(kinds) != 1:
+        raise AcquireError(
+            "bigquery: a filter needs exactly one of in, prefix_between, matches and at_least"
+        )
+    kind = kinds[0]
+    if kind == "at_least":
+        # GREATEST over the listed columns, nulls read as 0: a row passes when any of
+        # them reaches the floor (a superset; the acquire applies the exact rule).
+        columns = item.get("columns")
+        if (
+            not isinstance(columns, list)
+            or not columns
+            or len(columns) > MAX_AT_LEAST_COLUMNS
+            or "column" in item
+        ):
+            raise AcquireError("bigquery: at_least needs a columns list of 1-4 names")
+        names = [_identifier(c, allowed) for c in columns]
+        floor = _number(item["at_least"])
+        if len(names) == 1:
+            return f"{names[0]} >= {floor}"
+        greatest = ", ".join(f"IFNULL({n}, 0)" for n in names)
+        return f"GREATEST({greatest}) >= {floor}"
+    column = _identifier(item.get("column"), allowed)
+    if kind == "prefix_between":
+        bounds = item["prefix_between"]
+        length = item.get("length")
+        if not isinstance(bounds, list) or len(bounds) != 2:
+            raise AcquireError("bigquery: prefix_between needs exactly two values")
+        if not isinstance(length, int) or isinstance(length, bool) or length < 1:
+            raise AcquireError("bigquery: a prefix filter needs a positive integer length")
+        low, high = (_filter_value(v) for v in bounds)
+        return f"SUBSTR({column}, 1, {length}) BETWEEN '{low}' AND '{high}'"
+    if kind == "in":
+        values = item["in"]
+        if not isinstance(values, list) or not values:
+            raise AcquireError("bigquery: an in filter needs a non-empty list")
+        listed = ", ".join(f"'{_filter_value(v)}'" for v in values)
+        return f"{column} IN ({listed})"
+    pattern = item["matches"]
+    if not isinstance(pattern, str) or not MATCH_PATTERN.fullmatch(pattern):
+        raise AcquireError(
+            "bigquery: a matches pattern may hold only A-Z, 0-9, |, (), [], ?, +, * and \\s"
+        )
+    try:
+        re.compile(pattern)
+    except re.error as err:
+        raise AcquireError("bigquery: a matches pattern is not a valid regular expression") from err
+    return f"REGEXP_CONTAINS({_folded(column)}, r'{pattern}')"
+
+
 def _filters(bq: dict[str, Any]) -> str:
-    """Extra `AND ...` clauses for the block's optional `filters`; empty when it has none."""
+    """Extra `AND ...` clauses for the block's optional `filters`; empty when it has none.
+
+    Kinds: `in` (a column in a list of plain values), `prefix_between` (the first
+    `length` characters between two plain values), `matches` (the column's text,
+    upper-cased and with accents removed, contains a fixed-charset pattern) and
+    `at_least` (the largest of up to four numeric `columns`, nulls as 0, is at least
+    a number).
+    """
     filters = bq.get("filters")
     if filters is None:
         return ""
@@ -108,24 +195,7 @@ def _filters(bq: dict[str, Any]) -> str:
     for item in filters:
         if not isinstance(item, dict):
             raise AcquireError("bigquery: a filter must be a mapping")
-        column = _identifier(item.get("column"), allowed)
-        if "prefix_between" in item and "in" not in item:
-            bounds = item["prefix_between"]
-            length = item.get("length")
-            if not isinstance(bounds, list) or len(bounds) != 2:
-                raise AcquireError("bigquery: prefix_between needs exactly two values")
-            if not isinstance(length, int) or isinstance(length, bool) or length < 1:
-                raise AcquireError("bigquery: a prefix filter needs a positive integer length")
-            low, high = (_filter_value(v) for v in bounds)
-            clauses.append(f"SUBSTR({column}, 1, {length}) BETWEEN '{low}' AND '{high}'")
-        elif "in" in item and "prefix_between" not in item:
-            values = item["in"]
-            if not isinstance(values, list) or not values:
-                raise AcquireError("bigquery: an in filter needs a non-empty list")
-            listed = ", ".join(f"'{_filter_value(v)}'" for v in values)
-            clauses.append(f"{column} IN ({listed})")
-        else:
-            raise AcquireError("bigquery: a filter needs exactly one of prefix_between and in")
+        clauses.append(_filter(item, allowed))
     return "".join(f" AND {c}" for c in clauses)
 
 
@@ -244,6 +314,7 @@ def run_query(
     allowed_columns: Iterable[str] | None = None,
     page_size: int = PAGE_SIZE,
     sleep: Callable[[float], None] = time.sleep,
+    keep: Callable[[list[Any]], list[Any] | None] | None = None,
 ) -> QueryResult:
     """Run `query` and return every row, typed. Raises `AcquireError` on any problem.
 
@@ -251,6 +322,11 @@ def run_query(
     then pages with `pageToken` using the location the job reports. Fails when
     the status is not 200, the response has `errors`, a column is not in
     `allowed_columns`, or the rows received differ from `totalRows`.
+
+    `keep`, when given, is applied to each typed row as its page arrives: it returns
+    the row to store (possibly changed) or None to drop it. Only kept rows stay in
+    memory, so a column such as a free-text description can be read and dropped page
+    by page. The `totalRows` check counts every row received, kept or not.
     """
     if not PROJECT.fullmatch(project):
         raise AcquireError("bigquery: the billing project id is malformed")
@@ -299,7 +375,17 @@ def run_query(
     except (KeyError, ValueError) as err:
         raise AcquireError("bigquery: the response has no usable totalRows") from err
 
-    rows = _type_rows(fields, response.get("rows") or [])
+    received = 0
+
+    def take(raw_rows: Iterable[dict[str, Any]]) -> list[list[Any]]:
+        nonlocal received
+        typed = _type_rows(fields, raw_rows)
+        received += len(typed)
+        if keep is None:
+            return typed
+        return [k for k in (keep(r) for r in typed) if k is not None]
+
+    rows = take(response.get("rows") or [])
     token = response.get("pageToken")
     while token:
         if not job_id:
@@ -316,12 +402,39 @@ def run_query(
                 timeout=REQUEST_TIMEOUT,
             )
         )
-        rows.extend(_type_rows(fields, page.get("rows") or []))
+        rows.extend(take(page.get("rows") or []))
         token = page.get("pageToken")
 
-    if len(rows) != total_rows:
-        raise AcquireError(f"bigquery: received {len(rows)} rows, totalRows says {total_rows}")
-    return QueryResult(columns, rows, total_bytes, job_id or "", job_location)
+    if received != total_rows:
+        raise AcquireError(f"bigquery: received {received} rows, totalRows says {total_rows}")
+    return QueryResult(columns, rows, total_bytes, job_id or "", job_location, received)
+
+
+def dry_run_query(
+    session: Any, endpoint: str, project: str, query: str, location: str, max_bytes: int
+) -> int:
+    """The bytes BigQuery would scan for `query`, from a dry run; reads no rows, costs nothing.
+
+    Posts `jobs.query` with `dryRun: true` and returns `totalBytesProcessed`. Raises
+    `AcquireError` on a bad status, an `errors` field or a missing byte count. It does
+    not raise when the bytes exceed `max_bytes`: the caller records and compares them.
+    """
+    if not PROJECT.fullmatch(project):
+        raise AcquireError("bigquery: the billing project id is malformed")
+    body = {
+        "query": query,
+        "useLegacySql": False,
+        "location": location,
+        "maximumBytesBilled": str(max_bytes),
+        "dryRun": True,
+        "timeoutMs": TIMEOUT_MS,
+    }
+    url = f"{endpoint}projects/{quote(project, safe='')}/queries"
+    response = _payload(session.post(url, json=body, timeout=REQUEST_TIMEOUT))
+    try:
+        return int(response["totalBytesProcessed"])
+    except (KeyError, ValueError, TypeError) as err:
+        raise AcquireError("bigquery: the dry run gave no usable totalBytesProcessed") from err
 
 
 def default_session(scope: str) -> Any:

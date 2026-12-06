@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 
 from terrain.acquire import AcquireError
-from terrain.bigquery import build_query, build_summary_query, run_query
+from terrain.bigquery import build_query, build_summary_query, dry_run_query, run_query
 from terrain.catalog import dataset
 
 ENDPOINT = "bq://v2/"
@@ -345,3 +345,109 @@ def test_unknown_type_and_bad_project_raise():
         run(FakeSession(ok))
     with pytest.raises(AcquireError):
         run_query(FakeSession(ok), ENDPOINT, "bad project/", "SELECT 1", "US", 1)
+
+
+# --- matches and at_least filters ------------------------------------------------
+
+FOLDED = "UPPER(REGEXP_REPLACE(NORMALIZE(IFNULL(descricao, ''), NFKD), r'\\p{M}', ''))"
+
+
+def test_matches_and_at_least_filters():
+    bq = {
+        **BASE,
+        "filters": [
+            {"column": "descricao", "matches": "SHOW|CACHE|CONTRATACAO\\s+D[AEO]S?\\s+(BANDA)"},
+            {"columns": ["valor_inicial", "valor_final"], "at_least": 5000},
+            {"columns": ["valor"], "at_least": 2.5},
+        ],
+    }
+    assert build_summary_query(bq) == (
+        f"SELECT COUNT(*) AS n FROM `p.d.t` {WHERE} "
+        f"AND REGEXP_CONTAINS({FOLDED}, r'SHOW|CACHE|CONTRATACAO\\s+D[AEO]S?\\s+(BANDA)') "
+        "AND GREATEST(IFNULL(valor_inicial, 0), IFNULL(valor_final, 0)) >= 5000 "
+        "AND valor >= 2.5"
+    )
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        {"column": "d", "matches": "show"},  # lower case
+        {"column": "d", "matches": "A'B"},
+        {"column": "d", "matches": "A\\dB"},
+        {"column": "d", "matches": "A B"},
+        {"column": "d", "matches": "A\nB"},
+        {"column": "d", "matches": "(A"},  # not a regular expression
+        {"column": "d", "matches": ""},
+        {"column": "d", "matches": 5},
+        {"column": "nome_credor", "matches": "A"},
+        {"column": "cpf_cnpj_credor", "matches": "A"},
+        {"columns": ["v"], "at_least": -1},
+        {"columns": ["v"], "at_least": True},
+        {"columns": ["v"], "at_least": "5000"},
+        {"columns": ["v"], "at_least": float("nan")},
+        {"columns": ["v"], "at_least": float("inf")},
+        {"columns": [], "at_least": 1},
+        {"columns": ["a", "b", "c", "d", "e"], "at_least": 1},
+        {"columns": ["cpf_cnpj_x"], "at_least": 1},
+        {"columns": "v", "at_least": 1},
+        {"column": "v", "columns": ["v"], "at_least": 1},
+        {"column": "d", "matches": "A", "in": ["a"]},
+    ],
+)
+def test_a_malformed_matches_or_at_least_filter_raises(item):
+    with pytest.raises(AcquireError):
+        build_query({**BASE, "filters": [item]})
+
+
+# --- keep hook and dry run --------------------------------------------------------
+
+
+def test_keep_drops_and_changes_rows_page_by_page_and_counts_all():
+    session = FakeSession(
+        first_page([row("2019", None, "1", "A1"), row("2019", None, "2", "B1")], "t2"),
+        [page([row("2020", None, "3", "A2")])],
+    )
+    seen = []
+
+    def keep(r):
+        seen.append(r[3])
+        return None if r[3].startswith("B") else [r[0], r[3].lower()]
+
+    result = run(session, keep=keep)
+    assert seen == ["A1", "B1", "A2"]
+    assert result.rows == [[2019, "a1"], [2020, "a2"]]
+    assert result.rows_received == 3
+
+
+def test_without_keep_rows_received_equals_rows():
+    session = FakeSession(first_page([row("1", "2020-01-01", "1", "x")], None, total="1"))
+    result = run(session)
+    assert result.rows_received == len(result.rows) == 1
+
+
+def test_dry_run_posts_the_flag_and_returns_bytes():
+    session = FakeSession(FakeResponse({"jobComplete": True, "totalBytesProcessed": "987654321"}))
+    n = dry_run_query(session, ENDPOINT, "proj", "SELECT 1", "US", 1000)
+    assert n == 987654321  # above max_bytes: returned, not raised
+    url, body = session.posts[0]
+    assert url == ENDPOINT + "projects/proj/queries"
+    assert body["dryRun"] is True
+    assert body["maximumBytesBilled"] == "1000"
+    assert session.gets == []
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        FakeResponse({"jobComplete": True}),
+        FakeResponse({"totalBytesProcessed": "x"}),
+        FakeResponse({"errors": [{"reason": "invalidQuery"}], "totalBytesProcessed": "1"}),
+        FakeResponse({"error": {}}, status=400),
+    ],
+)
+def test_dry_run_raises_on_a_bad_answer(response):
+    with pytest.raises(AcquireError):
+        dry_run_query(FakeSession(response), ENDPOINT, "proj", "SELECT 1", "US", 1)
+    with pytest.raises(AcquireError):
+        dry_run_query(FakeSession(response), ENDPOINT, "bad project/", "SELECT 1", "US", 1)
