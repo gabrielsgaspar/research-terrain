@@ -183,6 +183,20 @@ MDE, the lead) has been computed. Set after seeing (flagged): the bar
 any RP9 number per town was read (the build's local check printed file
 totals only, with a made-up split).
 
+**What the build showed (added 2026-12-06, after the build; flagged).**
+The `rp9_panel` run 47645392707 (record PR #845) gave non-outcome totals
+only, read before campaign 0033 was written: exploration half 13,915 rows,
+2,783 towns, 5 rows without a population; towns with any RP9 paid to the
+town government in 2020-2024 2,172 (78%), with any RP9 paid in the town
+2,301 (83%), with an RP9 agreement 1,663 (60%). Whole file, both halves:
+RP9 paid to town governments R$ 7.58 billion of R$ 34.2 billion paid
+(22%); R$ 2.97 billion and R$ 1.47 billion of it were paid in 2023 and
+2024 (from earlier budgets), more than in any year of 2020-2022, so most
+of Z_term and Z_nat is paid after 2022; RP9 agreements with a town as
+place of spending R$ 7.48 billion of R$ 10.1 billion (74%). No per-town
+value and no CV was read. Nothing above changes a rule, an exposure or a
+threshold.
+
 ## Identification and what it cannot do
 
 - **R2 (close races)** compares narrow winners and losers within towns
@@ -261,3 +275,9 @@ variant search on a rival test adds forking paths):
 ## Log
 
 - The owner PR "RP9 panel": this file, the build, its contract and tests.
+- 2026-12-06: campaign 0033 (`research/campaigns/0033-rp9-reversal/`)
+  written as `draft` (brief w-rp9camp of the planner). Two changes from
+  the draft above, flagged: a fork envelope (decision 0015, as the brief
+  asks), and the jumps of Z_pre and Z_term at the cutoff are not fitted,
+  because both rows of a race share the town's exposure at +margin and
+  -margin, so the jump is 0 by construction.
