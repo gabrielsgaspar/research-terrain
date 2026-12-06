@@ -1,7 +1,7 @@
 ---
 id: "0034"
 title: "The ban on paid shows before elections, in eight states (post hoc, replication in new states): does it cut town show spending or move it earlier?"
-status: proposed
+status: exploring
 created: 2026-12-06
 updated: 2026-12-06
 datasets:
@@ -302,6 +302,8 @@ Decided by the planner under Gabriel's delegation of 2026-12-03 (extended
 
 - 2026-12-06: proposed. The acquire PR (this file) comes first; the
   campaign is filed after the acquires have run.
+- 2026-12-06: exploring. Campaign 0034 (`research/campaigns/0034-show-ban-eight-states/`)
+  activated by the planner in campaign 0032's slot.
 
 ## Log
 

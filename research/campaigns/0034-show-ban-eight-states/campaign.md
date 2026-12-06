@@ -1,7 +1,7 @@
 ---
 id: "0034"
 title: "The ban on paid shows before elections, in seven new states: does it cut town show payments or move them earlier, in municipal and in general election years? (post hoc)"
-status: draft            # the planner activates it once mides_shows (#860) and mides_commitment_counts (#857) are recorded
+status: active           # set by the planner on 2026-12-06 in campaign 0032's slot; merge after #857 and #860
 idea: "0034"
 owner: gabrielsgaspar
 created: 2026-12-06
