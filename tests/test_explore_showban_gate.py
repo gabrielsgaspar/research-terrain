@@ -411,6 +411,19 @@ def test_finite_is_false_when_pr_ratio_is_null():
     assert not math.isnan(results["power"]["mde_share"])
 
 
+def test_power_difference_keeps_a_valid_zero_share():
+    # every delta is 0 and the baseline is 2, so the municipal share is 0, not "no information"
+    windows = windows_frame(win("MG", 2016, 30) + win("MG", 2012, 30))
+    tmonth = town_month_frame(
+        [tm(town("MG", i), y, 3, 2) for i in range(30) for y in (2011, 2013, 2015, 2017)]
+    )
+    results = sg.build_results(windows, tmonth, payments_frame([]), commitments_frame([]))
+    assert results["power"]["sd_delta"] == 0
+    assert results["power"]["mde_share"] == 0
+    assert results["power_general"]["mde_share"] == 99
+    assert results["power_difference"]["mde_share"] == pytest.approx(99.0)
+
+
 # --- 6. Restriction
 
 

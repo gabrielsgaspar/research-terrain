@@ -391,9 +391,7 @@ def build_results(
         "power": p_mun,
         "power_general": p_gen,
         "power_difference": {
-            "mde_share": math.hypot(
-                float(p_mun["mde_share"] or MDE_NONE), float(p_gen["mde_share"] or MDE_NONE)
-            )
+            "mde_share": math.hypot(float(p_mun["mde_share"]), float(p_gen["mde_share"]))
         },
         "measure": measure(town_month, payments, commitments),
         "dating": dating(payments),
