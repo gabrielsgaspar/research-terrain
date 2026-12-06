@@ -276,8 +276,8 @@ variant search on a rival test adds forking paths):
 
 - The owner PR "RP9 panel": this file, the build, its contract and tests.
 - 2026-12-06: campaign 0033 (`research/campaigns/0033-rp9-reversal/`)
-  written as `draft` (brief w-rp9camp of the planner). Two changes from
-  the draft above, flagged: a fork envelope (decision 0015, as the brief
-  asks), and the jumps of Z_pre and Z_term at the cutoff are not fitted,
+  written as `draft` (brief w-rp9camp of the planner), no forks. One
+  change from the draft above, flagged: the jumps of Z_pre and Z_term at
+  the cutoff are not fitted,
   because both rows of a race share the town's exposure at +margin and
   -margin, so the jump is 0 by construction.

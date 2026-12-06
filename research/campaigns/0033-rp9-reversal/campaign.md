@@ -13,20 +13,6 @@ budget:
   max_model_jobs: 10
 referee_not_applicable_ok: [R5]
 self_repair: false
-forks:
-  max_forks: 3
-  per_point: 3
-  max_new_datasets: 0
-  max_steps_per_fork: 4
-  types: [transform, spec, measure, question]
-  max_question_forks: 1
-  on: [killed, survived]
-  fork_points: all
-  budget:
-    max_tasks: 6
-    max_explore_runs: 4
-    max_pipeline_runs: 0
-    max_model_jobs: 27
 datasets: []
 steps:
   - id: s1
@@ -198,17 +184,11 @@ third of a swing already seen. No p-value rule beyond the lead's.
 - `max_pipeline_runs` 0: no data step.
 - `max_model_jobs` 10: two tasks at about 3 jobs each, plus a fix round each.
 - `end_by` 2026-12-27: 21 days, room to wait for a free active slot (the
-  campaign starts as draft) and for forks.
+  campaign starts as draft).
 
-Forks (decision 0015; the brief: envelope and fork points per decision
-0015 and the template; the planner's default `max_forks` 3,
-`fork_points: all`): s2 and s4 both have a rule other than finite, so both
-open a point. No new data (`max_new_datasets` 0, fork `max_pipeline_runs`
-0). `sample` is left out of `types` because the library's `min_clusters`
-is not confirmed, so no sample fork could run (decision 0015, F6). The
-fork budget is campaign 0030's for three forks. Natural forks are the
-reported exposures (RP9 to every recipient in the town, RP9 agreements)
-as `measure` forks; none is a finding.
+Forks: none, by the planner's decision (2026-12-06): a rival test is only
+useful as one test set in advance; a surviving fork would not settle the
+rival.
 
 ## New data
 
@@ -221,7 +201,7 @@ as built (run 44766227487). No personal identifier is read.
 - **k2 met:** RP9 paid to town halls is too even across towns for either
   design to see a third of the swing. The report should say RP9 cannot be
   tested this way on this half, not that it is ruled out; the agreements
-  measure (a fork) is the one remaining try.
+  measure (reported in the main run only) would need its own campaign.
 - **Only the national design is powered:** its result credits to RP9
   anything else that changed in 2024 with RP9 exposure, above all
   alignment with the president's coalition. Exploratory only; it goes to
@@ -248,24 +228,19 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, extended
   main run, all as fixed in idea 0033 before any RP9 number per town was
   read;
 - the gate kills only if neither design is powered;
-- forks per decision 0015 (`max_forks` 3, `fork_points: all`); status
-  `draft` (the planner activates it once campaign 0027's close-out, #843,
+- no forks (the reason is under "Budget and why"), as idea 0033's draft
+  of this campaign said; status `draft` (the planner activates it once campaign 0027's close-out, #843,
   and the rp9_panel record, #845, have merged).
 
 Suggested by the designer (w-rp9camp), within the brief:
 
 - `coverage.row_share` as the smaller of the two row shares the idea's
   coverage rule names;
-- `types` without `sample` (see "Budget and why"); the fork budget of
-  campaign 0030; `end_by` 21 days;
+- `end_by` 21 days;
 - the main run checks that its recomputed CVs equal the gate's record;
 - the jumps of Z_pre and Z_term at the cutoff that idea 0033 lists are not
   fitted, because they are 0 by construction in the party-row design
   (both rows of a race share the town's exposure); no rule reads them.
-
-Idea 0033's own draft of this campaign said "no forks"; the planner's
-brief for this PR asks for an envelope per decision 0015, and this file
-follows the brief.
 
 Builds dry-run: none needed (no build). `rp9_panel` met the real files in
 run 47645392707.
