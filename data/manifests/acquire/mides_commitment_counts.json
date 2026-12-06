@@ -1,0 +1,53 @@
+{
+  "dataset": "mides_commitment_counts",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/mides/commitment_counts/2026-12-06/",
+  "created_at": "2026-12-06T16:34:49.878620+00:00",
+  "code_commit": "3255938dc6ec51224fb30c28f9fac632f7c10f40",
+  "sources": [
+    {
+      "fonte": "basedosdados",
+      "url": "https://basedosdados.org/dataset/d3874769-bcbd-4ece-a38a-157ba1021514",
+      "table": "basedosdados.world_wb_mides.empenho",
+      "query": "SELECT ano, mes, sigla_uf, id_municipio, COUNT(*) AS n_empenhos, SUM(CAST(valor_final AS FLOAT64)) AS sum_valor_final FROM `basedosdados.world_wb_mides.empenho` WHERE sigla_uf IN ('CE', 'MG', 'PB', 'PE', 'PR', 'RJ', 'RS', 'SC', 'SP') AND ano BETWEEN 2003 AND 2025 GROUP BY ano, mes, sigla_uf, id_municipio ORDER BY ano, mes, sigla_uf, id_municipio",
+      "location": "US",
+      "rows": 530196,
+      "total_bytes_processed": 13017103913,
+      "job_id": "job_PN3DKEpRU2yVmEJkWfk-QCp1OM3G",
+      "rows_per_year": {
+        "2003": 7819,
+        "2004": 9715,
+        "2005": 9735,
+        "2006": 9740,
+        "2007": 9744,
+        "2008": 17414,
+        "2009": 19476,
+        "2010": 19523,
+        "2011": 19476,
+        "2012": 21741,
+        "2013": 26595,
+        "2014": 36792,
+        "2015": 36790,
+        "2016": 36814,
+        "2017": 36828,
+        "2018": 36780,
+        "2019": 36804,
+        "2020": 35916,
+        "2021": 32063,
+        "2022": 20530,
+        "2023": 19794,
+        "2024": 15083,
+        "2025": 15024
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/mides/commitment_counts/2026-12-06/mides_commitment_counts.parquet",
+      "sha256": "2a6c929be20387788c9ccf3d3395044182459e8cdd64931b8af5d3f53620be0b",
+      "bytes": 4023185
+    }
+  ],
+  "notes": "rows: 530196\nrows per ano: 2003=7819, 2004=9715, 2005=9735, 2006=9740, 2007=9744, 2008=17414, 2009=19476, 2010=19523, 2011=19476, 2012=21741, 2013=26595, 2014=36792, 2015=36790, 2016=36814, 2017=36828, 2018=36780, 2019=36804, 2020=35916, 2021=32063, 2022=20530, 2023=19794, 2024=15083, 2025=15024"
+}
