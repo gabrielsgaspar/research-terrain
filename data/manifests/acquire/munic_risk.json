@@ -1,0 +1,57 @@
+{
+  "dataset": "munic_risk",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/ibge/munic/2026-12-06/",
+  "created_at": "2026-12-06T11:44:40.388718+00:00",
+  "code_commit": "f2ee5a9559bbfd9f9e84f3f9448a62ad84b01df2",
+  "sources": [
+    {
+      "url": "https://ftp.ibge.gov.br/Perfil_Municipios/2013/base_MUNIC_ods_2013.zip",
+      "last_modified": "Wed, 17 Aug 2016 14:23:53 GMT",
+      "etag": "\"20f48c-53a4536f911eb\"",
+      "bytes": 2159756
+    },
+    {
+      "url": "https://ftp.ibge.gov.br/Perfil_Municipios/2017/Base_de_Dados/Base_MUNIC_2017_ods.zip",
+      "last_modified": "Thu, 04 Oct 2018 18:51:18 GMT",
+      "etag": "\"6643e8-5776ba3de16f3\"",
+      "bytes": 6702056
+    },
+    {
+      "url": "https://ftp.ibge.gov.br/Perfil_Municipios/2020/Base_de_Dados/Base_MUNIC_2020.ods",
+      "last_modified": "Wed, 10 Nov 2021 13:00:03 GMT",
+      "etag": "\"85ddd6-5d06ecdee0cb8\"",
+      "bytes": 8773078
+    },
+    {
+      "url": "https://ftp.ibge.gov.br/Perfil_Municipios/2025/Base_de_Dados/Base_MUNIC_2025.ods",
+      "last_modified": "Thu, 12 Nov 2026 13:00:03 GMT",
+      "etag": "\"ab4033-66013e3d5a5aa\"",
+      "bytes": 11223091
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/ibge/munic/2026-12-06/base_MUNIC_ods_2013.zip",
+      "sha256": "8944f79dc39767dedf89ca2a1de4f6ad377bab7f1a15dbeb72b7399d7b047ad7",
+      "bytes": 2159756
+    },
+    {
+      "path": "data/raw/ibge/munic/2026-12-06/Base_MUNIC_2017_ods.zip",
+      "sha256": "7b7239920bde50ae54928f103be39ca77d2944067b627fbd5044b6921c6c38db",
+      "bytes": 6702056
+    },
+    {
+      "path": "data/raw/ibge/munic/2026-12-06/Base_MUNIC_2020.ods",
+      "sha256": "a890f812f4dc33a89082e0986caa9d217351593a7854cc2513d89c2194a143de",
+      "bytes": 8773078
+    },
+    {
+      "path": "data/raw/ibge/munic/2026-12-06/Base_MUNIC_2025.ods",
+      "sha256": "414e10522686e16f12c6eace7b0074021943fb406aa731368dda44f612805445",
+      "bytes": 11223091
+    }
+  ],
+  "notes": ""
+}
