@@ -1,0 +1,30 @@
+{
+  "dataset": "mides_shows",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/mides/shows/2026-12-06/",
+  "created_at": "2026-12-06T16:36:11.505636+00:00",
+  "code_commit": "3255938dc6ec51224fb30c28f9fac632f7c10f40",
+  "sources": [
+    {
+      "fonte": "basedosdados",
+      "url": "https://basedosdados.org/dataset/d3874769-bcbd-4ece-a38a-157ba1021514",
+      "table": "basedosdados.world_wb_mides.empenho",
+      "query": "SELECT sigla_uf, id_municipio, ano, mes, data, id_empenho_bd, orgao, id_unidade_gestora, elemento_despesa, funcao, subfuncao, modalidade, modalidade_licitacao, valor_inicial, valor_final, valor_anulacao, descricao FROM `basedosdados.world_wb_mides.empenho` WHERE sigla_uf IN ('CE', 'MG', 'PB', 'PE', 'PR', 'RJ', 'RS', 'SC', 'SP') AND ano BETWEEN 2003 AND 2025 AND REGEXP_CONTAINS(UPPER(REGEXP_REPLACE(NORMALIZE(IFNULL(descricao, ''), NFKD), r'\\p{M}', '')), r'SHOW|APRESENTAC|CACHE|ARTISTIC|ESPETACUL|CONTRATACAO\\s+D[AEO]S?\\s+(CANTOR|DUPLA|BANDA|GRUPO|ARTISTA|CONJUNTO|TRIO)') AND GREATEST(IFNULL(valor_inicial, 0), IFNULL(valor_final, 0)) >= 5000 ORDER BY ano, sigla_uf, id_municipio, id_empenho_bd",
+      "location": "US",
+      "rows_received": 393899,
+      "rows": 185992,
+      "total_bytes_processed": 87147251848,
+      "job_id": "job_HcAD8hQ31Qsz-1uzLGIywUN9V8tT",
+      "rule_sha256": "dd6e453c63953fcc6b14bd21faebdaf9026939035db412cb963553f03543b2ae"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/mides/shows/2026-12-06/mides_shows.parquet",
+      "sha256": "dff99b396c3a4eb3d20d272b8a756528f9de7868eccd98fd1699e80d9f5c643c",
+      "bytes": 3690395
+    }
+  ],
+  "notes": "rows received: 393899\nrows written: 185992\nCE: element_code=3890, element_none=49, received=7900, verdict_bundle=1116, verdict_multi_artist=77, verdict_multi_show=520, verdict_no_artist=771, verdict_no_show_item=530, verdict_not_show=3961, verdict_one_show=925, written=3939\nMG: below_floor=28, element_code=64241, element_none=873, received=89690, verdict_bundle=7394, verdict_multi_artist=900, verdict_multi_show=7743, verdict_no_artist=16521, verdict_no_show_item=4464, verdict_not_show=24548, verdict_one_show=28092, written=65114\nPB: element_code=12379, element_none=82, received=19399, verdict_bundle=2046, verdict_multi_artist=263, verdict_multi_show=1732, verdict_no_artist=2877, verdict_no_show_item=1830, verdict_not_show=6938, verdict_one_show=3713, written=12461\nPE: below_floor=34469, received=34469\nPR: element_code=20369, element_none=3928, received=98071, verdict_bundle=5760, verdict_multi_artist=862, verdict_multi_show=1864, verdict_no_artist=8344, verdict_no_show_item=4127, verdict_not_show=73774, verdict_one_show=3340, written=24297\nRJ: element_code=21204, element_none=574, received=31970, verdict_bundle=3209, verdict_multi_artist=443, verdict_multi_show=3291, verdict_no_artist=5982, verdict_no_show_item=5194, verdict_not_show=10192, verdict_one_show=3659, written=21778\nRS: element_code=13717, element_none=1337, received=27987, verdict_bundle=2425, verdict_multi_artist=347, verdict_multi_show=1917, verdict_no_artist=5917, verdict_no_show_item=2464, verdict_not_show=12933, verdict_one_show=1984, written=15054\nSC: below_floor=6832, received=6832\nSP: below_floor=8, element_code=41132, element_none=2217, received=77581, verdict_bundle=6525, verdict_multi_artist=791, verdict_multi_show=3915, verdict_no_artist=19596, verdict_no_show_item=307, verdict_not_show=34224, verdict_one_show=12215, written=43349\nwritten per ano: 2003=1631, 2004=1436, 2005=1726, 2006=1827, 2007=2039, 2008=4735, 2009=4609, 2010=4967, 2011=6688, 2012=6531, 2013=8148, 2014=13319, 2015=11000, 2016=10377, 2017=11777, 2018=12685, 2019=15889, 2020=7014, 2021=5325, 2022=10680, 2023=12574, 2024=14555, 2025=16460"
+}
