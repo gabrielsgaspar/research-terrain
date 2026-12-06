@@ -109,7 +109,8 @@ Per edition: towns and answers by `how`. Per pair: towns in both, towns with
 all 24 items known and with none, the window, towns exposed and towns
 without rain data. No count of held instruments.
 
-Dry run on the four files (2026-12-06, codes against DTB 2024, counts only):
+Dry run on the four national files (2026-12-06, both halves, codes against DTB
+2024, counts only; a breach recorded in idea 0036, R-POSTHOC):
 every code matched; no unexplained skip or unknown label. Answers by `how`:
 2013 answer 51,117, filter_none 82,515, unknown 48; 2017 answer 53,068,
 filter_none 80,312, filter_unknown 300; 2020 answer 131,064, unknown 2,616;

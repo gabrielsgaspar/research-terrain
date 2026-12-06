@@ -12,9 +12,9 @@ datasets:
   - rain_exposure
   - mayor_incumbency_panel
 kill_criteria:
-  - "Power (k1): the minimum detectable effect of `exposed` on `any_new`, 2.8 x 0.5 x sqrt(1 + 2 r) / sqrt(sum over the three edition pairs of n x p x (1 - p)), is above 5 percentage points; n is the pair's exploration-half towns with `any_new` and `exposed` both known, p their share exposed, r the within-town correlation of `exposed` across the pairs. Treatment-side counts only (decided by the planner's worker under Gabriel's delegation of 2026-12-03, extended 2026-12-05; set before any number it reads)."
-  - "Coverage (k2): under 90% of exploration-half towns have `any_new` and `exposed` both known in any one of the three pairs (same delegation and date)."
-  - "Main (k3): the pooled effect of `exposed` on `any_new` (linear probability, the earlier edition's count of held instruments as a control, state-by-pair fixed effects, errors clustered by town) has a 95% upper bound below 5 percentage points: a precise null against the smallest effect worth knowing (same delegation and date)."
+  - "Power (k1): the minimum detectable effect of `exposed` on `any_new`, 2.8 x 0.5 x sqrt(1 + 2 r) / sqrt(sum over the three edition pairs of n x p x (1 - p)), is above 5 percentage points; n is the pair's exploration-half towns with `any_new` and `exposed` both known, p their share exposed, r the within-town correlation of `exposed` across the pairs. Treatment-side counts only (decided by the planner's worker under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Set after seeing (R-RULES): a related outcome, the link between reported disasters and instruments, was seen on the same towns, both halves; this rule cannot count as passing a test."
+  - "Coverage (k2): under 90% of exploration-half towns have `any_new` and `exposed` both known in any one of the three pairs (same delegation and date). Set after seeing (R-RULES), as k1; cannot count as passing a test."
+  - "Main (k3): the pooled effect of `exposed` on `any_new` (linear probability, the earlier edition's count of held instruments as a control, state-by-pair fixed effects, errors clustered by town) has a 95% upper bound below 5 percentage points: a precise null against the smallest effect worth knowing (same delegation and date). Set after seeing (R-RULES), as k1; cannot count as passing a test."
 related: ["0020"]
 ---
 
@@ -90,15 +90,46 @@ macro-F1 0.689) and never read an outcome by exposure; no MUNIC dataset was
 in the catalog. The question is 0020's, on an official measure (wave 6,
 idea C).
 
-Disclosure (R-RULES). While checking the survey's skip logic on
-2026-12-06, the designer tabulated, on the national 2013 and 2017 files
-(both halves, before any split), how many towns skipped the instrument
-questions by whether they self-reported a flood, landslide or erosion
-event. Those counts show that towns reporting an event more often hold
-some planning instrument. That is a cross-section on the survey's own
-disaster question, not the CHIRPS shock and not a change between
-editions; no kill rule reads it. It is recorded here because it touches
-the outcome on all towns.
+Breach of a hard limit, and its consequences (R-RULES). Decided by the
+planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).
+
+- What was done, 2026-12-06, by the designer (w-munic), in its scratchpad,
+  outside the repository, on the four national MUNIC base files
+  downloaded from ftp.ibge.gov.br (2013, 2017, 2020, 2025; every town, both
+  halves; the split was not applied):
+  1. Sheet names, column headers and the dictionary's question texts of
+     the risk sheet (no answers).
+  2. The set of distinct answer labels of the 24 instrument columns, per
+     edition (labels only, no counts).
+  3. Counts per instrument column of the non-substantive answers only
+     ("Não aplicável", "-", "Recusa", "Não informou"; never "Sim" or "Não").
+  4. Skip logic: for 2013 (items A183, A196, A206, A221) and 2017 (MGRD171,
+     MGRD181, MGRD191, MGRD202), counts of towns that skipped the item by
+     the answer to its filter question (2013: A182, A195, A205, A219; 2017:
+     MGRD179, MGRD188, MGRD198, MGRD204, MGRD205) and by the answer to the
+     survey's own questions on being hit by a disaster in the last 4-5 years
+     (2013: A57 urban flooding, A58 erosion, A59 gradual floods, A103 flash
+     floods, A147 landslides; 2017: MGRD06, MGRD07, MGRD08, MGRD11,
+     MGRD14). For 2025, MGRD212 against MGRD211, MGRD215 and MGRD216.
+  5. The build's coding (`terrain.builds.munic_risk_panel`) on all four
+     files: counts of answers by `how` per edition and of towns with all, or
+     none, of the 24 items known per pair (the numbers in the contract's
+     Notes).
+- Only counts were printed, in the session's output. No count was saved to
+  a file. The downloaded files, the scripts and the header files were
+  deleted on 2026-12-06. Nothing else is to be computed on the national
+  files.
+- What was seen that bears on the question: in item 4, towns reporting a
+  disaster more often hold some planning instrument (they skip the
+  questions less). It is a cross-section on the survey's own disaster
+  question, not the CHIRPS shock and not a change between editions. It is
+  still a related outcome, seen on the same towns, in both halves.
+- Consequence 1: every kill rule and threshold of this idea (k1-k3, the
+  5 pp smallest effect) is flagged "set after seeing". No step of an idea
+  0036 campaign can count as passing a test.
+- Consequence 2: the confirmation half is no longer clean for this
+  question. Idea 0036 may never be registered for confirmation unless
+  Gabriel decides otherwise.
 
 ## Power (R-POWER)
 
@@ -233,11 +264,20 @@ merged and both to run.
 - Source check, instrument list, coding, windows, power and kill rules are
   the designer's (w-munic, 2026-12-06), decided under Gabriel's delegation
   of 2026-12-03, extended 2026-12-05.
+- The source check read the national files, both halves (R-POSTHOC lists
+  exactly what). The confirmation half is not clean for this question: no
+  registration unless Gabriel decides otherwise.
 
 ## Status
 
 - 2026-12-06: proposed. R-POWER passes (MDE 4.3 pp against 5 pp). Owner
   pull request with the acquire and the build first; then the campaign.
+- 2026-12-06: both halves of the national MUNIC files were read during the
+  source check (see R-POSTHOC). Every kill rule is "set after seeing", so
+  no step can count as passing a test, and the idea may never be
+  registered for confirmation unless Gabriel decides otherwise (the
+  planner, under Gabriel's delegation of 2026-12-03, extended
+  2026-12-05).
 
 ## Log
 
