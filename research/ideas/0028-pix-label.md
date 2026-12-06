@@ -3,13 +3,14 @@ id: "0028"
 title: "Does the label stick? Declared use and actual spending of Pix money"
 status: exploring
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 datasets:
   - amendments_objects
   - cgu_amendments
   - camara_deputies
   - tesouro_siconfi_dca
   - function_spending_panel
+  - transferegov_pix_plans
 kill_criteria:
   - "Scale (k1): fewer than 1,000 exploration-half towns with Pix money declared for health (class saude) in any year 2020-2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "First stage (k2a): the town-clustered first-stage F of the shift-share instrument (Pix money on predicted Pix money) is below 10 (decided by the planner under Gabriel's delegation of 2026-12-03)."
@@ -137,6 +138,83 @@ where marked.
 3. **Campaign 0029** (gate, then the main run), drafted after both builds
    have run: **a later session**, decided by the planner on 2026-12-04.
 
+## Validation against official function codes (decision 0022)
+
+Written on 2026-12-06, before any official code was compared with any model class and
+before any precision, recall or F1 of this kind was computed (R-RULES). Nothing below has
+been run. The official labels are `transferegov_pix_plans`
+(`data/contracts/transferegov_pix_plans.md`): the budget functions each town listed in its
+Pix plan of action, filed with the plan.
+
+**Map (fixed here).** Each model class keeps the functions this file already gives it
+(table under "Prediction"). Decision 0022 asks that classes be merged up to the code's
+level: two classes whose function sets share a function are merged. `obra_viaria` {26, 15}
+and `obra_predial` {15} share 15, so they are one validation class. The validation classes
+(V) are:
+
+| V class | Model classes | Official functions |
+| --- | --- | --- |
+| `v_saude` | saude | 10 |
+| `v_educ_social` | educ_social | 08, 12 |
+| `v_obras` | obra_viaria, obra_predial | 15, 26 |
+| `v_eventos` | eventos | 13, 27 |
+| `v_maquinas` | maquinas | 20 |
+| `v_admin` | custeio_admin | 04 |
+
+`vago` and `misto` have no official counterpart (decision 0022, point 7): a plan predicted
+`vago` or `misto` is "unmapped". An official function outside the map (for example 17
+Saneamento, 23 Comércio e Serviços) is "other". The same map, read by group: visible
+(`v_obras`, `v_eventos`, `v_maquinas`) = 13, 15, 20, 26, 27; services (`v_saude`,
+`v_educ_social`) = 08, 10, 12; fungible (`v_admin`) = 04.
+
+**Rows.** Plans of action in the exploration half of `transferegov_pix_plans` (recipient a
+municipality), plan years 2020-2024 (the years `amendments_objects` uses; 2025-2026 reported
+apart), joined to the CGU work-plan rows by plan (`Plano de Ação` = `plan_code` + "/" +
+`plan_year`; 58,990 of 58,990 matched on 2026-12-05), with a non-empty `Detalhamento do
+Objeto`.
+
+**Model prediction.** The classifier exactly as `amendments_objects` makes it
+(`terrain.pixtext`: trained on the first-pass classes of the labelled keys found among the
+plan texts, `random_state` 20261121), applied to each plan's CGU text. Plans whose text key
+is in the label file are scored apart, with their 5-fold cross-validated predictions
+(`pixtext.cross_validate`); the main score uses only plans whose key is not labelled
+(out of sample).
+
+**Truth.** Main: plans that list exactly one function (`n_functions` = 1); the truth is
+that function's V class, or "other". Secondary: plans with several functions; a prediction
+counts as right when its V class is among the V classes of the plan's functions (reported as
+one share, no precision or recall). Plans with no function are counted and left out.
+
+**Metrics.** For each V class c, on the main rows: TP = predicted c and truth c; FP =
+predicted c and truth not c (other included); FN = truth c and predicted not c (unmapped
+included). Precision TP/(TP+FP), recall TP/(TP+FN), F1 = 2PR/(P+R); each once by count of
+plans and once weighted by the plan's `value` in reais. Macro-F1 = the mean F1 of the six V
+classes; the same three numbers for the three groups. 95% intervals from 1,000 bootstrap
+draws of towns (all plans of a town together), seed 20261206. Also reported: the overlap at
+each step (exploration plans 2020-2024, joined, with text, out of sample, one function), in
+plans and in reais; the shares predicted unmapped and truly other; per plan year.
+
+**Precision of the scores (no composition read).** About 35,000 plans 2020-2024 nationally
+(the build's dry run), about 17,000 in the exploration half; out of sample at least 11,000
+(the label file has 6,000 keys); with one function about 73% of plans in all years, so about
+8,000 main rows. A class with share s of the main rows has about 8,000·s plans, and the
+standard error of its recall is at most sqrt(0.25/(8,000·s)): 0.040 at s = 2%, 0.025 at
+s = 5%. So a class F1 can be told from 0.75 by 0.10 when the class holds at least 2% of the
+rows. The class shares are not known here and were not read.
+
+**Proposed kill rule (k4b), for the planner to confirm before the run.** The main
+count-weighted F1 of `v_saude` is below 0.75 (the k4 threshold, now against the official
+code): the class measure does not carry the health result. Under R-OFFICIAL, with official
+functions on 0.97-1.00 of each year's plan value 2020-2024 (idea 0032), the treatment of this
+idea could take the official functions directly and use the model classes only where no
+function is listed; that is the planner's choice.
+
+**Where it runs.** A later owner build (planned name `pix_object_validation`), because it
+reads the CGU texts of the raw zip, which only a build may read: it restricts to the
+exploration half before predicting, writes the metrics above to its derived folder only,
+and writes no text and no per-plan row. Inputs: `cgu_amendments`, `transferegov_pix_plans`,
+the label file and codebook, the exploration lists.
+
 ## Limitations stated in advance
 
 - **Timing.** Pix money is chosen by deputies and requested by mayors;
@@ -181,8 +259,15 @@ where marked.
 
 - 2026-12-04: exploring. Build 1 (`function_spending_panel`) in an owner
   pull request; build 2 and campaign 0029 in a later session.
+- 2026-12-06: the official labels (`transferegov_pix_plans`) acquired and
+  built in an owner pull request; the validation plan above written before
+  any score (decision 0022). Planner's brief w-tgov, decided by the planner
+  under Gabriel's delegation of 2026-12-03 (extended 2026-12-05); the map
+  merge, the scoring rows and the metrics are the worker's.
 
 ## Log
 
 - Owner pull request "Idea 0028: function spending panel": this file,
   build 1, its contract and tests.
+- Owner pull request "Data: Transferegov Pix plans (official function codes)":
+  the acquire and build `transferegov_pix_plans`, and the validation plan.
