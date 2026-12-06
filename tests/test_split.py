@@ -237,6 +237,7 @@ SEALED = {
     "culture_war_races": "sealed/outcomes/culture_war_races/",
     "culture_spending_panel": "sealed/outcomes/culture_spending_panel/",
     "function_spending_panel": "sealed/outcomes/function_spending_panel/",
+    "transferegov_pix_plans": "sealed/outcomes/transferegov_pix_plans/",
 }
 
 

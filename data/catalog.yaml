@@ -2874,6 +2874,40 @@ datasets:
       culture_spending_panel. Exploration-half rows in derived, the rest
       sealed. Built by src/terrain/builds/function_spending_panel.py.
 
+  - name: transferegov_pix_plans
+    source: "Ministério da Gestão e da Inovação, Transferegov public API, módulo de transferências especiais (https://api-publica.transferegov.gestao.gov.br/especiais/, OpenAPI at /especiais/openapi.json), five tables; and the Tesouro Nacional's Siconfi entes list (https://apidatalake.tesouro.gov.br/ords/siconfi/tt/entes)"
+    licence: "Brazilian federal open data (Decreto 8.777/2016); the API names no licence. Siconfi: Open Data Commons ODbL, as for tesouro_siconfi_dca"
+    gcs: data/raw/transferegov/especiais/
+    derived: data/derived/transferegov_pix_plans/
+    sealed: sealed/outcomes/transferegov_pix_plans/
+    contract: data/contracts/transferegov_pix_plans.md
+    status: planned
+    notes: >
+      Decision 0022 and idea 0028: the official budget function and
+      subfunction codes and the current/capital split of every Pix plan of
+      action (transferências especiais), 2020 on, as the gold standard for
+      amendments_objects' model classes. Raw: the tables beneficiarios,
+      planos-acao, planos-trabalho, executores and finalidade (about 1,380
+      pages of 200 rows; 58,990 plans on 2026-12-05) as gzipped JSON lines,
+      only the fields the contract names; free texts stored only as the
+      SHA-256 key of terrain.pixtext.norm_text; bank fields and names of
+      people dropped. Plus the Siconfi entes list (CNPJ to IBGE code). The
+      older host api.transferegov.gestao.gov.br answers a Cloudflare
+      challenge and is not used. Logic: terrain.transferegov. Derived:
+      plans.parquet, one row per plan of action; exploration-half rows in
+      derived, all other rows (other half, states, Federal District,
+      unmatched) only in sealed (the sealed line is pinned in
+      tests/test_split.py). Built by
+      src/terrain/builds/transferegov_pix_plans.py.
+    transferegov:
+      base: https://api-publica.transferegov.gestao.gov.br/especiais
+      entes: https://apidatalake.tesouro.gov.br/ords/siconfi/tt/entes
+      workers: 2     # calls at a time
+      gap: 0.5       # seconds between the starts of two calls, across threads
+      tries: 6       # per call, for errors other than HTTP 429
+      tries_429: 12  # per call, for HTTP 429 (each holds every thread)
+      passes: 3      # passes over a table; each retries only the pages given up
+
   - name: culture_spending_panel
     source: built from tesouro_finbra, tesouro_siconfi_dca, municipalities and ibge_population_annual, split by half
     licence: public (Tesouro Nacional, ODbL; IBGE), as its sources
