@@ -205,29 +205,33 @@ tests nothing.
    (MDE 0.149), R3 like for like with Klasnja and Titiunik (MDE 0.129).
    Plus the decision 0017 placebo and balance checks. Forks tried: one at
    campaign 0014's s2, one at campaign 0017's s2.
-3. **W2 national event study**: added only if campaign 0032 survives on
-   the exploration half (a placeholder in PR #836); its close-race version
-   goes with it.
-4. **RP9 national design**: added only if campaign 0033 survives on the
-   exploration half; exploratory (confounded with alignment to the
-   president's coalition).
+3. **W2 national event study**: not going. Campaign 0032's gate (run
+   47649816528) found a first stage of b 0.208 (SE 0.0268), below the 0.50
+   the design needed; national MDE 0.0297 against an effect worth knowing
+   of 0.015. Idea 0031 dead (close-out PR #855).
+4. **RP9 rival**: not going as a test. Campaign 0033 (runs 47677963031,
+   47683730229) was powered and read "against" on both designs: close
+   races b 0.0392, 95% interval [-0.0041, 0.0826] against 0.402 worth
+   knowing; national b 0.0012, [-0.0239, 0.0262] against 0.12. Idea 0033
+   dead (close-out PR #876). It covers only RP9 paid to town halls (22% of
+   RP9 paid). The paper can report it as a rival ruled out on the
+   exploration half, with that limit.
 5. **Not going**: W1, W3 and W4 (each fails R-POWER). The alliance premium
    and d_party (idea 0010) are not registered.
 
 ## 7. Status and next steps
 
-The reversal of the curse is the only result at power. Every mechanism is
-underpowered on the exploration half, so the paper's mechanism claims will
-rest on the confirmation half and on W2's national design.
+Updated 2026-12-06 by the planner. The reversal of the curse is the only
+result at power. W2 (money weight) cannot be tested at power with this
+exposure, and RP9 paid to town halls does not explain a third of the
+swing. Every other mechanism and rival fails R-POWER (sections 3-4). So the
+paper is the reversal, its confirmation, and the rivals ruled out or
+untestable, not a mechanism paper.
 
-1. Campaign 0032 (W2, PR #834): its gate decides whether the money link
-   has a design at power (first-stage slope at least 0.50).
-2. Gabriel: read and merge the registration (PR #836, with a merge
-   commit), then run `confirm-run`.
-3. Merge PR #838 and run the `rp9_panel` build, then file campaign 0033
-   (RP9 rival; its gate reads the two CVs before any outcome).
-4. Merge PR #837 (`transferegov_pix_plans`): official Pix function and
-   capital codes, for idea 0028 and `amendments_objects`, though W3
-   stays parked.
-5. Before writing: verify Klasnja and Titiunik's numbers and the
+1. Gabriel: read and merge the registration (PR #836, with a merge
+   commit), then run `confirm-run`. Its hold (waiting for campaigns 0032
+   and 0033) is over: neither adds a design.
+2. Before writing: verify Klasnja and Titiunik's numbers and the
    constitutional amendments' terms from the sources.
+3. Official Pix codes (`transferegov_pix_plans`, built 2026-12-06) can
+   describe what the money bought, descriptively; W3 stays parked.
