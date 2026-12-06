@@ -1,7 +1,7 @@
 ---
 id: "0036"
 title: "Do towns adopt disaster-prevention tools after extreme rain? Official MUNIC answers, 2013-2025"
-status: proposed
+status: exploring
 created: 2026-12-06
 updated: 2026-12-06
 datasets:
@@ -278,6 +278,8 @@ merged and both to run.
   registered for confirmation unless Gabriel decides otherwise (the
   planner, under Gabriel's delegation of 2026-12-03, extended
   2026-12-05).
+- 2026-12-06: exploring. Campaign 0035 (`research/campaigns/0035-munic-adaptation/`)
+  activated by the planner in campaign 0032's slot.
 
 ## Log
 
