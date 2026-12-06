@@ -196,6 +196,21 @@ totals only, with a made-up split).
   goes to the Paper 1 confirmation list only if it survives.
 - RP9 paid through Caixa and federal bodies (about half) is missing from
   Z; the agreements measure is reported for that reason.
+- **National version (planner, 2026-12-06):** RP9 went to the federal
+  government's allies, so RP9 exposure is confounded with alignment to
+  the president's coalition; the national result is exploratory and goes
+  to the Paper 1 confirmation list.
+- **Federal District share (planner, 2026-12-06):** 48-73% of RP9 paid in
+  2020-2022 went to recipients in the Federal District, so Z uses only
+  money located in the town: RP9 paid to the town government (the Z
+  above) and, reported alongside, RP9 agreements whose place of spending
+  is the town. The gate reports the share of RP9 money these cover
+  (`coverage.rp9_value_share_gov` and `coverage.rp9_value_share_agreed`,
+  whole file, both halves, from the build's manifest notes).
+- **Gate rule confirmed (planner, 2026-12-06):** k2 kills only if neither
+  design is powered; the national design becomes the primary if CV(Z_pre)
+  < 1.45 and the national design passes (CV(Z_nat) >= 0.63 in the
+  pre-check, its noise MDE in the gate).
 
 ## Campaign design (to file once rp9_panel is built; not filed now)
 
