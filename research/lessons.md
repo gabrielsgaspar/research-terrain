@@ -16,6 +16,23 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-06: Does the money explain the reversal? Budget-size exposure has a real but flat first stage, and the gate is killed on power (idea 0031, issue #847)
+- Tried: campaign 0032 ran a gate on the exploration half
+  (`research/explore-runs/0031/47649816528.md`): coverage of the exposure E
+  (minus the log of mean spending 2005-2007), a first stage of amendment money
+  over the term's budget on E, and power from a noise stand-in. No re-election
+  outcome was read. The idea is post hoc.
+- Result: coverage 0.997 and F 60.5 passed, with first-stage b 0.208 (SE
+  0.0268). The national minimum detectable effect, 0.0297, was above the effect
+  worth knowing, 0.015 (shortfall 0.0147), so the step was killed on power. The
+  close-race and triple designs fell short by 0.0709 and 0.0718.
+- Why: the idea's pre-check said the national design needs a slope of at least
+  0.50; the slope is 0.208. A strong F says the slope is certain, not large.
+  Money weight rises with small budgets, but not steeply enough.
+- Implication: idea 0031 is recommended `dead`. Bound the first-stage slope
+  from an earlier record before filing a design whose power bar scales with it
+  (note N025). Nothing here is a finding.
+
 ## 2026-12-06: Brokers on the ballot, without towns served from next door: both plan steps killed on power, both forks survive (idea 0026, issue #785)
 - Tried: campaign 0027 ran a gate (`research/explore-runs/0026/47395777638.md`)
   and a main run (`research/explore-runs/0026/47411876177.md`) on the

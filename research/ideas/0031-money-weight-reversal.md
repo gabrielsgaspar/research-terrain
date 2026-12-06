@@ -1,9 +1,9 @@
 ---
 id: "0031"
 title: "Does the money explain the reversal? Where a deputy's money weighs more in the town budget, did the mayor's party's re-election rise more after 2015? (post hoc)"
-status: exploring
+status: dead
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 datasets:
   - mayor_incumbency_panel
   - culture_spending_panel
@@ -185,6 +185,7 @@ FINBRA 2005-2007 and Siconfi 2017-2024), as built. No new data, no build.
 - 2026-12-05: proposed (brief w-money of the planner, 2026-12-05).
 - 2026-12-05: exploring. Campaign 0032 (`research/campaigns/0032-money-weight-post-hoc/`)
   starts when this pull request merges.
+- 2026-12-06: dead, the recommendation of campaign 0032's close-out report (`research/campaigns/0032-money-weight-post-hoc/report.md`); Gabriel accepts it by approving this pull request. The gate passed on coverage (0.997) and first stage (b 0.208, F 60.5) but was killed on power: the national minimum detectable effect, 0.0297, is above the effect worth knowing, 0.015.
 
 ## Log
 
