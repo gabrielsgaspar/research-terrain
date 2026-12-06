@@ -95,17 +95,17 @@ CV is a non-outcome count a build can give before any campaign.
 | --- | --- | --- | --- | --- | --- |
 | Amendment money (W2) | The mayor's party's re-election rose more after 2015 where amendment money weighs more in the town budget | National event study (primary): exposure E = -ln(2005-2007 town spending), 2008-2020 races, `mayor_incumbency_panel` and `culture_spending_panel`; the gate first checks that E predicts the amendment weight (first stage) | National MDE 0.036 per SD of E: passes only if the first-stage slope b_fs >= 0.50 (gate rule k3 tests it on the real b_fs before any re-election outcome is read). Close-race version: MDE 0.0745, needs b_fs >= 1.03, underpowered; kept for the confirmation half. Split designs on record also fail (S high/low MDE 0.165; S4 MDE 0.269) | Campaign 0032 (idea 0031), PR #834, post hoc; bar and exposure flagged "set after seeing". Caveat: E is close to town size, so the national design cannot separate money from the donation or coalition bans | PR #834; `research/campaigns/0016-budget-power-link/report.md` |
 | Campaign fund, FEFC (W1) | Winning brings more FEFC at e+4 in the 2020 cohort than in 2016; the reversal scales with FEFC per candidate | `mayor_finance_panel` (built, never read for outcomes) | Fails: (a) MDE 0.344 x SD(Y) against 0.065 log points; (b) MDE 0.099 against 0.0805 x CV, needs CV >= 1.23, and Z takes only about 30 party values | Untested; R-POWER fails; not post hoc | PR #830 (branch `owner/idea-0012-w1-power`) |
-| What money buys (W3) | Allied towns' extra money (Pix: at least 70% capital) shows up as visible capital works before e+4 | Pix composition by official codes: the Transferegov especiais API gives function, subfunction and capital vs current reais for about 58,990 Pix plans, 2020-2026 (acquire PR being prepared) | Fails for every Pix contrast: visible share MDE 7.6 points against 2.8; party wins on visible Pix per inhabitant MDE 1.6-2.9 points per R$100 against 0.25; post hoc alliance contrast MDE 3.17 log points against 0.17 | Idea 0032 parked (PR #835). Paraná show-payment timing (campaigns 0020, 0028; idea 0027 parked, PR #832) is context only | PR #835; `research/campaigns/0015-amendment-objects/report.md` |
+| What money buys (W3) | Allied towns' extra money (Pix: at least 70% capital) shows up as visible capital works before e+4 | Pix composition by official codes: `transferegov_pix_plans` (PR #837) gives function, subfunction and current vs capital reais for 58,990 Pix plans, 2020-2026; now buildable, and the primary measure for idea 0028 (R-OFFICIAL, validated under decision 0022) | Fails for every Pix contrast: visible share MDE 7.6 points against 2.8; party wins on visible Pix per inhabitant MDE 1.6-2.9 points per R$100 against 0.25; post hoc alliance contrast MDE 3.17 log points against 0.17 | Idea 0032 parked (PR #835). Paraná show-payment timing (campaigns 0020, 0028; idea 0027 parked, PR #832) is context only | PR #835; `research/campaigns/0015-amendment-objects/report.md` |
 | Who gets the credit (W4) | If deputy and mayor share credit (complements), both jumps rise with the money; if the deputy takes it (substitutes), the deputy's gain grows as the mayor's falls | Same close races, cycles A and B = cohorts 2016 and 2020 | Fails (section 4) | Not filed | `research/explore-runs/0010/45034178304.md` |
 | Pandemic cohort | The 2016 winners re-ran in the pandemic election of 2020 (rally effect, emergency aid); the curse should lift for the 2016 cohort as well | R2: 2016 minus 2008-2012, already recorded: 0.0784 (SE 0.0475) | MDE 0.133: fails on the exploration half; about 0.094 on both halves (SE / sqrt 2), still above 0.072 | Tested, post hoc, underpowered. Timing points away: the 2020 cohort re-ran in 2024, with no pandemic, and carries most of the swing | `research/explore-runs/0012/46453391050.md` |
 | Council coalition ban (EC 97/2017, first used 2020) | Parties must field mayoral candidates to carry council lists. If it acts at the re-run, the 2016 cohort (re-ran 2020) and the 2020 cohort (re-ran 2024) are hit alike, so the 2020 minus 2016 contrast nets it out | 2020 minus 2016, recorded: 0.162 (SE 0.0532). Party runs again (S3, 2020 minus 2008-2016): 0.024 (SE 0.0436). If it acts through who won in 2020, it is collinear with the cohort: then a town dose is needed (the size of the mayor's party's 2016 council coalition, a build from `tse_candidates`) | Contrast MDE 0.149: rules out "the ban is the whole story", not a third. Crowding R4: SE 0.0901, MDE 0.252, fails. Dose: CV >= 1.45 | Weak, descriptive (R4); post hoc | `research/explore-runs/0012/46453391050.md` |
 | Corporate-donation ban (first municipal election 2016) | Every cohort from 2012 on re-ran without company money, so the 2012, 2016 and 2020 cohorts should all move | Per-election S1, recorded: 2012 -0.123 (SE 0.0371), 2008 -0.0701 (SE 0.0398), 2004 -0.00564 (SE 0.0395). The 2020 minus 2016 contrast nets it out | 2012 minus 2004-2008: SE about 0.0465 (assuming independent elections), MDE 0.130: fails for a third. Timing points away: the first cohort under the ban is the most cursed | Post hoc reading of declared S1 estimates | `research/explore-runs/0012/45252259366.md` |
-| RP9 rapporteur money, 2020-2022 | RP9 went to the government's allies; if it drives the reversal, the 2020 jump scales with RP9 per head (and the 2016 cohort's 2020 re-run lifts a little) | Not on main as derived data. The `amendments_panel` contract says its build never reads the file's bench, committee and rapporteur amendments, so the raw CGU zip (`cgu_amendments`) holds RP9 rows by town and month; their author is the rapporteur-general, not the deputy who asked. A build of RP9 per head by town and year; exposure = RP9 paid January-September 2020, before the election | MDE 0.104 per SD; passes only if CV(RP9 per head) >= 1.45, which needs the build's counts. Plausible (RP9 is very uneven) but unknown | Untested; not post hoc | `data/contracts/amendments_panel.md`, `data/contracts/cgu_amendments.md` |
+| RP9 rapporteur money, 2020-2022 | RP9 went to the government's allies; if it drives the reversal, the 2020 jump scales with RP9 per head (and the 2016 cohort's 2020 re-run lifts a little) | `rp9_panel` (PR #838: a build from `cgu_amendments`, RP9 per town 2020-2024). Exposure Z = RP9 paid to town governments January-September 2020, before the election; 48-73% of RP9 paid in 2020-2022 went to recipients in the Federal District (banks, Caixa, federal bodies), which name no town | Close race: MDE 0.104 per SD, needs CV(Z) >= 1.45. National event study: MDE 0.045, needs CV >= 0.63. The gate kills only if neither is powered; both CVs come from the build, before any outcome | Idea 0033, campaign 0033 to file after the build; not post hoc. The national version is confounded with alignment to the president's coalition, so it is exploratory | PR #838 |
 
 Testable at power with data on main today: only W2's national event
 study, and only if its gate finds a first-stage slope of at least 0.50
-(campaign 0032). Testable if a profile shows enough spread: RP9 (CV >=
-1.45). Ruled out "as the whole story" by timing: the corporate-donation ban,
+(campaign 0032). Testable if the `rp9_panel` build shows enough spread:
+RP9 (close race CV >= 1.45, national CV >= 0.63). Ruled out "as the whole story" by timing: the corporate-donation ban,
 the pandemic, and the coalition ban if it acts at the re-run; none can be
 ruled out as one third of the swing. Failing R-POWER: the campaign fund (W1), what
 the money buys (W3) and who gets the credit (W4).
@@ -208,7 +208,10 @@ tests nothing.
 3. **W2 national event study**: added only if campaign 0032 survives on
    the exploration half (a placeholder in PR #836); its close-race version
    goes with it.
-4. **Not going**: W1, W3 and W4 (each fails R-POWER). The alliance premium
+4. **RP9 national design**: added only if campaign 0033 survives on the
+   exploration half; exploratory (confounded with alignment to the
+   president's coalition).
+5. **Not going**: W1, W3 and W4 (each fails R-POWER). The alliance premium
    and d_party (idea 0010) are not registered.
 
 ## 7. Status and next steps
@@ -221,10 +224,10 @@ rest on the confirmation half and on W2's national design.
    has a design at power (first-stage slope at least 0.50).
 2. Gabriel: read and merge the registration (PR #836, with a merge
    commit), then run `confirm-run`.
-3. Acquire the Transferegov Pix codes (PR being prepared): official
-   function and capital codes for Pix, useful for `amendments_objects`
-   even though W3 is parked.
-4. RP9: an owner build of RP9 per head by town and year, counts and CV
-   only; file a rival campaign only if CV >= 1.45.
+3. Merge PR #838 and run the `rp9_panel` build, then file campaign 0033
+   (RP9 rival; its gate reads the two CVs before any outcome).
+4. Merge PR #837 (`transferegov_pix_plans`): official Pix function and
+   capital codes, for idea 0028 and `amendments_objects`, though W3
+   stays parked.
 5. Before writing: verify Klasnja and Titiunik's numbers and the
    constitutional amendments' terms from the sources.
