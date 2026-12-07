@@ -16,6 +16,22 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-07: The ban on paid shows in seven new states: the gate was underpowered (idea 0034, issue #867)
+- Tried: campaign 0034 ran a gate (`research/explore-runs/0034/47910587974.md`)
+  on the exploration half of MG, SP, RS, CE, PB and RJ (PE and SC had no rows
+  in the panel): coverage, power from odd years only, the measure check on
+  Paraná and date alignment. No election-year month was compared.
+- Result: step s4 was killed by k2. The municipal minimum detectable effect was
+  0.1314 of the baseline (3127 town-windows, baseline 2.561 payments, sd 7.76)
+  against the limit of 0.1. Coverage (3127), the Paraná ratio (1.027) and the
+  dating share (79.2%) passed.
+- Why: the idea forecast about 3,714 town-windows and 0.063 assuming Paraná's
+  spread; the real per-town spread was larger. Nothing here is a finding.
+- Implication: the idea is recommended `parked`, not `dead`: it was never
+  tested. Reopening needs about 5,400 covered municipal town-windows. The
+  campaign lost 23.1 hours to a repair task the planner could not plan (note
+  N029).
+
 ## 2026-12-07: Do towns adopt disaster-prevention tools after extreme rain? A precise null on the exploration half (idea 0036, issue #868)
 - Tried: campaign 0035 ran a gate (`research/explore-runs/0036/47772199383.md`)
   and a main run (`research/explore-runs/0036/47779462578.md`) on the

@@ -1,9 +1,9 @@
 ---
 id: "0034"
 title: "The ban on paid shows before elections, in eight states (post hoc, replication in new states): does it cut town show spending or move it earlier?"
-status: exploring
+status: parked
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 datasets:
   - mides_shows
   - mides_commitment_counts
@@ -304,6 +304,7 @@ Decided by the planner under Gabriel's delegation of 2026-12-03 (extended
   campaign is filed after the acquires have run.
 - 2026-12-06: exploring. Campaign 0034 (`research/campaigns/0034-show-ban-eight-states/`)
   activated by the planner in campaign 0032's slot.
+- 2026-12-07: parked, the recommendation of campaign 0034's close-out report (`research/campaigns/0034-show-ban-eight-states/report.md`); Gabriel accepts it by approving this pull request. The gate stopped on power (municipal minimum detectable effect 0.1314 of the baseline against 0.1, 3127 town-windows), so the claim was never tested.
 
 ## Log
 

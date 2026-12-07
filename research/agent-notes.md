@@ -47,6 +47,9 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N025] (design) Before filing, bound the first-stage slope from an earlier record or a no-outcome profile, since the power bar scales with it and a flat slope ends the gate. From: campaign 0032, s3 and s4 did not run after s2 stopped on power. Added 2026-12-06.
 - [N026] (design) When a step estimates nothing, list R4 among the referee rows that may be "Not applicable" in the campaign file before filing. From: campaign 0035, s1 block on referee R4 (12.7 hours). Added 2026-12-07.
 - [N027] (builder) Before the first commit of a task that adds an explore script, list each rule the issue states for it and test each one, then run ruff and pytest, so no fix round is needed. From: campaign 0035, s1 fix round. Added 2026-12-07.
+- [N028] (design) Profile the per-town spread of the outcome counts, not only the town-window counts, before filing, so a power gate that cannot pass is found without a run. From: campaign 0034, s5 and s6 not run after s4 stopped on power. Added 2026-12-07.
+- [N029] (planner) For a repair task, read N002 first, then restate the failing run's error and the files it touches, so the answer is never "Needs clarification". From: campaign 0034, s2 repair answered 'Needs clarification' (23.1 hours). Added 2026-12-07.
+- [N030] (builder) Before a pipeline build is merged, run it on the messiest real-file shape the issue describes, because the s2 build failed five runs in a row. From: campaign 0034, s2 runs ended in failure on the data. Added 2026-12-07.
 
 ## Scoreboard
 
@@ -75,3 +78,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0032 | 4 | 0 | 0 | 0 | 0.9 | 1 | 0 | 0 |
 | 0033 | 4 | 0 | 0 | 0 | 1.8 | 0 | 0 | 0 |
 | 0035 | 4 | 1 | 1 | 0 | 14.9 | 2 | 1 | 0 |
+| 0034 | 6 | 3 | 3 | 5 | 26.8 | 3 | 3 | 0 |
