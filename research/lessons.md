@@ -16,6 +16,22 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-06: Did RP9 money end the incumbency curse? Both designs powered, both read "against" (idea 0033, issue #859)
+- Tried: campaign 0033 ran a gate (`research/explore-runs/0033/47677963031.md`)
+  and a main run (`research/explore-runs/0033/47683730229.md`) on the
+  exploration half: the 2020 cohort's incumbency jump against the RP9 money
+  paid to the town hall before the election (close races, R2) and against RP9
+  paid in 2020-2024 (national, R1).
+- Result: both designs were powered (CV 5.587 and 1.667). R2 b 0.0392 (SE
+  0.0221, 95% interval [-0.00412, 0.0826], RI p 0.337); R1 b 0.00117 (SE
+  0.0128, interval [-0.0239, 0.0262], p 0.927). Both upper bounds are below the
+  effect worth knowing (0.402 and 0.12), so the declared reading is "against"
+  for both. The 2008 lead did not fail (p 0.654).
+- Why: a small effect is the plain reading, but the exposures miss about 78% of
+  RP9 paid (not paid to town governments), and Z_pre is not random.
+- Implication: nothing here is a finding. The idea is recommended `dead` for
+  RP9 paid to town halls; money paid elsewhere was never measured.
+
 ## 2026-12-06: Does the money explain the reversal? Budget-size exposure has a real but flat first stage, and the gate is killed on power (idea 0031, issue #847)
 - Tried: campaign 0032 ran a gate on the exploration half
   (`research/explore-runs/0031/47649816528.md`): coverage of the exposure E

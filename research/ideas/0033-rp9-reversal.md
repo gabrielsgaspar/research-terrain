@@ -1,7 +1,7 @@
 ---
 id: "0033"
 title: "Did rapporteur (RP9) money end the incumbency curse? The 2020 cohort's jump against the RP9 money its town got"
-status: exploring
+status: dead
 created: 2026-12-06
 updated: 2026-12-06
 datasets:
@@ -274,6 +274,7 @@ variant search on a rival test adds forking paths):
 - 2026-12-06: exploring. Campaign 0033 (`research/campaigns/0033-rp9-reversal/`)
   activated by the planner in campaign 0027's slot, after the `rp9_panel`
   build (run 47645392707) merged.
+- 2026-12-06: dead, the recommendation of campaign 0033's close-out report (`research/campaigns/0033-rp9-reversal/report.md`); Gabriel accepts it by approving this pull request. Both designs were powered and both read "against": the close-race interaction was 0.0392 with an upper bound of 0.0826 per SD, below the effect worth knowing (0.402), and the national estimate was 0.00117 with an upper bound of 0.0262, below 0.12 (`research/explore-runs/0033/47683730229.md`).
 
 ## Log
 

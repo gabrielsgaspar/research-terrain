@@ -1,7 +1,7 @@
 ---
 id: "0033"
 title: "Paper 1 W4: did rapporteur (RP9) money end the incumbency curse? The 2020 cohort's jump against the RP9 money its town hall got"
-status: active           # set by the planner on 2026-12-06 in campaign 0027's slot
+status: done
 idea: "0033"
 owner: gabrielsgaspar
 created: 2026-12-06
