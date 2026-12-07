@@ -480,6 +480,113 @@ def test_null_ids_never_raise():
     assert kept.height == 120 and dropped == {}
 
 
+# --- Annulment rows and ids shared by several commitments (run 47905138669)
+
+
+def annulment_rows(muni=A1, ano=2012, n="r", value=6000.0, annulments=(1000.0, 2000.0)):
+    """One commitment given one row per annulment, as MiDES does in RJ."""
+    return [
+        show(muni=muni, ano=ano, mes=6, id_empenho_bd=f"id-{n}", value=value, valor_anulacao=a)
+        for a in annulments
+    ]
+
+
+def shared_rows(commitments: int, annulments: int, ano=2012) -> list[dict]:
+    """`commitments` under one id, each repeated once per annulment of the id (a fan-out)."""
+    return [
+        show(ano=ano, mes=7, id_empenho_bd="id-shared", value=6000.0 + c, valor_anulacao=a)
+        for c in range(commitments)
+        for a in [100.0 * (k + 1) for k in range(annulments)]
+    ]
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_annulment_rows_are_merged_by_sum(seed):
+    rows = [show(n=i, mes=1 + i % 12) for i in range(50)]
+    rows += annulment_rows(n="a", annulments=(1000.0, 2000.0, 3000.0))
+    rows += annulment_rows(n="b", annulments=(500.0, 500.0))  # equal annulments still add
+    rows += [{**show(n=99), "id_empenho_bd": None, "valor_anulacao": 10.0}] * 2  # no id
+    random.Random(seed).shuffle(rows)
+    merged, n_merged = panel.combine_annulments(prepared(rows))
+    assert n_merged == {"SP": 3}
+    assert merged.height == 50 + 2 + 2
+    by_id = {r["id_empenho_bd"]: r for r in merged.iter_rows(named=True)}
+    assert by_id["id-a"]["valor_anulacao"] == 6000.0 and by_id["id-a"]["value"] == 6000.0
+    assert by_id["id-b"]["valor_anulacao"] == 1000.0
+    assert merged.columns == prepared(rows).columns
+    pay = panel.payments(merged, {"SP": "code"})
+    assert pay.filter(pl.col("id_empenho_bd") == "id-a")["fully_reversed"].to_list() == [True]
+    assert pay.filter(pl.col("id_empenho_bd") == "id-b")["vl_net"].to_list() == [5000.0]
+
+
+def test_rows_without_an_annulment_are_not_merged():
+    rows = [show(n=1), show(n=1), show(n=2, valor_anulacao=0.0), show(n=2, valor_anulacao=0.0)]
+    merged, n_merged = panel.combine_annulments(prepared(rows))
+    assert merged.height == 4 and n_merged == {}
+
+
+def test_rows_that_differ_beyond_the_annulment_are_not_merged():
+    rows = annulment_rows(n="a") + [
+        show(ano=2012, mes=8, id_empenho_bd="id-a", value=6000.0, valor_anulacao=300.0)
+    ]
+    merged, n_merged = panel.combine_annulments(prepared(rows))
+    assert merged.height == 2 and n_merged == {"SP": 1}
+
+
+def test_a_shared_id_with_annulments_is_dropped_under_the_rule():
+    # 400 commitments in 2012, plus one id that MiDES gives to 2 commitments with 3
+    # annulments: 6 rows, merged to 2, both dropped (2 of 402 = 0.50%).
+    rows = [show(n=i, ano=2012, mes=1 + i % 12) for i in range(400)]
+    rows += shared_rows(commitments=2, annulments=3)
+    merged, n_merged = panel.combine_annulments(prepared(rows))
+    assert n_merged == {"SP": 4}
+    kept, dropped, line = panel.drop_shared_annulments(merged)
+    assert dropped == {"SP": 2} and kept.height == 400
+    assert "id-shared" not in kept["id_empenho_bd"].to_list()
+    assert line.startswith("data_rule shared_id_annulments: ")
+    assert "weight rows" in line and "2012 0.50% (2 of 402)" in line
+    assert "2011 0.00% (0 of 0)" in line
+    panel.dedupe(kept)  # nothing repeats any more
+
+
+def test_a_shared_id_without_annulments_is_kept_for_check_3():
+    rows = [show(n=i, ano=2012, mes=1 + i % 12) for i in range(400)]
+    rows += [show(ano=2012, id_empenho_bd="id-two", value=v) for v in (6000.0, 7000.0)]
+    merged, _ = panel.combine_annulments(prepared(rows))
+    kept, dropped, _ = panel.drop_shared_annulments(merged)
+    assert dropped == {} and kept.height == 402
+    deduped, exact = panel.dedupe(kept)
+    assert deduped.height == 402 and exact == {}
+
+
+def test_a_shared_id_above_one_percent_in_a_year_stops(tmp_path):
+    rows = [show(n=i, ano=2012, mes=1 + i % 12) for i in range(100)]
+    rows += shared_rows(commitments=2, annulments=2)  # 2 of 102 in 2012
+    merged, _ = panel.combine_annulments(prepared(rows))
+    with pytest.raises(BuildError, match="shared_id_annulments covers .* in 2012"):
+        panel.drop_shared_annulments(merged)
+    store = MemoryStore()
+    manifests = stage(store, shows=default_shows() + shared_rows(2, 2, ano=2016))
+    with pytest.raises(BuildError, match="above the 1% limit"):
+        run(store, manifests, tmp_path)
+    assert store.list(DERIVED) == []
+
+
+def test_annulment_rows_in_the_full_build(tmp_path):
+    store = MemoryStore()
+    extra = annulment_rows(ano=2016, n="a", annulments=(1000.0, 2000.0))
+    manifests = stage(store, shows=default_shows() + extra)
+    manifest = run(store, manifests, tmp_path)
+    assert manifest["status"] == "created"
+    pay = read(store, files_by_name(manifest)[panel.PAYMENTS])
+    assert pay.filter(pl.col("id_empenho_bd") == "id-a")["vl_net"].to_list() == [3000.0]
+    assert "SP: rows=9, bad_key=0, annulment_rows_merged=1, " in manifest["notes"]
+    assert "shared_id_annulments_dropped=0, exact_duplicates_dropped=0" in manifest["notes"]
+    assert "outside_half=2," in manifest["notes"]
+    rules = rules_in_notes(manifest["notes"])
+    assert rules[-1].startswith("data_rule shared_id_annulments: ")
+
+
 def test_a_town_month_twice_in_the_counts_stops(tmp_path, monkeypatch):
     out = tmp_path / "profile.json"
     monkeypatch.setenv(ENV, str(out))
@@ -530,8 +637,11 @@ def test_counts_without_a_town_are_dropped_and_the_rule_written(tmp_path):
     manifest = run(store, manifests, tmp_path)
     assert manifest["status"] == "created"
     assert validate_manifest(manifest, stage="build", dataset="mides_shows_panel") == []
-    assert len(rules_in_notes(manifest["notes"])) == 1
-    assert rules_in_notes(manifest["notes"])[0].startswith("data_rule counts_no_town: ")
+    rules = rules_in_notes(manifest["notes"])
+    assert [r.split(":")[0] for r in rules] == [
+        "data_rule counts_no_town",
+        "data_rule shared_id_annulments",
+    ]
     tm = read(store, files_by_name(manifest)[panel.TOWN_MONTH])
     assert tm["cd_ibge"].null_count() == 0
 
