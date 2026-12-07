@@ -1,0 +1,35 @@
+{
+  "dataset": "camara_speeches_56",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/camara/speeches/leg56/2026-12-07/",
+  "created_at": "2026-12-07T20:12:53.486779+00:00",
+  "code_commit": "cced9d7ab965b1e8e86c077bbde638254132e63c",
+  "sources": [
+    {
+      "url": "https://dadosabertos.camara.leg.br/api/v2/",
+      "endpoints": [
+        "deputados?idLegislatura=<n>",
+        "deputados/{id}/discursos"
+      ],
+      "legislature": 56,
+      "window": [
+        "2019-02-01",
+        "2023-01-31"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/camara/speeches/leg56/2026-12-07/speeches.parquet",
+      "sha256": "0b36f8145fba76950f7f80458bca5390e14fc0a63cbfe518c73c235cc4ed6a10",
+      "bytes": 6335615
+    },
+    {
+      "path": "data/raw/camara/speeches/leg56/2026-12-07/deputies.parquet",
+      "sha256": "5a2c4df9b4053419cfb4c83869ec94ac67c375d356b68cad61258e6002c27638",
+      "bytes": 3232
+    }
+  ],
+  "notes": "legislature=56; window=2019-02-01..2023-01-31; deputy_rows_listed=1071; deputies=613; deputies_with_zero_speeches=38; speeches=68157; speeches_per_year=2019:19531,2020:14343,2021:20859,2022:13387,2023:37; empty_keywords=44; empty_summary=0; bad_date_dropped=0; outside_window_dropped=0; exact_duplicates_dropped=3; deputies_count_mismatch=0; minutes=14.3"
+}
