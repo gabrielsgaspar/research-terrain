@@ -12,6 +12,7 @@ import pytest
 from terrain.builds import mides_shows_panel as panel
 from terrain.builds.polling_place_tenure import BuildError
 from terrain.catalog import dataset
+from terrain.datarule import rules_in_notes
 from terrain.explore import EXPLORE_LIST, EXPLORE_LIST_NON_AMAZON
 from terrain.manifest import MANIFEST_NAME, validate_manifest
 from terrain.profile import ENV
@@ -505,6 +506,73 @@ def test_a_count_cell_that_does_not_cast_stops(tmp_path):
         panel.read_counts(path)
 
 
+def no_town_rows(ano: int, n_empenhos: int, mes: int = 1) -> list[dict]:
+    row = {"ano": ano, "mes": mes, "sigla_uf": "SP", "id_municipio": None}
+    return [{**row, "n_empenhos": n_empenhos}]
+
+
+def test_counts_without_a_town_are_dropped_and_the_rule_written(tmp_path):
+    # Five towns of 5 commitments a month: 300 in 2016, plus 3 with no town (0.99%).
+    counts = counts_rows("SP", A1) + counts_rows("SP", A2) + counts_rows("MG", M1)
+    counts += counts_rows("SP", A3) + counts_rows("SP", OUTSIDE) + no_town_rows(2016, 3)
+    path = tmp_path / "counts.parquet"
+    counts_frame(counts).write_parquet(path)
+    typed = panel.read_counts(path)
+    assert typed["id_municipio"].null_count() == 1
+    kept, line = panel.drop_no_town(typed)
+    assert kept.height == typed.height - 1 and kept["id_municipio"].null_count() == 0
+    assert line.startswith("data_rule counts_no_town: ")
+    assert "weight n_empenhos" in line and "2016 0.99% (3 of 303)" in line
+    assert "2015 0.00% (0 of 300)" in line
+
+    store = MemoryStore()
+    manifests = stage(store, counts=default_counts() + no_town_rows(2016, 3))
+    manifest = run(store, manifests, tmp_path)
+    assert manifest["status"] == "created"
+    assert validate_manifest(manifest, stage="build", dataset="mides_shows_panel") == []
+    assert len(rules_in_notes(manifest["notes"])) == 1
+    assert rules_in_notes(manifest["notes"])[0].startswith("data_rule counts_no_town: ")
+    tm = read(store, files_by_name(manifest)[panel.TOWN_MONTH])
+    assert tm["cd_ibge"].null_count() == 0
+
+
+def test_counts_without_a_town_above_one_percent_in_a_year_stop(tmp_path):
+    counts = counts_frame(counts_rows("SP", A1) + no_town_rows(2010, 1))  # 1 of 61
+    with pytest.raises(BuildError, match="counts_no_town covers .* in 2010"):
+        panel.drop_no_town(counts)
+    store = MemoryStore()
+    manifests = stage(store, counts=default_counts() + no_town_rows(2010, 400))
+    with pytest.raises(BuildError, match="above the 1% limit"):
+        run(store, manifests, tmp_path)
+    assert store.list(DERIVED) == []
+
+
+@pytest.mark.parametrize("col", ["ano", "mes", "sigla_uf", "n_empenhos"])
+def test_a_null_count_cell_outside_id_municipio_still_stops(col, tmp_path):
+    rows = counts_rows("SP", A1)[:3]
+    rows[1][col] = None
+    path = tmp_path / "counts.parquet"
+    counts_frame(rows).write_parquet(path)
+    with pytest.raises(BuildError, match=f"1 cells of {col} cannot be read"):
+        panel.read_counts(path)
+
+
+def test_an_id_municipio_that_does_not_cast_stops(tmp_path):
+    path = tmp_path / "counts.parquet"
+    frame = pl.DataFrame(
+        {
+            "ano": [2016, 2016],
+            "mes": [1, 2],
+            "sigla_uf": ["SP", "SP"],
+            "id_municipio": [[1], [2]],  # a list cell cannot be read as text
+            "n_empenhos": [3, 4],
+        }
+    )
+    frame.write_parquet(path)
+    with pytest.raises(BuildError, match="cannot be read"):
+        panel.read_counts(path)
+
+
 def test_a_missing_column_stops(tmp_path):
     path = tmp_path / "shows.parquet"
     shows_frame([show()]).drop("verdict").write_parquet(path)
@@ -610,6 +678,7 @@ def test_hash_reads_the_code_of_every_listed_module(monkeypatch, tmp_path):
         "place_outcomes.py",
         "polling_place_tenure.py",
         "cell_outcomes.py",
+        "datarule.py",
     }
     copy = tmp_path / "mides_shows_panel.py"
     copy.write_text("changed", encoding="utf-8")
