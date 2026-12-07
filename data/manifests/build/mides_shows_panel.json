@@ -1,0 +1,36 @@
+{
+  "dataset": "mides_shows_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/mides_shows_panel/bcbbc50a9de65fe9/",
+  "created_at": "2026-12-07T20:12:50.920027+00:00",
+  "code_commit": "5f2c355f2f6c1e9ead6f12bc10941860ae8e4a60",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/mides_shows_panel/bcbbc50a9de65fe9/payments.parquet",
+      "sha256": "ef41f42ecaddaa80c7f33019621822fce1eae3a7470bbba9df985ccec754417a",
+      "bytes": 1258077
+    },
+    {
+      "path": "data/derived/mides_shows_panel/bcbbc50a9de65fe9/town_month.parquet",
+      "sha256": "d6150873fe6597b91dc13e88d211dbd9d8674ee2ea95f717e9d45c520755e53c",
+      "bytes": 632401
+    },
+    {
+      "path": "data/derived/mides_shows_panel/bcbbc50a9de65fe9/windows.parquet",
+      "sha256": "d8781a7c4858d979cf0d110ff9a769134c00ee4ef9c38ebd392974422fe2f73a",
+      "bytes": 11380
+    },
+    {
+      "path": "data/derived/mides_shows_panel/bcbbc50a9de65fe9/coverage.parquet",
+      "sha256": "3bb2534bedcfaa07e8a1cc70223738987e78ee30b3030d848f0403b86f3c4493",
+      "bytes": 3470
+    }
+  ],
+  "notes": "rows read=185992; CE: rows=3939, bad_key=0, annulment_rows_merged=0, shared_id_annulments_dropped=0, exact_duplicates_dropped=0, outside_half=1918, element_rule=code, element_from=code:1994/name:0/none:27, fully_reversed=55, payments=1852, towns=91; MG: rows=65114, bad_key=0, annulment_rows_merged=0, shared_id_annulments_dropped=0, exact_duplicates_dropped=0, outside_half=31249, element_rule=code, element_from=code:33338/name:0/none:527, fully_reversed=386, payments=32777, towns=427; PB: rows=12461, bad_key=0, annulment_rows_merged=0, shared_id_annulments_dropped=0, exact_duplicates_dropped=0, outside_half=6704, element_rule=code, element_from=code:5707/name:0/none:50, fully_reversed=123, payments=5443, towns=112; PR: rows=24297, bad_key=0, annulment_rows_merged=0, shared_id_annulments_dropped=0, exact_duplicates_dropped=0, outside_half=11998, element_rule=code, element_from=code:10436/name:0/none:1863, fully_reversed=460, payments=9735, towns=199; RJ: rows=21778, bad_key=18, annulment_rows_merged=555, shared_id_annulments_dropped=14, exact_duplicates_dropped=0, outside_half=8748, element_rule=code, element_from=code:12096/name:0/none:347, fully_reversed=568, payments=11438, towns=46; RS: rows=15054, bad_key=0, annulment_rows_merged=0, shared_id_annulments_dropped=0, exact_duplicates_dropped=0, outside_half=7597, element_rule=code, element_from=code:6790/name:0/none:667, fully_reversed=420, payments=6335, towns=248; SP: rows=43349, bad_key=0, annulment_rows_merged=0, shared_id_annulments_dropped=0, exact_duplicates_dropped=0, outside_half=19300, element_rule=code, element_from=code:22805/name:0/none:1244, fully_reversed=927, payments=21883, towns=322; unmeasured: PE, SC; count rows outside 2003-2025 or months 1-12=0; in_design town-windows: CE general 2010=80; CE general 2014=87; CE general 2018=85; CE municipal 2012=83; CE municipal 2016=85; MG general 2018=427; MG general 2022=427; MG municipal 2016=427; MG municipal 2024=427; PB general 2006=112; PB general 2010=112; PB general 2014=112; PB general 2018=112; PB municipal 2004=112; PB municipal 2008=112; PB municipal 2012=112; PB municipal 2016=112; PR general 2014=196; PR general 2018=198; PR general 2022=199; PR municipal 2016=197; PR municipal 2024=199; RJ general 2006=46; RJ general 2010=45; RJ general 2014=46; RJ general 2018=46; RJ municipal 2004=46; RJ municipal 2008=46; RJ municipal 2012=46; RJ municipal 2016=46; RS general 2006=247; RS general 2010=247; RS general 2014=248; RS general 2018=248; RS municipal 2004=86; RS municipal 2008=247; RS municipal 2012=247; RS municipal 2016=248; SP general 2006=1; SP general 2010=322; SP general 2014=322; SP general 2018=322; SP municipal 2008=1; SP municipal 2012=322; SP municipal 2016=322; data_rule counts_no_town: commitment-count rows with no id_municipio (MiDES gives the commitment no town) | weight n_empenhos | 2003 0.00% (10 of 1819704), 2004 0.00% (15 of 6462098), 2005 0.00% (11 of 5892977), 2006 0.00% (80 of 5662051), 2007 0.02% (1043 of 5810925), 2008 0.01% (1580 of 12491697), 2009 0.01% (1742 of 12847727), 2010 0.02% (3075 of 13220716), 2011 0.03% (3747 of 13800647), 2012 0.02% (3436 of 14461267), 2013 0.02% (3707 of 17825040), 2014 0.01% (2610 of 23166733), 2015 0.01% (3096 of 22649874), 2016 0.01% (1228 of 22539141), 2017 0.01% (2490 of 23280040), 2018 0.01% (2834 of 24526704), 2019 0.02% (3916 of 25530152), 2020 0.01% (3020 of 22925093), 2021 0.16% (35239 of 22018783), 2022 0.23% (34776 of 14885474), 2023 0.23% (33842 of 14936490), 2024 0.00% (36 of 11836896), 2025 0.00% (0 of 12146946) | max 0.23% in 2022, limit 1%; data_rule shared_id_annulments: commitments whose id MiDES gives to several commitments with annulments (each annulment row is repeated on every commitment of the id) | weight rows | 2003 0.57% (7 of 1230), 2004 0.14% (2 of 1413), 2005 0.31% (5 of 1631), 2006 0.00% (0 of 1826), 2007 0.00% (0 of 2037), 2008 0.00% (0 of 4734), 2009 0.00% (0 of 4608), 2010 0.00% (0 of 4967), 2011 0.00% (0 of 6683), 2012 0.00% (0 of 6525), 2013 0.00% (0 of 8141), 2014 0.00% (0 of 13318), 2015 0.00% (0 of 10999), 2016 0.00% (0 of 10369), 2017 0.00% (0 of 11777), 2018 0.00% (0 of 12678), 2019 0.00% (0 of 15883), 2020 0.00% (0 of 7011), 2021 0.00% (0 of 5325), 2022 0.00% (0 of 10675), 2023 0.00% (0 of 12574), 2024 0.00% (0 of 14555), 2025 0.00% (0 of 16460) | max 0.57% in 2003, limit 1%",
+  "inputs": [
+    "data/raw/mides/shows/2026-12-06/_MANIFEST.json",
+    "data/raw/mides/commitment_counts/2026-12-06/_MANIFEST.json"
+  ]
+}
