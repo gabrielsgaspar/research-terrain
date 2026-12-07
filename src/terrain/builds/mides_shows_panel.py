@@ -20,6 +20,7 @@ from typing import Any
 
 import polars as pl
 
+from terrain import datarule
 from terrain.builds import cell_outcomes, place_outcomes, polling_place_tenure
 from terrain.builds.cell_outcomes import _upload
 from terrain.builds.place_outcomes import read_lists
@@ -40,13 +41,15 @@ MAX_SHARE = 0.01  # a check on a state's rows stops the build above this share
 WINDOW_MONTHS = 36
 CODE_LENGTH = 7  # digits of an IBGE municipality code
 
-# Every module whose code decides what this build writes: this file and the helpers it takes
-# from other builds (the reader of the lists, the checked download, the upload).
+# Every module whose code decides what this build writes: this file, the helpers it takes
+# from other builds (the reader of the lists, the checked download, the upload) and the
+# bounded data rule check (decision 0016).
 CODE_MODULES = (
     Path(__file__),
     Path(place_outcomes.__file__),
     Path(polling_place_tenure.__file__),
     Path(cell_outcomes.__file__),
+    Path(datarule.__file__),
 )
 
 SHOWS_FILE = "/mides_shows.parquet"
@@ -67,6 +70,8 @@ SHOWS_TYPES: dict[str, Any] = {
     "show_date": pl.Date,
 }
 LOOSE = ("ano", "mes")  # a cell that does not read becomes null, then a `bad_key` row
+NO_TOWN_RULE = "counts_no_town"
+NO_TOWN_WHAT = "commitment-count rows with no id_municipio (MiDES gives the commitment no town)"
 COUNTS_TYPES: dict[str, Any] = {
     "ano": pl.Int64,
     "mes": pl.Int64,
@@ -172,13 +177,44 @@ def read_shows(path: Path) -> pl.DataFrame:
 
 
 def read_counts(path: Path) -> pl.DataFrame:
-    """The commitment counts, typed. A cell that does not cast, or is null, stops the build."""
-    frame = _typed(path, COUNTS_TYPES, tuple(COUNTS_TYPES))
-    for col in COUNTS_TYPES:
+    """The commitment counts, typed. A cell that does not cast, or is null, stops the build.
+
+    The one exception: a null `id_municipio` (a commitment MiDES gives no town) is kept here
+    and dropped by `drop_no_town`, under its bounded data rule. An `id_municipio` that does
+    not cast still stops the build.
+    """
+    loose = tuple(c for c in COUNTS_TYPES if c != "id_municipio")
+    frame = _typed(path, COUNTS_TYPES, loose)
+    for col in loose:
         nulls = frame[col].null_count()
         if nulls:
             raise BuildError(f"{path.name}: {nulls} cells of {col} cannot be read")
     return frame
+
+
+def drop_no_town(counts: pl.DataFrame) -> tuple[pl.DataFrame, str]:
+    """Drop count rows with a null `id_municipio`; return the rest and the data-rule line.
+
+    Such rows belong to no town. Decision 0016: the rule is measured in `n_empenhos` per year
+    of 2003-2025 over all states, and the build stops if any year is above 1%. Rows of
+    other years join nothing in the panel, so the rule changes nothing there.
+    """
+    no_town = pl.col("id_municipio").is_null()
+    by_year = (
+        counts.filter(pl.col("ano").is_between(YEARS[0], YEARS[-1]))
+        .group_by("ano")
+        .agg(
+            pl.col("n_empenhos").filter(no_town).sum().alias("covered"),
+            pl.col("n_empenhos").sum().alias("total"),
+        )
+    )
+    sums = {int(r["ano"]): (r["covered"], r["total"]) for r in by_year.iter_rows(named=True)}
+    periods = {str(y): sums.get(y, (0, 0)) for y in YEARS}
+    try:
+        line = datarule.check_rule(NO_TOWN_RULE, NO_TOWN_WHAT, "n_empenhos", periods)
+    except datarule.DataRuleError as err:
+        raise BuildError(str(err)) from err
+    return counts.filter(~no_town), line
 
 
 def _period(ano: pl.Expr) -> pl.Expr:
@@ -555,6 +591,7 @@ def build(
         counts_path.unlink(missing_ok=True)
     if raw.height == 0:
         raise BuildError("mides_shows holds no rows")
+    counts, no_town_rule = drop_no_town(counts)
 
     measured = measured_states(raw)
     unmeasured = sorted(set(counts["sigla_uf"].unique().to_list()) - set(measured))
@@ -590,6 +627,7 @@ def build(
         win=win,
         outside_grid=counts.height - in_grid.height,
     )
+    notes = f"{notes}; {no_town_rule}"
 
     out_dir = tmp_dir / "derived"
     out_dir.mkdir(exist_ok=True)

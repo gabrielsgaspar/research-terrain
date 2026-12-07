@@ -97,6 +97,10 @@ fixed), so the error line names it.
    above 1% of a state's rows (profile `mides_shows_panel_dup`). Below that, exact
    duplicate rows are dropped and counted.
 4. A town-month twice in the commitment counts (profile `mides_shows_panel_counts`).
+   Before this check, count rows with a null `id_municipio` (commitments MiDES gives no
+   town) are dropped under the bounded data rule `counts_no_town` (decision 0016, weight
+   `n_empenhos`, per year of 2003-2025 over all states): above 1% in any year the build
+   stops; the rule's line goes in the manifest notes. Any other null count cell still stops.
 5. Output columns that differ from this contract; a town-month or a town-window twice.
 
 Nothing is uploaded unless every check passes.
