@@ -301,15 +301,30 @@ def read_rgint(ods_bytes: bytes) -> pl.DataFrame:
         raise BuildError(f"DTB: no column {DTB_REGION!r}")
     code_at, region_at = header.index(DTB_CODE), header.index(DTB_REGION)
     found: dict[str, str] = {}
+    malformed = repeated = 0
     for row in rows[start + 1 :]:
         code = row[code_at].strip() if len(row) > code_at else ""
         if not code:
             continue
         if not IBGE_CODE.fullmatch(code):
-            raise BuildError("DTB: a code is not a 7-digit IBGE code")
+            malformed += 1
+            continue
         if code in found:
-            raise BuildError("DTB: a code appears twice")
+            repeated += 1
+            continue
         found[code] = row[region_at].strip() if len(row) > region_at else ""
+    if malformed or repeated:
+        _profile(
+            "deputy_base_dtb",
+            {
+                ("all", "unparseable"): malformed,
+                ("all", "duplicate"): repeated,
+                ("all", "ok"): len(found),
+            },
+        )
+        if malformed:
+            raise BuildError(f"DTB: {malformed} codes are not 7-digit IBGE codes")
+        raise BuildError(f"DTB: {repeated} codes appear twice")
     if not found:
         raise BuildError("DTB: no municipalities")
     return pl.DataFrame(
@@ -1120,8 +1135,13 @@ def build(
 
     munis = read_parquet_typed(store, muni_entry, tmp_dir, MUNICIPALITY_COLUMNS)
     tse_munis = munis.filter(pl.col("cd_tse").is_not_null())
-    if tse_munis["cd_tse"].is_duplicated().any():
-        raise BuildError("municipalities: a cd_tse appears twice")
+    twice = int(tse_munis["cd_tse"].is_duplicated().sum())
+    if twice:
+        _profile(
+            "deputy_base_muni",
+            {("all", "duplicate"): twice, ("all", "ok"): tse_munis.height - twice},
+        )
+        raise BuildError(f"municipalities: {twice} rows share a cd_tse")
     towns = read_parquet_typed(store, towns_entry, tmp_dir, TOWNS_COLUMNS)
     dy = read_parquet_typed(store, dy_entry, tmp_dir, DEPUTY_YEARS_COLUMNS)
     deputies = {
@@ -1280,8 +1300,13 @@ def _term(
     cand0 = _candidacies(store, general[("consulta_cand", t0)], tmp_dir, with_cpf=True)
     cand1 = _candidacies(store, general[("consulta_cand", t0 + 4)], tmp_dir, with_cpf=True)
     dep0 = cand0.filter(pl.col("cargo") == ap.DEPUTY)
-    if dep0["sq"].is_duplicated().any():
-        raise BuildError(f"{t0}: a candidacy appears twice in the t0 candidates")
+    twice = int(dep0["sq"].is_duplicated().sum())
+    if twice:
+        _profile(
+            "deputy_base_cand",
+            {(str(t0), "duplicate"): twice, (str(t0), "ok"): dep0.height - twice},
+        )
+        raise BuildError(f"{t0}: {twice} rows of the t0 candidates repeat a candidacy")
     link = link_deputies(deputies, chamber, dep0)
     votes0, _ = _votes(store, general[("votacao_candidato_munzona", t0)], tmp_dir, tse_munis)
     votes1, _ = _votes(store, general[("votacao_candidato_munzona", t0 + 4)], tmp_dir, tse_munis)

@@ -20,6 +20,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
+import json
 import random
 import zipfile
 from pathlib import Path
@@ -412,7 +413,18 @@ class World:
             "munis": self.put(
                 "municipalities",
                 "data/derived/municipalities/abc/",
-                {"municipalities.parquet": parquet(MUNIS)},
+                {
+                    "municipalities.parquet": parquet(
+                        MUNIS.with_columns(
+                            pl.when(pl.col("cd_ibge") == OUT)
+                            .then(pl.lit(TSE_CODE[A]))
+                            .otherwise(pl.col("cd_tse"))
+                            .alias("cd_tse")
+                        )
+                        if opts.get("muni_clash")
+                        else MUNIS
+                    )
+                },
             ),
             "dtb": self.put(
                 "ibge_municipalities",
@@ -922,6 +934,64 @@ def test_a_town_missing_from_the_dtb_stops_the_build_and_uploads_nothing(tmp_pat
     with pytest.raises(BuildError, match="no intermediate region"):
         world.run(work)
     assert uploaded(world) == []
+
+
+def read_profile(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_a_repeated_cd_tse_writes_its_profile_before_it_stops(tmp_path, work, monkeypatch):
+    target = tmp_path / "profile.json"
+    monkeypatch.setenv("TERRAIN_PROFILE_OUT", str(target))
+    world = World(tmp_path, muni_clash=True)
+    with pytest.raises(BuildError, match="share a cd_tse"):
+        world.run(work)
+    assert uploaded(world) == []
+    got = read_profile(target)
+    assert got["check"] == "deputy_base_muni"
+    assert ["all", "duplicate", 2] in got["counts"]
+
+
+def test_a_repeated_candidacy_writes_its_profile_before_it_stops(tmp_path, monkeypatch):
+    target = tmp_path / "profile.json"
+    monkeypatch.setenv("TERRAIN_PROFILE_OUT", str(target))
+    store = MemoryStore()
+    twice = pl.DataFrame({"sq": ["a", "a", "b"], "cargo": [6, 6, 6]})
+    monkeypatch.setattr(dbp, "_candidacies", lambda *a, **k: twice)
+    general = {("consulta_cand", y): {} for y in (2010, 2014, 2018)}
+    with pytest.raises(BuildError, match="repeat a candidacy"):
+        dbp._term(
+            2014,
+            store,
+            general,
+            pl.DataFrame(),
+            pl.DataFrame(),
+            pl.DataFrame(),
+            pl.DataFrame(),
+            pl.DataFrame(),
+            tmp_path,
+        )
+    got = read_profile(target)
+    assert got["check"] == "deputy_base_cand"
+    assert ["2014", "duplicate", 2] in got["counts"]
+    assert ["2014", "ok", 1] in got["counts"]
+
+
+def test_a_bad_dtb_code_writes_its_profile_before_it_stops(tmp_path, monkeypatch):
+    target = tmp_path / "profile.json"
+    monkeypatch.setenv("TERRAIN_PROFILE_OUT", str(target))
+    head = ["UF", "Código Município Completo", "Região Geográfica Intermediária"]
+    bad = ods.write_ods(tmp_path / "x.ods", {"S": [head, ["11", A, "R"], ["11", "12", "R"]]})
+    with pytest.raises(BuildError, match="7-digit"):
+        dbp.read_rgint(bad.read_bytes())
+    got = read_profile(target)
+    assert got["check"] == "deputy_base_dtb"
+    assert ["all", "unparseable", 1] in got["counts"]
+    assert ["all", "ok", 1] in got["counts"]
+    twice = ods.write_ods(tmp_path / "y.ods", {"S": [head, ["11", A, "R"], ["11", A, "S"]]})
+    with pytest.raises(BuildError, match="appear twice"):
+        dbp.read_rgint(twice.read_bytes())
+    assert ["all", "duplicate", 1] in read_profile(target)["counts"]
 
 
 def test_a_missing_input_file_stops_the_build(tmp_path, work):
