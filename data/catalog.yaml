@@ -2821,6 +2821,26 @@ datasets:
       those matched (gate g2 of idea 0035). Built by
       src/terrain/builds/camara_speech_towns.py.
 
+  - name: deputy_base_panel
+    source: built from tse_general, camara_deputies, camara_speeches (legislatures 54-57), camara_speech_towns, cgu_amendments, rain_exposure, municipalities, ibge_municipalities (DTB 2024) and the two exploration lists; exploration half only
+    licence: "as its sources: TSE, Câmara and CGU open data, CHIRPS public domain, IBGE"
+    derived: data/derived/deputy_base_panel/
+    status: planned
+    contract: data/contracts/deputy_base_panel.md
+    notes: >
+      Idea 0035, campaign 0036. Exploration half only (both exploration
+      lists): rows of towns outside them are never written anywhere, so
+      there is no sealed line; an owner build adds the confirmation half
+      later. Writes no name, CPF or voter id. pairs.parquet: one row per
+      term (t0 2014, 2018, 2022), federal deputy and base town (the
+      deputy's candidacy had at least 5% of the town's valid votes for
+      federal deputy). pair_years.parquet: the pairs by term year with the
+      speech mentions, the individual amendment payments, the town's
+      extreme-rain shock and drought. pre_pair_years.parquet: the speech
+      columns for 2011-2014 of the legislature-54 deputies at their 2014
+      bases. link.parquet: the deputy and author link counts per term.
+      Built by src/terrain/builds/deputy_base_panel.py.
+
   - name: anm_sigmine
     source: "ANM SIGMINE, ArcGIS feature service, layer 0 'Processos minerários ativos' (active processes only)"
     licence: "No dataset licence found; ANM publishes SIGMINE as open data (gov.br/anm dados abertos); the gov.br site footer states CC BY-ND 3.0. Only municipality-level shares are published."
