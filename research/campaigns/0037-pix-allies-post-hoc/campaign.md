@@ -1,7 +1,7 @@
 ---
 id: "0037"
 title: "Do allied towns get their deputy's money as Pix rather than tied transfers? The close-race jump in Pix minus tied, cycles B and C (post hoc)"
-status: draft
+status: active  # set by the planner on 2026-12-07; decided under Gabriel's delegation of 2026-12-07; post-hoc slot
 idea: "0038"
 owner: gabrielsgaspar
 created: 2026-12-07
@@ -113,6 +113,9 @@ a test. The campaign adds the contrast's own standard error (its two terms
 share rows), a pre-window placebo, decision 0017's validity test and a
 fixed specification to register.
 
+**Purpose: validity and a fixed line for a confirmation-half
+registration, not a test.**
+
 ## Already known
 
 Repository scan (`novelty_scan.py`, 2026-12-07: Pix minus tied,
@@ -215,9 +218,7 @@ which joins a p-value to a size condition, adds at most 5% more, so under
 - `max_tasks` 2, `max_explore_runs` 2: the four steps.
 - `max_pipeline_runs` 0: no data step; both datasets are built.
 - `max_model_jobs` 12: two tasks at about 5 jobs each, and one fix round.
-- `end_by` 2026-12-28: 21 days, room to wait for a free slot (the
-  campaign starts as `draft`, and at most one post-hoc campaign may be
-  active).
+- `end_by` 2026-12-28: 21 days, ample for four steps.
 
 Forks: none, by the planner's brief (2026-12-07): a post-hoc line is
 useful only as one specification fixed in advance, and the robustness
@@ -259,7 +260,12 @@ Decided by the planner under Gabriel's delegation of 2026-12-03 (extended
   and C, linear, h = 7.5%, campaign 0015's design), the smallest effect
   worth knowing (0.223) and the MDE bounds (0.133-0.183);
 - the realised-MDE rule (k4 of s2, above 0.223 kills);
-- a gate then a main run; forks none; status `draft`.
+- a gate then a main run; forks none;
+- status `active`, set by the planner on 2026-12-07 under Gabriel's
+  delegation of 2026-12-07: this campaign takes the single post-hoc slot
+  (campaign 0036 is not post hoc). It needs no new data, and its validity
+  checks (decision 0017's covariate test and the pre-window placebo) are
+  what a later confirmation-half registration needs.
 
 Proposed by the worker (w-pixallies) within the brief, confirmed by the
 planner when it merges this pull request:

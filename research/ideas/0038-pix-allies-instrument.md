@@ -217,7 +217,7 @@ scores for this idea, so none are copied here.
 ## Campaign
 
 Campaign 0037 (`research/campaigns/0037-pix-allies-post-hoc/`), status
-`draft`: a gate (coverage, design counts, the decision 0017 validity test,
+`active` (the post-hoc slot): a gate (coverage, design counts, the decision 0017 validity test,
 the pre-window placebo, the realised MDE; no post-window estimate is
 written) and a main run (the contrast, its readings and the reported
 lines). No new data. No forks: a post-hoc line is useful only as one
@@ -233,9 +233,10 @@ in the bucket. Nothing new; no personal identifier is read.
 
 - 2026-12-07: exploring. Proposed by the worker w-pixallies from the
   idea screen of 2026-12-07, decided by the planner under Gabriel's
-  delegation of 2026-12-03 (extended 2026-12-05). Campaign 0037 is filed
-  as `draft`; the planner activates it when a slot is free (at most one
-  post-hoc campaign at a time).
+  delegation of 2026-12-03 (extended 2026-12-05).
+- 2026-12-07: exploring. Campaign 0037 (`research/campaigns/0037-pix-allies-post-hoc/`)
+  starts when this pull request merges (active, set by the planner under
+  Gabriel's delegation of 2026-12-07; the post-hoc slot).
 
 ## Log
 
