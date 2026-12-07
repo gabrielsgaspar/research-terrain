@@ -303,8 +303,7 @@ outside the repository; names were used in memory only.
   Still proposed: the campaign needs the 2011-2024 speech metadata
   (an owner acquire) before it can be drafted.
 - 2026-12-07: exploring. Campaign 0036 (`research/campaigns/0036-disasters-in-the-base/`)
-  is filed as draft; the planner activates it once the `camara_speech_towns`
-  record (PR #903) has merged.
+  starts when this pull request merges.
 
 ## Log
 
@@ -312,5 +311,5 @@ outside the repository; names were used in memory only.
   this file.
 - Pull request "Idea 0035: power gate passes (F 1.536)": the measured F
   and the gate result.
-- Pull request "Campaign 0036: disasters in the base (draft)": status
+- Pull request "Campaign 0036: disasters in the base": status
   `exploring`.

@@ -1,7 +1,7 @@
 ---
 id: "0036"
 title: "Disasters in the base: do federal deputies name, pay and win votes in their base towns after extreme rain?"
-status: draft            # the planner activates it once PR #903 (camara_speech_towns record) has merged and a slot is free
+status: active           # set by the planner on 2026-12-07; decided under Gabriel's delegation of 2026-12-07
 idea: "0035"
 owner: gabrielsgaspar
 created: 2026-12-07
@@ -15,7 +15,7 @@ referee_not_applicable_ok: [R4, R5]
 self_repair: true
 datasets:
   - name: deputy_base_panel
-    source: "built from tse_general, camara_deputies, camara_speeches (legislatures 55-57), camara_speech_towns, cgu_amendments, rain_exposure, municipalities, ibge_municipalities (DTB 2024) and the two exploration lists; exploration half only"
+    source: "built from tse_general, camara_deputies, camara_speeches (legislatures 54-57), camara_speech_towns, cgu_amendments, rain_exposure, municipalities, ibge_municipalities (DTB 2024) and the two exploration lists; exploration half only"
     licence: "as its sources: TSE, Câmara and CGU open data, CHIRPS public domain, IBGE; only counts and estimates are published"
     max_size_gb: 0.5
     identifiers: none
@@ -51,7 +51,7 @@ steps:
     after: [s2, s3]
     kill_rules:
       - id: k1
-        says: "Power (idea 0035 g1 on the real rows): 2.8 x 0.1646 x F x sqrt(deff) / sqrt(N s (1 - s)), with N, s, F and deff measured on the exploration-half pair-years with a deputy speech and a known shock, is above 25% of the 2003-2010 base rate 0.0452; no mention read"
+        says: "Power (idea 0035 g1 on the real rows): 2.8 x SD_pre x F x sqrt(deff) / sqrt(N s (1 - s)), with N, s and F measured on the exploration-half 2015-2024 pair-years with a deputy speech and a known shock, and the base rate, residual SD and town-year ICC (in deff) from the 2011-2014 pre-period, is above 25% of the pre-period base rate; no 2015-2024 mention read"
         field: power.mde_share
         op: ">"
         value: 0.25
@@ -179,8 +179,9 @@ against rain.
 - **s3** (explore task): `explore/0035_base_gate.py`, written while s2
   runs. It recomputes idea 0035's g1 on the real rows (N, the shock share,
   F from the two fixed effects, the design effect from base deputies per
-  town-year), with the 2003-2010 spread and base rate, so no 2015-2024
-  mention is read. It checks the deputy link and rain coverage, and
+  town-year), with the base rate, spread and town-year ICC taken from the
+  2011-2014 pre-period (legislature 54 deputies who ran in 2014, with
+  their 2014 bases), so no 2015-2024 mention is read. It checks the deputy link and rain coverage, and
   computes the money and vote pre-checks for the report.
 - **s4** (run): dies on k1-k4; s5 and s6 are then skipped.
 - **s5** (explore task): `explore/0035_base_main.py`. Attention first
@@ -196,8 +197,7 @@ against rain.
   (a precise null: the idea's "against"), or if a number is not finite.
 
 The `camara_speech_towns` build ran on 2026-12-07 (run 47922291993);
-its record PR #903 must merge before s2 runs, since the build reads its
-manifest on main. Activate the campaign after #903.
+its record PR #903 has merged, so s2 can read its manifest on main.
 
 ## Kill rules and why
 
@@ -211,7 +211,9 @@ at 1.536 (g1 passed, PR #882).
 
 Profile of the gate's numbers before filing (note N018; 2026-12-07, run
 by the designer on the bucket; treatment side, link counts and deputy-year
-speech totals only, no mention, money or vote read):
+speech totals only, no 2015-2024 mention, money or vote read; the
+2011-2014 pre-period mentions were read after k1's switch to them was
+written):
 
 - Deputy link: legislatures 55, 56 and 57 list 623, 613 and 648 distinct
   deputies; 619, 607 and 641 link (civil name, then ballot name), holding
@@ -220,10 +222,14 @@ speech totals only, no mention, money or vote read):
   10,547, 9,581 and 8,920 base pairs (terms 2014, 2018, 2022); 98,352
   pair-years, 98,320 with a known shock; 82,156 with a deputy speech.
   On those: shock share 0.141, R² of the shock on pair and deputy-year
-  fixed effects 0.596 (F 1.573), 3.03 base deputies per town-year (deff
-  1.073), **MDE 0.167 of the base rate** against k1's 0.25 (the idea's
+  fixed effects 0.596 (F 1.573), 3.03 base deputies per town-year.
+- k1's pre-period inputs: 455 of the 671 legislature-54 deputies ran for
+  deputy in 2014 and link; 7,489 exploration-half pairs, 26,370
+  pair-years with a speech; base rate 0.0345, residual SD 0.1190 (ratio
+  3.45; 2003-2010: 0.0452, 0.1646, ratio 3.64), town-year ICC 0.092 (deff
+  1.186). **MDE 0.166 of the base rate** against k1's 0.25 (the idea's
   national projection: 0.167). k1 would kill only if the build's rows
-  differ from this profile (F above about 2.36).
+  differ from this profile (F above about 2.37).
 - k3 on the same rows: 98,320 of 98,352 pair-years (99.97%) have a known
   shock, before the speech filter; the bar is 95%.
 
@@ -231,7 +237,16 @@ speech totals only, no mention, money or vote read):
   first kill criterion) on the real rows; the library rule
   `power_mde_share` with its own threshold 0.25. N counts only pair-years
   whose deputy made a speech that year (the idea's base rate counts only
-  those), which is stricter than the idea's N.
+  those), which is stricter than the idea's N. **Changed 2026-12-07, before
+  any outcome was read (planner's message):** the idea's 2003-2010 base
+  rate, spread and ICC came from the worker w-speech's probe and no
+  manifest-backed dataset on main holds 2003-2010 speeches
+  (`camara_speeches` starts in 2011). k1 now reads them from the earliest
+  pre-period on main, 2011-2014 (`pre_pair_years.parquet` of s1:
+  legislature 54 deputies who ran for deputy in 2014, with their 2014
+  bases). Those years precede every outcome year the main run reads
+  (2015-2025). The idea's 2003-2010 numbers are reported beside them, for
+  comparison only.
 - **s4 k2** `link.speech_share_min < 0.90`: weighted by speeches, the unit
   the attention outcome sums (skill: measurement rules weigh what the
   analysis sums). The smallest of the three terms.
@@ -275,8 +290,9 @@ A money or vote result whose pre-check fails is reported as
 "underpowered, reported only", never as a test.
 
 **R-RULES.** Every rule, threshold and measure choice above was set
-before any number it reads was computed. Read before filing: the idea's
-2003-2010 probe numbers, the `camara_speech_towns` manifest notes (match
+before any number it reads was computed; k1's switch to the 2011-2014
+pre-period (above) was made before any 2011-2014 number was seen. Read
+before filing: the idea's 2003-2010 probe numbers, the `camara_speech_towns` manifest notes (match
 counts over all speeches, no shock), and the profile above (link counts,
 pair-year counts, the shock's share and R², no outcome). No mention,
 payment or vote of 2015-2026 was read. No p-value rule.
@@ -308,7 +324,7 @@ the count form and the two splits are reported in s5 instead.
 
 - `deputy_base_panel` (build, s1-s2): from public TSE, Câmara, CGU, IBGE
   and CHIRPS files already acquired or built (`tse_general`,
-  `camara_deputies`, `camara_speeches_55` to `_57`, `camara_speech_towns`,
+  `camara_deputies`, `camara_speeches_54` to `_57`, `camara_speech_towns`,
   `cgu_amendments`, `rain_exposure`, `municipalities`,
   `ibge_municipalities`). Under 0.5 GB. **No identifier is written:**
   names (Câmara, TSE, CGU authors) and CPFs are used in memory only for the
@@ -322,7 +338,7 @@ the count form and the two splits are reported in s5 instead.
 ## What would change the plan
 
 - **k1 met:** the real shocks are more clustered within bases than the
-  national probe found (F above about 2.3), or fewer deputy-years have a
+  national probe found (F above about 2.37), or fewer deputy-years have a
   speech. The idea's one redesign (2011-2014 added, 2010 bases) needs the
   2010 munzona file and would be a new campaign.
 - **k2 met:** the name link fails for a term; a link by the Câmara API's
@@ -345,8 +361,11 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, extended
   order, the comparison and clustering, the 25% bar and the two kill
   criteria g1 and g2, all as fixed in idea 0035;
 - the gate as g1 recomputed on the real rows plus coverage; no forks;
-  status `draft` (the planner activates it once #903 has merged and a
-  slot is free); the build as task s1 with exploration-half output only.
+  the build as task s1 with exploration-half output only;
+- k1's base rate, spread and ICC from the 2011-2014 pre-period, because
+  the 2003-2010 rows are not on main (planner, 2026-12-07);
+- status `active`, set by the planner on 2026-12-07 under Gabriel's
+  delegation of 2026-12-07, after #903 merged and with a slot free.
 
 Suggested by the designer (w-speechcamp), within the brief:
 
