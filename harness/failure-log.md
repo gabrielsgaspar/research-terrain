@@ -136,3 +136,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-07: campaign 0035 (Do towns adopt disaster-prevention tools after extreme rain? MUNIC instruments 2013-2025 against CHIRPS shocks (rules set after seeing; never for registration))
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-07: campaign 0034 (The ban on paid shows before elections, in seven new states: does it cut town show payments or move them earlier, in municipal and in general election years? (post hoc))
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
