@@ -1,7 +1,7 @@
 ---
 id: "0037"
 title: "Does the incumbency curse follow the town's fiscal cycle? Formula transfers during the term and the mayor's party winning again (post hoc)"
-status: proposed
+status: parked
 created: 2026-12-07
 updated: 2026-12-07
 datasets:
@@ -290,6 +290,8 @@ rivals.
   The dose profile meets kill criterion 2 (too little power), so the
   worker recommends `parked`, with no build and no campaign; the planner
   decides.
+- 2026-12-07: parked: fails R-POWER, kill criterion 2; decided by the
+  planner under Gabriel's delegation of 2026-12-07.
 
 ## Log
 

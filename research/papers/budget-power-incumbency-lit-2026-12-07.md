@@ -92,3 +92,8 @@ The rivals, their tests, power and ranking are in
 In short: no rival is testable at power on the exploration half; the
 fiscal cycle is the most valuable and the newest, and fails R-POWER by a
 factor of 3.4.
+
+For the paper: name the 2020-term fiscal boom (formula money up about 40%
+in real terms, idea 0037) as a rival it cannot rule out, and put the
+federation coding check in idea 0012's registration robustness list (PR
+#836, Gabriel's).
