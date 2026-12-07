@@ -3073,6 +3073,26 @@ datasets:
       tries_429: 12  # per call, for HTTP 429 (each holds every thread)
       passes: 3      # passes over a table; each retries only the pages given up
 
+  - name: pix_class_panel
+    source: built from cgu_amendments, municipalities, transferegov_pix_plans (exploration-half plans) and the two exploration lists, exploration half only
+    licence: as its sources (Portal da Transparência and Transferegov open data); only counts and estimates are published
+    derived: data/derived/pix_class_panel/
+    contract: data/contracts/pix_class_panel.md
+    status: planned
+    notes: >
+      Idea 0028, build 2. town_author_year.parquet: individual Pix payments
+      (transferências especiais) per exploration-half town, author (CGU
+      Código do Autor da Emenda) and payment year 2020-2024, split by the
+      official budget functions of the town's plans of action into the six
+      validation classes of idea 0028 (saude, educ_social, obras, eventos,
+      maquinas, admin), other functions, plans with no function and no plan.
+      author_year.parquet: each author's Pix to every identified town per
+      year (one number per author and year, no town). Exploration half only
+      (both exploration lists): rows of towns outside them are never written
+      anywhere, so there is no sealed line; a registration-time build adds
+      the confirmation half if a design needs it. Built by
+      src/terrain/builds/pix_class_panel.py.
+
   - name: culture_spending_panel
     source: built from tesouro_finbra, tesouro_siconfi_dca, municipalities and ibge_population_annual, split by half
     licence: public (Tesouro Nacional, ODbL; IBGE), as its sources

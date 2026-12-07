@@ -3,7 +3,7 @@ id: "0028"
 title: "Does the label stick? Declared use and actual spending of Pix money"
 status: exploring
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-07
 datasets:
   - amendments_objects
   - cgu_amendments
@@ -11,11 +11,12 @@ datasets:
   - tesouro_siconfi_dca
   - function_spending_panel
   - transferegov_pix_plans
+  - pix_class_panel
 kill_criteria:
   - "Scale (k1): fewer than 1,000 exploration-half towns with Pix money declared for health (class saude) in any year 2020-2024 (decided by the planner under Gabriel's delegation of 2026-12-03)."
-  - "First stage (k2a): the town-clustered first-stage F of the shift-share instrument (Pix money on predicted Pix money) is below 10 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "First stage (k2a), a reported check, not a kill rule since 2026-12-07: the town-clustered first-stage F of the shift-share instrument (Pix money on predicted Pix money); the IV is a check on the OLS main (decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05 and 2026-12-07). Set after seeing (R-RULES): changed after the power pre-check showed F 8.4; no spending of 2020-2024 was seen."
   - "Plan coverage (k2b): more than 50% of exploration-half Pix value 2020-2024 has no matched work plan (decided by the planner under Gabriel's delegation of 2026-12-03)."
-  - "Power (k3): the minimum detectable effect on beta_saude (health spending per real declared for health), from the spread of function-10 spending in 2013-2019, is above 0.5 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+  - "Power (k3), replaced on 2026-12-07: the minimum detectable effect (2.8 x SE) of the pooled label premium (main specification, section Power), from the time-shifted spread of 2015-2019 spending by class, is above 0.5 (decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05 and 2026-12-07). Set after seeing (R-RULES): set after the power pre-check numbers were seen, never after any spending of 2020-2024; it cannot count as passing a test. The old k3 (MDE of beta_saude above 0.5) became a reported check (0.55)."
   - "Measure (k4): the cross-validated F1 of the saude class in amendments_objects' measurement.parquet is below 0.75 (decided by the planner under Gabriel's delegation of 2026-12-03)."
   - "Measure (k4b): on exploration-half single-function plans 2020-2024 with out-of-sample texts, the count-weighted F1 of v_saude against the official function code (transferegov_pix_plans) is below 0.75; then the model class is not used for health (decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05))."
 related: ["0013", "0016"]
@@ -115,6 +116,8 @@ where marked.
 - **Outcomes.** Committed spending per town and year by function and in
   total, 2013-2024 (`function_spending_panel`, build 1), in reais per
   inhabitant. 2013-2019 is the pre-Pix period.
+- **Since 2026-12-07** the main design is the pooled label premium by OLS,
+  and the instrument below is a reported check (section "Power (R-POWER)").
 - **Instrument (shift-share).** The town's 2020-2022 share of each
   deputy's Pix money, times that deputy's Pix money in 2023-2024. Deputy
   Pix money rose with EC 126/2022, which raised the quota of individual
@@ -132,10 +135,15 @@ where marked.
    function spending panel"): committed spending in total and on every
    function 01-28, 2013-2024, from the Siconfi DCA files already acquired,
    split by half. Written 2026-12-04.
-2. **Build 2, a Pix-by-class panel** per town, deputy and year 2020-2024:
-   the `amendments_objects` classifier and plan matching re-aggregated by
-   payment year, keeping the deputy (the instrument needs it). Not yet
-   written: **a later session**, decided by the planner on 2026-12-04.
+2. **Build 2, `pix_class_panel`** (owner pull request "Idea 0028: power
+   pre-check and Pix-by-class panel", 2026-12-07): individual Pix payments
+   per exploration-half town, author and payment year 2020-2024, split by
+   the official budget functions of the town's plans of action into the six
+   validation classes (official codes first; model classes not used until
+   k4b's validation), plus each author's yearly Pix to all towns for the
+   shift-share check. Exploration half only, no sealed folder (decided by
+   the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05
+   and 2026-12-07).
 3. **Campaign 0029** (gate, then the main run), drafted after both builds
    have run: **a later session**, decided by the planner on 2026-12-04.
 
@@ -287,6 +295,60 @@ the question. One redesign is allowed: OLS with town and year effects as the mai
 estimator, the IV as a check. For beta_saude it gives 0.55, below 0.75, so R-POWER passes;
 but 0.55 is above the 0.5 of the idea's own power rule k3, and k2a still reads the IV's F.
 
+### Redesign: the pooled label premium (decided by the planner, 2026-12-07)
+
+Decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and
+2026-12-07), after the numbers above were seen and before any spending of 2020-2024 was read.
+
+**Main contrast.** Stack town x mapped class x year, 2020-2024, over the six validation
+classes (`v_saude`, `v_educ_social`, `v_obras`, `v_eventos`, `v_maquinas`, `v_admin`, the
+map above; `obra_viaria` and `obra_predial` share function 15, so they are one class). The
+outcome is the town's committed spending per capita on class c's functions. The regressors
+are the Pix money declared for c per capita (official function codes) and the town's total
+Pix per capita. Fixed effects town x class and class x year; errors clustered by town; OLS.
+The coefficient on own-class money is the **label premium**: what a real declared for c adds
+to c's spending beyond what any real of Pix adds. Full fungibility predicts 0.
+
+The planner's text gives total Pix one common slope. Fungibility predicts a different slope
+per class (each class's marginal share), so a common slope would load the share differences
+onto the premium. The main specification gives total Pix a slope per class; the common-slope
+version is reported next to it.
+
+**Smallest effect worth knowing, stated before its MDE was computed: a premium of 0.5.**
+Half of each real stays with its label beyond what fungibility gives. If the label stuck
+fully, the premium would be 1 minus the class's marginal share: 0.81 for health (share 0.19,
+above), and about 0.6 to 0.95 across the classes. A premium of 0.5 is the midpoint between
+full fungibility (0) and a label that sticks (about 1): the economically meaningful "the
+label partly binds" (the partial, temporary substitution IPEA (2025) reports for
+health-earmarked amendments). Anything below 0.5 would not tell the two stories apart.
+
+**MDE of the premium, 80% power, 5% two-sided (computed after the line above was written).**
+Same inputs and time shift as above (spending by class of 2015-2019 times 1.33 standing for
+2020-2024; the real treatment). 82,536 town-class-years, 2,781 towns; own-class Pix positive
+in 13.6% (saude), 13.9% (educ_social), 43.4% (obras), 17.3% (eventos), 15.1% (maquinas) and
+0% (admin) of the town-years; SD of own-class Pix per capita R$ 38.2.
+
+| Specification | SE | MDE |
+| --- | --- | --- |
+| **Main: own-class Pix, total Pix with a slope per class** | 0.036 | **0.10** |
+| Same, population-weighted | 0.046 | 0.13 |
+| Total Pix with one common slope (the planner's text) | 0.034 | 0.095 |
+| Same, population-weighted | 0.051 | 0.14 |
+| No total Pix (the "all classes pooled" line of the table above) | 0.035 | 0.097 |
+
+**R-POWER passes: MDE 0.10 against 0.5.** The new k3 (MDE above 0.5) passes on these
+numbers. Reported checks, not kill rules: beta_saude by OLS (MDE 0.55), the shift-share IV
+(first-stage F 8.4, MDE 5.35), and the flypaper slope (MDE 0.19).
+
+**Limitation of the main design (stated before any 2020-2024 spending is read).** OLS is
+biased toward the label sticking. A town with a new need in class c (a health post to equip,
+a road to fix) asks for Pix declared for c and also spends more of its own money on c, so
+class-specific needs raise both the regressor and the outcome. The town-by-class and
+class-by-year effects remove needs that are constant within a town or common to all towns in
+a year, not needs that change within a town. So only a premium near zero is informative (the
+label does not bind even when it is favoured by the bias); a large premium is not causal and
+is reported as an upper bound on how much the label binds.
+
 ## Limitations stated in advance
 
 - **Timing.** Pix money is chosen by deputies and requested by mayors;
@@ -340,6 +402,14 @@ but 0.55 is above the 0.5 of the idea's own power rule k3, and k2a still reads t
   classes only for plans with no function), decided by the planner under
   Gabriel's delegation of 2026-12-03 (extended 2026-12-05), before any
   score was computed.
+- 2026-12-07: power pre-check (section "Power (R-POWER)"). The shift-share
+  IV as designed cannot answer the question (first-stage F 8.4, MDE 5.35
+  against 0.75). Redesigned to the pooled label premium, OLS with town x
+  class and class x year effects (MDE 0.10 against 0.5); beta_saude, the IV
+  and the flypaper slope become reported checks; k2a became a check and k3
+  was replaced, both flagged "set after seeing". Decided by the planner
+  under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and
+  2026-12-07). Build 2 (`pix_class_panel`) in the same owner pull request.
 
 ## Log
 
@@ -347,3 +417,6 @@ but 0.55 is above the 0.5 of the idea's own power rule k3, and k2a still reads t
   build 1, its contract and tests.
 - Owner pull request "Data: Transferegov Pix plans (official function codes)":
   the acquire and build `transferegov_pix_plans`, and the validation plan.
+- Owner pull request "Idea 0028: power pre-check and Pix-by-class panel": the
+  power pre-check and redesign, and build 2 (`pix_class_panel`), its contract
+  and tests.
