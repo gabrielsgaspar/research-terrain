@@ -72,6 +72,11 @@ SHOWS_TYPES: dict[str, Any] = {
 LOOSE = ("ano", "mes")  # a cell that does not read becomes null, then a `bad_key` row
 NO_TOWN_RULE = "counts_no_town"
 NO_TOWN_WHAT = "commitment-count rows with no id_municipio (MiDES gives the commitment no town)"
+SHARED_RULE = "shared_id_annulments"
+SHARED_WHAT = (
+    "commitments whose id MiDES gives to several commitments with annulments "
+    "(each annulment row is repeated on every commitment of the id)"
+)
 COUNTS_TYPES: dict[str, Any] = {
     "ano": pl.Int64,
     "mes": pl.Int64,
@@ -281,8 +286,63 @@ def keys(shows: pl.DataFrame) -> tuple[pl.DataFrame, dict[str, int]]:
     return good, bad
 
 
+def combine_annulments(shows: pl.DataFrame) -> tuple[pl.DataFrame, dict[str, int]]:
+    """One row per commitment's annulment rows; return the rest and the rows merged per state.
+
+    MiDES gives some commitments one row per annulment: the rows of one (`sigla_uf`,
+    `id_empenho_bd`) agree on every column the build reads except `valor_anulacao`, which
+    holds that annulment (> 0). Such rows become one row whose `valor_anulacao` is their
+    sum. Rows with no annulment (null or 0) and rows without an id are left as they are.
+    """
+    annulled = pl.col("id_empenho_bd").is_not_null() & (pl.col("valor_anulacao") > 0).fill_null(
+        False
+    )
+    key = [c for c in shows.columns if c != "valor_anulacao"]
+    merged = (
+        shows.filter(annulled)
+        .group_by(key, maintain_order=True)
+        .agg(pl.col("valor_anulacao").sum())
+        .select(shows.columns)
+    )
+    out = pl.concat([merged, shows.filter(~annulled)])
+    before, after = _state_rows(shows), _state_rows(out)
+    return out, {uf: n - after.get(uf, 0) for uf, n in before.items() if n != after.get(uf, 0)}
+
+
+def drop_shared_annulments(shows: pl.DataFrame) -> tuple[pl.DataFrame, dict[str, int], str]:
+    """Drop ids held by several commitments when any has an annulment; return the rule line.
+
+    Where MiDES gives one id to several commitments, each annulment row of the id is
+    repeated on every commitment, so no annulment can be attributed to one of them. All rows
+    of such an id are dropped under the bounded data rule `shared_id_annulments` (decision
+    0016): measured in rows (commitments, after `combine_annulments`) per year of 2003-2025
+    over all states; the build stops if any year is above 1%. Ids held by several
+    commitments without any annulment are kept (check 3 judges them).
+    """
+    has_id = pl.col("id_empenho_bd").is_not_null()
+    ids = pl.struct("sigla_uf", "id_empenho_bd")
+    shared = (
+        has_id
+        & (pl.len().over(ids) > 1)
+        & (pl.col("valor_anulacao") > 0).fill_null(False).any().over(ids)
+    )
+    frame = shows.with_columns(shared.alias("_shared"))
+    by_year = frame.group_by("ano").agg(pl.col("_shared").sum().alias("covered"), pl.len())
+    sums = {int(r["ano"]): (r["covered"], r["len"]) for r in by_year.iter_rows(named=True)}
+    periods = {str(y): sums.get(y, (0, 0)) for y in YEARS}
+    try:
+        line = datarule.check_rule(SHARED_RULE, SHARED_WHAT, "rows", periods)
+    except datarule.DataRuleError as err:
+        raise BuildError(str(err)) from err
+    kept = frame.filter(~pl.col("_shared")).drop("_shared")
+    dropped = _state_rows(frame.filter(pl.col("_shared")))
+    return kept, dropped, line
+
+
 def dedupe(shows: pl.DataFrame) -> tuple[pl.DataFrame, dict[str, int]]:
     """Check (`sigla_uf`, `id_empenho_bd`) twice among non-null ids; drop exact duplicates.
+
+    Run after `combine_annulments` and `drop_shared_annulments`.
 
     Rows beyond the first of a pair above 1% of a state's rows stop the build (profile
     `mides_shows_panel_dup`). Below that, exact duplicate rows are dropped; the dropped
@@ -507,6 +567,8 @@ def _notes(
     states: list[str],
     rows: dict[str, int],
     bad: dict[str, int],
+    merged: dict[str, int],
+    shared: dict[str, int],
     dup: dict[str, int],
     half: pl.DataFrame,
     pay: pl.DataFrame,
@@ -529,10 +591,13 @@ def _notes(
             .len()
             .iter_rows(named=True)
         }
-        left_over = rows.get(uf, 0) - bad.get(uf, 0) - dup.get(uf, 0) - outside.get(uf, 0)
+        removed = bad.get(uf, 0) + merged.get(uf, 0) + shared.get(uf, 0) + dup.get(uf, 0)
+        left_over = rows.get(uf, 0) - removed - outside.get(uf, 0)
         kinds = "/".join(f"{k}:{by_from.get(k, 0)}" for k in ("code", "name", "none"))
         notes.append(
             f"{uf}: rows={rows.get(uf, 0)}, bad_key={bad.get(uf, 0)}, "
+            f"annulment_rows_merged={merged.get(uf, 0)}, "
+            f"shared_id_annulments_dropped={shared.get(uf, 0)}, "
             f"exact_duplicates_dropped={dup.get(uf, 0)}, "
             f"outside_half={left_over}, "
             f"element_rule={rules.get(uf, 'code')}, element_from={kinds}, "
@@ -597,13 +662,16 @@ def build(
     unmeasured = sorted(set(counts["sigla_uf"].unique().to_list()) - set(measured))
     rows = _state_rows(raw.filter(pl.col("sigla_uf").is_not_null()))
     keyed, bad = keys(raw)
-    deduped, dup = dedupe(keyed)
+    combined, merged = combine_annulments(keyed)
+    attributed, shared, shared_rule = drop_shared_annulments(combined)
+    deduped, dup = dedupe(attributed)
     check_counts(counts)
     in_grid = counts.filter(
         pl.col("ano").is_between(YEARS[0], YEARS[-1]) & pl.col("mes").is_between(1, 12)
     )
 
-    # The rule reads all of a state's rows (after bad_key and dedupe), as the issue words it.
+    # The rule reads all of a state's rows (after bad_key, the annulment merge, the shared-id
+    # rule and dedupe), as the issue words it.
     rules = element_rules(deduped)
     half = deduped.filter(pl.col("cd_ibge").is_in(sorted(explore)))
     pay = payments(half, rules)
@@ -618,6 +686,8 @@ def build(
         states=measured,
         rows=rows,
         bad=bad,
+        merged=merged,
+        shared=shared,
         dup=dup,
         half=half,
         pay=pay,
@@ -627,7 +697,7 @@ def build(
         win=win,
         outside_grid=counts.height - in_grid.height,
     )
-    notes = f"{notes}; {no_town_rule}"
+    notes = f"{notes}; {no_town_rule}; {shared_rule}"
 
     out_dir = tmp_dir / "derived"
     out_dir.mkdir(exist_ok=True)
