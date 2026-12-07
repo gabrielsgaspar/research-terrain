@@ -1,7 +1,7 @@
 ---
 id: "0035"
 title: "Disasters in the base: do federal deputies speak for, send money to and win votes in their base towns after extreme rain?"
-status: proposed
+status: exploring
 created: 2026-12-06
 updated: 2026-12-07
 datasets:
@@ -302,6 +302,9 @@ outside the repository; names were used in memory only.
 - 2026-12-07: g1 passes (F 1.536, MDE 0.167 of the base rate vs 0.25).
   Still proposed: the campaign needs the 2011-2024 speech metadata
   (an owner acquire) before it can be drafted.
+- 2026-12-07: exploring. Campaign 0036 (`research/campaigns/0036-disasters-in-the-base/`)
+  is filed as draft; the planner activates it once the `camara_speech_towns`
+  record (PR #903) has merged.
 
 ## Log
 
@@ -309,3 +312,5 @@ outside the repository; names were used in memory only.
   this file.
 - Pull request "Idea 0035: power gate passes (F 1.536)": the measured F
   and the gate result.
+- Pull request "Campaign 0036: disasters in the base (draft)": status
+  `exploring`.
