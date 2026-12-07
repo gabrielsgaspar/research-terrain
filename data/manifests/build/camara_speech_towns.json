@@ -1,0 +1,29 @@
+{
+  "dataset": "camara_speech_towns",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/camara_speech_towns/2000447c4b678222/",
+  "created_at": "2026-12-07T21:23:43.376454+00:00",
+  "code_commit": "39982050626a857419aeb3c60e9331f595a52695",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/camara_speech_towns/2000447c4b678222/towns.parquet",
+      "sha256": "8750ce261badee4e80044f26b91277a476838e256d8c0bbda4e47dd53d6eea8b",
+      "bytes": 37937
+    },
+    {
+      "path": "data/derived/camara_speech_towns/2000447c4b678222/deputy_years.parquet",
+      "sha256": "f46b78b5c38cb40c402aac1cd847f13762a69dd9ccf999e1a1a931f9895c8623",
+      "bytes": 18208
+    }
+  ],
+  "notes": "speeches read=277424; no deputy or year outside 2011-2024=0; exact duplicates dropped=0; 2011: speeches=22617, with_town_state=3273 (0.1447), matched=3183 (0.9725 of with_town_state), strings=3611, strings_matched=3413; 2012: speeches=19770, with_town_state=2528 (0.1279), matched=2470 (0.9771 of with_town_state), strings=2723, strings_matched=2604; 2013: speeches=27253, with_town_state=3002 (0.1102), matched=2918 (0.9720 of with_town_state), strings=3211, strings_matched=3069; 2014: speeches=17239, with_town_state=1295 (0.0751), matched=1261 (0.9737 of with_town_state), strings=1379, strings_matched=1338; 2015: speeches=27935, with_town_state=3773 (0.1351), matched=3627 (0.9613 of with_town_state), strings=4788, strings_matched=4500; 2016: speeches=23082, with_town_state=3166 (0.1372), matched=3008 (0.9501 of with_town_state), strings=3916, strings_matched=3658; 2017: speeches=27795, with_town_state=4820 (0.1734), matched=4555 (0.9450 of with_town_state), strings=6177, strings_matched=5787; 2018: speeches=15876, with_town_state=2720 (0.1713), matched=2566 (0.9434 of with_town_state), strings=3420, strings_matched=3212; 2019: speeches=19533, with_town_state=2906 (0.1488), matched=2769 (0.9529 of with_town_state), strings=3575, strings_matched=3381; 2020: speeches=14343, with_town_state=880 (0.0614), matched=832 (0.9455 of with_town_state), strings=1046, strings_matched=979; 2021: speeches=20859, with_town_state=1516 (0.0727), matched=1463 (0.9650 of with_town_state), strings=1901, strings_matched=1796; 2022: speeches=13387, with_town_state=1426 (0.1065), matched=1409 (0.9881 of with_town_state), strings=1775, strings_matched=1717; 2023: speeches=15856, with_town_state=2722 (0.1717), matched=2675 (0.9827 of with_town_state), strings=3270, strings_matched=3198; 2024: speeches=11879, with_town_state=1968 (0.1657), matched=1929 (0.9802 of with_town_state), strings=2315, strings_matched=2268; all years: speeches=277424, with_town_state=35995 (0.1297), matched=34665 (0.9631 of with_town_state, gate g2), strings=43107, strings_matched=40920 (0.9493); top unmatched: PR PARTIDO DA REPUBLICA=496, CE COMISSAO DE EDUCACAO=123, PA ELDORADO DOS CARAJAS=44, ES CACHOEIRO DO ITAPEMIRIM=33, PE RIO CAPIBARIBE (HIDROGRAFIA)=25, PA ARQUIPELAGO DE MARAJO=23, RJ CAMPOS DE GOYTACAZES=21, GO DISTRITO FEDERAL (BRASIL)=21, RJ SAO JOAO DO MERITI=16, RJ BACIA DE CAMPOS=14; matched (speech, town) pairs=40920; exploration-half rows=12000, speeches in them=19496",
+  "inputs": [
+    "data/raw/camara/speeches/leg54/2026-12-07/_MANIFEST.json",
+    "data/raw/camara/speeches/leg55/2026-12-07/_MANIFEST.json",
+    "data/raw/camara/speeches/leg56/2026-12-07/_MANIFEST.json",
+    "data/raw/camara/speeches/leg57/2026-12-07/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ]
+}
