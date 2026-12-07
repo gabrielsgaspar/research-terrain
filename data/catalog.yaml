@@ -2776,6 +2776,51 @@ datasets:
             columns: [uri, nome, idLegislaturaInicial, idLegislaturaFinal, nomeCivil]
             min_rows: 7000
 
+  - name: camara_speeches
+    source: "Câmara dos Deputados open data API (https://dadosabertos.camara.leg.br/api/v2/): deputados?idLegislatura=<n> and deputados/{id}/discursos"
+    licence: "Câmara dos Deputados open data portal, the same portal as camara_deputies; the API states no licence. Used for research under the planner's delegation of 2026-12-03 (extended 2026-12-05); only counts and estimates are published"
+    gcs: data/raw/camara/speeches/
+    status: planned
+    contract: data/contracts/camara_speeches.md
+    notes: >
+      Idea 0035. Speech metadata of every deputy who sat in legislatures 54
+      to 57, from 2011-02-01 to 2024-12-31: deputy id, legislature, start
+      date-time, event id, session phase, speech type, the Câmara's keywords
+      and its one-line summary. Never the transcript. One acquire target per
+      legislature (pipeline/acquire/camara_speeches_54.py to _57.py, logic in
+      src/terrain/camara_speeches.py), each in its own folder legNN/<date>/:
+      speeches.parquet and deputies.parquet (every listed deputy with the
+      number of speeches, 0 included). The API pages 100 speeches at a time
+      (about 2.5 s a page); a query spans at most 4 years. There is no bulk
+      file (/arquivos/discursos answers 404). Probe of 2026-12-06: 180,535
+      speeches in 2003-2010.
+    camara_speeches:
+      api: https://dadosabertos.camara.leg.br/api/v2/
+      min_deputies: 513
+      legislatures:
+        54: ["2011-02-01", "2015-01-31"]
+        55: ["2015-02-01", "2019-01-31"]
+        56: ["2019-02-01", "2023-01-31"]
+        57: ["2023-02-01", "2024-12-31"]
+
+  - name: camara_speech_towns
+    source: built from camara_speeches (legislatures 54-57), municipalities and the two exploration lists, exploration half only
+    licence: as its sources (Câmara open data, IBGE); only counts and estimates are published
+    derived: data/derived/camara_speech_towns/
+    status: planned
+    contract: data/contracts/camara_speech_towns.md
+    notes: >
+      Idea 0035. towns.parquet: one row per deputy, exploration-half town and
+      year (2011-2024) with the number of speeches whose keywords or summary
+      name the town with its state, matched to IBGE by exact normalised name
+      within the state. deputy_years.parquet: speeches per deputy and year (no
+      town). Exploration half only (both exploration lists): rows of towns
+      outside them are never written anywhere, so there is no sealed line; an
+      owner build adds the confirmation half later. The manifest notes give,
+      per year, the share of speeches with a town and state and the share of
+      those matched (gate g2 of idea 0035). Built by
+      src/terrain/builds/camara_speech_towns.py.
+
   - name: anm_sigmine
     source: "ANM SIGMINE, ArcGIS feature service, layer 0 'Processos minerários ativos' (active processes only)"
     licence: "No dataset licence found; ANM publishes SIGMINE as open data (gov.br/anm dados abertos); the gov.br site footer states CC BY-ND 3.0. Only municipality-level shares are published."

@@ -10,6 +10,8 @@ datasets:
   - cgu_amendments
   - camara_deputies
   - municipalities
+  - camara_speeches
+  - camara_speech_towns
 kill_criteria:
   - "Power (R-POWER, gate g1): the minimum detectable effect at 80% power, 5% two-sided (2.8 x SE), on the yearly probability that a deputy's speech metadata names a base town, is above 25% of that probability's 2003-2010 base rate, computed as in the section 'Power pre-check' with the treatment-side factor F measured on rain_monthly (set 2026-12-06 before F was computed; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05))."
   - "Measurement (gate g2): in the acquired 2011-2024 speech metadata, fewer than 90% of the speeches that carry a town name with a state are matched to an IBGE code by exact name and state (same source)."
@@ -281,6 +283,8 @@ outside the repository; names were used in memory only.
   `cgu_amendments`, `camara_deputies` (the deputy id link),
   `municipalities`.
 - For the redesign only: the 2010 munzona file added to `tse_general`.
+- Pull request "Idea 0035: Câmara speech metadata acquire and town-tag build" adds
+  `camara_speeches` (four acquires, legislatures 54-57) and `camara_speech_towns`.
 
 ## Provenance
 
