@@ -101,7 +101,7 @@ The design of idea 0009, unchanged except for the outcomes:
 
 ## Power pre-check (R-POWER) for a confirmation registration, 2026-12-07
 
-From the idea screen of 2026-12-07 (`research/ideas/screen-2026-12-07.md`,
+From the idea screen of 2026-12-07 (`research/papers/idea-screen-2026-12-07.md`,
 worker w-ideascout). It reads no confirmation-half or sealed data. It reuses
 recorded SEs of the same design on the exploration half; those runs finished
 on 2026-11-19 and 2026-11-22. MDE = 2.8016 x SE (decision 0007;
@@ -178,4 +178,4 @@ acquired in the campaign's first step), `tse_results`, `tse_candidates`,
 - Idea 0009 and campaign 0010 (`research/campaigns/0010-amendments-second-attempt/report.md`).
 - Owner fix PR #421 (amendments panel v2).
 - Campaign 0011 PR (this pull request).
-- Idea screen of 2026-12-07 (`research/ideas/screen-2026-12-07.md`): the R-POWER pre-check for a confirmation registration.
+- Idea screen of 2026-12-07 (`research/papers/idea-screen-2026-12-07.md`): the R-POWER pre-check for a confirmation registration.

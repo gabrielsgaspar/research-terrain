@@ -51,9 +51,6 @@ IDEA_KEYS = {
 }
 DECISION_KEYS = {"id", "title", "status", "date", "supersedes"}
 SKIP = {"README.md", "TEMPLATE.md"}
-# Dated idea screens (research/ideas/screen-YYYY-MM-DD.md) compare several ideas
-# and are not idea records, so they carry no front matter.
-SCREEN = re.compile(r"^screen-\d{4}-\d{2}-\d{2}\.md$")
 
 # An idea's status follows its campaigns. With an active campaign it is
 # exploring; once its newest campaign has finished (and none is active), it is
@@ -127,11 +124,7 @@ def collect(root: Path) -> list[Path]:
     for folder in ("ideas", "decisions"):
         d = root / "research" / folder
         if d.is_dir():
-            files += sorted(
-                p
-                for p in d.glob("*.md")
-                if p.name not in SKIP and not (folder == "ideas" and SCREEN.match(p.name))
-            )
+            files += sorted(p for p in d.glob("*.md") if p.name not in SKIP)
     return files
 
 
