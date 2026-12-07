@@ -352,6 +352,65 @@ def test_results_have_every_key(seed):
     assert "d_post" not in text
 
 
+PLACEBO_FIT_KEYS = {"b", "se", "ri_p", "mean", "n_units", "n_races"}
+COUNT_KEYS = {
+    "rows",
+    "races",
+    "towns",
+    "deputies",
+    "rows_win",
+    "rows_lose",
+    "rows_post_pix_above_0",
+    "rows_post_tied_above_0",
+    "rows_pre_pix_above_0",
+    "rows_pre_tied_above_0",
+}
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_every_section_has_exactly_its_keys(seed):
+    panel, objects = make_data(seed)
+    joined = eg.join_tables(panel, objects)
+    r = eg.build_results(joined, H, eg.sum_gap(joined))
+    assert set(r) == TOP_KEYS
+    assert set(r["window"]) == {"h_pct", "check_pcts", "source"}
+    assert isinstance(r["window"]["source"], str) and r["window"]["source"]
+    assert set(r["counts"]) == {"B", "C", "pooled"}
+    for c in ("B", "C"):
+        assert set(r["counts"][c]) == COUNT_KEYS
+    assert set(r["counts"]["pooled"]) == {"rows", "races"}
+    assert set(r["checks"]) == {"sum_gap"}
+    assert set(r["coverage"]) == {"reais_share", "rows_share", "no_population"}
+    assert set(r["validity"]) == {"covariates", "min_p", "min_p_covariate", "omnibus_p"}
+    assert set(r["validity"]["covariates"]) == set(eg.COVARIATES)
+    assert 0 < r["validity"]["min_p"] <= 1
+    for cv in r["validity"]["covariates"].values():
+        assert set(cv) == {"b", "se", "ri_p", "n_units"}
+    for row in r["decision_0008"].values():
+        assert set(row) == {"races", "units", "omnibus_p", "min_p", "min_p_covariate"}
+    assert set(r["placebo"]) == {"pre", "by_cycle", "size_limit", "pre_fail"}
+    assert set(r["placebo"]["pre"]) == PLACEBO_FIT_KEYS
+    assert set(r["placebo"]["by_cycle"]) == {"B", "C"}
+    for fit in r["placebo"]["by_cycle"].values():
+        assert set(fit) == PLACEBO_FIT_KEYS
+    assert set(r["power"]) == {
+        "se",
+        "mde",
+        "smallest_effect",
+        "powered",
+        "bounds",
+        "se_5pct",
+        "mde_5pct",
+        "se_10pct",
+        "mde_10pct",
+        "by_cycle",
+    }
+    assert set(r["power"]["bounds"]) == {"independent", "worst"}
+    for cyc in r["power"]["by_cycle"].values():
+        assert set(cyc) == {"se", "mde"}
+    assert set(r["estimates"]) == {"finite"}
+
+
 def test_estimates_finite_is_false_when_the_coverage_denominator_is_zero():
     panel, objects = make_data(1, zero_post=True, races=40)
     joined = eg.join_tables(panel, objects)
