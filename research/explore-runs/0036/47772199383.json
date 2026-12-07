@@ -1,0 +1,84 @@
+{
+  "coverage": {
+    "min_share": 0.9780812073302192,
+    "n_half": 2783,
+    "share_known": {
+      "2013_2017": 0.9989220265900107,
+      "2017_2020": 0.9784405318002156,
+      "2020_2025": 0.9780812073302192
+    }
+  },
+  "estimates": {
+    "finite": true
+  },
+  "exposure": {
+    "2013_2017": {
+      "mean_months_above_p99_exposed": 1.493811881188119,
+      "median_max_ratio": 0.8637988300714572,
+      "n_exposed": 808,
+      "n_known": 2780,
+      "n_no_items": 1,
+      "n_no_rain": 1,
+      "n_towns": 2782,
+      "share_exposed": 0.2906474820143885,
+      "window_end": "2016-12",
+      "window_months": 36,
+      "window_start": "2014-01"
+    },
+    "2017_2020": {
+      "mean_months_above_p99_exposed": 1.2197802197802199,
+      "median_max_ratio": 0.7796115273773291,
+      "n_exposed": 364,
+      "n_known": 2723,
+      "n_no_items": 58,
+      "n_no_rain": 1,
+      "n_towns": 2782,
+      "share_exposed": 0.13367609254498714,
+      "window_end": "2019-12",
+      "window_months": 24,
+      "window_start": "2018-01"
+    },
+    "2020_2025": {
+      "mean_months_above_p99_exposed": 1.7643362136684997,
+      "median_max_ratio": 0.978718944163204,
+      "n_exposed": 1273,
+      "n_known": 2722,
+      "n_no_items": 59,
+      "n_no_rain": 1,
+      "n_towns": 2782,
+      "share_exposed": 0.4676708302718589,
+      "window_end": "2024-12",
+      "window_months": 48,
+      "window_start": "2021-01"
+    }
+  },
+  "persistence": {
+    "n_towns_pairs": {
+      "2013_2017_vs_2017_2020": 2722,
+      "2013_2017_vs_2020_2025": 2721,
+      "2017_2020_vs_2020_2025": 2722
+    },
+    "r": 0.22417676013196242,
+    "r_pairs": {
+      "2013_2017_vs_2017_2020": 0.22004409021173588,
+      "2013_2017_vs_2020_2025": 0.3047003758228927,
+      "2017_2020_vs_2020_2025": 0.14778581436125868
+    },
+    "r_used": 0.22417676013196242
+  },
+  "power": {
+    "bar_pp": 5,
+    "cells_no_variation": 8,
+    "mde_pp": 4.257435971050203,
+    "mde_pp_within": 5.032929881383845,
+    "rows_in_cells_no_variation": 840,
+    "rule": "2.8 x 0.5 x sqrt(1 + 2 r) / sqrt(sum n p (1 - p))",
+    "s_sum": 1566.1537699099224,
+    "s_within": 1120.698758609451,
+    "se_pair": {
+      "2013_2017": 0.02088494166772419,
+      "2017_2020": 0.028156532026470425,
+      "2020_2025": 0.019207271275171207
+    }
+  }
+}
