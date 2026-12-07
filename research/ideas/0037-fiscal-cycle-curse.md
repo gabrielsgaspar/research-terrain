@@ -149,6 +149,62 @@ the slope from towns far from the cutoff and is confounded with town size
 (as in idea 0031, whose exposure tracked town size), so it is kept only
 as a suggestion.
 
+## Profile of the dose (added 2026-12-07, after the rules above; no outcome read)
+
+Computed by the worker from the raw Tesouro files on the bucket (all 133
+files of `tesouro_transfers_2007`-`2026` but the differing 2023-03 copy
+`1e7f22f4`, which the contract names), `municipalities` and only the
+`election`, `cd_ibge`, `uf`, `margin` and `win` columns of
+`mayor_incumbency_panel` (exploration half, build `ca9d009aa3ce9e02`).
+Script kept outside the repository (scratchpad `profile_0037.py`); a build
+would redo it with tests. Rows inside h are race rows with |margin| <
+0.135.
+
+| Cohort | Rows inside h (races) | Rows with a dose | Mean Z | SD of Z | 10th / 50th / 90th percentile |
+| --- | --- | --- | --- | --- | --- |
+| 2008 | 3,034 (1,517) | 3,008 | 0.0897 | 0.0643 | 0.048 / 0.078 / 0.177 |
+| 2012 | 3,200 (1,600) | 3,172 | 0.0270 | 0.0496 | 0.002 / 0.020 / 0.081 |
+| 2016 | 2,894 (1,447) | 2,870 | 0.0634 | 0.0582 | 0.034 / 0.058 / 0.101 |
+| 2020 | 2,756 (1,378) | 2,730 | 0.3351 | 0.0686 | 0.293 / 0.309 / 0.404 |
+
+Z is the real log growth of untied formula money (FPM, royalties, LC
+176/2020, IOF-Ouro) from the window before the election to the term.
+Coverage inside h 0.9912. **delta_Zbar = 0.2757, pooled SD_w = 0.0603,
+SD_w / delta_Zbar = 0.219** against the rule's 0.739. FPM alone: 0.2657,
+0.0426, 0.160.
+
+**Verdict: R-POWER fails (kill criterion 2 met; criterion 1 is not:
+the 2020 cohort's term did bring far more formula money, a mean of 0.34 log points (about 40%) of real
+growth against 3-9% for earlier terms).** A windfall that carries a third
+of the swing is 0.072 x 0.219 = **0.0157 per within-cohort SD**, against
+an MDE of 0.0532: the design would need about 11 times as many races.
+Redesign, tried once on paper: both halves (MDE 0.0532 / sqrt 2 =
+0.0376) still fail; a national all-race design (SE per SD about 0.009,
+from the count rule of idea 0033 over four cohorts, MDE about 0.025)
+fails and is confounded with town size; a dose in reais per head is town
+size again (idea 0031). The fiscal boom is almost a pure cohort shift:
+within a cohort, towns differ by 0.06 log points, while the 2020 cohort
+as a whole moved by 0.28. So it cannot be told apart from anything else
+that changed for the 2020 cohort, amendments included, with close races
+on this half.
+
+Four cohort means next to the recorded cohort jumps (S1, 2008-2020:
+-0.0701, -0.123, -0.0192, 0.143) fit loosely (the 2012 cohort had the
+least growth and the largest curse; the 2020 cohort the most growth and
+the only positive jump; 2008 and 2016 are in the other order). Four
+points test nothing; this is description for the paper, post hoc.
+
+Facts for a future build (counts only): the file holding 2024-09
+(`Transferencia_Mensal_Municipios_202410_91cf135e.csv`) writes amounts in
+centavos with no decimal point (its FPM total is about 100 times the
+neighbouring months; the profile divided that month by 100); no FPM rows
+for 2019-10 and no rows at all for 2022-10, so the 2020 cohort's pre
+window lacks one FPM month and its delta_Zbar may be overstated by up to
+ln(21/20) = 0.049 (the ratio would rise to at most 0.27, still failing);
+one month (5,569 cells) still has two differing values after the
+`1e7f22f4` copy is dropped (the profile took the larger); 49 of 5,600
+(UF, name) pairs did not match an IBGE name.
+
 ## Design
 
 **Dose Z (fixed now, R-OFFICIAL: official items of the Tesouro file).**
@@ -194,7 +250,7 @@ campaign fund (declared before any FEFC number) and RP9 (idea 0033).
 
 | Rank | Rival | Test our data can run | R-POWER pre-check | Post hoc | Value x power x novelty |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Municipal fiscal cycle (formula transfers; this idea) | Pooled close races 2008-2020, win x within-cohort dose; needs a build from `tesouro_transfers_2007`-`2024` | MDE 0.0532 per within-cohort SD; passes if SD_w / delta_Zbar >= 0.739 (profile below) | Yes | 3 x (profile) x 3 |
+| 1 | Municipal fiscal cycle (formula transfers; this idea) | Pooled close races 2008-2020, win x within-cohort dose; needs a build from `tesouro_transfers_2007`-`2024` | MDE 0.0532 per within-cohort SD against 0.0157 worth knowing (SD_w / delta_Zbar = 0.219, profile above): fails | Yes | 3 x 0 x 3 |
 | 2 | Party consolidation of 2022-2024 (performance threshold of EC 97/2017, mergers, federations) and its coding | `mayor_incumbency_panel` only: (a) the 2020 jump on rows whose party did not merge or federate by 2024 against the rest; (b) H1 with federation partners not counted as the party | (a) contrast MDE 2.8 x 0.0373 x sqrt(1/0.47 + 1/0.53) = 0.209 (1,299 of 2,756 rows of 2020 inside h touched): fails for a third; the whole swing on untouched rows has MDE 0.154 (post SE 0.0512, pre SE 0.0204) < 0.216, so "the reversal is all coding" can be detected. (b) paired recode, MDE unknown until the count of recoded rows (an outcome count) is read | Yes | 3 x 1 x 1: a robustness check for the registration, not a campaign |
 | 3 | End of council coalitions (EC 97/2017) | Recorded: 2020 minus 2016, 0.162 (SE 0.0532) nets it out; dose = size of the 2016 council coalition (build from `tse_candidates`) | Contrast MDE 0.149; dose needs CV >= 1.45 (dossier) | Yes | 2 x 1 x 2 |
 | 4 | Public campaign fund (FEFC) | `mayor_finance_panel` | Fails both ways (W1, `research/ideas/0012-incumbency-curse.md`) | No | 2 x 0 x 3 |
@@ -203,9 +259,16 @@ campaign fund (declared before any FEFC number) and RP9 (idea 0033).
 | 7 | 2015 reform: donation ban, spending caps, 45-day campaign | Recorded S1: 2012 minus 2004-2008 | MDE 0.130; fails. Timing points away: the first cohort under it (2012) is the most cursed | Yes | 1 x 0 x 1 |
 | - | Amendment money, RP9 (the mechanism, not rivals) | Done | W2 killed on power (campaign 0032); RP9 read "against" (campaign 0033) | - | - |
 
-So the only rival that may be testable at power on the exploration half
-is the fiscal cycle, and only if its profile passes. Party consolidation
-can be checked for "all of the reversal", not for a third.
+**No rival is testable at power on the exploration half.** The fiscal
+cycle ranked first on value and novelty, and its profile fails R-POWER by
+a factor of 3.4. Party consolidation can be checked for "all of the
+reversal" (MDE 0.154 against the 0.216 swing), not for a third; that
+check belongs in the registration's robustness list, not in a campaign.
+What the paper can say: the 2020 cohort's term brought a formula-money
+boom (a mean of 0.34 log points of real growth, about 40%, against 0.03-0.09 before) that no deputy
+controlled, and close races cannot separate it from budget power; it
+joins the campaign fund and the coalition ban as named, untestable
+rivals.
 
 ## Data needed
 
@@ -224,9 +287,14 @@ can be checked for "all of the reversal", not for a third.
 
 - 2026-12-07: proposed (planner run, worker w-paperscout; decided by the
   planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05).
+  The dose profile meets kill criterion 2 (too little power), so the
+  worker recommends `parked`, with no build and no campaign; the planner
+  decides.
 
 ## Log
 
 - 2026-12-07: idea, power rule and kill criteria written before any
-  transfer number per town was read; literature in
-  `research/papers/budget-power-incumbency-lit-2026-12-07.md`.
+  transfer number per town was read (commit "rules before profile");
+  literature in `research/papers/budget-power-incumbency-lit-2026-12-07.md`.
+- 2026-12-07: dose profile (section above): SD_w / delta_Zbar = 0.219
+  against 0.739; R-POWER fails.
