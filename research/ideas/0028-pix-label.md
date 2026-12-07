@@ -1,9 +1,9 @@
 ---
 id: "0028"
 title: "Does the label stick? Declared use and actual spending of Pix money"
-status: exploring
+status: parked
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-07
 datasets:
   - amendments_objects
   - cgu_amendments
@@ -287,7 +287,7 @@ the question. One redesign is allowed: OLS with town and year effects as the mai
 estimator, the IV as a check. For beta_saude it gives 0.55, below 0.75, so R-POWER passes;
 but 0.55 is above the 0.5 of the idea's own power rule k3, and k2a still reads the IV's F.
 
-**The redesign and the kill rules (2026-12-07, worker w-pix; not yet decided).** Under the
+**The redesign and the kill rules (2026-12-07, worker w-pix).** Under the
 one allowed redesign the main estimator of beta_saude is OLS with town and year effects,
 2020-2024, clustered by town; the shift-share IV is a check. Identification is then weaker
 than designed: it assumes that the year-to-year change in a town's health Pix is not related
@@ -308,7 +308,18 @@ handle. How the stated rules read the redesign, without changing them:
 
 Any of the ways forward (k3 at 0.75, the R-POWER threshold; the all-classes pooled contrast
 as the main estimand; k2a moved to the IV check) changes a rule after its number was seen,
-and is the planner's decision. Until then the idea does not go to build 2.
+and is the planner's decision.
+
+**Decision: parked (2026-12-07).** Not promising: underpowered as stated. The one allowed
+redesign (OLS with town and year effects) fails the idea's own k3 (0.55 above 0.5; 0.51
+population-weighted). Raising k3 would change a threshold after its number was seen
+(R-RULES), so it could not count as a pass; making a pooled contrast the main estimand would
+be a second redesign, with the estimand picked after seeing the MDEs. No build 2, no campaign
+0029. The rules k2a and k3 keep their wording above. Decided by the planner under Gabriel's
+delegation of 2026-12-07.
+
+A pooled all-classes contrast (MDE 0.10) could come back only as a NEW idea, which must say
+that its estimand was chosen after seeing these MDEs.
 
 ## Limitations stated in advance
 
@@ -365,7 +376,11 @@ and is the planner's decision. Until then the idea does not go to build 2.
   score was computed.
 - 2026-12-07: power pre-check (R-POWER) written. The shift-share IV fails (MDE 5.35, F 8.4);
   the OLS redesign passes R-POWER (0.55 below 0.75) but fails the idea's own k3 (above 0.5)
-  and k2a as written. Build 2 waits for the planner's decision.
+  and k2a as written.
+- 2026-12-07: parked (not promising: underpowered as stated); no build 2, no campaign 0029.
+  A pooled all-classes contrast (MDE 0.10) could come back only as a new idea that says its
+  estimand was chosen after seeing these MDEs. Decided by the planner under Gabriel's
+  delegation of 2026-12-07.
 
 ## Log
 
@@ -373,3 +388,5 @@ and is the planner's decision. Until then the idea does not go to build 2.
   build 1, its contract and tests.
 - Owner pull request "Data: Transferegov Pix plans (official function codes)":
   the acquire and build `transferegov_pix_plans`, and the validation plan.
+- Owner pull request "Idea 0028: power pre-check, parked": the R-POWER section and
+  the parking.
