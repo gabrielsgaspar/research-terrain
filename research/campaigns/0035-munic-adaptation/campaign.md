@@ -1,7 +1,7 @@
 ---
 id: "0035"
 title: "Do towns adopt disaster-prevention tools after extreme rain? MUNIC instruments 2013-2025 against CHIRPS shocks (rules set after seeing; never for registration)"
-status: active           # set by the planner on 2026-12-06 in campaign 0032's slot; merge after #858
+status: done             # set by the planner on 2026-12-06 in campaign 0032's slot; merge after #858
 idea: "0036"
 owner: gabrielsgaspar
 created: 2026-12-06

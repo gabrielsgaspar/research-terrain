@@ -45,6 +45,8 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N023] (design) Before declaring a power fork, check that its stand-in can lower the detectable effect at the race count the design has, so the fork is not a repeat of the stop. From: campaign 0026, s3 and s4 not run after s2 stopped. Added 2026-12-04.
 - [N024] (builder) Before the first commit of a task that adds an explore script, list each rule the issue states for it and test each one, then run ruff and pytest, so no fix round is needed. From: campaign 0028, s3 had 1 fix round. Added 2026-12-05.
 - [N025] (design) Before filing, bound the first-stage slope from an earlier record or a no-outcome profile, since the power bar scales with it and a flat slope ends the gate. From: campaign 0032, s3 and s4 did not run after s2 stopped on power. Added 2026-12-06.
+- [N026] (design) When a step estimates nothing, list R4 among the referee rows that may be "Not applicable" in the campaign file before filing. From: campaign 0035, s1 block on referee R4 (12.7 hours). Added 2026-12-07.
+- [N027] (builder) Before the first commit of a task that adds an explore script, list each rule the issue states for it and test each one, then run ruff and pytest, so no fix round is needed. From: campaign 0035, s1 fix round. Added 2026-12-07.
 
 ## Scoreboard
 
@@ -72,3 +74,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0027 | 8 | 1 | 0 | 0 | 23.5 | 0 | 1 | 1 |
 | 0032 | 4 | 0 | 0 | 0 | 0.9 | 1 | 0 | 0 |
 | 0033 | 4 | 0 | 0 | 0 | 1.8 | 0 | 0 | 0 |
+| 0035 | 4 | 1 | 1 | 0 | 14.9 | 2 | 1 | 0 |
