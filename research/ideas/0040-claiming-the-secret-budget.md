@@ -142,3 +142,113 @@ public against secret amendments, from the deputies' own words.
 
 - Pull request "Ideas 0039 and 0040: credit claiming on the floor" (branch
   `owner/ideas-wave7`): this file.
+
+## Redesign check (2026-12-08): RP9 sponsor lists
+
+Worker w-rp9sponsor, planner run of 2026-12-08. Question: do official lists
+name the parliamentarian who asked for RP9 money and the town that got it,
+so that the treatment could be "this deputy's own RP9 reached this base
+town" instead of "RP9 reached the town"? Only the lists were read: fields
+and counts, in the worker's scratchpad, never in the repository. No
+speech, vote or outcome was read. Names were used in memory only.
+
+### Sources found
+
+| Source | Format | Budget years | Sponsor | Town | Id for a join | Size |
+| --- | --- | --- | --- | --- | --- | --- |
+| A. CMO, "Indicações para execução orçamentária em RP9 - LOA 2022", consolidated list (Resolução CN 2/2021) | XLSX, 2.95 MB | 2022 | yes: author name and type (Deputado, Senador, Usuario Externo) | beneficiary CNPJ, name, UF | none: no amendment or commitment number; órgão, UO and action codes | 16,636 requests |
+| B. CMO, "Indicações ... LOA 2021", 34 lists of 13-31 Dec 2021 | XLSX per list + scanned PDF of the request letters | 2021 (December only) | only in the scanned letters (no text layer) | beneficiary CNPJ, name, UF | none | 49 rows in the one list read (list 34) |
+| C. Congress, "Lista de apoiamentos às emendas RP9 - LOAs 2020, 2021 e 2022", spreadsheet of Ofício 114/2025 (ADPF 854) | XLSX, 0.65 MB | 2020-2022 | yes: supporter code, name, office | beneficiary CNPJ and name | amendment number (2020 + 8100 + n, the CGU format) and commitment (NE) number | 8,070 rows |
+| D. Same, spreadsheet of Ofício 932/2024 | XLSX, 1.43 MB | 2020-2022 | yes: name, office (also CPF and e-mail) | beneficiary name, UF | agreement number (27% "SEM INFORMACAO") | 8,294 rows |
+| E. CGU Portal da Transparência | web query; bulk zip | 2020-2022 | web query only (per Ofício 932/2024 and the ADPF 854 work plan, from C/D) | yes | yes | n/a |
+
+URLs (all fetched 2026-12-07):
+- A: https://www.camara.leg.br/internet/comissao/index/mista/orca/orcamento/EXECUCAO-RP9/LOA-2022/Relacao-de-indicacoes-Consolidado.xlsx (page: https://www2.camara.leg.br/atividade-legislativa/comissoes/comissoes-mistas/cmo/Indicacoes-para-execucao-orcamentaria-em-RP9_LOA-2022)
+- B: https://www2.camara.leg.br/atividade-legislativa/comissoes/comissoes-mistas/cmo/Indicacoes-para-execucao-orcamentaria-em-RP9_LOA-2021
+- C and D, with the two letters: https://www2.camara.leg.br/atividade-legislativa/comissoes/comissoes-mistas/cmo/Execucao-orcamentaria-das-emendas-de-Relator-geral (files on www25.senado.leg.br)
+- E: https://portaldatransparencia.gov.br/emendas/adpf854 (behind a human-verification page; not read). The bulk file
+  (dadosabertos-download.cgu.gov.br/.../EmendasParlamentares.zip, dated 2026-12-07) still holds the
+  same six CSVs as `cgu_amendments`, with no supporter file.
+
+What each list is:
+
+- **A (2022, complete for its year).** Every request entered in the
+  Sindorc system from 14 March to 1 July 2022: 11,026 by deputies (381
+  deputies), 2,403 by senators, 3,207 by outside users (mayors and
+  others). R$ 12.3 billion requested, R$ 7.7 billion of it to town
+  governments or municipal funds. Name-parsed, 292 deputies named 5,577
+  deputy x town pairs in 3,696 towns (median 15 towns per deputy, 90th
+  percentile 41); 918 municipal rows did not parse. The value is
+  requested, not paid; the list does not state its share of RP9 2022
+  money. A town can have several requesters for the same action.
+- **B (2021, partial).** Only requests after Resolução CN 2/2021 (late
+  2021). The spreadsheets carry beneficiary, action and the request
+  letter's number, not the requester; the letters are scanned images.
+  The Ato Conjunto das Mesas 1/2021 states that the requests behind 2020
+  and 2021 RP9 were never formally recorded and that a record cannot be
+  set up retroactively.
+- **C and D (2020-2022, partial and selected).** Built from declarations
+  that deputies and senators made in a public consultation of late 2024,
+  so that unpaid RP9 balances (restos a pagar) could be paid again after
+  the STF order in ADPF 854 (December 2024). They cover only commitments
+  still unpaid in 2024 (D: R$ 7.2 billion of balances) and only
+  parliamentarians who chose to declare: in C, 143 deputies and 41
+  senators; 6,658 commitments under 136 amendment numbers; 1,952 town
+  CNPJs; about 1,984 deputy x town pairs; 2020 3,121 rows, 2021 3,926,
+  2022 1,023. RP9 already paid in 2020-2023, the money this idea's
+  treatment counts, is by construction mostly absent. D also holds CPFs
+  and e-mails: any acquire must drop them in memory (AGENTS.md, personal
+  identifiers).
+
+Machine join: plausible for C (amendment number in the CGU format plus
+the beneficiary CNPJ, which `cgu_amendments` PorFavorecido carries as
+Código do Favorecido; the commitment number itself is not in the CGU
+file) and for A (beneficiary CNPJ plus the 2022 RP9 codes and action;
+many-to-one where several requesters share a town and action). Town ids
+come from the CNPJ via the PorFavorecido rows (Município and UF of the
+recipient) or by name and UF.
+
+### Power pre-check of a sponsor-level treatment (counts only)
+
+Smallest effect worth knowing, as above: 25% of the base rate. Recipe of
+this file's power pre-check (MDE = 2.8016 x SE; SE = SD / sqrt(N s
+(1 - s)) x F x sqrt(deff); SD 0.1646, base rate 4.52%, deff 1.067, N
+29,294 exploration-half pair-years 2020-2023 with a speech, share scaled
+by 1/sqrt(0.76)). Passing needs N s (1 - s) of at least 2,338 at F = 1,
+4,376 at F = 1.368 (this file's F) and 6,757 at F = 1.70.
+
+Treatment tested: 1 if the deputy is the named requester (list A) of RP9
+to the base town, in 2022 (year of the request) or in 2022 and 2023
+(request and late payment). Upper bound: every one of the 5,577
+name-parsed deputy x town pairs is a 2018 base pair (the true share is
+lower; it needs the TSE bases), half on the exploration half, 83% with a
+speech.
+
+| Treated years | Treated pair-years (exploration) | s | MDE at F = 1 | MDE at F = 1.368 |
+| --- | --- | --- | --- | --- |
+| 2022 | 2,314 | 0.079 | 0.262 | 0.358 |
+| 2022-2023 | 4,629 | 0.158 | 0.194 | 0.265 |
+
+Adding lists C/D's 1,984 pairs to the upper bound (2022-2023 treated)
+gives 0.236 at F = 1.368, but C/D are selected on money still unpaid in
+2024 and on choosing to declare, so they cannot define who steered the
+money paid in 2020-2023.
+
+### Verdict: (b) not feasible; idea 0040 stays as is
+
+- Sponsors are named officially only for the 2022 budget (list A). For
+  2020 and 2021, Congress states the requests were never formally
+  recorded; the
+  2024-2025 lists cover only unpaid balances declared by volunteers.
+- Even with the 2022 list's every pair counted as a base pair, the
+  sponsor-level MDE is 0.265-0.358 of the base rate at this file's F,
+  above 0.25. It passes only at F = 1 (no variance absorbed by the fixed
+  effects), which pair and deputy-year effects rule out.
+- The town-level treatment of this file (MDE 0.201) stays the design.
+  The "Claim" line "the record names only the rapporteur-general" holds
+  for the CGU file but not for the 2022 Congress list; the planner may
+  reword it. A possible descriptive row for a later campaign (not a
+  test, not proposed as a rule here): within towns paid RP9 of the 2022
+  budget, the deputy who requested it against the town's other base
+  deputies, from list A. It would need an owner acquire of list A
+  (one XLSX, Câmara host) and a CNPJ-to-town map from `cgu_amendments`.

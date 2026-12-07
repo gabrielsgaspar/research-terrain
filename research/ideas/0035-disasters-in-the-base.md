@@ -46,9 +46,10 @@ elect them, and whether talk or money is what pays.
   reward relief) and falls or stays flat otherwise (blind retrospection,
   Achen and Bartels 2016).
 - **Against the idea:** a rise in mentions near zero at a power that
-  detects 25% of the base rate; Kaplan, Spenkuch and Yuan (2025, *AEJ:
-  Policy*) found no rise in disaster talk in the US Congress after
-  disasters.
+  detects 25% of the base rate. (Corrected 2026-12-08: an earlier version
+  cited Kaplan, Spenkuch and Yuan (2025) for "no rise in disaster talk in
+  the US Congress after disasters". Their paper does not study
+  legislators' speech about disasters; see "Literature".)
 
 ## When and why this idea was formed (R-POSTHOC, R-RULES)
 
@@ -164,10 +165,11 @@ Formulas of `src/terrain/power.py` (PR #829): MDE = 2.8 x SE
 (a rise from 4.52% to 5.65% in the yearly probability of naming the
 town). Source: the planner's wave 6 list (2026-12-05), on economics: an
 attention response smaller than a quarter of normal attention would not
-change the accountability story, and it is the size at which a null
-would answer Kaplan, Spenkuch and Yuan's (2025) US null for Brazil. No
-paper reports a speech effect size for disasters in a legislator's
-constituency; Gagliarducci, Paserman and Patacchini (2019, NBER w25835)
+change the accountability story. (An earlier version added that this is
+the size at which a null would answer a US null of Kaplan, Spenkuch and
+Yuan (2025); there is no such null, see "Literature". The 25% bar does not
+rest on it.) No paper reports a speech effect size for disasters in a
+legislator's constituency; Gagliarducci, Paserman and Patacchini (2019, NBER w25835)
 report bill sponsorship, not speeches.
 
 Inputs, all non-outcome:
@@ -253,9 +255,19 @@ outcomes official).
   policy", *APSR* 103(3).
 - Gagliarducci, Paserman and Patacchini (2019), "Hurricanes, climate
   change policies and electoral accountability", NBER w25835.
-- Kaplan, Spenkuch and Yuan (2025), "Natural disasters, moral hazard,
-  and special interests in Congress", *AEJ: Economic Policy*: no rise in
-  disaster talk after disasters (web, unverified beyond the abstract).
+- Kaplan, Spenkuch and Yuan (2025), "Pandering in the shadows: how
+  natural disasters affect special interest politics", *AEJ: Economic
+  Policy* 17(3): 441-470, doi:10.1257/pol.20230783 (working paper: CESifo
+  WP 7408, 2018, "Natural disasters, moral hazard, and special interests
+  in Congress"). Checked against the published abstract (RePEc/IDEAS,
+  2026-12-08): disasters anywhere in the US serve as a shock that draws
+  news attention away from politics; news coverage of politics and of
+  individual legislators falls, and House members vote with their
+  special-interest donors' positions more often. It does not measure
+  legislators' speech about disasters, nor disasters in their own
+  districts. Corrected 2026-12-08; the earlier entry ("no rise in disaster
+  talk after disasters") was wrong. Relevance here: a disaster can also
+  lower voters' attention to what their deputy does.
 - Ames (2001), *The Deadlock of Democracy in Brazil*: dominance and
   concentration of deputies' vote bases.
 - Achen and Bartels (2016), *Democracy for Realists*.
