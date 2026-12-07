@@ -101,9 +101,11 @@ def test_each_problem_is_caught(tmp_path, capsys, name, text, message):
 
 def test_dated_idea_screen_is_not_a_record(tmp_path):
     root = make_tree(tmp_path)
-    (root / "research" / "ideas" / "screen-2026-12-07.md").write_text("# Screen\n")
+    (root / "research" / "ideas" / "screen-2026-12-07.md").write_text(
+        "# Screen\n", encoding="utf-8"
+    )
     assert vr.validate(root) == []
-    (root / "research" / "ideas" / "screen-notes.md").write_text("# Not dated\n")
+    (root / "research" / "ideas" / "screen-notes.md").write_text("# Not dated\n", encoding="utf-8")
     assert any("screen-notes.md" in p for p in vr.validate(root))
 
 
