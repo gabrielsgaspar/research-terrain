@@ -3,7 +3,7 @@ id: "0035"
 title: "Disasters in the base: do federal deputies speak for, send money to and win votes in their base towns after extreme rain?"
 status: proposed
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 datasets:
   - rain_exposure
   - tse_general
@@ -191,9 +191,9 @@ Inputs, all non-outcome:
   and 1.00 for mesoregion- and state-year (ICC about 0).
 - F = 1 / sqrt(1 - R²): R² is the share of the shock's variance that
   pair and deputy-year fixed effects absorb. A base is a cluster of
-  neighbouring towns and storms are regional, so R² may be large. **Not
-  yet measured**: it needs `rain_monthly.parquet` (bucket only). Wave 6
-  assumed F = 3.
+  neighbouring towns and storms are regional, so R² may be large. Wave 6
+  assumed F = 3. **Measured 2026-12-07: F = 1.536** (R² 0.5761); see
+  "Result of the power gate" below.
 
 | Years | F = 1 | F = 2 | F = 3 (wave 6) | Largest F that passes |
 | --- | --- | --- | --- | --- |
@@ -215,11 +215,34 @@ numbers. The money and
 vote outcomes get their own pre-check in the campaign's gate, from
 pre-period spread.
 
+### Result of the power gate (g1), 2026-12-07
+
+Probe `r2_shock_fe.py` (worker w-speech; run by Gabriel on 2026-12-07
+because it reads the bucket). It reads `rain_monthly.parquet` (build
+38cf32cb2cceabf5) and the 2014, 2018 and 2022 base pairs only: no speech,
+amendment or vote was read, and no outcome is attached to any shock.
+National bases, treatment side only, as the rule above allows.
+
+- Towns with a 1981-2010 99th percentile: 5,570.
+- Yearly share of towns with a shock, 2011-2024: 0.054 (2012) to 0.222
+  (2023); 0.142 over the design's pair-years.
+- Pair-years 2015-2024: 182,674 (the count above: 182,706).
+- R² of the shock on deputy-year fixed effects: 0.3597 (F 1.25); on pair
+  and deputy-year fixed effects: **0.5761, F = 1.536**.
+
+**MDE = 0.109 x 1.536 = 0.167 of the base rate, below 0.25: g1 passes on
+2015-2024. The redesign (2011-2024) is not needed.** With the measured
+shock share (0.142 instead of the manifest's 0.115) the MDE is 0.153; the
+table's 0.167 is kept as the conservative figure. In levels: about 0.76
+percentage points on a base rate of 4.52%, against 1.13 points worth
+knowing.
+
 ## Scores
 
 Wave 6 (2026-12-05), updated: economic question 5; reach 4; novelty 4;
 data 4 (the speech metadata exist for 2003-2024 and the town tags match
-IBGE at 95%); R-POWER 3 (pending F); no manual labels: pass (all three
+IBGE at 95%); R-POWER pass (MDE 0.167 of the base rate vs 0.25; F
+measured 2026-12-07); no manual labels: pass (all three
 outcomes official).
 
 ## Literature
@@ -272,8 +295,13 @@ outside the repository; names were used in memory only.
 
 - 2026-12-06: proposed. Base rate counted (4.52% of pair-years); the
   power gate waits for one treatment-side number, F.
+- 2026-12-07: g1 passes (F 1.536, MDE 0.167 of the base rate vs 0.25).
+  Still proposed: the campaign needs the 2011-2024 speech metadata
+  (an owner acquire) before it can be drafted.
 
 ## Log
 
 - Pull request "Idea 0035: speech base rate counted; power gate needs F":
   this file.
+- Pull request "Idea 0035: power gate passes (F 1.536)": the measured F
+  and the gate result.
