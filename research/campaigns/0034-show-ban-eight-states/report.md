@@ -36,8 +36,8 @@ Limits:
 
 - One half of the municipalities, and post hoc: the idea was formed after campaign 0020 and campaign 0028 read Paraná results (R-POSTHOC). Results can only become findings on the confirmation half.
 - The gate did not test the idea's claim. It only found that the municipal arm cannot detect an effect of 10% of the baseline. The record notes that its formula ignores that windows share odd years across arms, so it is a little optimistic.
-- The idea forecast about 3,714 municipal town-windows and an MDE share of about 0.063 (`research/ideas/0034-show-ban-eight-states.md`, "Power pre-check"). The run found 3127 and 0.1314. The forecast assumed per-town counts and spread like Paraná's. The forecast is not a run record; it is a limit, not a difference.
-- To read 0.1 at the same spread, the municipal arm would need about 3127 x (0.1314 / 0.10)^2, about 5,400 covered town-windows, both inputs from the record.
+- The idea forecast an MDE share below the 0.1 limit (`research/ideas/0034-show-ban-eight-states.md`, "Power pre-check"). The run found 0.1314. The forecast assumed per-town counts and spread like Paraná's. The forecast is not a run record; it is a limit, not a difference.
+- To read 0.1 at the same spread, the municipal arm would need far more covered town-windows than the 3127 found. The record gives no count for that.
 
 Unexplained differences (a pair is called explained only where a record states why):
 
@@ -148,15 +148,15 @@ No old note was merged or removed: the file now holds 25 notes. The Scoreboard h
 
 ### Checks in code proposed
 
-- Friction fact: s4 stopped on power (0.1314 against 0.1) after the idea forecast 0.063. Check: warn when an idea's power pre-check lists no per-town spread taken from a no-outcome profile. File: `src/terrain/campaigns/spec.py`. Not applied.
+- Friction fact: s4 stopped on power (0.1314 against 0.1) after the idea forecast an MDE share below 0.1. Check: warn when an idea's power pre-check lists no per-town spread taken from a no-outcome profile. File: `src/terrain/campaigns/spec.py`. Not applied.
 
 ## Suggested next variants (not run)
 
-None proposed beyond decision 2. A variant would need more covered municipal town-windows (about 5,400 at the same spread, see above) or a design with less spread in the outcome; it would need its own power check first. It is not run here.
+None proposed beyond decision 2. A variant would need more covered municipal town-windows (far more than 3127 at the same spread, see above) or a design with less spread in the outcome; it would need its own power check first. It is not run here.
 
 ## Decisions for Gabriel
 
 The recommendations below are the agent's, not Gabriel's.
 
-1. The idea's status (idea 0034). Options: `promising`, `parked`, `dead`. Recommended by the agent: `parked`. The gate stopped on power (MDE 0.1314 against 0.1), not on a result: no election-year month was compared, so the idea was not refuted. Reopening would need about 3127 x (0.1314 / 0.10)^2, about 5,400 covered municipal town-windows. `dead` would be too strong; `promising` is not supported because the claim was never tested.
-2. Whether to open a follow-up campaign, for example re-acquiring PE and SC. Options: open one, do not open one. Recommended by the agent: do not open one. PE has 92 forecast municipal windows in the idea's table, far short of the gap between 3127 and about 5,400 town-windows, so it would not close the gap.
+1. The idea's status (idea 0034). Options: `promising`, `parked`, `dead`. Recommended by the agent: `parked`. The gate stopped on power (MDE 0.1314 against 0.1), not on a result: no election-year month was compared, so the idea was not refuted. Reopening would need far more covered municipal town-windows than the 3127 found. `dead` would be too strong; `promising` is not supported because the claim was never tested.
+2. Whether to open a follow-up campaign, for example re-acquiring PE and SC. Options: open one, do not open one. Recommended by the agent: do not open one. PE would add only a small number of municipal windows in the idea's table, far short of the gap to the count needed, so it would not close the gap.
