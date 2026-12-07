@@ -3,7 +3,7 @@ id: "0010"
 title: "What do budget amendments buy at the ballot box? The municipality's share of the deputy's money"
 status: promising
 created: 2026-11-19
-updated: 2026-11-23
+updated: 2026-12-07
 datasets:
   - amendments_panel
   - camara_deputies
@@ -99,6 +99,55 @@ The design of idea 0009, unchanged except for the outcomes:
 - **Sample.** Exploration half only (decision 0011's national split, by
   municipality).
 
+## Power pre-check (R-POWER) for a confirmation registration, 2026-12-07
+
+From the idea screen of 2026-12-07 (`research/ideas/screen-2026-12-07.md`,
+worker w-ideascout). It reads no confirmation-half or sealed data. It reuses
+recorded SEs of the same design on the exploration half; those runs finished
+on 2026-11-19 and 2026-11-22. MDE = 2.8016 x SE (decision 0007;
+`terrain.power.mde_from_se`).
+
+**(a) Smallest effects worth knowing, stated first.** Both come from
+Gabriel's brief of 2026-11-18, the source of this idea's kill criteria:
+
+- First stage: 0.223 log points of ln(1 + reais per inhabitant), that is
+  ln(1.25), a 25% rise in the money.
+- Reduced form: 25% of the mean deputy vote share at t0. The mean is
+  0.0381 (`research/explore-runs/0010/44484340952.md`, vote placebo), so
+  the effect is 0.0095. This is the 25%-of-mean rule of the vote placebo.
+
+**(b) MDE**, at the recorded SEs and h = 7.5%. The SEs come from 2,300
+races and 13,809 rows; the reduced form uses 10,895 rows.
+
+| Estimate | SE (record) | MDE, alpha 0.05 | MDE, alpha 0.025 | Smallest effect | Powered |
+| --- | --- | --- | --- | --- | --- |
+| First stage, pooled | 0.0362 (`research/explore-runs/0010/44538371996.md`) | 0.101 | 0.112 | 0.223 | yes |
+| First stage, local quadratic (fork f3 of campaign 0013) | 0.053 (`research/explore-runs/0010/45255609706.md`) | 0.149 | 0.163 | 0.223 | yes |
+| First stage, cycle C alone | 0.0899 (`research/explore-runs/0010/44538371996.md`) | 0.252 | 0.277 | 0.223 | no |
+| Reduced form, pooled | 0.00242 (same record) | 0.0068 | 0.0075 | 0.0095 | yes |
+
+- **Pooled only.** The pooled first stage and reduced form are powered.
+  A single cycle is not (cycle C: 0.252 against 0.223). So a registration
+  tests the pooled estimates, and by-cycle numbers are descriptive.
+- **Confirmation-half size.** The confirmation half's race count has not
+  been read. Decision 0011 splits towns by municipality, nationally, so it
+  should be close to the exploration half's. MDE scales with
+  sqrt(2,300 / N), where N is the number of confirmation-half races at
+  h = 7.5%.
+- **Rule, set now (R-RULES).** The registration is run as powered only if
+  N is at least 1,166 at alpha 0.05, or 1,412 at alpha 0.025. At that N,
+  both pooled MDEs are at or under their smallest effects. The first stage
+  alone needs 476 (alpha 0.05) or 577 (alpha 0.025).
+  - The rule reads the confirmation-half count, which nobody has seen.
+  - It is set after this idea's exploration-half outcomes were seen. Those
+    are other rows, but the flag applies to the choice of a pooled,
+    `log_pc` registration: **post hoc in its choice of design (set after
+    seeing the exploration results)**.
+- **Not a finding.** Nothing here is a finding. A registration is Gabriel's
+  step: the planner prepares it on a branch and never merges it. It must
+  list every fork tried, which are campaign 0013's f1, f2 and f3 (decision
+  0015, F10).
+
 ## Data needed
 
 `amendments_panel` (v2, PR #421), built from `tse_general`,
@@ -129,3 +178,4 @@ acquired in the campaign's first step), `tse_results`, `tse_candidates`,
 - Idea 0009 and campaign 0010 (`research/campaigns/0010-amendments-second-attempt/report.md`).
 - Owner fix PR #421 (amendments panel v2).
 - Campaign 0011 PR (this pull request).
+- Idea screen of 2026-12-07 (`research/ideas/screen-2026-12-07.md`): the R-POWER pre-check for a confirmation registration.

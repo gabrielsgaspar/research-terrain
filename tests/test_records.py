@@ -99,6 +99,14 @@ def test_each_problem_is_caught(tmp_path, capsys, name, text, message):
     assert message in capsys.readouterr().out
 
 
+def test_dated_idea_screen_is_not_a_record(tmp_path):
+    root = make_tree(tmp_path)
+    (root / "research" / "ideas" / "screen-2026-12-07.md").write_text("# Screen\n")
+    assert vr.validate(root) == []
+    (root / "research" / "ideas" / "screen-notes.md").write_text("# Not dated\n")
+    assert any("screen-notes.md" in p for p in vr.validate(root))
+
+
 def test_parked_status_is_accepted(tmp_path):
     assert vr.validate(make_tree(tmp_path, idea(status="parked"))) == []
 
