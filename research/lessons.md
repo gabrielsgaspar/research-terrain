@@ -16,6 +16,23 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-07: Do towns adopt disaster-prevention tools after extreme rain? A precise null on the exploration half (idea 0036, issue #868)
+- Tried: campaign 0035 ran a gate (`research/explore-runs/0036/47772199383.md`)
+  and a main run (`research/explore-runs/0036/47779462578.md`) on the
+  exploration half: whether a town with a month of extreme rain between two
+  MUNIC editions reports a disaster-risk instrument it did not report before
+  (`any_new`), in three edition pairs.
+- Result: the gate passed (MDE 4.257 pp against 5 pp, coverage 0.978). The main
+  run found 0.6358 pp (SE 1.355, 95% interval [-2.02, 3.291] pp, p 0.6389), so
+  the upper bound is below 5 pp and step s4 was killed. The town fixed-effect
+  version gave 2.83 pp (p 0.09267), reported only.
+- Why: a small or zero response is the plain reading. Exposure is not random,
+  and every rule was set after seeing a related outcome, so nothing here is a
+  finding.
+- Implication: the idea is recommended `dead`, and it may never be registered
+  for confirmation. The campaign lost 12.7 hours to a block on referee R4
+  that the campaign file had not allowed (note N026).
+
 ## 2026-12-06: Did RP9 money end the incumbency curse? Both designs powered, both read "against" (idea 0033, issue #859)
 - Tried: campaign 0033 ran a gate (`research/explore-runs/0033/47677963031.md`)
   and a main run (`research/explore-runs/0033/47683730229.md`) on the

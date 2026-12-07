@@ -132,3 +132,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-06: campaign 0033 (Paper 1 W4: did rapporteur (RP9) money end the incumbency curse? The 2020 cohort's jump against the RP9 money its town hall got)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-07: campaign 0035 (Do towns adopt disaster-prevention tools after extreme rain? MUNIC instruments 2013-2025 against CHIRPS shocks (rules set after seeing; never for registration))
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

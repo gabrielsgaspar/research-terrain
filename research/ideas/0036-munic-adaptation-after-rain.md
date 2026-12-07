@@ -1,9 +1,9 @@
 ---
 id: "0036"
 title: "Do towns adopt disaster-prevention tools after extreme rain? Official MUNIC answers, 2013-2025"
-status: exploring
+status: dead
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 datasets:
   - munic_risk
   - munic_risk_panel
@@ -280,6 +280,7 @@ merged and both to run.
   2026-12-05).
 - 2026-12-06: exploring. Campaign 0035 (`research/campaigns/0035-munic-adaptation/`)
   activated by the planner in campaign 0032's slot.
+- 2026-12-07: dead, the recommendation of campaign 0035's close-out report (`research/campaigns/0035-munic-adaptation/report.md`); Gabriel accepts it by approving this pull request. The gate was powered (MDE 4.257 pp against 5 pp) and the main run was a precise null: 0.6358 pp, 95% interval [-2.02, 3.291] pp, upper bound below 5 pp; every rule was set after seeing, so nothing is a finding.
 
 ## Log
 
