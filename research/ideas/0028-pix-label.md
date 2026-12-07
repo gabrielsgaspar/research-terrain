@@ -287,6 +287,29 @@ the question. One redesign is allowed: OLS with town and year effects as the mai
 estimator, the IV as a check. For beta_saude it gives 0.55, below 0.75, so R-POWER passes;
 but 0.55 is above the 0.5 of the idea's own power rule k3, and k2a still reads the IV's F.
 
+**The redesign and the kill rules (2026-12-07, worker w-pix; not yet decided).** Under the
+one allowed redesign the main estimator of beta_saude is OLS with town and year effects,
+2020-2024, clustered by town; the shift-share IV is a check. Identification is then weaker
+than designed: it assumes that the year-to-year change in a town's health Pix is not related
+to the change in its health spending needs, the very thing the instrument was meant to
+handle. How the stated rules read the redesign, without changing them:
+
+- **k3 fails.** k3 asks for the MDE on beta_saude from the 2013-2019 spread of `fn_10`; it
+  does not name an estimator. For the main estimator that MDE is 0.55, above 0.5. The
+  population-weighted version (0.51) is also above 0.5. Only pooled contrasts pass (services
+  0.28, all mapped classes 0.10), and they are not beta_saude. So, under the idea's own power
+  rule, the redesign does not pass. R-POWER alone (0.55 below 0.75) would pass it.
+- **k2a fails as written.** k2a reads the shift-share first stage: F 8.4, below 10. With OLS
+  as the main estimator, k2a could apply only to the IV check (the check reported as weak),
+  but that is a change to a kill rule after its number was seen (R-RULES: "set after
+  seeing").
+- k1 (1,262 towns, at least 1,000) and k2b (8.4% of value with no plan, at most 50%) pass on
+  the treatment counts above; k4 and k4b are not read yet.
+
+Any of the ways forward (k3 at 0.75, the R-POWER threshold; the all-classes pooled contrast
+as the main estimand; k2a moved to the IV check) changes a rule after its number was seen,
+and is the planner's decision. Until then the idea does not go to build 2.
+
 ## Limitations stated in advance
 
 - **Timing.** Pix money is chosen by deputies and requested by mayors;
@@ -340,6 +363,9 @@ but 0.55 is above the 0.5 of the idea's own power rule k3, and k2a still reads t
   classes only for plans with no function), decided by the planner under
   Gabriel's delegation of 2026-12-03 (extended 2026-12-05), before any
   score was computed.
+- 2026-12-07: power pre-check (R-POWER) written. The shift-share IV fails (MDE 5.35, F 8.4);
+  the OLS redesign passes R-POWER (0.55 below 0.75) but fails the idea's own k3 (above 0.5)
+  and k2a as written. Build 2 waits for the planner's decision.
 
 ## Log
 
