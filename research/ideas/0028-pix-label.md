@@ -1,9 +1,9 @@
 ---
 id: "0028"
 title: "Does the label stick? Declared use and actual spending of Pix money"
-status: exploring
+status: parked
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-07
 datasets:
   - amendments_objects
   - cgu_amendments
@@ -222,6 +222,105 @@ exploration half before predicting, writes the metrics above to its derived fold
 and writes no text and no per-plan row. Inputs: `cgu_amendments`, `transferegov_pix_plans`,
 the label file and codebook, the exploration lists.
 
+## Power (R-POWER)
+
+Computed on 2026-12-07 (worker w-pix), exploration half (2,783 towns), before build 2 and
+campaign 0029. No spending of 2020-2024 was read: `function_spending_panel` was filtered to
+2013-2019 at the scan; from 2020-2024 only its `population` column was read.
+
+**Smallest effect worth knowing, first: 0.75 reais of health spending per real declared for
+health.** The idea's own contrast: the label sticks (beta_saude near 1) against full
+fungibility (beta_saude near the town's marginal budget share for health). The share, from
+the exploration half's 2013-2019 accounts: health is 0.24 of committed spending (mean of
+towns 0.239, all reais 0.245), and the within-town slope of health on total spending per
+capita (town and year effects) is 0.19. So the gap between the two predictions is 0.75 to
+0.81; 0.75 is the smaller. The floor under health is the constitutional minimum (15% of own
+taxes and transfers, EC 29/2000 and LC 141/2012), which is why the share is so stable. A
+smaller gap would also be worth knowing (half the label sticks, beta 0.5 against 0.25: a gap
+of 0.25, the kind of partial, temporary substitution IPEA (2025) reports for health-earmarked
+amendments), but it is not the idea's contrast; the idea's own power rule k3 asks for 0.5.
+
+**Inputs (non-outcome only).**
+
+- Treatment: CGU individual Pix payments 2020-2024 (`cgu_amendments`, zip of 2026-11-16) to
+  exploration-half towns, matched to `transferegov_pix_plans` by amendment and town (share of
+  value matched 0.91, 0.92, 0.93, 0.93, 0.90 in 2020-2024; 8.4% of the value has no plan, so
+  k2b passes). A payment's health part is its plans' value share on function 10, a plan with
+  several functions split equally over them (official codes first, R-OFFICIAL). Health Pix
+  per capita by town-year: mean R$ 3.4, SD R$ 16.5 (R$ 14.2 after town and year effects),
+  99th percentile R$ 75.5, positive in 13.5% of the 13,910 town-years. Towns with health Pix
+  in any year: 1,262 (84, 209, 167, 722, 693 in 2020-2024), so k1 passes (at least 1,000).
+- Outcome spread: health spending per capita 2013-2019 (19,055 town-years), mean R$ 711, SD
+  R$ 347, R$ 110 after town and year effects. It is placed in the Pix years by a time shift:
+  town i's spending of year t-5 (2015-2019) stands for its spending of year t (2020-2024),
+  times 1.33 (IPCA 2020-2024, IBGE: 4.52, 10.06, 5.79, 4.62 and 4.83%), and each estimator is
+  run on it with the real treatment. Its standard error is the design's (it keeps each town's
+  serial correlation and the real treatment's spread); its point estimate is not used.
+- Instrument (as designed): the town's 2020-2022 Pix from each author (CGU `Código do Autor
+  da Emenda`), health part, per capita, times that author's growth of Pix money from
+  2020-2022 to 2023-2024 (annual means, national, leaving out the town's own money) minus
+  one; long difference (2023-2024 mean minus 2020-2022 mean), the town's 2020-2022 health
+  Pix per capita as a control, robust errors (one row per town). 4,121 town-author terms, 25
+  of them with no leave-out base (set to no growth).
+
+**Minimum detectable effect, 80% power, 5% two-sided (decision 0007,
+`terrain.power.mde_from_se`).**
+
+| Design | First-stage F | SE | MDE |
+| --- | --- | --- | --- |
+| As designed: shift-share IV, long difference, beta_saude | 8.4 (7.7 with state effects; 2.3 population-weighted) | 1.91 | **5.35** |
+| OLS, long difference, beta_saude | | 0.32 | 0.90 |
+| OLS, town and year effects, 2020-2024, beta_saude, clustered by town | | 0.198 | **0.55** |
+| Same, population-weighted | | 0.181 | 0.51 |
+| OLS, town and year effects, services pooled (saude and educ_social) | | 0.101 | 0.28 |
+| OLS, town-by-class and class-by-year effects, all mapped classes pooled | | 0.035 | **0.10** |
+| OLS, town and year effects, flypaper (total spending per real of Pix) | | 0.068 | 0.19 |
+| Shift-share IV, flypaper | 2.9 | 1.35 | 3.79 |
+
+Per class (OLS, town and year effects): educ_social 0.33, obras 0.13, eventos 0.09,
+maquinas 0.14. No Pix plan of an exploration town lists function 04, so `v_admin` has no
+treatment.
+
+**Reading.** As designed, the MDE (5.35) is seven times the smallest effect worth knowing
+(0.75), and the first stage fails k2a (F 8.4, below 10): the shift-share IV cannot answer
+the question. One redesign is allowed: OLS with town and year effects as the main
+estimator, the IV as a check. For beta_saude it gives 0.55, below 0.75, so R-POWER passes;
+but 0.55 is above the 0.5 of the idea's own power rule k3, and k2a still reads the IV's F.
+
+**The redesign and the kill rules (2026-12-07, worker w-pix).** Under the
+one allowed redesign the main estimator of beta_saude is OLS with town and year effects,
+2020-2024, clustered by town; the shift-share IV is a check. Identification is then weaker
+than designed: it assumes that the year-to-year change in a town's health Pix is not related
+to the change in its health spending needs, the very thing the instrument was meant to
+handle. How the stated rules read the redesign, without changing them:
+
+- **k3 fails.** k3 asks for the MDE on beta_saude from the 2013-2019 spread of `fn_10`; it
+  does not name an estimator. For the main estimator that MDE is 0.55, above 0.5. The
+  population-weighted version (0.51) is also above 0.5. Only pooled contrasts pass (services
+  0.28, all mapped classes 0.10), and they are not beta_saude. So, under the idea's own power
+  rule, the redesign does not pass. R-POWER alone (0.55 below 0.75) would pass it.
+- **k2a fails as written.** k2a reads the shift-share first stage: F 8.4, below 10. With OLS
+  as the main estimator, k2a could apply only to the IV check (the check reported as weak),
+  but that is a change to a kill rule after its number was seen (R-RULES: "set after
+  seeing").
+- k1 (1,262 towns, at least 1,000) and k2b (8.4% of value with no plan, at most 50%) pass on
+  the treatment counts above; k4 and k4b are not read yet.
+
+Any of the ways forward (k3 at 0.75, the R-POWER threshold; the all-classes pooled contrast
+as the main estimand; k2a moved to the IV check) changes a rule after its number was seen,
+and is the planner's decision.
+
+**Decision: parked (2026-12-07).** Not promising: underpowered as stated. The one allowed
+redesign (OLS with town and year effects) fails the idea's own k3 (0.55 above 0.5; 0.51
+population-weighted). Raising k3 would change a threshold after its number was seen
+(R-RULES), so it could not count as a pass; making a pooled contrast the main estimand would
+be a second redesign, with the estimand picked after seeing the MDEs. No build 2, no campaign
+0029. The rules k2a and k3 keep their wording above. Decided by the planner under Gabriel's
+delegation of 2026-12-07.
+
+A pooled all-classes contrast (MDE 0.10) could come back only as a NEW idea, which must say
+that its estimand was chosen after seeing these MDEs.
+
 ## Limitations stated in advance
 
 - **Timing.** Pix money is chosen by deputies and requested by mayors;
@@ -275,6 +374,13 @@ the label file and codebook, the exploration lists.
   classes only for plans with no function), decided by the planner under
   Gabriel's delegation of 2026-12-03 (extended 2026-12-05), before any
   score was computed.
+- 2026-12-07: power pre-check (R-POWER) written. The shift-share IV fails (MDE 5.35, F 8.4);
+  the OLS redesign passes R-POWER (0.55 below 0.75) but fails the idea's own k3 (above 0.5)
+  and k2a as written.
+- 2026-12-07: parked (not promising: underpowered as stated); no build 2, no campaign 0029.
+  A pooled all-classes contrast (MDE 0.10) could come back only as a new idea that says its
+  estimand was chosen after seeing these MDEs. Decided by the planner under Gabriel's
+  delegation of 2026-12-07.
 
 ## Log
 
@@ -282,3 +388,5 @@ the label file and codebook, the exploration lists.
   build 1, its contract and tests.
 - Owner pull request "Data: Transferegov Pix plans (official function codes)":
   the acquire and build `transferegov_pix_plans`, and the validation plan.
+- Owner pull request "Idea 0028: power pre-check, parked": the R-POWER section and
+  the parking.
