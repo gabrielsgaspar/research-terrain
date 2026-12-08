@@ -52,6 +52,19 @@ the town's Pix from every author, January 2021 to September 2024
 (`amend_after_pix` of `mayor_incumbency_panel`), entered campaign 0014's
 town-money line S5 (`research/explore-runs/0012/45252259366.md`).
 
+(added 2026-12-08) Campaign 0013 s6/f2
+(`research/explore-runs/0010/45036043356.md`,
+`research/explore-runs/0010/45040009981.md`) recorded the 2023-2024 allied
+jump on cycle C rows (the 2024 races' pre-election window), a related
+number on other rows; it is not this idea's outcome (cycle B rows,
+2023-2024 payments, not in any derived file). Rules whose thresholds could
+have been informed by it are flagged set after seeing: none. Every
+threshold comes from the 0.223 rule (Gabriel's 25% rule; 0.178 = 0.8 x
+0.223, 0.1115 = half of it) or from a count (the coverage floor of 150
+rows), and none cites a cycle C magnitude. The cycle C density count in
+the power pre-check (345 of 4,400 rows) comes from idea 0038, not from
+these records.
+
 ## Prediction (declared before any late-window payment is read)
 
 - **Allied premium in the re-run's approach:** the jump at the cutoff of
