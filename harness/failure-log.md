@@ -144,3 +144,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-08: campaign 0037 (Do allied towns get their deputy's money as Pix rather than tied transfers? The close-race jump in Pix minus tied, cycles B and C (post hoc))
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-08: campaign 0038 (Credit claiming on the floor: do federal deputies name the base towns their amendment money reaches?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

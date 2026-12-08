@@ -1,7 +1,7 @@
 ---
 id: "0038"
 title: "Credit claiming on the floor: do federal deputies name the base towns their amendment money reaches?"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; third slot (0036, 0037 active)
+status: done  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; third slot (0036, 0037 active)
 idea: "0039"
 owner: gabrielsgaspar
 created: 2026-12-08
