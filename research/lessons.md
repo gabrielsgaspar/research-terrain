@@ -16,6 +16,23 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Credit claiming on the floor: a small positive payment term, killed on power (idea 0039, issue #924)
+- Tried: campaign 0038 ran a gate (`research/explore-runs/0039/47962844695.md`)
+  and a main run (`research/explore-runs/0039/47971748030.md`) on the
+  exploration half: whether a deputy's speeches name a base town more in the
+  years its amendment money is paid there, 54469 deputy-town-years.
+- Result: the gate survived (MDE share 0.1968 against 0.25; link minimums
+  0.8686 and 0.9114). The main run was killed by its power rule: the realised
+  MDE share was 0.276. The payment term was 0.243 of the base rate (95%
+  interval 0.0497 to 0.436), the lead share 0.0769, and `pay_minus_lead`
+  0.00538.
+- Why: the gate used the idea's fallback base rate 0.0452; the main run's own
+  base rate was 0.0324, so the same standard error is a larger share of it.
+  The records do not say more.
+- Implication: the idea is recommended `parked`: the data were less powered
+  than the gate showed, though the interval excludes zero. Nothing here is a
+  finding.
+
 ## 2026-12-08: Pix minus tied transfers in close races: a consistent tilt on the exploration half, post hoc (idea 0038, issue #911)
 - Tried: campaign 0037 ran a gate (`research/explore-runs/0038/47944482031.md`)
   and a main run (`research/explore-runs/0038/47959494013.md`) on the

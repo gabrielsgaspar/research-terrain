@@ -1,7 +1,7 @@
 ---
 id: "0039"
 title: "Credit claiming on the floor: do federal deputies name the base towns their amendment money reaches?"
-status: exploring
+status: parked
 created: 2026-12-07
 updated: 2026-12-08
 datasets:
@@ -166,6 +166,7 @@ secondary describes whether the move to direct transfers changed claiming.
   build before a campaign.
 - 2026-12-08: exploring. Campaign 0038 (`research/campaigns/0038-credit-claiming/`)
   starts when this pull request merges.
+- 2026-12-08: parked, the recommendation of campaign 0038's close-out report (`research/campaigns/0038-credit-claiming/report.md`); Gabriel accepts it by approving this pull request. The gate survived, but the main step was killed by its power rule: the realised minimum detectable effect was 0.276 of the base rate against 0.25, while the payment term was 0.243 of the base rate (95% interval 0.0497 to 0.436), exploration half only.
 
 ## Log
 
