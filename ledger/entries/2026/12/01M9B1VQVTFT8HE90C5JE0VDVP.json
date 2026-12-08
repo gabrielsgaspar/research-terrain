@@ -1,0 +1,55 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "The claim of idea 0009 (`research/ideas/0009-amendments-ballot-box.md`),\nunchanged: when a federal deputy's party narrowly wins a mayoralty, the\ndeputy sends more individual budget amendment money (emendas) to that\nmunicipality, and that money turns into votes for the deputy at the next\ngeneral election. Only the measure of the money changes.\n\n**The outcomes were chosen after a failed power gate.** Idea 0009 is dead:\ncampaign 0010's gate (`research/explore-runs/0009/44394848609.md`) met two\nkill rules. The first stage in reais per 1,000 inhabitants had a minimum\ndetectable effect of 0.526 of its pre-election mean (limit 0.25), and the\nauthor link matched 0.569 of the authors in cycle C (limit 0.90). The other\nfour rules passed (window 10%, 3,017 close races, both placebos flat). This\nidea measures the money in two other ways, chosen by Gabriel *after* he saw\nthat failure: the municipality's share of all the deputy's amendment money,\nand the log of reais per inhabitant. Every threshold is unchanged from idea\n0009: 25% of the mean, F ≥ 10, 90% for the link, 200 races, decision 0008's\nwindow rule. The log outcome's 0.223 is ln(1.25), the same 25%. This is a\nsecond look at the same question with new measures, so any result here\ncounts as one more analysis on the exploration half, and the report must\nsay so.\n\nThe author link was also rebuilt before this idea runs (owner fix,\nPR #421): names matched more loosely, ties broken by the state that got\nmost of the author's money, only authors of the legislature elected at t0,\nand the Chamber of Deputies' own list of names. Its test is now by money,\nnot by head count.",
+    "datasets": [
+      "amendments_panel",
+      "camara_deputies",
+      "tse_general",
+      "cgu_amendments",
+      "tse_results",
+      "tse_candidates",
+      "municipalities",
+      "ibge_population_annual"
+    ],
+    "kill_criteria_text": [
+      "Too little power: neither outcome is powered. The share outcome is powered if its first-stage minimum detectable effect (80% power, alpha 0.025) is at most 25% of its pre-window mean; log reais per inhabitant is powered if its MDE is at most 0.223 log points (stated by Gabriel in his brief, 2026-11-18).",
+      "Unbalanced design: in the window chosen by decision 0008's balance rule, a powered outcome's placebo slope in the pre window is above its threshold (share: |b| above 25% of its mean; log reais per inhabitant: |b| above 0.223), or the placebo slope on the deputy's vote share at the previous general election is above 25% of its mean (stated by Gabriel in his brief, 2026-11-18).",
+      "Broken author link: in some cycle, the deputies linked to authors receive less than 90% of the window money of current-legislature authors, senators left out (stated by Gabriel in his brief, 2026-11-18).",
+      "Weak first stage: no powered outcome has a municipality-clustered first-stage F statistic of at least 10 (stated by Gabriel in his brief, 2026-11-18, as the kill-rule library's first_stage_strength)."
+    ],
+    "post_hoc": false,
+    "prediction": "Written before any post-election outcome is read (Gabriel's brief,\n2026-11-18):\n\n- First stage: a close win of the deputy's party raises the share of the\n  deputy's amendment money that goes to the municipality in the two years\n  after the mayoral election, and the log of reais per inhabitant (b > 0).\n- Reduced form: the deputy's vote share in the municipality rises from the\n  previous to the next general election where the party narrowly won\n  (b > 0).\n- Placebos: no difference in either outcome in the 21 months before the\n  mayoral election, nor in the deputy's vote share at the previous general\n  election.\n\nAgainst the idea: no outcome with enough power, an unbalanced placebo, a\nbroken author link, or no outcome with a strong first stage.",
+    "question": "What do budget amendments buy at the ballot box? The municipality's share of the deputy's money",
+    "related": [
+      "0009",
+      "0003",
+      "0004"
+    ],
+    "terrain_id": "0010"
+  },
+  "body_sha256": "d2e8e0a1cdc28c17cf7c50e4c959f219b0b6317210943a00e0b10c50523582b2",
+  "created_at": "2026-12-08T14:45:27.912733Z",
+  "entry_sha256": "e5ee9a53c881b8bb307fcbc4c3d2bee2782453f83396e619e25927dfe7090635",
+  "id": "01M9B1VQVTFT8HE90C5JE0VDVP",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-19",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0010-amendments-share-of-quota.md",
+    "sha256": "8d53314575d7f365cbb9e4d6d09f3de73c9bc300dbcda4e25578603529d12825"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE1HFYBBA0C92KQ5NYKBB"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

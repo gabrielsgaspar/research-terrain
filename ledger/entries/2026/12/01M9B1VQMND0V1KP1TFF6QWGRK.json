@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "parked",
+    "reason": "exploring. Campaign 0010 (`research/campaigns/0010-amendments-second-attempt/`) starts when this pull request merges.",
+    "target": "01M9B1VQC9S0Y9AKJW03KQRYJS",
+    "to": "exploring"
+  },
+  "body_sha256": "4a200c21ac8411a79dde236a710bdc1133186bc7cca2f35e238fc9ef980f1d4c",
+  "created_at": "2026-12-08T14:45:27.765303Z",
+  "entry_sha256": "4da60ceb4d295c4edce087b1b16962fb20284f787844984314e7a1db572ce2a8",
+  "id": "01M9B1VQMND0V1KP1TFF6QWGRK",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VQC9S0Y9AKJW03KQRYJS"
+  },
+  "origin": {
+    "date": "2026-11-18",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0009-amendments-ballot-box.md",
+    "sha256": "c40068ac91a5cc3558e3aeb66ed87601fb464475115d1cae3dda8faadc294b5f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE1CHP35HZ45WMR9TP9TZ"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

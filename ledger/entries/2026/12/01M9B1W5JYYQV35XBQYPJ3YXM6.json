@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0021",
+      "status": "accepted",
+      "title": "Contradictions inside a task"
+    },
+    "kind": "terrain-decision",
+    "what": "Contradictions inside a task"
+  },
+  "body_sha256": "a093c4d05fca00c3e5ab78516b681d99abec551a5c7639ea88b315404903e09d",
+  "created_at": "2026-12-08T14:45:42.045528Z",
+  "entry_sha256": "abec441332dbf14d0ac7141ad93354a6023d30eb32cabbc9d923ef805dca73b5",
+  "id": "01M9B1W5JYYQV35XBQYPJ3YXM6",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-23",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0021-contradictions.md",
+    "sha256": "e668ef41bb92140abbaf968c5878134d3e45b67cdf446a94cf169e6074405d9d"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEDBGYN28N9N5KBC1KJ16"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

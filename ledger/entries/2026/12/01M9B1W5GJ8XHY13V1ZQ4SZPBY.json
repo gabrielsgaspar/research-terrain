@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0020",
+      "status": "accepted",
+      "title": "Two tiers of rules, and a plumbing lane agents may change"
+    },
+    "kind": "terrain-decision",
+    "what": "Two tiers of rules, and a plumbing lane agents may change"
+  },
+  "body_sha256": "810f809688e63fe5efd2175f8eb23c483ff88359c199818e48ad85d38c0501be",
+  "created_at": "2026-12-08T14:45:41.974741Z",
+  "entry_sha256": "b6459aa7e1c7b91750e5572701abd926e143cee8d54ff51717d176a73b90780f",
+  "id": "01M9B1W5GJ8XHY13V1ZQ4SZPBY",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-23",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0020-plumbing-lane.md",
+    "sha256": "6c7a73b999a110abf9e77e8621ed336b2f4f46f5c75c996007e7be9b8520609c"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWED879ARHQY11DKEEY7RT"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

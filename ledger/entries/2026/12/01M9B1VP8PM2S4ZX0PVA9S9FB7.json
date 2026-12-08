@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. Campaign 0004 (`research/campaigns/0004-enforcement-shielding/`) acquires the IBAMA data, builds `cell_enforcement`, checks coverage, power and the placebo on pre-election years, and only then estimates the post-election effect at 0.50%.",
+    "target": "01M9B1VP6M0SMEF5501PTV0G8V",
+    "to": "proposed"
+  },
+  "body_sha256": "fb348519476fcbdb09c9f122986b6dbbdcab5e7e12c25741ab42d3505889b13d",
+  "created_at": "2026-12-08T14:45:26.360269Z",
+  "entry_sha256": "9793682ad3f3efce50b89b935dfa4d57430d8b9eb45db2d70c65e56696941d59",
+  "id": "01M9B1VP8PM2S4ZX0PVA9S9FB7",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VP6M0SMEF5501PTV0G8V"
+  },
+  "origin": {
+    "date": "2026-11-09",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0005-enforcement-shielding.md",
+    "sha256": "0f6c7e9a55a6aa0bdc88e1d565928ede433e31776b5f890b527c38d1324fe5bd"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE03K1E5VSHSE54EZRYBP"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

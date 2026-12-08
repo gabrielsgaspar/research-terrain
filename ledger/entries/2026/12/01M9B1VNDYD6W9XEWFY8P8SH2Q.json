@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Electing an indigenous councilor changes deforestation in the municipality,\nwith effects that differ inside and outside indigenous territories and by\nalignment with the mayor's coalition.",
+    "datasets": [
+      "tse_candidates"
+    ],
+    "kill_criteria_text": [
+      "Met 2026-11-01: the headline estimate is implausibly large, about a 75% rise in yearly deforestation from one councilor on a council of nine or more.",
+      "Met 2026-11-01: indigenous identity is measured from names, which mostly finds candidates who use an ethnonym as a political surname.",
+      "Met 2026-11-01: inference rests on 139 municipality-elections with grid cells treated as independent."
+    ],
+    "post_hoc": false,
+    "prediction": "Legacy result: more deforestation overall, concentrated outside indigenous\nterritories and when the councilor is not in the mayor's coalition. Under idea\n0001 this is a special case: protection where indigenous voters are, displacement\nelsewhere.",
+    "question": "Indigenous councilors and deforestation (the original design)",
+    "related": [
+      "0001"
+    ],
+    "terrain_id": "0002"
+  },
+  "body_sha256": "7dd0b29583edf72a1f35eca03415b36eee68a361373cfa415e9e35f35a48e9de",
+  "created_at": "2026-12-08T14:45:25.436619Z",
+  "entry_sha256": "13dea317e1c169125316c50ff7ea2ed851a243129e6aa2cb1687c6f50d3145a1",
+  "id": "01M9B1VNDYD6W9XEWFY8P8SH2Q",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-01",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0002-indigenous-councilors.md",
+    "sha256": "ba7950ce0aacbd41258aa8043c5cdff61fa34047f788e01857d375057b0ca36f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWDZD8HE0NSSDDWZR5FC03"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

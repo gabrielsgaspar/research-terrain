@@ -1,0 +1,60 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Special transfers (\"emendas Pix\", individual budget amendments paid\nstraight to a municipality's account since 2020) help the mayor's party\nwin the town again more than they help the federal deputy who sends them.\nIf so, the party incumbency effect in close mayoral races rises from the\n2008-2016 elections to 2020 (outcome in 2024), more where the party's\nfederal bench in the state is larger. Meanwhile the deputy's own vote\ngain from an allied mayor does not grow.\n\n**This question was formed after seeing results.** Gabriel framed it after\ntwo things:\n\n- the exploration-half results of campaign 0011\n  (`research/campaigns/0011-amendments-share-of-quota/report.md`, idea\n  0010): a first stage that grows by cycle, while the deputy's\n  reduced-form vote gain does not grow;\n- the public national trend: mayors' reelection rate is rising (the CNM\n  reported a record share re-elected in 2024; press, unverified).\n\nSo no result here confirms anything. Campaign 0011's exploration half is\nthe same exploration half used here (decision 0011), and the report must\ncount this as a further analysis of the same data, not an independent\ntest. Ideas 0009 (`research/ideas/0009-amendments-ballot-box.md`, dead\nafter campaign 0010) and 0010 asked whether amendments buy the deputy\nvotes; this idea asks who else gains. Campaigns 0009, 0010 and 0011 built\nand tested the amendments panel this idea reuses.",
+    "datasets": [
+      "mayor_incumbency_panel",
+      "amendments_panel",
+      "amendments_monthly",
+      "tse_general_parties",
+      "tse_results",
+      "tse_candidates",
+      "tse_parties",
+      "tse_general",
+      "cgu_amendments",
+      "municipalities",
+      "ibge_population_annual",
+      "camara_deputies"
+    ],
+    "kill_criteria_text": [
+      "No close-race window: decision 0008's balance rule finds no window for the mayoral finalists, 2004-2020 pooled (stated by Gabriel in his brief, 2026-11-20).",
+      "Too few races: fewer than 300 exploration-half races within the chosen window in some election of 2008, 2012, 2016 and 2020 (stated by Gabriel in his brief, 2026-11-20).",
+      "Too little power: the minimum detectable H1 difference (80% power, alpha 0.025) is above 0.10, ten percentage points of the probability that the party wins again (stated by Gabriel in his brief, 2026-11-20).",
+      "Unbalanced design: the placebo jump in party_held_mayor_lag (the party held the mayoralty four years before) is above 0.05 in absolute value at the chosen window (stated by Gabriel in his brief, 2026-11-20)."
+    ],
+    "post_hoc": false,
+    "prediction": "Close mayoral races, exploration half only, windows by decision 0008's\nbalance rule, standard errors clustered by municipality, randomisation\ninference by re-flipping races (2,000 draws).\n\nPrimary (alpha 0.025 each):\n\n- **H1.** The party incumbency effect (the jump at margin 0 in\n  `party_wins_next`, the party winning the mayoralty again at e+4) is\n  larger for the election of 2020 (outcome 2024) than for 2008, 2012 and\n  2016 pooled (outcomes 2012-2020). Brazil's party incumbency effect was\n  negative for 1996-2012 (Klašnja and Titiunik 2017), so \"larger\" may\n  mean less negative. Every cycle 2004→2008 to 2020→2024 is reported, and\n  the same for the finalist as a person (eligible finalists only).\n- **H2.** In 2020→2024 the effect rises more where the party's federal\n  bench in the state (`bench_fed`, the deputies it elected two years\n  before e, fixed before the mayoral race) is larger: the win × bench_fed\n  coefficient is larger for 2020 than for 2012 and 2016 pooled. Its first\n  stage is the same coefficient on ln(1 + Pix reais per inhabitant) paid in\n  the term.\n\nSecondary:\n\n- **H3 (within-list zero-sum).** In the amendments panel, the deputy's own\n  vote share change gains less from an allied mayor than the deputy's\n  party's share change, by cycle.\n- **H4 (brokerage benchmark).** The party's state-deputy share change,\n  for deputies who send no federal amendments, by cycle.\n- **H5 (selection).** The effect of an allied mayor on whether the deputy\n  runs again; Lee bounds on H3's own share change if it is nonzero.\n- **H6 (timing).** Monthly payments to allied and non-allied towns, in\n  event time from the mayor's inauguration and to the general election.\n\nAgainst the idea: no rise in H1 (or a fall), no H2 gradient, or a\nfirst stage that does not follow the bench.",
+    "question": "Who gains from emendas Pix, deputies or mayors?",
+    "related": [
+      "0009",
+      "0010",
+      "0003",
+      "0004"
+    ],
+    "terrain_id": "0011"
+  },
+  "body_sha256": "e781d4bc4882d27425a6b5bdd1541f768ae836138ca13903bf88f837b28f75af",
+  "created_at": "2026-12-08T14:45:28.461541Z",
+  "entry_sha256": "cf3959dd02e949b33affe1678939c1f4c8bf8aa850f1d14df2b08947381a35a1",
+  "id": "01M9B1VRCSQYNT00NB9MXXAG63",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-20",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0011-who-gains-from-pix.md",
+    "sha256": "ca5ebdb65c3ff8f2347ca5acc7982600223b32508c3d5f6a3a77f4c34ed3240d"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE20YNKWJARFG6NN96RJW"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

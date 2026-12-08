@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0019",
+      "status": "accepted",
+      "title": "Task builds get one automatic fix round"
+    },
+    "kind": "terrain-decision",
+    "what": "Task builds get one automatic fix round"
+  },
+  "body_sha256": "da3e3fbdbbba0cbce1e8b0c2f579e009a1c2ebc2cf731c6803c942828a49b458",
+  "created_at": "2026-12-08T14:45:41.899238Z",
+  "entry_sha256": "1fc255d37d5a0e7aa2b0c5d51e4b6a2d632eae705cf140cbe3bf3a2a0871d237",
+  "id": "01M9B1W5EDRNYHXQVT9PGKP8WR",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-22",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0019-build-fix-round.md",
+    "sha256": "a5fc550bd615581f401d2833aa7cbfc688e5f3751f3a339535a82a5c4d7ec385"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWED5B11PSDENH00Z05GJK"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

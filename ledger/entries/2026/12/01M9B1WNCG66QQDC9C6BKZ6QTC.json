@@ -1,0 +1,120 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0024-smoke-green-platforms",
+        "ledger_path": "research/campaigns/0024-smoke-green-platforms/ledger.md",
+        "step": "s2",
+        "verdict": "killed"
+      }
+    ],
+    "estimates": {
+      "counts": {
+        "candidacies": {
+          "2020": {
+            "no_pdf": 1283,
+            "no_text": 731,
+            "text": 7685,
+            "unreadable": 3
+          },
+          "2024": {
+            "no_pdf": 127,
+            "no_text": 530,
+            "text": 7163,
+            "unreadable": 1
+          }
+        },
+        "cutoff": 0.06302521008403361,
+        "green_any": {
+          "2020": 7158,
+          "2024": 6784
+        },
+        "green_share": {
+          "2020": 1922,
+          "2024": 2225
+        },
+        "towns_analysis": 2208,
+        "towns_exploration": 2783,
+        "towns_local_fire": 575,
+        "towns_no_aod": 0
+      },
+      "k1": {
+        "races": 2139,
+        "races_by_green": {
+          "0": 1016,
+          "1": 689,
+          "2plus": 434
+        },
+        "races_one_green": 689,
+        "races_one_green_any": 261
+      },
+      "k2": {
+        "mean_bottom": 0.012857453241147558,
+        "mean_top": 0.23286431178318753,
+        "q1": 0.053189214123289065,
+        "q2": 0.13764645356146948,
+        "tercile_gap": 0.22000685854203997,
+        "tercile_gap_base": 0.3208441752495666,
+        "towns_by_tercile": {
+          "bottom": 736,
+          "middle": 736,
+          "top": 736
+        }
+      },
+      "k3": {
+        "mde_pp": 7.06224953679426,
+        "n_bottom": 243,
+        "n_top": 221,
+        "races_2020": 845,
+        "sd_d_2020": 27.13471789641306
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0023/47383172440.json",
+        "sha256": "a2c23b521fb4a5b576121dd1cca0a396afa8e96419b8c454b46abb8b960e5e94"
+      },
+      {
+        "path": "research/explore-runs/0023/47383172440.md",
+        "sha256": "124a49c3355ab9d17651b314502749e3e9963db1d40a541f2b2af25fcbdfacdd"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47383172440",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "e4a57fe10640e2eefa0d36959be390190d3ea5cb",
+      "path": "explore/0023_smoke_gate.py"
+    },
+    "script_name": "0023_smoke_gate",
+    "status": "killed",
+    "terrain_run_id": "47383172440"
+  },
+  "body_sha256": "553fb4de6b5e4629b897947ba762607c4a379de88b9f916672f45c0407cf348e",
+  "created_at": "2026-12-08T14:45:58.232257Z",
+  "entry_sha256": "be272d015d4d81b167120305238f90ed401ea171594e0a5bd66d4223b4d4de33",
+  "id": "01M9B1WNCG66QQDC9C6BKZ6QTC",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VW3B6N25ZWYB7N4WNRBW"
+  },
+  "origin": {
+    "date": "2026-12-04T17:10:37Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0023/47383172440.json",
+    "sha256": "a2c23b521fb4a5b576121dd1cca0a396afa8e96419b8c454b46abb8b960e5e94"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEQ8HM7D3KWM4EHZ16NV3"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

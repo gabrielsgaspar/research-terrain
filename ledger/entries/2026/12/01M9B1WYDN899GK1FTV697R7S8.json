@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "#485 (the fix on main), #502 (red-main pause), decision 0021 (waiting for main, #511 and #512)",
+      "hours_lost": "21.9 (0014), 21.8 (0013)",
+      "terrain_category": "plumbing",
+      "where": "0014 s1 (#457), 0013 s1 (#451)"
+    },
+    "role": "unrecorded",
+    "what": "The rebuilds failed on a test another pull request had broken on main (`explore/0013_objects_main.py` called `pyfixest.fepois`; #476 and #479 merged against an older main)."
+  },
+  "body_sha256": "c8f96cf1330d95da0c638d6d6e13bb39e55cc68bb7fca86ccf3416f27b865141",
+  "created_at": "2026-12-08T14:46:07.474987Z",
+  "entry_sha256": "ea55ba078f0ff6b38841cf6f264650e68d35a4c7b9779a8a9880085806199b25",
+  "id": "01M9B1WYDN899GK1FTV697R7S8",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-24",
+    "date_kind": "date of the failure log's section",
+    "path": "harness/failure-log.md",
+    "sha256": "eec8db2e8fe63401d181ab8d48e63b4a574456a7a23f5ad82903a468c4592aaa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEVSA641DP39FNV7QNEVF"
+  ],
+  "type": "agent_failure",
+  "visibility": "process"
+}

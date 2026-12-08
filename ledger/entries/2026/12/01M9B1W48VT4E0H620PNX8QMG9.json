@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0004",
+      "status": "accepted",
+      "title": "How a cell's exposure to a close council race is measured"
+    },
+    "kind": "terrain-decision",
+    "what": "How a cell's exposure to a close council race is measured"
+  },
+  "body_sha256": "51b72445965acc5dd3a076ff1dfa85c3c7936e02d55beec412a291e1feafdbb1",
+  "created_at": "2026-12-08T14:45:40.702044Z",
+  "entry_sha256": "3d269645dae41224e46b2535b3ca862804a1f3a1d69ed3010b223904ac95dbcb",
+  "id": "01M9B1W48VT4E0H620PNX8QMG9",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-04",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0004-exposure.md",
+    "sha256": "6960ec941abca077b9a8ec52560f5a4e2340f0265655ede1e127bc7415e55e27"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEBKFCDBN4K47CV066QJH"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

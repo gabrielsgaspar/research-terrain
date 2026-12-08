@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "decision 0019 (#484: one automatic fix round)",
+      "hours_lost": "-",
+      "terrain_category": "plumbing",
+      "where": "all campaigns"
+    },
+    "role": "unrecorded",
+    "what": "A failed verify or an unfinished build went straight to `needs-human`."
+  },
+  "body_sha256": "a2260e25f4c804f4aeaa096c252c7eb0abeec876c52792d31b71fb766d1541c8",
+  "created_at": "2026-12-08T14:46:07.074785Z",
+  "entry_sha256": "df8af4cfae1800b6fd78d2d5f4d993c0c3438be0fe43f1c4c64f5b4d182fdd88",
+  "id": "01M9B1WY14WQZM01J7KBRGXRY3",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-24",
+    "date_kind": "date of the failure log's section",
+    "path": "harness/failure-log.md",
+    "sha256": "eec8db2e8fe63401d181ab8d48e63b4a574456a7a23f5ad82903a468c4592aaa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEVANPD7W1NP3HY3R2NA8"
+  ],
+  "type": "agent_failure",
+  "visibility": "process"
+}

@@ -1,0 +1,186 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0006-geography-of-representation",
+        "ledger_path": "research/campaigns/0006-geography-of-representation/ledger.md",
+        "step": "s19",
+        "verdict": "survived"
+      }
+    ],
+    "diagnostics": {
+      "design": {
+        "draws": 2000,
+        "elections": [
+          2008,
+          2012,
+          2016,
+          2020
+        ],
+        "outcome_years": {
+          "builtup": "E, E+4",
+          "lights": "E-4 .. E-1 and E+1 .. E+4, none before 2013 (2016, 2020 only)",
+          "native": "E, E+4",
+          "school": "E-4 (from 2012), E, E+4"
+        },
+        "seed": 20261110,
+        "windows": {
+          "w025": 0.0025,
+          "w050": 0.005,
+          "w100": 0.01
+        }
+      }
+    },
+    "estimates": {
+      "estimates": {
+        "falsification": {
+          "w050": {
+            "beta": 0.0521566932178318,
+            "clustered_se": 0.09934045028952806,
+            "effect_sd": 0.001916621553966131,
+            "mean_abs_d": 0.037953884022242916,
+            "n_pairs": 19458,
+            "n_places": 33797,
+            "ri_p": 0.5287356321839081,
+            "sd_pre": 1.0328325282980058
+          }
+        },
+        "finite": true,
+        "heterogeneity": {
+          "beta_aligned": 0.026253290840847064,
+          "beta_unaligned": -0.07475721329764227,
+          "diff": 0.10101050413848933,
+          "n_pairs_aligned": 10072,
+          "n_pairs_unaligned": 10820,
+          "n_pairs_unknown": 24,
+          "n_places": 65234,
+          "ri_p_aligned": 0.6501749125437282,
+          "ri_p_diff": 0.1924037981009495,
+          "ri_p_unaligned": 0.16941529235382308
+        },
+        "primary": {
+          "w025": {
+            "beta": 0.024948930723085194,
+            "clustered_se": 0.047756119738792395,
+            "effect_sd": 0.0010578303493838695,
+            "mean_abs_d": 0.04760185174059613,
+            "n_pairs": 13188,
+            "n_places": 57457,
+            "ri_p": 0.6086956521739131,
+            "sd_pre": 1.122689760280019
+          },
+          "w050": {
+            "beta": -0.022023719546669693,
+            "clustered_se": 0.03889715658099581,
+            "effect_sd": -0.0011468940438224115,
+            "mean_abs_d": 0.05846832189064222,
+            "n_pairs": 20916,
+            "n_places": 65234,
+            "ri_p": 0.5677161419290355,
+            "sd_pre": 1.1227627614075415
+          },
+          "w100": {
+            "beta": -0.008719909549846944,
+            "clustered_se": 0.03370802365140686,
+            "effect_sd": -0.0005474097846559758,
+            "mean_abs_d": 0.07058284761968482,
+            "n_pairs": 29722,
+            "n_places": 68183,
+            "ri_p": 0.792103948025987,
+            "sd_pre": 1.1243424291384967
+          }
+        },
+        "secondary": {
+          "builtup": {
+            "beta": 0.0007690732231437939,
+            "bh_p": 0.35982008995502246,
+            "bh_reject_05": false,
+            "clustered_se": 0.0006752319844736564,
+            "mean_abs_d": 0.04945214181228648,
+            "n_pairs": 23085,
+            "n_places": 152470,
+            "ri_p": 0.239880059970015
+          },
+          "lights": {
+            "beta": 0.01030417452698626,
+            "bh_p": 0.35982008995502246,
+            "bh_reject_05": false,
+            "clustered_se": 0.006924378225322331,
+            "mean_abs_d": 0.05174918326386454,
+            "n_pairs": 12450,
+            "n_places": 83353,
+            "ri_p": 0.15742128935532235
+          },
+          "native": {
+            "beta": -0.000503337514983703,
+            "bh_p": 0.4867566216891554,
+            "bh_reject_05": false,
+            "clustered_se": 0.0007244442578509958,
+            "mean_abs_d": 0.0496320199266104,
+            "n_pairs": 23094,
+            "n_places": 153110,
+            "ri_p": 0.4867566216891554
+          }
+        }
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "estimates.finite",
+        "id": "k1",
+        "met": false,
+        "observed": true,
+        "op": "!=",
+        "says": "Some estimate, standard error, effect in SD or adjusted p-value of the post-election effects is not a finite number",
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0006/42939196149.json",
+        "sha256": "b5b6d02500792b4696742371ea2b1f16077cb69eb63a9ffbd7efc3bf644650eb"
+      },
+      {
+        "path": "research/explore-runs/0006/42939196149.md",
+        "sha256": "1fc80173c74845d5168c64157ab9e6b4bf222f581135dd34005cea3659fe3574"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/42939196149",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "614d46c14969262f618be2e6065149225bbe7373",
+      "path": "explore/0006_effects.py"
+    },
+    "script_name": "0006_effects",
+    "status": "ok",
+    "terrain_run_id": "42939196149"
+  },
+  "body_sha256": "eddddf960634c535778eea265250208dcda2029f7dad8051b45cd836ba837d78",
+  "created_at": "2026-12-08T14:45:47.171421Z",
+  "entry_sha256": "53d798ba9ee864ac0017504b330d1046e5aaa7ddf367ae8e77593f168314dcb9",
+  "id": "01M9B1WAK08NEP84JRRD4QG07F",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VPEC5ZC6GWMKCGPD2M3Z"
+  },
+  "origin": {
+    "date": "2026-11-11T01:30:45Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0006/42939196149.json",
+    "sha256": "b5b6d02500792b4696742371ea2b1f16077cb69eb63a9ffbd7efc3bf644650eb"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEGMP94TYG36KR086ZWFZ"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

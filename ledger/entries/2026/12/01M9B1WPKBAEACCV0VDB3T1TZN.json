@@ -1,0 +1,217 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0027-brokers-neighbours",
+        "ledger_path": "research/campaigns/0027-brokers-neighbours/ledger.md",
+        "step": "s4",
+        "verdict": "killed"
+      }
+    ],
+    "diagnostics": {
+      "sample": {
+        "cohort_2016": 255,
+        "cohort_2020": 21,
+        "cohort_2024": 33,
+        "controls": {
+          "2016": 320,
+          "2020": 179,
+          "2024": 179
+        },
+        "n_clusters": 595
+      }
+    },
+    "estimates": {
+      "cells": {
+        "2016": {
+          "e_0": {
+            "control": 320,
+            "treated": 254
+          },
+          "e_4": {
+            "control": 320,
+            "treated": 254
+          },
+          "e_m12": {
+            "control": 320,
+            "treated": 254
+          },
+          "e_m4": {
+            "control": 320,
+            "treated": 254
+          },
+          "e_m8": {
+            "control": 320,
+            "treated": 254
+          }
+        },
+        "2020": {
+          "e_0": {
+            "control": 179,
+            "treated": 21
+          },
+          "e_4": {
+            "control": 179,
+            "treated": 21
+          },
+          "e_m12": {
+            "control": 179,
+            "treated": 21
+          },
+          "e_m4": {
+            "control": 179,
+            "treated": 21
+          },
+          "e_m8": {
+            "control": 179,
+            "treated": 21
+          }
+        },
+        "2024": {
+          "e_0": {
+            "control": 179,
+            "treated": 33
+          },
+          "e_4": {
+            "control": 0,
+            "treated": 0
+          },
+          "e_m12": {
+            "control": 179,
+            "treated": 33
+          },
+          "e_m4": {
+            "control": 179,
+            "treated": 33
+          },
+          "e_m8": {
+            "control": 179,
+            "treated": 33
+          }
+        }
+      },
+      "count_fit": {
+        "ddd": "pyfixest",
+        "health": "pyfixest",
+        "other": "pyfixest"
+      },
+      "estimates": {
+        "att": {
+          "diff": {
+            "coef": -0.0001419035788533433,
+            "n_obs": 4718,
+            "n_towns": 595,
+            "p": 0.9192753622102581,
+            "se": 0.001399586364700078
+          },
+          "share_health": {
+            "coef": 0.0007446900349516244,
+            "n_obs": 4718,
+            "n_towns": 595,
+            "p": 0.5754866726010981,
+            "se": 0.0013290936895592154
+          },
+          "share_other": {
+            "coef": 0.0008865936138049688,
+            "n_obs": 4718,
+            "n_towns": 595,
+            "p": 0.0791263861418885,
+            "se": 0.0005040901220871503
+          }
+        },
+        "att_no2012": {
+          "diff": {
+            "coef": -3.6580540603770115e-05,
+            "n_obs": 4023,
+            "n_towns": 456,
+            "p": 0.9832463520052772,
+            "se": 0.0017410456121157135
+          }
+        },
+        "count": {
+          "ddd": {
+            "coef": -0.2861673745030811,
+            "n_obs": 5362,
+            "p": 0.09861922761967534,
+            "se": 0.17326835434503482
+          },
+          "health": {
+            "coef": 0.07399077610874522,
+            "n_obs": 3679,
+            "p": 0.34321739990519706,
+            "se": 0.07806356616244824
+          },
+          "other": {
+            "coef": 0.36015815061208073,
+            "n_obs": 1683,
+            "p": 0.02578030919799912,
+            "se": 0.1615417400102142
+          }
+        },
+        "finite": true
+      },
+      "means": {
+        "pre": {
+          "n_health": 1.353896103896104,
+          "n_other": 0.2662337662337662,
+          "share_health": 0.015277102387875136,
+          "share_other": 0.002512160526305616
+        }
+      },
+      "power": {
+        "baseline_n_health": 1.353896103896104,
+        "baseline_share_health": 0.015277102387875136,
+        "mde_level": 0.003918841821160218,
+        "mde_share": 0.2565173500617798,
+        "se_diff": 0.001399586364700078
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0026/47411876177.json",
+        "sha256": "74939767cfc64281bdd44dd4e1c168a97e3ef162f1a1ec60fbf6543e3182254c"
+      },
+      {
+        "path": "research/explore-runs/0026/47411876177.md",
+        "sha256": "cbb34b3319b345f9f7814858530370527b702c9ff1d9ec6575fc09d29c9916c1"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47411876177",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "dd55f0f2a20b0119cf7e0d3471126a3849d9aacb",
+      "path": "explore/0026_brokers_nbr_main.py"
+    },
+    "script_name": "0026_brokers_nbr_main",
+    "status": "killed",
+    "terrain_run_id": "47411876177"
+  },
+  "body_sha256": "d51e697a54232eb467449d01ce037a1111332de7b36212662a6ad3c63e067e98",
+  "created_at": "2026-12-08T14:45:59.468241Z",
+  "entry_sha256": "a0db4e28e7e2aba5eee6a13acf3840aae449c6f99c719ba03acc73f99193a3b8",
+  "id": "01M9B1WPKBAEACCV0VDB3T1TZN",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VWXQME3JA3YAFY5JPDWY"
+  },
+  "origin": {
+    "date": "2026-12-04T19:47:40Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0026/47411876177.json",
+    "sha256": "74939767cfc64281bdd44dd4e1c168a97e3ef162f1a1ec60fbf6543e3182254c"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWER1TW49D5TSJT1ABEZ80"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

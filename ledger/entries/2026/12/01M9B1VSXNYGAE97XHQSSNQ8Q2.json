@@ -1,0 +1,51 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "When two town halls hire the same artist in the same month, they buy the\nsame service: one show by one artist on one night. So any gap between the\nfees they pay is overpayment by one of them. These gaps measure waste in\npublic procurement cleanly. The drivers declared below tell whether that\nwaste is active (rents for officials or their allies) or passive\n(buyers who cannot bargain).",
+    "datasets": [
+      "tcepr_shows",
+      "mayor_incumbency_panel",
+      "cgu_amendments",
+      "ibge_population_annual",
+      "municipalities"
+    ],
+    "kill_criteria_text": [
+      "Measurement: artist, date and fee are present for less than 80% of exploration-half show reais (stated by Gabriel in the planner prompt, 2026-12-03).",
+      "Scale: fewer than 100 artists have at least 5 public shows within 12 months (stated by Gabriel in the planner prompt, 2026-12-03).",
+      "Geography: municipalities matched to an IBGE code hold less than 95% of show reais (stated by Gabriel in the planner prompt, 2026-12-03).",
+      "Power: the design, computed from counts only, cannot detect a 10% election-year premium (stated by Gabriel in the planner prompt, 2026-12-03)."
+    ],
+    "post_hoc": false,
+    "prediction": "The outcome is the log fee of one show (`ln vlEmpenho`), compared within\nartist x month (pyfixest `feols`, artist x month fixed effects, errors\nclustered by buyer municipality). Seven declared drivers, Holm-adjusted\ntogether; everything else is descriptive.\n\n1. **D1 Election incentive (active waste).** Re-election-eligible mayor\n   x pre-election window. The window is 1 January to 30 June of a\n   municipal election year (2016, 2020, 2024). It ends where electoral law\n   starts to bar publicly paid shows at inaugurations, three months before\n   the vote (Lei 9.504/1997, art. 75). Municipal elections are on the same\n   day across Brazil, so an election-year dummy alone is absorbed by the\n   artist x month effects. The driver is identified from eligible and\n   term-limited mayors hiring the same artist in the same month.\n   Hypothesis: **positive** (shows are a campaign tool; a mayor who can\n   run again pays more to get the artist in time).\n2. **D2 Term limit (active waste).** Term-limited mayor (all months).\n   Hypothesis: **positive** (no re-election incentive, more rents:\n   Ferraz and Finan 2011).\n3. **D3 Pix money (active waste).** Pix reais the municipality received in\n   the calendar year before the commitment, per inhabitant\n   (`ln(1 + reais per inhabitant)`), from `cgu_amendments` for every\n   Paraná town, zero where it received none (not only towns in\n   `amendments_panel`'s rows). Pix began in 2020, so D3 is zero for all\n   commitments before 2021. Hypothesis: **positive** (unmonitored money is\n   spent less carefully).\n4. **D4 Population (passive waste).** `ln` population of the buyer.\n   Hypothesis: **negative** (larger towns have more capable buyers and\n   more bargaining power).\n5. **D5 Revenue per inhabitant (passive waste).** `ln` of the buyer's\n   current revenue per inhabitant in the year. Hypothesis: **negative**\n   for capacity. A positive sign would instead fit a richer town's higher\n   willingness to pay; the report says which.\n6. **D6 No-bid contract.** The commitment is linked to an inexigibilidade\n   procedure (against dispensa, pregão or no link). Hypothesis:\n   **positive**.\n7. **D7 Middleman.** The creditor was paid for at least two distinct\n   artists in the commitment's year, across all Paraná municipalities\n   (an empresário or agency, not the artist's own firm). Computed in\n   memory by the acquire; no creditor key is stored (planner decision,\n   2026-12-03). Hypothesis: **positive** (an intermediary's markup).\n\nAgainst the idea as a whole: the kill criteria above (measurement, scale,\ngeography, power). A design that survives them but finds no driver after\nHolm is a valid result: dispersion is then not explained by these\nchannels, and the report says how large the within-artist dispersion\nis (a count-free design number, not an outcome test).",
+    "question": "Same show, different price: active and passive waste in municipal hiring of artists",
+    "related": [
+      "0009",
+      "0011"
+    ],
+    "terrain_id": "0015"
+  },
+  "body_sha256": "7e0d7a51149c22058a01f04625256548b8eb92a354c2794402ce4f208f6b5dfd",
+  "created_at": "2026-12-08T14:45:30.034451Z",
+  "entry_sha256": "6d0a7b5eb2c9b80fe24b765173936fac798e8a29e724d376d26b7c0073bb9d1c",
+  "id": "01M9B1VSXNYGAE97XHQSSNQ8Q2",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-03",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0015-same-show-different-price.md",
+    "sha256": "d12a33fa6fcdaf1453b508ca9de7892a44fdcc1b14b04793199ff393a87ef289"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE3AW82ZETWHWYT8QPJ6F"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

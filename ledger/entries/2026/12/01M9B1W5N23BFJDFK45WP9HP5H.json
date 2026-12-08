@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0022",
+      "status": "accepted",
+      "title": "Model-made measures are validated against official labels, not hand labels"
+    },
+    "kind": "terrain-decision",
+    "what": "Model-made measures are validated against official labels, not hand labels"
+  },
+  "body_sha256": "eb4190bf19a3cf22c062475b3c7dcaea552838c261da473216fb03ba8b982af0",
+  "created_at": "2026-12-08T14:45:42.115457Z",
+  "entry_sha256": "da43a4cf496ea50824973c8fe9ec1eb8a0cdb71c3fc91c7c118b54af544ad320",
+  "id": "01M9B1W5N23BFJDFK45WP9HP5H",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-05",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0022-validation-without-hand-labels.md",
+    "sha256": "aa2bebd85b9fa5c7f83acc85fc7857dcb0a0a1c15ba3adcde617397b8aabeeb2"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEDEY0AE0TDGAJADSNCBM"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

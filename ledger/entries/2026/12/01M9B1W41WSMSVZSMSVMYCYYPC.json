@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0001",
+      "status": "accepted",
+      "title": "Split the sample before any outcome data exists"
+    },
+    "kind": "terrain-decision",
+    "what": "Split the sample before any outcome data exists"
+  },
+  "body_sha256": "dec2a926a64b822224fec13542b939f1e1f75183581c8acbcf6258e59b2c723a",
+  "created_at": "2026-12-08T14:45:40.478178Z",
+  "entry_sha256": "c0dd62a21f7d0ae494f59e2735eddcc40840303fc0a468947b7a97d3f838aabe",
+  "id": "01M9B1W41WSMSVZSMSVMYCYYPC",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-01",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0001-split-sample.md",
+    "sha256": "df43c85854942631d76f8e684350615c1b9eadccef8f1883657ea5ce155df65a"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEBB7ZY2YSW7F81MBDQJJ"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

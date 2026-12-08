@@ -1,0 +1,173 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0033-rp9-reversal",
+        "ledger_path": "research/campaigns/0033-rp9-reversal/ledger.md",
+        "step": "s4",
+        "verdict": "survived"
+      }
+    ],
+    "estimates": {
+      "estimates": {
+        "finite": true
+      },
+      "event_study": {
+        "2008": {
+          "b": -0.0059559886788502535,
+          "p": 0.6540241669055159,
+          "se": 0.013289313948478033
+        },
+        "2016": {
+          "b": -0.0016466055855839051,
+          "p": 0.9016977015803176,
+          "se": 0.013331002113131001
+        },
+        "2020": {
+          "b": 0.0011729419619598892,
+          "p": 0.9268816790801891,
+          "se": 0.012781480064477595
+        }
+      },
+      "gate": {
+        "close_powered": 1,
+        "cv_close": 5.587320658375584,
+        "cv_nat": 1.6665731956046876,
+        "effect_close": 0.40228708740304203,
+        "effect_national": 0.1199932700835375,
+        "national_powered": 1,
+        "primary": "close",
+        "run_id": 47677963031
+      },
+      "holm": {
+        "applied": true,
+        "r1": 0.9268816790801891,
+        "r2": 0.6736631684157921
+      },
+      "placebo": {
+        "bound": 0.05999663504176875,
+        "lead_b": -0.0059559886788502535,
+        "lead_fail": 0,
+        "lead_fail_any": 0,
+        "lead_p": 0.6540241669055159,
+        "lead_se": 0.013289313948478033
+      },
+      "r1": {
+        "b": 0.0011729419619598892,
+        "ci_high": 0.026224642888335977,
+        "ci_low": -0.023878758964416196,
+        "n_null_y": 5,
+        "n_rows": 10641,
+        "n_towns": 2780,
+        "p_cluster": 0.9268816790801891,
+        "se": 0.012781480064477595
+      },
+      "r2": {
+        "b": 0.039215573649613915,
+        "ci_high": 0.0825527079310373,
+        "ci_low": -0.004121560631809469,
+        "n_null_y": 4,
+        "n_rows": 2752,
+        "n_towns": 1376,
+        "p_cluster": 0.0761301665744226,
+        "ri_p": 0.33683158420789605,
+        "se": 0.022110782796644583
+      },
+      "r2_robust": {
+        "b": 0.038984580687894746,
+        "p_cluster": 0.07875884034321386,
+        "se": 0.02217636940807676
+      },
+      "r2b": {
+        "b": -0.0027398604013157816,
+        "p_cluster": 0.9420879595043131,
+        "ri_p": 0.9335332333833083,
+        "se": 0.037715317845720436
+      },
+      "r2c": {
+        "b": -0.02683035455475747,
+        "p_cluster": 0.5604088379624976,
+        "ri_p": 0.5867066466766616,
+        "se": 0.0460817100336964
+      },
+      "reading": {
+        "against": 1,
+        "primary": "close",
+        "secondary": {
+          "against": 1,
+          "supports": 0
+        },
+        "supports": 0,
+        "verdict": "against"
+      },
+      "reported_exposures": {
+        "agreed": {
+          "b": -0.014607445664602687,
+          "p_cluster": 0.616827474107312,
+          "se": 0.02919435748021025
+        },
+        "all_paid": {
+          "b": 0.03848829725962458,
+          "p_cluster": 0.21779073343850008,
+          "se": 0.031229752656315647
+        }
+      },
+      "share_of_swing": {
+        "b": 0.03249385399762595,
+        "ci_high": 0.06840281523323308,
+        "ci_low": -0.003415107237981163
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0033/47683730229.json",
+        "sha256": "bebd18b2d806fca7b413b2e829562d13cdd0b3c02fc4ac3f08f9b8438e899cd4"
+      },
+      {
+        "path": "research/explore-runs/0033/47683730229.md",
+        "sha256": "31f43a62fb27e9cfd0e6044a36d39ebab739b017fc45e9be0d3ae53073b74c96"
+      },
+      {
+        "path": "research/explore-runs/0033/47683730229/figures/event_study.png",
+        "sha256": "57f554771b86dae08967e3e57722d093bccdc2775b4d5e09815c0f3ddfb129f5"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47683730229",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "31fd2b82a39540b8f128296e1597f86f72e51ed3",
+      "path": "explore/0033_rp9_main.py"
+    },
+    "script_name": "0033_rp9_main",
+    "status": "ok",
+    "terrain_run_id": "47683730229"
+  },
+  "body_sha256": "76f47b2e3d1e29c474989fa4ffa3ffcf1060b913badb25c4d0cda59d5da9b469",
+  "created_at": "2026-12-08T14:46:01.257944Z",
+  "entry_sha256": "1c60f8bd1113ffdc27a62d83b5e43f560a352fe3554c2e18fe0393604c2b6c1e",
+  "id": "01M9B1WRATG01HD2NBF0V3MF9V",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VYX0SBXJKWAF3VB6XJPG"
+  },
+  "origin": {
+    "date": "2026-12-06T18:12:26Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0033/47683730229.json",
+    "sha256": "bebd18b2d806fca7b413b2e829562d13cdd0b3c02fc4ac3f08f9b8438e899cd4"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWERYBC74WNX2M380PGYNJ"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0018",
+      "status": "accepted",
+      "title": "Measures built from text with model labels"
+    },
+    "kind": "terrain-decision",
+    "what": "Measures built from text with model labels"
+  },
+  "body_sha256": "49eaf9dc282720915b8f8514f204acbf05853f1860fc9ef51bf42737178d933e",
+  "created_at": "2026-12-08T14:45:41.811727Z",
+  "entry_sha256": "6daea7becc9191fd904682ee94e83870412ef0bfa6d8865dcf0727857cb5f6a3",
+  "id": "01M9B1W5BP6Z35H6M726GK850Y",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-22",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0018-model-labelled-measures.md",
+    "sha256": "69fbb84aef122e2926ba387fd4037aac76bc3fc4669a981d31017b0f512ef390"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWED2MKSSZVKTECDFZGZXK"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

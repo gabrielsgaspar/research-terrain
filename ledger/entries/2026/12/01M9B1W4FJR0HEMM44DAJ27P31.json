@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0007",
+      "status": "accepted",
+      "title": "The effect size for kill criteria 3 and 4, and the design's power at it"
+    },
+    "kind": "terrain-decision",
+    "what": "The effect size for kill criteria 3 and 4, and the design's power at it"
+  },
+  "body_sha256": "d3304667d0e219968c4b8a0902896d865dd3e92d9e685c5aa7452df062eae142",
+  "created_at": "2026-12-08T14:45:40.918848Z",
+  "entry_sha256": "f3bb94b2cdc05985e77026621287b7dd18347942b957c770ea88c8e7a76256f1",
+  "id": "01M9B1W4FJR0HEMM44DAJ27P31",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-06",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0007-effect-size.md",
+    "sha256": "3a846cbad7e9657ea2b186578a1c4339e842842a2c4cb193b8ef7940dbea1fc2"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEBZ6MJMTXXV275BA69KD"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

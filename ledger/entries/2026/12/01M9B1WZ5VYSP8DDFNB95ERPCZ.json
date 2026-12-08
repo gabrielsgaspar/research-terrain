@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "hours_lost": "1.2",
+      "terrain_category": "plumbing",
+      "where": "campaign 0020 s9"
+    },
+    "role": "unrecorded",
+    "what": "block: the agent review gave no verdict (its guard refused the branch, or it never ran): the agent review of 8af83ed10429 ended 'failure' without a verdict (run 47252022696)"
+  },
+  "body_sha256": "4fcc3a65fb2504a9dd828d42d1cfa7db536bfdaaa7f335f331821809cdfa5878",
+  "created_at": "2026-12-08T14:46:08.258212Z",
+  "entry_sha256": "08182ba9d9690560dfcfa2e42f7bda92c0978edcc477ec48645bb0caba694c0a",
+  "id": "01M9B1WZ5VYSP8DDFNB95ERPCZ",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "date of the failure log's section",
+    "path": "harness/failure-log.md",
+    "sha256": "eec8db2e8fe63401d181ab8d48e63b4a574456a7a23f5ad82903a468c4592aaa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEWJZ560BNKT64FQ9WDS4"
+  ],
+  "type": "agent_failure",
+  "visibility": "process"
+}

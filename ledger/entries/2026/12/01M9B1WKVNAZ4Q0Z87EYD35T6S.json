@@ -1,0 +1,243 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0022-brokers-on-the-ballot",
+        "ledger_path": "research/campaigns/0022-brokers-on-the-ballot/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "council": {
+          "2000": {
+            "candidacies": 185350,
+            "health": 972,
+            "health_strict": 711,
+            "other": 201
+          },
+          "2004": {
+            "candidacies": 185231,
+            "health": 1762,
+            "health_strict": 1410,
+            "other": 348
+          },
+          "2008": {
+            "candidacies": 176291,
+            "health": 2266,
+            "health_strict": 1883,
+            "other": 464
+          },
+          "2012": {
+            "candidacies": 227224,
+            "health": 3224,
+            "health_strict": 2789,
+            "other": 607
+          },
+          "2016": {
+            "candidacies": 233514,
+            "health": 3035,
+            "health_strict": 2660,
+            "other": 785
+          },
+          "2020": {
+            "candidacies": 260779,
+            "health": 4348,
+            "health_strict": 3879,
+            "other": 918
+          },
+          "2024": {
+            "candidacies": 216495,
+            "health": 4619,
+            "health_strict": 4252,
+            "other": 805
+          }
+        },
+        "mayor": {
+          "2000": {
+            "candidacies": 7587,
+            "health": 19,
+            "health_strict": 17,
+            "other": 2
+          },
+          "2004": {
+            "candidacies": 8091,
+            "health": 33,
+            "health_strict": 25,
+            "other": 0
+          },
+          "2008": {
+            "candidacies": 7843,
+            "health": 38,
+            "health_strict": 28,
+            "other": 0
+          },
+          "2012": {
+            "candidacies": 7913,
+            "health": 48,
+            "health_strict": 40,
+            "other": 2
+          },
+          "2016": {
+            "candidacies": 8271,
+            "health": 75,
+            "health_strict": 60,
+            "other": 0
+          },
+          "2020": {
+            "candidacies": 9692,
+            "health": 106,
+            "health_strict": 83,
+            "other": 9
+          },
+          "2024": {
+            "candidacies": 7821,
+            "health": 94,
+            "health_strict": 72,
+            "other": 7
+          }
+        },
+        "towns": 2782,
+        "towns_with_health": {
+          "2000": 679,
+          "2004": 979,
+          "2008": 1154,
+          "2012": 1412,
+          "2016": 1304,
+          "2020": 1603,
+          "2024": 1737
+        },
+        "words": {
+          "AGUA": 853,
+          "AMBULANCIA": 2926,
+          "CAMINHAO_PIPA": 4,
+          "CARRO_PIPA": 4,
+          "CISTERNA": 2,
+          "CLINICA": 100,
+          "DROGARIA": 22,
+          "ESCOLAR": 176,
+          "FARMACIA": 3997,
+          "HOSPITAL": 1538,
+          "KOMBI": 382,
+          "ONIBUS": 1384,
+          "PIPA": 72,
+          "POSTINHO": 295,
+          "POSTO": 2730,
+          "PSF": 102,
+          "REMEDIO": 46,
+          "REMEDIOS": 56,
+          "SAMU": 78,
+          "SAUDE": 8740,
+          "TRANSPORTE": 320,
+          "UBS": 9,
+          "VAN": 951
+        }
+      }
+    },
+    "estimates": {
+      "k1": {
+        "health_by_cycle": {
+          "2000": 991,
+          "2004": 1795,
+          "2008": 2304,
+          "2012": 3272,
+          "2016": 3110,
+          "2020": 4454,
+          "2024": 4713
+        },
+        "health_strict_by_cycle": {
+          "2000": 728,
+          "2004": 1435,
+          "2008": 1911,
+          "2012": 2829,
+          "2016": 2720,
+          "2020": 3962,
+          "2024": 4324
+        },
+        "min_health_2008_2024": 2304,
+        "min_service_2008_2024": 2768,
+        "other_by_cycle": {
+          "2000": 203,
+          "2004": 348,
+          "2008": 464,
+          "2012": 609,
+          "2016": 785,
+          "2020": 927,
+          "2024": 812
+        },
+        "service_by_cycle": {
+          "2000": 1194,
+          "2004": 2143,
+          "2008": 2768,
+          "2012": 3881,
+          "2016": 3895,
+          "2020": 5381,
+          "2024": 5525
+        }
+      },
+      "k3": {
+        "coverage_share": 0.9988501616960115,
+        "covered": 55596,
+        "town_years": 55660
+      },
+      "k4": {
+        "cohort_2016": 646,
+        "cohort_2020": 122,
+        "cohort_2024": 175,
+        "towns_early": 236,
+        "towns_first_2012_2023": 943,
+        "towns_first_2013_2023": 640,
+        "towns_first_2024": 59,
+        "towns_never": 1545
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0021/47213147293.json",
+        "sha256": "e31d3ee73643c56ecdc87ff8492834e565fe06f60bfa4b281b3824bb7af8c8e5"
+      },
+      {
+        "path": "research/explore-runs/0021/47213147293.md",
+        "sha256": "5946576425960e04a8e960b912800b6039c9021a19f46417c15d3d595847335d"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47213147293",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "2ae0a44ed60b3070b1da9027edcee2a795ade729",
+      "path": "explore/0021_brokers_gate.py"
+    },
+    "script_name": "0021_brokers_gate",
+    "status": "ok",
+    "terrain_run_id": "47213147293"
+  },
+  "body_sha256": "81a746901f43dd7a656ef8e0fd7894b008e0da2ffcbb3b01d3ece5b869bdfaec",
+  "created_at": "2026-12-08T14:45:56.663366Z",
+  "entry_sha256": "1dde3109ad9156056ce85f017cd57ccc7eec12d957a6c0fd9bf8f835b09d71a4",
+  "id": "01M9B1WKVNAZ4Q0Z87EYD35T6S",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VVGMC3AEPT95R9Z430JX"
+  },
+  "origin": {
+    "date": "2026-12-03T22:03:15Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0021/47213147293.json",
+    "sha256": "e31d3ee73643c56ecdc87ff8492834e565fe06f60bfa4b281b3824bb7af8c8e5"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEPE5B2GHWXEPSFZFQFWB"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

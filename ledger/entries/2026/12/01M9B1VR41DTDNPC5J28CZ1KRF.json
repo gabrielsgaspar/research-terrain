@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "promising, the recommendation of campaign 0011's close-out report (`research/campaigns/0011-amendments-share-of-quota/report.md`); Gabriel accepts it by approving this pull request. Both explore runs survived every kill rule; only `log_pc` was powered, with a positive first stage (b 0.192) and reduced form (b 0.0119) on the exploration half.",
+    "target": "01M9B1VQVTFT8HE90C5JE0VDVP",
+    "to": "promising"
+  },
+  "body_sha256": "736faec384efe07f6c150a4a9f50be87f8696b8bdc3d6edc064624842a2b45f7",
+  "created_at": "2026-12-08T14:45:28.256760Z",
+  "entry_sha256": "c5a285a4fc70e5989f52c3c9e298cee6b026ff504a04b8f58530917440c8e31e",
+  "id": "01M9B1VR41DTDNPC5J28CZ1KRF",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VQVTFT8HE90C5JE0VDVP"
+  },
+  "origin": {
+    "date": "2026-11-19",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0010-amendments-share-of-quota.md",
+    "sha256": "8d53314575d7f365cbb9e4d6d09f3de73c9bc300dbcda4e25578603529d12825"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE1QW84V56ETPNGWTT95J"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

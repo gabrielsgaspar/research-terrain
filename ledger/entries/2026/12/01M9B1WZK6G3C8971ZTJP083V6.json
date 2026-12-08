@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "kind": "registration",
+    "what": "Registration file confirm/specs/0018-flood-blame.yaml"
+  },
+  "body_sha256": "419e9d27ad9991118d04084dfeca8a20316277214c893f8392b3eea456611c65",
+  "created_at": "2026-12-08T14:46:08.675630Z",
+  "entry_sha256": "b06d312ca9e936727e3c4b659bd8001d96e4283ec840f9c0ba6347d158412657",
+  "id": "01M9B1WZK6G3C8971ZTJP083V6",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-04T18:58:46Z",
+    "date_kind": "git: first commit of the file",
+    "path": "confirm/specs/0018-flood-blame.yaml",
+    "sha256": "99f807b337c4c0b7f864bd03ff075eb011090679e3cca99142d6a542167c60bf"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEX1PHKG9B11YSSCN5HEE"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

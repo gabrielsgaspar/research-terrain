@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (Gabriel's brief, 2026-11-30).",
+    "target": "01M9B1VSK2XC7JQBES2B1Z01GC",
+    "to": "proposed"
+  },
+  "body_sha256": "0c07390f449b315c760b29c543aa271ac4181bf4b5b7ef5bf08543aaa8d1acc7",
+  "created_at": "2026-12-08T14:45:29.829874Z",
+  "entry_sha256": "94440b5516219c07c4b8b5a147dd7de85b564248ee06766dc01e75f49d1d02c6",
+  "id": "01M9B1VSN19X2JCDBC28ZVZEFJ",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VSK2XC7JQBES2B1Z01GC"
+  },
+  "origin": {
+    "date": "2026-11-30",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0014-seat-holders-and-incumbency.md",
+    "sha256": "e84593b31cea0c8f98b5bd249f25c7f995851787e42726972cfd375ff9b451f4"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE33V954HM7JCZ2B1FV4T"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

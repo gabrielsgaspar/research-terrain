@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "dead as a standalone design (Gabriel, 2026-11-07): the implied power for a gap of one effect size is about 0.34 (run 42384829937), far below 80%. It did not die by a kill criterion; the kill criteria above stay drafts and were not confirmed. Kept as a secondary, descriptive split of idea 0001's direct effect (aligned and unaligned slopes) in the plan draft (`harness/drafts/pap-draft.md`), labelled underpowered, with no kill criterion.",
+    "target": "01M9B1VNXZYBVB2XSWZNEMA77W",
+    "to": "dead"
+  },
+  "body_sha256": "3456dd64d567f863cf9f51c9c9dea5dba34a3fc09540924f5718847bae40603c",
+  "created_at": "2026-12-08T14:45:26.152610Z",
+  "entry_sha256": "0360149c49846c199e286cf9746b1558a19644d72826b8610cdb704a29cae53c",
+  "id": "01M9B1VP22D42JGNKFJ59XQ4W5",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VNXZYBVB2XSWZNEMA77W"
+  },
+  "origin": {
+    "date": "2026-11-07",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0004-mayor-alignment.md",
+    "sha256": "d547d66de513f16531272796b77258a39368273ea25186ffca166f9b196c8bde"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWDZYXGG917CR8M6NTF6TW"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

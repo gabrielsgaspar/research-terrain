@@ -1,18 +1,25 @@
 # Rain import of research-terrain's records
 
-Written by `scripts/rain_import.py`. Every entry's actor is `{kind: kernel, name: terrain-import}`; its body holds `source_path` and, where the record has one, `source_date`. The map from source to entry id is `research/rain-import-map.json`.
+Written by `scripts/rain_import.py`. Every entry's actor is `{kind: kernel, name: terrain-import}`. Its envelope's `origin` holds the source file's path and SHA-256 and, where the record has one, the record's own date and what that date is. The map from source to entry id is `research/rain-import-map.json`.
+
+The first import (PR #1017) kept the source in the body. Each entry written again here supersedes the first import's entry for the same source (`supersedes` in the envelope, and in the map).
 
 ## Entries by type
 
-| Type | Written this run | From this import, in total |
-| --- | --- | --- |
-| agent_failure | 0 | 23 |
-| decision | 0 | 25 |
-| idea | 0 | 46 |
-| run | 0 | 91 |
-| status_change | 0 | 110 |
+| Type | Written this run | Of these, superseding a first-import entry | From this import, in total |
+| --- | --- | --- | --- |
+| agent_failure | 0 | 0 | 23 |
+| decision | 0 | 0 | 25 |
+| idea | 0 | 0 | 48 |
+| run | 0 | 0 | 96 |
+| status_change | 0 | 0 | 115 |
 
-## Fields left out (571 in all)
+## First-import entries not superseded (0)
+
+Their source no longer gives the same key (a file changed or was removed). They stay in the ledger as they were written.
+
+
+## Fields left out (597 in all)
 
 | Field | Times |
 | --- | --- |
@@ -21,14 +28,22 @@ Written by `scripts/rain_import.py`. Every entry's actor is `{kind: kernel, name
 | decision.by (registration) | 2 |
 | decision.by (terrain-decision) | 22 |
 | idea.related | 2 |
-| run.campaigns (run in no campaign ledger) | 15 |
-| run.ended_at (not in terrain's run records) | 91 |
+| run.campaigns (run in no campaign ledger) | 16 |
+| run.ended_at (not in terrain's run records) | 96 |
 | run.links.idea (no idea file for the run's folder) | 1 |
-| run.rows (not in terrain's run records) | 91 |
-| run.seed (not in terrain's run records) | 91 |
-| run.started_at (not in terrain's run records) | 91 |
-| status_change.triggered_by | 110 |
+| run.rows (not in terrain's run records) | 96 |
+| run.seed (not in terrain's run records) | 96 |
+| run.started_at (not in terrain's run records) | 96 |
+| status_change.triggered_by | 115 |
 | status_change: dated status line without a status word | 9 |
+
+## Run outputs
+
+A file is hashed only if the run record names it (the results JSON, the summary, or a file the summary links to under the run's folder) and Git shows it unchanged since the commit that recorded the run. Any other file is kept by path only, under `outputs_unhashed`, with the reason.
+
+| Output | Files |
+| --- | --- |
+| hashed | 232 |
 
 ## Run results: where each top-level key went
 
@@ -36,8 +51,8 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 
 | Field | Key | Runs |
 | --- | --- | --- |
-| diagnostics | `counts` | 20 |
-| diagnostics | `coverage` | 6 |
+| diagnostics | `counts` | 21 |
+| diagnostics | `coverage` | 9 |
 | diagnostics | `design` | 19 |
 | diagnostics | `draws` | 5 |
 | diagnostics | `elections` | 7 |
@@ -55,6 +70,7 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 | estimates | `all_pass` | 1 |
 | estimates | `all_recipients` | 1 |
 | estimates | `all_years` | 1 |
+| estimates | `april_june` | 1 |
 | estimates | `at_5pct` | 1 |
 | estimates | `attention` | 1 |
 | estimates | `attention_extra` | 1 |
@@ -64,8 +80,10 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 | estimates | `benchmark` | 1 |
 | estimates | `by_class` | 1 |
 | estimates | `by_cycle` | 1 |
-| estimates | `by_election` | 2 |
+| estimates | `by_election` | 3 |
+| estimates | `by_eligible` | 1 |
 | estimates | `by_period` | 1 |
+| estimates | `by_region` | 1 |
 | estimates | `by_state` | 2 |
 | estimates | `by_year` | 3 |
 | estimates | `candidates` | 1 |
@@ -73,19 +91,20 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 | estimates | `carnival` | 1 |
 | estimates | `cells` | 7 |
 | estimates | `check_5pct` | 7 |
-| estimates | `checks` | 9 |
+| estimates | `checks` | 11 |
 | estimates | `cms` | 1 |
+| estimates | `competition` | 1 |
 | estimates | `composition` | 2 |
 | estimates | `computed_not_reported` | 1 |
-| estimates | `contrast` | 4 |
+| estimates | `contrast` | 6 |
 | estimates | `controls` | 1 |
-| estimates | `count` | 2 |
+| estimates | `count` | 3 |
 | estimates | `count_fit` | 2 |
-| estimates | `counts` | 19 |
+| estimates | `counts` | 21 |
 | estimates | `coverage` | 12 |
 | estimates | `cumulative` | 2 |
 | estimates | `dating` | 1 |
-| estimates | `decision_0008` | 2 |
+| estimates | `decision_0008` | 3 |
 | estimates | `declared` | 8 |
 | estimates | `density` | 1 |
 | estimates | `deputy` | 2 |
@@ -95,7 +114,7 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 | estimates | `differences` | 2 |
 | estimates | `effect` | 2 |
 | estimates | `effect_size_pct` | 1 |
-| estimates | `estimates` | 69 |
+| estimates | `estimates` | 74 |
 | estimates | `event` | 2 |
 | estimates | `event_study` | 1 |
 | estimates | `exp2` | 1 |
@@ -131,19 +150,20 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 | estimates | `l4` | 1 |
 | estimates | `l5` | 1 |
 | estimates | `l6` | 1 |
+| estimates | `lagged` | 1 |
 | estimates | `lead` | 1 |
 | estimates | `legal_amazon` | 1 |
 | estimates | `levels` | 5 |
 | estimates | `link` | 4 |
 | estimates | `linked_only` | 1 |
-| estimates | `main` | 6 |
+| estimates | `main` | 7 |
 | estimates | `max_relative_difference` | 1 |
 | estimates | `means` | 5 |
 | estimates | `measure` | 5 |
 | estimates | `mismatches` | 1 |
 | estimates | `money` | 3 |
 | estimates | `monthly` | 2 |
-| estimates | `months` | 3 |
+| estimates | `months` | 5 |
 | estimates | `n_checks` | 1 |
 | estimates | `n_fail` | 1 |
 | estimates | `no_2023` | 1 |
@@ -165,12 +185,12 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 | estimates | `pix` | 1 |
 | estimates | `pix_groups` | 2 |
 | estimates | `pix_tied` | 1 |
-| estimates | `placebo` | 33 |
+| estimates | `placebo` | 34 |
 | estimates | `poisson_diff` | 2 |
 | estimates | `pooled` | 1 |
 | estimates | `pooled_2008_2020` | 1 |
 | estimates | `pooled_2008_2024` | 1 |
-| estimates | `power` | 51 |
+| estimates | `power` | 56 |
 | estimates | `power_all` | 3 |
 | estimates | `power_alt` | 1 |
 | estimates | `power_carn` | 1 |
@@ -193,13 +213,14 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 | estimates | `r2c` | 1 |
 | estimates | `r3` | 1 |
 | estimates | `r4` | 1 |
-| estimates | `reading` | 3 |
+| estimates | `reading` | 5 |
 | estimates | `readings` | 1 |
 | estimates | `reais` | 1 |
 | estimates | `reduced_form` | 1 |
 | estimates | `regimes` | 1 |
-| estimates | `reported` | 1 |
+| estimates | `reported` | 3 |
 | estimates | `reported_exposures` | 1 |
+| estimates | `reporting` | 1 |
 | estimates | `reproduced` | 1 |
 | estimates | `ring2` | 1 |
 | estimates | `ring5` | 1 |
@@ -219,25 +240,28 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 | estimates | `secret_public` | 1 |
 | estimates | `services` | 1 |
 | estimates | `share_of_swing` | 1 |
-| estimates | `smallest_effect` | 1 |
+| estimates | `shock` | 1 |
+| estimates | `smallest_effect` | 3 |
 | estimates | `sorting` | 2 |
 | estimates | `spec` | 2 |
 | estimates | `split_election` | 1 |
 | estimates | `split_mayor` | 1 |
+| estimates | `split_types` | 1 |
 | estimates | `sturdy` | 1 |
 | estimates | `thresholds` | 7 |
 | estimates | `titles` | 1 |
 | estimates | `type_counts` | 2 |
-| estimates | `validity` | 7 |
+| estimates | `validity` | 8 |
 | estimates | `verdict` | 1 |
 | estimates | `verdicts` | 1 |
 | estimates | `votes` | 2 |
 | estimates | `wald` | 1 |
-| estimates | `window` | 22 |
+| estimates | `window` | 24 |
 | estimates | `windows` | 3 |
 | estimates | `y3_years` | 1 |
+| estimates | `years` | 2 |
 
-## Files skipped (49)
+## Files skipped (48)
 
 - `research/ideas/README.md`: not an idea record (template or readme)
 - `research/ideas/TEMPLATE.md`: not an idea record (template or readme)
@@ -283,13 +307,12 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 - `research/campaigns/0034-show-ban-eight-states/ledger.md s2`: pipeline_run step: not an explore run
 - `research/campaigns/0036-disasters-in-the-base/ledger.md s2`: pipeline_run step: not an explore run
 - `research/campaigns/0039-claiming-the-secret-budget/ledger.md s2`: pipeline_run step: not an explore run
-- `research/campaigns/0042-allied-pix-deputy-year`: no ledger.md (campaign not run yet, or ledger not written)
-- `research/campaigns/0043-weather-mayors`: no ledger.md (campaign not run yet, or ledger not written)
 - `research/campaigns/0044-rebuilding-after-rain`: no ledger.md (campaign not run yet, or ledger not written)
+- `research/campaigns/0045-allied-pix-rerun`: no ledger.md (campaign not run yet, or ledger not written)
 - `confirm/pap/README.md`: not a registration (readme or template); not opened
 - `confirm/specs/TEMPLATE.yaml`: not a registration (readme or template); not opened
 
-## Files read (288)
+## Files read (302)
 
 - `research/ideas/0001-electoral-strongholds.md`
 - `research/ideas/0002-indigenous-councilors.md`
@@ -337,6 +360,8 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 - `research/ideas/0044-allied-pix-before-the-deputy-runs.md`
 - `research/ideas/0045-weather-and-the-mayors-party.md`
 - `research/ideas/0046-rebuilding-after-rain.md`
+- `research/ideas/0047-lame-duck-money.md`
+- `research/ideas/0048-churches-after-weather-shocks.md`
 - `research/decisions/0001-split-sample.md`
 - `research/decisions/0002-repo-and-storage.md`
 - `research/decisions/0003-confirmation-rows.md`
@@ -394,6 +419,8 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 - `research/campaigns/0039-claiming-the-secret-budget/ledger.md`
 - `research/campaigns/0040-mayors-who-can-run/ledger.md`
 - `research/campaigns/0041-pix-buys-visible-works/ledger.md`
+- `research/campaigns/0042-allied-pix-deputy-year/ledger.md`
+- `research/campaigns/0043-weather-mayors/ledger.md`
 - `research/explore-runs/0000/41524034429.json`
 - `research/explore-runs/0000/41524034429.md`
 - `research/explore-runs/0001/41719271978.json`
@@ -572,10 +599,20 @@ Diagnostics hold only keys from a fixed list (counts, sample, coverage, design, 
 - `research/explore-runs/0042/47992443349.md`
 - `research/explore-runs/0042/48011014992.json`
 - `research/explore-runs/0042/48011014992.md`
+- `research/explore-runs/0043/48078892555.json`
+- `research/explore-runs/0043/48078892555.md`
 - `research/explore-runs/0044/48036879711.json`
 - `research/explore-runs/0044/48036879711.md`
+- `research/explore-runs/0044/48049798562.json`
+- `research/explore-runs/0044/48049798562.md`
 - `research/explore-runs/0045/48045835354.json`
 - `research/explore-runs/0045/48045835354.md`
+- `research/explore-runs/0045/48057534355.json`
+- `research/explore-runs/0045/48057534355.md`
+- `research/explore-runs/0046/48053554656.json`
+- `research/explore-runs/0046/48053554656.md`
+- `research/explore-runs/0046/48074363475.json`
+- `research/explore-runs/0046/48074363475.md`
 - `harness/failure-log.md`
 - `confirm/pap/0018-flood-blame.md`
 - `confirm/specs/0018-flood-blame.yaml`

@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0043 (`research/campaigns/0043-weather-mayors/`) starts when this pull request merges.",
+    "target": "01M9B1W31D7ZS3B9HARB79TZCW",
+    "to": "exploring"
+  },
+  "body_sha256": "06b35f05d5be0ec34c8266b4c976c24b9b04e8d25392d132e2d7c12d0be464c9",
+  "created_at": "2026-12-08T14:45:39.570123Z",
+  "entry_sha256": "51c5f96c98968f4e600577144130a462e9281938ef482b5615ffce9313cc6158",
+  "id": "01M9B1W35FVK1N35AA06DNV3FV",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W31D7ZS3B9HARB79TZCW"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0045-weather-and-the-mayors-party.md",
+    "sha256": "eeb734a4ea3ff4929878b8f0b539e82b7f097e838674a823c9221f3d4094a53e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEB0B62YSGZ2HZJPQK4AA"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

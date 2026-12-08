@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0014 (`research/campaigns/0014-incumbency-curse/`) starts when this pull request merges.",
+    "target": "01M9B1VRQ206F34X50SR1JZ26Y",
+    "to": "exploring"
+  },
+  "body_sha256": "6f4bb222acf0a3f4d46a152880aa3a1244d968e4e67e8decfee1d59ab82c0123",
+  "created_at": "2026-12-08T14:45:29.000216Z",
+  "entry_sha256": "e9ca32e0cb98383e99e0a32c6538acab45da41402e667973305f0dc11c6479cf",
+  "id": "01M9B1VRV4WWP07MW9ZVKYX31J",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VRQ206F34X50SR1JZ26Y"
+  },
+  "origin": {
+    "date": "2026-11-22",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0012-incumbency-curse.md",
+    "sha256": "bb78c98d2d0d9c080d7f738d64dbdb2699762d66ffc692ffa020592a4e251cb9"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE2E1RWTE4TEZN3V464ZH"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

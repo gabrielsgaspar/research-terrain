@@ -1,0 +1,174 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0027-brokers-neighbours",
+        "ledger_path": "research/campaigns/0027-brokers-neighbours/ledger.md",
+        "step": "s2",
+        "verdict": "killed"
+      }
+    ],
+    "diagnostics": {
+      "sample": {
+        "controls": {
+          "2016": {
+            "all": 1779,
+            "kept": 320
+          },
+          "2020": {
+            "all": 1604,
+            "kept": 179
+          },
+          "2024": {
+            "all": 1604,
+            "kept": 179
+          }
+        },
+        "n_clusters": 595,
+        "n_obs": 2958,
+        "no_neighbour": 1
+      }
+    },
+    "estimates": {
+      "cells": {
+        "2016": {
+          "e_m12": {
+            "control": 320,
+            "treated": 254
+          },
+          "e_m4": {
+            "control": 320,
+            "treated": 254
+          },
+          "e_m8": {
+            "control": 320,
+            "treated": 254
+          }
+        },
+        "2020": {
+          "e_m12": {
+            "control": 179,
+            "treated": 21
+          },
+          "e_m4": {
+            "control": 179,
+            "treated": 21
+          },
+          "e_m8": {
+            "control": 179,
+            "treated": 21
+          }
+        },
+        "2024": {
+          "e_m12": {
+            "control": 179,
+            "treated": 33
+          },
+          "e_m4": {
+            "control": 179,
+            "treated": 33
+          },
+          "e_m8": {
+            "control": 179,
+            "treated": 33
+          }
+        }
+      },
+      "estimates": {
+        "finite": true,
+        "placebo": {
+          "diff": {
+            "coef": 0.0009193443390524738,
+            "n_obs": 2958,
+            "n_towns": 595,
+            "p": 0.7078627997528804,
+            "se": 0.0024521873313245717
+          }
+        },
+        "trend": {
+          "diff": {
+            "coef": 0.000527608233617395,
+            "p": 0.7068651496411626,
+            "se": 0.0014022797944180715
+          }
+        }
+      },
+      "k1": {
+        "by_cohort": {
+          "2016": {
+            "all": 646,
+            "kept": 255
+          },
+          "2020": {
+            "all": 122,
+            "kept": 21
+          },
+          "2024": {
+            "all": 175,
+            "kept": 33
+          }
+        },
+        "towns_treated_all": 943,
+        "towns_treated_clean": 309
+      },
+      "placebo": {
+        "abs_coef": 0.0009193443390524738,
+        "fail": 0,
+        "p": 0.7078627997528804
+      },
+      "power": {
+        "baseline_share_health": 0.015277102387875139,
+        "mde_level": 0.006866124527708801,
+        "mde_share": 0.44943892849459366,
+        "se_placebo": 0.0024521873313245717
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0026/47395777638.json",
+        "sha256": "74027492181d0df1162695ab46c5f9338c0fe4fd808478cc6aa486c7632a350a"
+      },
+      {
+        "path": "research/explore-runs/0026/47395777638.md",
+        "sha256": "2b84eb88f26f9b2a7a26a91d17b52d07a468969e05f2a8d84cf557c12370c2ed"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47395777638",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "0d8980f31c0d6ce833e9b1934a725eb4d990dbe9",
+      "path": "explore/0026_brokers_nbr_gate.py"
+    },
+    "script_name": "0026_brokers_nbr_gate",
+    "status": "killed",
+    "terrain_run_id": "47395777638"
+  },
+  "body_sha256": "9e16e10cb5af8e2e65082136de8aba7b37e5d1b793a8fa0dee711b8293d041d5",
+  "created_at": "2026-12-08T14:45:58.934569Z",
+  "entry_sha256": "d785b43e154d1081acb2179b4461c154510314437dfbb8d5e904a669b6816dbc",
+  "id": "01M9B1WP2K1GP5DVJFCWA0P7J1",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VWXQME3JA3YAFY5JPDWY"
+  },
+  "origin": {
+    "date": "2026-12-04T18:16:13Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0026/47395777638.json",
+    "sha256": "74027492181d0df1162695ab46c5f9338c0fe4fd808478cc6aa486c7632a350a"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEQRY2BS7P7AW0504TB5J"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

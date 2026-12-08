@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "After amendments became mandatory (EC 86/2015) and Pix began (EC\n105/2019), deputies' money is a large part of what a mayor can spend in\nsome towns and a small part in others. If that money is why the mayor's\nparty stopped losing (the incumbency curse reversed), the reversal should\nbe larger where a given sum of amendment money weighs more in the town's\nbudget. The weight is fixed by the town's budget before 2008, so it\npredates every race used here.",
+    "datasets": [
+      "mayor_incumbency_panel",
+      "culture_spending_panel"
+    ],
+    "kill_criteria_text": [
+      "Weak exposure measure (gate): fewer than 95% of the exploration-half race rows of 2008-2020 have the money-weight exposure E (proposed by the designer w-money, confirmed by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05)).",
+      "No first stage (gate): E does not predict the weight of individual-amendment money in the town's budget over the term, 2016 and 2020 races: municipality-clustered F below 10 (same source).",
+      "Too little power (gate): the national design's minimum detectable effect (80% power, 5% two-sided, outcome variance at its 0/1 maximum, no outcome read) is above the effect worth knowing, 0.072 x the first-stage slope per SD of E (same source).",
+      "Pre-trend (main run): the national event study's lead (2008 against 2012, per SD of E) is larger than half the effect worth knowing (0.036 x b_fs) and its clustered p is below 0.05 (same source)."
+    ],
+    "post_hoc": false,
+    "prediction": "**The exposure E.** For each exploration-half town, E = -ln(mean yearly\ncommitted total spending, nominal reais, over the years of 2005, 2006 and\n2007 the town declared to the Tesouro with a total above 0)\n(`culture_spending_panel`, FINBRA years). Standardised over towns:\n`E_z`. A large E is a small budget, where a fixed sum of amendment money\nweighs more. It is an official accounting total (rule R-OFFICIAL), fixed\nbefore the 2008 election, so it predates every race of 2008-2020.\n\n**First stage (the gate; it reads no re-election outcome).** On the 2016\nand 2020 races (one row per race), the money weight M = `amend_after_total`\n(every author's individual-amendment payments, January e+1 to September\ne+4) divided by the term's budget (the mean yearly `total_spending` of\nthe declared years e+1 to e+4, times 3.75). A Poisson fit of M on `E_z`\nwith state x election fixed effects, errors clustered by town, gives\nb_fs: the proportional rise in the money weight per SD of E. If deputies\ngave towns money in proportion to their budgets, b_fs would be 0 and E\nwould measure no exposure. The prediction is b_fs > 0, F >= 10.\n\n**Main run (the reversal).**\n\n- **R1 (primary, national event study, alpha 0.05).** One row per race\n  and election (the winner's row of `mayor_incumbency_panel`, every\n  margin), elections 2008, 2012, 2016, 2020. Outcome `party_wins_next`\n  (the incumbent party wins at e+4). Regressor `E_z x post`, post = 2016\n  and 2020; town fixed effects and state x election fixed effects; errors\n  clustered by town. Predicted sign: positive.\n- **R2 (close races, Holm with R1).** The brief's preferred design: all\n  rows inside h = 0.135 (triangular kernel), 2016 and 2020 pooled, the\n  estimator of `explore/0012_incumbency_main.py` with `win x E_z` and its\n  margin terms; randomisation inference re-flipping races, 2,000 draws.\n  Predicted sign: positive.\n- **Descriptive:** the close-race triple difference (`win x E_z x post`,\n  2008-2020); the national event study per election (2008, 2016, 2020\n  against 2012); the share of the swing explained, R1 / (0.216 x b_fs);\n  R1 with terciles of E (top minus bottom).\n\n**Readings, declared before any run:**\n\n- **Supports the money link:** R1 > 0 with Holm p < 0.05, and the lead\n  did not fail.\n- **Against it:** R1's 95% upper bound is below the effect worth knowing\n  (0.072 x b_fs): money explains less than a third of the swing, in this\n  design.\n- **Anything else:** undecided, and the report says so.\n- R2 counts towards \"supports\" only if the gate found it powered (its\n  shortfall at or below 0); otherwise it is reported and kept for the\n  confirmation half.",
+    "question": "Does the money explain the reversal? Where a deputy's money weighs more in the town budget, did the mayor's party's re-election rise more after 2015? (post hoc)",
+    "related": [
+      "0014",
+      "0012"
+    ],
+    "terrain_id": "0031"
+  },
+  "body_sha256": "78319325f7c1d55309e6a0ea0c26c9441aae5136f87b41bf472070dabfb1ad51",
+  "created_at": "2026-12-08T14:45:34.527237Z",
+  "entry_sha256": "2865741e516d3ce10f03495c0c5d48bfbdcbea72d6106b3f17ca0ba74bc3959a",
+  "id": "01M9B1VY9H5T9ABSXKC1R244E8",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-05",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0031-money-weight-reversal.md",
+    "sha256": "8c2d33af41ac6db5390683b5abdc6d20f01e8d47bd72403a9f63e38ad6e15f6e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE70ZWB7DAJ1DH37S9R70"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (brief w-money of the planner, 2026-12-05).",
+    "target": "01M9B1VY9H5T9ABSXKC1R244E8",
+    "to": "proposed"
+  },
+  "body_sha256": "e733a5f8f70eac40c1751a262b971cf26021d20f89e837f364bbb45af8d21086",
+  "created_at": "2026-12-08T14:45:34.641422Z",
+  "entry_sha256": "8e56b4b0db90f98b04688d291d20fc23a3ba76ba7eb6046d12f44b496e6ce0d8",
+  "id": "01M9B1VYBMGCKBN0G1V3P4Q34R",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VY9H5T9ABSXKC1R244E8"
+  },
+  "origin": {
+    "date": "2026-12-05",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0031-money-weight-reversal.md",
+    "sha256": "8c2d33af41ac6db5390683b5abdc6d20f01e8d47bd72403a9f63e38ad6e15f6e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE736WT4JE3XCRFJ5N31J"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

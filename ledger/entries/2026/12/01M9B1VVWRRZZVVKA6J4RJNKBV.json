@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Owner data pull requests in preparation (the CNPJ acquire, the Census religion acquire, the panel build, the title rule); campaign 0023 to follow.",
+    "target": "01M9B1VVTJZPS9RX0M02VSW0FX",
+    "to": "exploring"
+  },
+  "body_sha256": "d50af565950ef184c4970d96b79d1a2dc4acc3d2f9d150ee3dafeb46b9eaaa0c",
+  "created_at": "2026-12-08T14:45:32.122399Z",
+  "entry_sha256": "1487ba4a186df20e653fb404d306d0bbd4f3132662534775d41c29c96881367c",
+  "id": "01M9B1VVWRRZZVVKA6J4RJNKBV",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VVTJZPS9RX0M02VSW0FX"
+  },
+  "origin": {
+    "date": "2026-12-03",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0022-churches.md",
+    "sha256": "d9fe1078ab9ba67560710af21b640d16132663c2d3ff4a4e7d53f48e9a703b91"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE4ZQ1K2AG1GJ8BK3FMX6"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

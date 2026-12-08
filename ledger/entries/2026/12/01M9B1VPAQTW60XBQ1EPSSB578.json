@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "parked after campaign 0004 (power gate k3: MDE 0.77 vs 0.25); may return as a secondary outcome of idea 0006.",
+    "target": "01M9B1VP6M0SMEF5501PTV0G8V",
+    "to": "parked"
+  },
+  "body_sha256": "3c594325826cc46bf9e3a76be15a11cb2fc3ce20b01b43003b6f4e6a085e6336",
+  "created_at": "2026-12-08T14:45:26.425778Z",
+  "entry_sha256": "435542cac32ab0692e2780b7581f9fcbd2b859e088ef684431b5e6e4c477e0cf",
+  "id": "01M9B1VPAQTW60XBQ1EPSSB578",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VP6M0SMEF5501PTV0G8V"
+  },
+  "origin": {
+    "date": "2026-11-10",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0005-enforcement-shielding.md",
+    "sha256": "0f6c7e9a55a6aa0bdc88e1d565928ede433e31776b5f890b527c38d1324fe5bd"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE05R640ZQ8KCMXWE7YVS"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

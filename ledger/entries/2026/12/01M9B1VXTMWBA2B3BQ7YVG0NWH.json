@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Idea 0017 (`research/ideas/0017-landowner-mayors.md`) asks whether a mayor who holds rural\nland makes the town collect less rural land tax (ITR). Campaign 0019\n(`research/campaigns/0019-landowner-mayors/report.md`) passed every kill rule on the\nexploration half, but its placebo jumped: log ITR per hectare of year e-1 is 0.233 log points\nhigher where the landholder narrowly won (randomisation p 0.064), more than the 0.15 effect the\ndesign is built to detect. The town's `at_risk` flag (no ITR agreement yet) also jumped\n(randomisation p 0.0325). The report leaves this as the one open validity question (decision 3,\noption B).\n\nThis idea asks only that question. Two readings:\n\n- **Sorting.** Landholders win close races in towns that were already on a different ITR path.\n  Then the close-race comparison is not as good as random, and H1 of idea 0017 is biased.\n- **Noise.** The e-1 jump is chance: one of several pre-election tests run by campaign 0019\n  came out near 5%.",
+    "datasets": [
+      "landowner_mayor_panel"
+    ],
+    "kill_criteria_text": [
+      "Sorting (gate): the mean of the jumps at the cutoff in three lagged outcomes (log ITR per hectare of year e-1, of the mean of e-3 to e, and of year e-5) is larger than 0.15 log points in absolute value and its randomisation p is below 0.05 (decision 0017 point 3; decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Main run: an estimate, standard error or p-value is not a finite number (library rule finite; decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "post_hoc": false,
+    "prediction": "Declared before any lagged outcome other than year e-1 was estimated (see Provenance).\n\n- **Sorting:** the jump is there in other years before the election too (the mean of e-3 to e,\n  and e-5), in the same direction, and the mean jump over the three is large and significant.\n  If towns differ in their path rather than their level, the e-1 jump is larger than the e-5\n  jump (the trend from e-5 to e-1 jumps too).\n- **Noise:** the other years show no jump of the same size; the mean jump is small or not\n  significant; narrower bandwidths and a donut (dropping races decided by less than 0.5\n  percentage points) do not show a growing jump.\n- **What this cannot say.** The placebo's standard error in campaign 0019 was 0.123 log\n  points, so a test of size 5% has little power against a true jump of 0.15. A pass is not\n  proof of no sorting.",
+    "question": "Landowner mayors: is the pre-election jump in rural land tax sorting or noise?",
+    "related": [
+      "0017"
+    ],
+    "terrain_id": "0029"
+  },
+  "body_sha256": "55c92bab5c35166d0584d3bc41df9e7ca9555a5154de82a0fe547ae2ad670b6b",
+  "created_at": "2026-12-08T14:45:34.037038Z",
+  "entry_sha256": "a18414956da3f9e720b11d5d7513c67e82e7e75cd115d82702d8c6a9ca815f82",
+  "id": "01M9B1VXTMWBA2B3BQ7YVG0NWH",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0029-landowner-sorting.md",
+    "sha256": "f306d9884eda59835bf42659dfbb4163d28df5dd1e7b3085919772a3832eb857"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE6JSM9AWV0Q4WCZ5Q9JH"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "#484 (the tick skips filing when an open issue has the same task marker)",
+      "hours_lost": "-",
+      "terrain_category": "plumbing",
+      "where": "0013 s5 (#456, #459)"
+    },
+    "role": "unrecorded",
+    "what": "The step was filed twice: the second tick's issue list did not yet show the issue the first tick had just filed."
+  },
+  "body_sha256": "9701e03b9009c48343f93b76a3a42eaeeb3f270e4f427bb0bfe95b07f94b7038",
+  "created_at": "2026-12-08T14:46:07.141471Z",
+  "entry_sha256": "c64bb61808c1197fffd5bb10fb5eec4d98ea6cb3d727af05c0e853531bab7f32",
+  "id": "01M9B1WY381AD09ZCQMHKMKYFR",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-24",
+    "date_kind": "date of the failure log's section",
+    "path": "harness/failure-log.md",
+    "sha256": "eec8db2e8fe63401d181ab8d48e63b4a574456a7a23f5ad82903a468c4592aaa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEVCT5586ZG0FN6Y1P3ZB"
+  ],
+  "type": "agent_failure",
+  "visibility": "process"
+}

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "parked at design. Gabriel's rule k3 was met by computation from design counts and campaign 0013's run record, before any data of this idea was read; no campaign was opened (planner, on Gabriel's delegation).",
+    "target": "01M9B1VT8XGDHTHE25253WX8HZ",
+    "to": "parked"
+  },
+  "body_sha256": "1de6cbf48f4c75d6cd3203d502b4564891f7bdac27807e7d32dc9fed827e235c",
+  "created_at": "2026-12-08T14:45:30.529991Z",
+  "entry_sha256": "9c58a0db2158e85f5929ee88229308e050b96017635a35129ea18fa9e0151ee6",
+  "id": "01M9B1VTB02J1XSFF7TCBP0R0E",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VT8XGDHTHE25253WX8HZ"
+  },
+  "origin": {
+    "date": "2026-12-03",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0016-strategic-vagueness.md",
+    "sha256": "6f6f4bf15f7af8b7a83906d4e8298f4a1aba0eb3ef7553250dc02da71956b9a5"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE3R528QAWEM2V91GEDQB"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}
