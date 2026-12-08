@@ -1,9 +1,9 @@
 ---
 id: "0035"
 title: "Disasters in the base: do federal deputies speak for, send money to and win votes in their base towns after extreme rain?"
-status: exploring
+status: dead
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-08
 datasets:
   - rain_exposure
   - tse_general
@@ -316,6 +316,7 @@ outside the repository; names were used in memory only.
   (an owner acquire) before it can be drafted.
 - 2026-12-07: exploring. Campaign 0036 (`research/campaigns/0036-disasters-in-the-base/`)
   starts when this pull request merges.
+- 2026-12-08: dead, the recommendation of campaign 0036's close-out report (`research/campaigns/0036-disasters-in-the-base/report.md`); Gabriel accepts it by approving this pull request. The gate survived (MDE share 0.1689); the main run on the exploration half was killed by its precise-null rule: the effect on attention is -0.04668 of the base rate (95% interval -0.1974 to 0.104), with an upper bound below 0.25.
 
 ## Log
 

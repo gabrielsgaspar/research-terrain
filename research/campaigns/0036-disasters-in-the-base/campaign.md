@@ -1,7 +1,7 @@
 ---
 id: "0036"
 title: "Disasters in the base: do federal deputies name, pay and win votes in their base towns after extreme rain?"
-status: active           # set by the planner on 2026-12-07; decided under Gabriel's delegation of 2026-12-07
+status: done             # set by the planner on 2026-12-07; decided under Gabriel's delegation of 2026-12-07
 idea: "0035"
 owner: gabrielsgaspar
 created: 2026-12-07
