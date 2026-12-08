@@ -103,17 +103,28 @@ def simulate(seed, b_d=0.04, b_p=0.0, b_g=0.0, towns=TOWNS, n_dep=8, noise=0.05,
 
     Payment is drawn as a Bernoulli of a probability that adds the effects to the base rate.
     Effects are large in sample (many rows) so a 3-SE check is meaningful. Towns have a random
-    eligibility in each mayor term.
+    eligibility in each mayor term; pm intercepts correlate with it and deputy-year effects
+    are added, so the fixed effects have work to do.
     """
     rng = np.random.default_rng(seed)
     elig = {(t, term): bool(rng.random() < 0.5) for t in towns for term in (2016, 2020)}
+    dyear_fx = {
+        (dep, y): float(rng.normal(0, noise))
+        for dep in range(1, n_dep + 1)
+        for y in range(2017, 2025)
+    }
+    pm_fx = {}
     rows = []
     for dep in range(1, n_dep + 1):
         for t in towns:
             for year in range(2017, 2025):
                 term = 2016 if year <= 2020 else 2020
                 e = elig[(t, term)]
-                prob = p_base + 0.05 * (year % 3) + float(rng.normal(0, noise)) * 0
+                # A pair-term intercept correlated with eligibility, constant inside the pm cell.
+                cell = (dep, t, term, (year - 2017) // 2)
+                if cell not in pm_fx:
+                    pm_fx[cell] = 0.08 * e + float(rng.normal(0, noise))
+                prob = p_base + 0.05 * (year % 3) + pm_fx[cell] + dyear_fx[(dep, year)]
                 prob += b_d * (e and year in (2020, 2024))
                 prob += b_p * (e and year in (2017, 2021))
                 prob += b_g * (e and year in (2018, 2022))
