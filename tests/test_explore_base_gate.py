@@ -467,8 +467,9 @@ def test_votes_block_by_hand():
     assert bg.votes_block(pairs.head(0))["mde_pp"] == 99
 
 
-def test_votes_block_is_powered_when_the_mde_is_small():
-    rng = np.random.default_rng(1)
+@pytest.mark.parametrize("seed", SEEDS)
+def test_votes_block_is_powered_when_the_mde_is_small(seed):
+    rng = np.random.default_rng(seed)
     n = 40_000
     pairs = pl.DataFrame(
         {
@@ -526,8 +527,9 @@ def test_results_keys_and_finite_flag(seed):
     assert bad["link"]["speech_share_min"] is None
 
 
-def test_99_counts_as_finite_but_other_nonfinite_values_do_not():
-    frames = random_frames(1)
+@pytest.mark.parametrize("seed", SEEDS)
+def test_99_counts_as_finite_but_other_nonfinite_values_do_not(seed):
+    frames = random_frames(seed)
     frames["pre_pair_years"] = frames["pre_pair_years"].with_columns(pl.lit(False).alias("mention"))
     out = results_of(frames)
     assert out["power"]["mde_share"] == 99
@@ -535,8 +537,9 @@ def test_99_counts_as_finite_but_other_nonfinite_values_do_not():
     assert not bg._all_finite({"x": float("inf")})
 
 
-def test_summary_and_json_round_trip(tmp_path):
-    out = results_of(random_frames(2))
+@pytest.mark.parametrize("seed", SEEDS)
+def test_summary_and_json_round_trip(tmp_path, seed):
+    out = results_of(random_frames(seed))
     text = bg.summarize(out)
     assert "2011-2014" in text and "2003-2010" in text
     assert "Nothing here is a finding" in text
