@@ -1,0 +1,88 @@
+{
+  "benchmark": {
+    "eventos": 0.029558226925555587,
+    "maquinas": 0.03947796293030816,
+    "n": 19026,
+    "obras": 0.22362152324712115,
+    "weighted": 0.16762824818985808
+  },
+  "coverage": {
+    "mean_x": {
+      "eventos": 5.379462990040607,
+      "maquinas": 6.647051249977811,
+      "obras": 28.477778476329785
+    },
+    "panel_towns": 2783,
+    "plans": {
+      "CIENTE": 26356,
+      "IMPEDIDO": 2276,
+      "Impedido por Rejeição do Plano de Trabalho": 244
+    },
+    "reported_by_year": {
+      "2020": 2776,
+      "2021": 2778,
+      "2022": 2775,
+      "2023": 2776,
+      "2024": 2773
+    },
+    "reported_share": 0.9992813510600072,
+    "reported_towns": 2781,
+    "rows_dropped_population": 0,
+    "rows_f": 41634,
+    "share_treated": {
+      "eventos": 0.1767545755872604,
+      "maquinas": 0.1535523850698948,
+      "obras": 0.4587116299178556
+    },
+    "towns_f": 2781,
+    "visible_towns": 2601,
+    "visible_towns_by_year": {
+      "2020": 557,
+      "2021": 1274,
+      "2022": 1747,
+      "2023": 1906,
+      "2024": 2026
+    }
+  },
+  "estimates": {
+    "finite": true
+  },
+  "idea": {
+    "benchmark": 0.17,
+    "mde": 0.165,
+    "se": 0.0587
+  },
+  "power": {
+    "margin": 0.6580543693308616,
+    "mde": 0.1645135923327154,
+    "n": 41208,
+    "n_fit": 41199,
+    "rows_null_lag": 0,
+    "se": 0.058721609205064605,
+    "towns": 2780
+  },
+  "power_alt": {
+    "mde": 0.181508398701664,
+    "n": 41208,
+    "n_fit": 41199,
+    "se": 0.06478774856754868
+  },
+  "power_lead": {
+    "mde": 0.08229113194011231,
+    "n": 32916,
+    "n_fit": 32913,
+    "rows_null_lead": 0,
+    "se": 0.02937306044023898
+  },
+  "power_same_year": {
+    "mde": 0.11783235435228402,
+    "n": 41208,
+    "n_fit": 41199,
+    "se": 0.042059171925404086
+  },
+  "thresholds": {
+    "mde_max": 0.2,
+    "reported_share_min": 0.95,
+    "visible_towns_min": 1500
+  }
+}
