@@ -1,7 +1,7 @@
 ---
 id: "0046"
 title: "Do towns rebuild after extreme rain? Spending on public safety, urban works, housing, sanitation and transport in the year of the shock, 2019-2024"
-status: proposed
+status: exploring
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -178,6 +178,9 @@ it). The shock is computed in the explore script with the p99 rule.
 - 2026-12-08: proposed (worker w-ideas7, wave 10; decided by the planner
   under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Not post
   hoc.
+- 2026-12-08: exploring. Campaign 0044
+  (`research/campaigns/0044-rebuilding-after-rain/`) starts when this pull
+  request merges.
 
 ## Log
 
