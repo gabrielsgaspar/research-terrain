@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "In the April-May 2024 floods in Rio Grande do Sul, voters whose polling\nplace was flooded changed their vote for the mayor's party in October\n2024 differently from voters at dry polling places in the same town. The\nsign says whether voters punish a disaster (blind retrospection) or reward\nthe response to it. A second part asks the same of the federal\nincumbent's party (PT) and the governor's party in the 2026 general\nelection, against 2022.",
+    "datasets": [
+      "polling_places",
+      "polling_stations_geocoded",
+      "municipalities",
+      "section_votes",
+      "tse_results",
+      "tse_candidates"
+    ],
+    "kill_criteria_text": [
+      "Scale (k1): fewer than 150 flooded exploration-half polling places with a 2020-2024 panel_id, or fewer than 10 exploration-half towns with at least 5 flooded and 5 dry places (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Power (k2): the minimum detectable effect on the 2020-2024 change in the mayor's-party vote share is above 3 percentage points, computed from the 2016-2020 within-town spread, with no outcome of this idea read (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Placebo (k3): the 2016-2020 flooded-dry gap in the same comparison is above 2 percentage points and significant at 5% (decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "post_hoc": false,
+    "prediction": "Declared before any vote was read; never tested, because the idea was\nparked at the counts check.\n\n- Blind retrospection: the mayor's party loses vote share at flooded\n  polling places, relative to dry places in the same town.\n- Rewarding relief and competence: it gains. Bechtel and Hainmueller\n  (2011) found about +7 percentage points for the incumbent in flooded\n  districts after the 2002 Elbe flood.\n- Blame across levels: if voters blame the level that controls the\n  failure, the city (pumps and dikes) loses and the federal government\n  (the R$ 5,100 Auxílio Reconstrução) gains, or at least loses less.",
+    "question": "Who gets blamed for a climate disaster? The 2024 Rio Grande do Sul floods at the polling place",
+    "terrain_id": "0018"
+  },
+  "body_sha256": "c3d4239d8e4ce3d4f37f330b95d89f4eb6437c2db016cd1e40fbfbc9b41f8311",
+  "created_at": "2026-12-08T14:45:30.931384Z",
+  "entry_sha256": "a5a1e9a528e631ce09f7b5d741c3ec5ac7f1dc331b11df7206129cf626ff1537",
+  "id": "01M9B1VTSS5V8W3M5B6VJ18VKA",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-03",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0018-flood-blame.md",
+    "sha256": "4d6c83d35f2da765f9ed4b1621b854f8e2089fb5fa7f3992822034781236d3e2"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE41Q2VWQ8V6SFZG4WGVD"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

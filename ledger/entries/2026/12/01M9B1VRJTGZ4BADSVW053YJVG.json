@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0012's close-out report (`research/campaigns/0012-who-gains-from-pix/report.md`); Gabriel accepts it by approving this pull request. The gate found no balanced mayoral window (0.5% fails on `fin_higher_ed`); the smallest cycle had 58 races, the H1 MDE was 0.735 and the placebo jump 0.0852, so kill rules k1 to k4 were met and no fork ran.",
+    "target": "01M9B1VRCSQYNT00NB9MXXAG63",
+    "to": "dead"
+  },
+  "body_sha256": "524671a6efa0948749f3b450ca49b3a0128b09ea39d5f3a5e1fb8c6e9de9868d",
+  "created_at": "2026-12-08T14:45:28.734209Z",
+  "entry_sha256": "a6613fcfb734918385701bf527d1e983f74ff7de8f7efc0ffdb59110bce20e95",
+  "id": "01M9B1VRJTGZ4BADSVW053YJVG",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VRCSQYNT00NB9MXXAG63"
+  },
+  "origin": {
+    "date": "2026-11-20",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0011-who-gains-from-pix.md",
+    "sha256": "ca5ebdb65c3ff8f2347ca5acc7982600223b32508c3d5f6a3a77f4c34ed3240d"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE27PERGMDEPWBBF1FSNC"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "parked, which campaign 0006's report recommended (decision 1, option B, `research/campaigns/0006-geography-of-representation/report.md`). Gabriel accepts it by merging this pull request.",
+    "target": "01M9B1VPEC5ZC6GWMKCGPD2M3Z",
+    "to": "parked"
+  },
+  "body_sha256": "8a294741e60a0ee5528bc35984d3268e6c8cdac9d983a65370f44fcbe19a7f22",
+  "created_at": "2026-12-08T14:45:26.689723Z",
+  "entry_sha256": "0d42e36f85dfc26c6ac16b49897253a4d2d0bf661cc2897f81877e347c218e4e",
+  "id": "01M9B1VPJRJJ7H2B5BNG75CFEH",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VPEC5ZC6GWMKCGPD2M3Z"
+  },
+  "origin": {
+    "date": "2026-11-11",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0006-geography-of-representation.md",
+    "sha256": "3af0b3328a73fb8636f232302b00e90e9aaa1a1df9cc08ad2df729290642baf5"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE0EP66VAH2NYH76DJKE3"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

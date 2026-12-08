@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Many council candidates put a service they personally deliver into their\nballot name: \"da Ambulância\", \"do Posto\", \"da Saúde\", \"do Transporte\",\n\"da Farmácia\". They sell access to a service the state does not deliver\nwell. When the state starts delivering that service to everyone, the\nmarket for such brokers shrinks: fewer of them run, and they get fewer\nvotes. The test is the arrival of SAMU 192, the federal mobile emergency\nservice, whose ambulances reached towns in a staggered rollout from 2004.",
+    "datasets": [
+      "tse_candidates",
+      "tse_results",
+      "municipalities",
+      "datasus_cnes_st",
+      "samu_panel"
+    ],
+    "kill_criteria_text": [
+      "Scale (k1): fewer than 1,000 health-service-claim candidacies (councillor and mayor, rule-based keyword measure) in some cycle 2008-2024 on the exploration half. If health alone fails, the gate reports the all-service count and the planner decides (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Treatment coverage (k3): the SAMU municipality-year panel covers less than 80% of exploration-half town-years 2005-2024 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Treated towns (k4): fewer than 300 exploration-half towns first treated 2012-2023, towns with a unit by December 2011 left out (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Measure (k2, at the labelling step, decision 0018): classifier macro-F1 below 0.80 or two-pass kappa below 0.70 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Main run: the minimum detectable effect at 80% power is above 25% of the baseline health-service-claim share (library rule power_mde_share), or an estimate is not finite (decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "post_hoc": false,
+    "prediction": "Declared before any outcome of this idea was read.\n\n- After the first SAMU ambulance is based in a town, the share of its\n  candidacies with a health-service-claim ballot name falls, and so does\n  their share of the council vote.\n- Other-service names (transport, water) in the same town do not fall,\n  or fall less. They are the within-town control.\n- Against the idea: no fall in health names after SAMU, or the same fall\n  in other-service names (a general decline of service names, not\n  crowd-out).\n\nThe parameter is how far the supply of, and votes for, personal service\nbrokers respond to universal public provision.",
+    "question": "Brokers on the ballot: does the state crowd out 'Zé da Ambulância'?",
+    "terrain_id": "0021"
+  },
+  "body_sha256": "aa540695e31f0b6df482a4fd159a9b3329c60dab69675bc75d2fd7f7624072e4",
+  "created_at": "2026-12-08T14:45:31.670730Z",
+  "entry_sha256": "a185dd419b0a687d59cf70272211a8bee7914fa4df34c092c7974a3641f56da0",
+  "id": "01M9B1VVGMC3AEPT95R9Z430JX",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-03",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0021-brokers-on-the-ballot.md",
+    "sha256": "620ecb561f23e90185824494a261504d1f80e8b5b89f201adfac92c1dccb9275"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE4PNKZM2YAQMM2TKX6V9"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

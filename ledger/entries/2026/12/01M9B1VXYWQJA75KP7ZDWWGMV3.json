@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked; campaign 0030 stopped before it ran (R-POWER, decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Power pre-check: the smallest effect worth knowing is the 0.15 log-point jump this idea's gate tests (idea 0017's k2 effect size); the minimum detectable jump at 80% power, 5% two-sided, is 2.8016 x 0.123 = 0.345 log points, from the e-1 placebo's SE of 0.123 in `research/campaigns/0019-landowner-mayors/report.md`, over twice 0.15. Averaging three correlated lags cannot close that gap. The idea is also post hoc (formed after campaign 0019's placebo), and the parent H1 had the wrong sign.",
+    "target": "01M9B1VXTMWBA2B3BQ7YVG0NWH",
+    "to": "parked"
+  },
+  "body_sha256": "df402c72651c7a2680c2ac84e656efcd277f0e99a78792e136373cd0e42289cf",
+  "created_at": "2026-12-08T14:45:34.236545Z",
+  "entry_sha256": "cd0126473ca7e94f3719aa098d3df7eac716d46451436eb6a693cb733308feee",
+  "id": "01M9B1VXYWQJA75KP7ZDWWGMV3",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VXTMWBA2B3BQ7YVG0NWH"
+  },
+  "origin": {
+    "date": "2026-12-05",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0029-landowner-sorting.md",
+    "sha256": "f306d9884eda59835bf42659dfbb4163d28df5dd1e7b3085919772a3832eb857"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE6Q97KZ750MB9C6SRZTZ"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

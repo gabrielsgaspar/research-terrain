@@ -1,0 +1,147 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0026-pentecostal-culture",
+        "ledger_path": "research/campaigns/0026-pentecostal-culture/ledger.md",
+        "step": "s6 (f1)",
+        "verdict": "killed (fork)"
+      }
+    ],
+    "diagnostics": {
+      "coverage": {
+        "town_years": 41745,
+        "town_years_reported": 40704,
+        "towns": 2783
+      }
+    },
+    "estimates": {
+      "counts": {
+        "by_election": {
+          "e2008": 76,
+          "e2012": 103,
+          "e2016": 103,
+          "e2020": 174
+        },
+        "by_party": {
+          "p10": 252,
+          "p20": 204
+        },
+        "races_all": 841,
+        "races_h": 456,
+        "with_pre_change": 432,
+        "with_share_lag": 447
+      },
+      "estimates": {
+        "finite": true
+      },
+      "placebo": {
+        "b": 0.003255677907770572,
+        "fail": 0,
+        "n_units": 447,
+        "ri_p": 0.2288855572213893,
+        "sd": 0.012001454113766876,
+        "se": 0.0025425828008986055
+      },
+      "power": {
+        "mde": 0.007586078788042427,
+        "mde_sd": 0.720811984854524,
+        "mean_y": -0.0002757744369989145,
+        "n_units": 432,
+        "sd_b": 0.0027093138528722954,
+        "sd_change": 0.011126170392854337,
+        "sd_y": 0.01052435163043726
+      },
+      "validity": {
+        "covariates": {
+          "fin_age": {
+            "b": -0.9361361894434158,
+            "ri_p": 0.6481759120439781,
+            "se": 2.0839478901713804,
+            "units": 456
+          },
+          "fin_female": {
+            "b": 0.04897405097528708,
+            "ri_p": 0.4577711144427786,
+            "se": 0.0664580168387914,
+            "units": 456
+          },
+          "fin_higher_ed": {
+            "b": 0.0844460952322245,
+            "ri_p": 0.3793103448275862,
+            "se": 0.0937296279550638,
+            "units": 456
+          },
+          "ln_pop": {
+            "b": 0.15815131208300406,
+            "ri_p": 0.4567716141929036,
+            "se": 0.19662836354528543,
+            "units": 456
+          },
+          "ln_spend_pc_lag": {
+            "b": -0.10851927362314089,
+            "ri_p": 0.11144427786106946,
+            "se": 0.06429963113944297,
+            "units": 447
+          },
+          "party_held_mayor_lag": {
+            "b": -0.1333296587886097,
+            "ri_p": 0.04897551224387806,
+            "se": 0.06329643556114008,
+            "units": 456
+          }
+        },
+        "min_p": 0.04897551224387806,
+        "min_p_covariate": "party_held_mayor_lag",
+        "omnibus_p": 0.25087456271864067
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0025/47323875245.json",
+        "sha256": "3209be427ba4bacc98089f9605a16e29866ac28859d307b9d0f024e5bd34b9e1"
+      },
+      {
+        "path": "research/explore-runs/0025/47323875245.md",
+        "sha256": "33e86c00b64016357c696b239bee88f44328416fde929e680800f6df151fd386"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47323875245",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "eea83876d9c706d462d7ef5d794719c69cc1b7cc",
+      "path": "explore/0025_culture_gate_change_f1.py"
+    },
+    "script_name": "0025_culture_gate_change_f1",
+    "status": "killed",
+    "terrain_run_id": "47323875245"
+  },
+  "body_sha256": "060e466c38eaefd213e77a8632b37693dbe5a8197f109c6809c88fedff0f3377",
+  "created_at": "2026-12-08T14:45:58.697947Z",
+  "entry_sha256": "20cabe9edf6eaad29471b8a6d29a415b7d7b36b3539d608b3a337b3b5eec54ff",
+  "id": "01M9B1WNVABDTVGBPNKX1YXT0C",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VWMYXWPY53EBB6ZQFM9S"
+  },
+  "origin": {
+    "date": "2026-12-04T11:18:05Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0025/47323875245.json",
+    "sha256": "3209be427ba4bacc98089f9605a16e29866ac28859d307b9d0f024e5bd34b9e1"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEQM34TGX4A6SSGJ80NCV"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

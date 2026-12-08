@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "spec",
+    "details": {
+      "fixed_by": "#435 (fork evidence files)",
+      "hours_lost": "-",
+      "terrain_category": "spec",
+      "where": "0011"
+    },
+    "role": "unrecorded",
+    "what": "Fork proposals were refused for citing only a contract."
+  },
+  "body_sha256": "c962b85018ec3e8ae4907e1555a804ccfe5d7433ae6145e7123a903b5052ff9c",
+  "created_at": "2026-12-08T14:46:07.996812Z",
+  "entry_sha256": "b8efceb93cbf61f4ae55657e70808bb6bcdd2289ce5c2b59b4cc72cbb5ce68d6",
+  "id": "01M9B1WYXSFMG26EGP99QEDP9F",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-24",
+    "date_kind": "date of the failure log's section",
+    "path": "harness/failure-log.md",
+    "sha256": "eec8db2e8fe63401d181ab8d48e63b4a574456a7a23f5ad82903a468c4592aaa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEWAFKCH0Y45FSJSYXBFA"
+  ],
+  "type": "agent_failure",
+  "visibility": "process"
+}

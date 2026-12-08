@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (Gabriel's brief, 2026-11-22).",
+    "target": "01M9B1VS80G1DW13QC46HG6G5J",
+    "to": "proposed"
+  },
+  "body_sha256": "7f3cd16a57786951c9692d8e17005a5741ccb83d963bbf05f9c69ecec827669e",
+  "created_at": "2026-12-08T14:45:29.472011Z",
+  "entry_sha256": "c773f2adc3b2e44c6222095c0627d8925b1778e4fe44f59b7e3e666ff97d36bd",
+  "id": "01M9B1VSA3HG2NEB9PV7C90QTV",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VS80G1DW13QC46HG6G5J"
+  },
+  "origin": {
+    "date": "2026-11-22",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0013-what-allies-get.md",
+    "sha256": "cef2a684d0c58d631b39759dd60a77c57213f7d968f8c6337afc3b78283874d3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE2TY0V16J4F2W122SFSY"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

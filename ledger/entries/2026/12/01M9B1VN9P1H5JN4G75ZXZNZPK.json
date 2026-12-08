@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked (Gabriel's choice). Campaigns 0002 and 0003 finished and none is active; current work is on amendments and Pix (ideas 0010 to 0013). The pre-analysis plan draft (`harness/drafts/pap-draft.md`) stays for a possible return.",
+    "target": "01M9B1VN3HMS67HD8Q80Z9X8D8",
+    "to": "parked"
+  },
+  "body_sha256": "0043417c6ef0926d2587627f232e0e95dff87d8feff3f379dee3c9018aa0b73e",
+  "created_at": "2026-12-08T14:45:25.368821Z",
+  "entry_sha256": "9e819c012b0081251c8750a2666a426a9ca94b440be02e2fb22c6c08c7dd332f",
+  "id": "01M9B1VN9P1H5JN4G75ZXZNZPK",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VN3HMS67HD8Q80Z9X8D8"
+  },
+  "origin": {
+    "date": "2026-11-23",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0001-electoral-strongholds.md",
+    "sha256": "6d1f0b1d48d63fde3a4873d843ac459825cd8940901bccb012ceaf8a4ec3e296"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWDZAYE87A8WYRQWVVCP42"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

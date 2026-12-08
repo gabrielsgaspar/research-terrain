@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0008 (`research/campaigns/0008-gold-ballot-yes-no/`) starts when this pull request merges.",
+    "target": "01M9B1VQ1N5KQJV7B13SEYFP5W",
+    "to": "exploring"
+  },
+  "body_sha256": "5811a99dc2cc391209153dc07ace74cf6a3fe4ef6d61053db78d1bfda7a2a850",
+  "created_at": "2026-12-08T14:45:27.290121Z",
+  "entry_sha256": "496b98737e61f55392788518dc393cee9c9cadaaa619f4e4bd945b12ae91fa53",
+  "id": "01M9B1VQ5V0TB76G75GVRG1ZN3",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VQ1N5KQJV7B13SEYFP5W"
+  },
+  "origin": {
+    "date": "2026-11-13",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0008-gold-ballot-yes-no.md",
+    "sha256": "cab36b9553c8ed6e248a1d5b698ca7f3b038162d50589f3759e4b229c3c8ec43"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE0WEYPHRD2QHE9AB5NBS"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "promising",
+    "reason": "exploring. Campaign 0013 (`research/campaigns/0013-amendments-mechanisms/`) starts when this pull request merges.",
+    "target": "01M9B1VQVTFT8HE90C5JE0VDVP",
+    "to": "exploring"
+  },
+  "body_sha256": "638845566a57b066e64132409c2f4446cd3e9bf4bf27bd16f910fda12ec123e5",
+  "created_at": "2026-12-08T14:45:28.324643Z",
+  "entry_sha256": "506ac2d56b5ffe191b5f2930c5608d33f62d6ff2e2b082af8fb6e0b5d65d96e7",
+  "id": "01M9B1VR62AZ1S79SE40YCX26F",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VQVTFT8HE90C5JE0VDVP"
+  },
+  "origin": {
+    "date": "2026-11-22",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0010-amendments-share-of-quota.md",
+    "sha256": "8d53314575d7f365cbb9e4d6d09f3de73c9bc300dbcda4e25578603529d12825"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE1T1K4SEPM6WGCBMS0RK"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

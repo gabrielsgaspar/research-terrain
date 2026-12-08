@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0032 (`research/campaigns/0032-money-weight-post-hoc/`) starts when this pull request merges.",
+    "target": "01M9B1VY9H5T9ABSXKC1R244E8",
+    "to": "exploring"
+  },
+  "body_sha256": "883644834351993c74a4a29608b579fd84d611791fa1aa4ab14a7f228c4360cb",
+  "created_at": "2026-12-08T14:45:34.708025Z",
+  "entry_sha256": "685b2432d42c95dac93f1ed3adec5f5887093daf929c6e8fdd7a3082128cb905",
+  "id": "01M9B1VYFR61MDR5YNQDM4R99N",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VY9H5T9ABSXKC1R244E8"
+  },
+  "origin": {
+    "date": "2026-12-05",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0031-money-weight-reversal.md",
+    "sha256": "8c2d33af41ac6db5390683b5abdc6d20f01e8d47bd72403a9f63e38ad6e15f6e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE75F935QQQ87BW7C3551"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

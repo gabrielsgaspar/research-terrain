@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas5). Passes R-POWER with margin (0.0258 inflated against 0.0393). No campaign file written.",
+    "target": "01M9B1W20G5AS00J08PJ71K9BZ",
+    "to": "proposed"
+  },
+  "body_sha256": "35053923be4adb743afcc93ed09616eaad6cd8be9252c3a47d5881ec04fd6536",
+  "created_at": "2026-12-08T14:45:38.453945Z",
+  "entry_sha256": "19c236e5815812fc3c78a6ecd6d2dcc6b8b567368b9b84926c205b1d0c70af1b",
+  "id": "01M9B1W22E1C1GBNYT8KAXGR2E",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W20G5AS00J08PJ71K9BZ"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0042-money-for-mayors-who-can-run.md",
+    "sha256": "a8e6bd0c755c2775c0b9c56d508361d29558ffffc83796da887446094cbdc862"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEA7JST1KHF56MHWQENA4"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

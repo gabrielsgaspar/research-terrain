@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0040 (`research/campaigns/0040-mayors-who-can-run/`) starts when this pull request merges.",
+    "target": "01M9B1W20G5AS00J08PJ71K9BZ",
+    "to": "exploring"
+  },
+  "body_sha256": "bd2b5c7abaf12564f1c8fdf35d9b7b3dfa53cfd65e826ae976c7d9bfa5176069",
+  "created_at": "2026-12-08T14:45:38.520174Z",
+  "entry_sha256": "42ec5401d44219f817166ea59dbeefa0a136eca3678ca501236ed6bb9903b0ac",
+  "id": "01M9B1W24HX9GEPV6F95994NGG",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W20G5AS00J08PJ71K9BZ"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0042-money-for-mayors-who-can-run.md",
+    "sha256": "a8e6bd0c755c2775c0b9c56d508361d29558ffffc83796da887446094cbdc862"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEA9R8GS1Z9BK0D7HRDPE"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

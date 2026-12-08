@@ -1,0 +1,146 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0018-same-show-different-price",
+        "ledger_path": "research/campaigns/0018-same-show-different-price/ledger.md",
+        "step": "s2",
+        "verdict": "killed"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "one_show": 3481,
+        "rows": 9751,
+        "towns": 199,
+        "years": {
+          "2013": 438,
+          "2014": 502,
+          "2015": 543,
+          "2016": 454,
+          "2017": 499,
+          "2018": 543,
+          "2019": 662,
+          "2020": 158,
+          "2021": 241,
+          "2022": 1023,
+          "2023": 1241,
+          "2024": 1498,
+          "2025": 1949
+        }
+      }
+    },
+    "estimates": {
+      "k1": {
+        "bundle_share": 0.17290023653735692,
+        "share_literal": 0.5152880242128458,
+        "share_single": 0.690873416963615,
+        "share_strict": 0.5130074493402443
+      },
+      "k2": {
+        "artists_5_in_12": 50,
+        "keys": 1479,
+        "one_show_rows": 3481
+      },
+      "k3": {
+        "matched_share": 1.0
+      },
+      "power": {
+        "buyers_per_cell_mean": 1.0439709882139618,
+        "cells_out_both": 37,
+        "cells_pre_both": 3,
+        "mde_sigma_0_3": 0.8558249024869597,
+        "mde_sigma_0_5": 1.4263748374782663,
+        "mde_sigma_0_7": 1.9969247724695727,
+        "mde_sigma_1283": 3.660077832969231,
+        "s_out": 18.833333333333332,
+        "s_pre": 1.6666666666666665
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "k1.share_single",
+        "id": "k1",
+        "met": true,
+        "observed": 0.690873416963615,
+        "op": "<",
+        "says": "One-show commitments hold less than 80% of the reais of exploration-half single-show attempts (artist, date and fee present)",
+        "value": 0.8
+      },
+      {
+        "field": "k2.artists_5_in_12",
+        "id": "k2",
+        "met": true,
+        "observed": 50,
+        "op": "<",
+        "says": "Fewer than 100 artists have at least 5 public shows within 12 consecutive months in the exploration half",
+        "value": 100
+      },
+      {
+        "field": "k3.matched_share",
+        "id": "k3",
+        "met": false,
+        "observed": 1.0,
+        "op": "<",
+        "says": "Commitments matched to an IBGE municipality hold less than 95% of the reais",
+        "value": 0.95
+      },
+      {
+        "field": "power.mde_sigma_1283",
+        "id": "k4",
+        "met": true,
+        "observed": 3.660077832969231,
+        "op": ">",
+        "says": "The design cannot detect a 10% election-year premium: MDE of D1 at sigma 1.283 above ln 1.10",
+        "value": 0.09531
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0015/47175180511.json",
+        "sha256": "77ef9e26bf88acfa965578af699091da8a166d0e373bd885d62eb7c323a325ed"
+      },
+      {
+        "path": "research/explore-runs/0015/47175180511.md",
+        "sha256": "7839e80ea9440acc07da7771361772bf5ce2f451eb7a712ad9d4b137c090c74b"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47175180511",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "5fdf3ce6ccdaa994a81b349ff9660e905f8cc331",
+      "path": "explore/0015_shows_gate.py"
+    },
+    "script_name": "0015_shows_gate",
+    "status": "killed",
+    "terrain_run_id": "47175180511"
+  },
+  "body_sha256": "cf97bfad32bc1ed86f0d42229717ae25c685d6d982d23a0beeaa29fdc1df4bdc",
+  "created_at": "2026-12-08T14:45:53.861172Z",
+  "entry_sha256": "a5bc0b8d48d669ec9778f2bb852bcc174a2c0991ed622a01c311e42886e04f49",
+  "id": "01M9B1WH42HTZER3J8TK3PZ88W",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VSXNYGAE97XHQSSNQ8Q2"
+  },
+  "origin": {
+    "date": "2026-12-03T18:35:24Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0015/47175180511.json",
+    "sha256": "77ef9e26bf88acfa965578af699091da8a166d0e373bd885d62eb7c323a325ed"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEMMQNWQ4W7YQ35MP601B"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

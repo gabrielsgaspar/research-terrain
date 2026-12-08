@@ -1,0 +1,269 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "diagnostics": {
+      "counts": {
+        "bandwidths": {
+          "10": {
+            "races": 1062,
+            "rows": 5263,
+            "rows_pix_late": 611
+          },
+          "5": {
+            "races": 552,
+            "rows": 2725,
+            "rows_pix_late": 313
+          }
+        },
+        "h": {
+          "deputies": 438,
+          "races": 806,
+          "rows": 3971,
+          "rows_all_late": 578,
+          "rows_amend_post_pix": 291,
+          "rows_amend_pre_total": 303,
+          "rows_lose": 1913,
+          "rows_pix_2023": 419,
+          "rows_pix_2024": 137,
+          "rows_pix_late": 467,
+          "rows_pix_late_and_amend_post_pix": 167,
+          "rows_pix_new": 361,
+          "rows_pix_unknown_year": 0,
+          "rows_win": 2058,
+          "towns": 806
+        },
+        "in_office": {
+          "deputies": 147,
+          "races": 637,
+          "rows": 1733,
+          "rows_pix_late": 282
+        },
+        "not_in_office": {
+          "deputies": 291,
+          "races": 745,
+          "rows": 2238,
+          "rows_pix_late": 185
+        }
+      },
+      "coverage": {
+        "floor": 150,
+        "last_month": 202410,
+        "no_population": 0,
+        "rows_late_pix": 467
+      }
+    },
+    "estimates": {
+      "decision_0008": {
+        "w0_5pct": {
+          "min_p": 0.19790104947526238,
+          "min_p_covariate": "ln_population",
+          "omnibus_p": 0.6686656671664168,
+          "races": 70,
+          "units": 324
+        },
+        "w10pct": {
+          "min_p": 0.037481259370314844,
+          "min_p_covariate": "ln_population",
+          "omnibus_p": 0.17341329335332334,
+          "races": 1062,
+          "units": 5263
+        },
+        "w1pct": {
+          "min_p": 0.22138930534732634,
+          "min_p_covariate": "party_held_mayor",
+          "omnibus_p": 0.7126436781609196,
+          "races": 121,
+          "units": 548
+        },
+        "w2pct": {
+          "min_p": 0.1409295352323838,
+          "min_p_covariate": "party_held_mayor",
+          "omnibus_p": 0.5247376311844077,
+          "races": 237,
+          "units": 1113
+        },
+        "w3pct": {
+          "min_p": 0.1504247876061969,
+          "min_p_covariate": "ln_population",
+          "omnibus_p": 0.5482258870564718,
+          "races": 356,
+          "units": 1682
+        },
+        "w4pct": {
+          "min_p": 0.07746126936531735,
+          "min_p_covariate": "ln_population",
+          "omnibus_p": 0.32533733133433285,
+          "races": 450,
+          "units": 2166
+        },
+        "w5pct": {
+          "min_p": 0.06546726636681659,
+          "min_p_covariate": "ln_population",
+          "omnibus_p": 0.28385807096451776,
+          "races": 552,
+          "units": 2725
+        },
+        "w7_5pct": {
+          "min_p": 0.02048975512243878,
+          "min_p_covariate": "ln_population",
+          "omnibus_p": 0.09995002498750624,
+          "races": 806,
+          "units": 3971
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "lagged": {
+        "bandwidths": {
+          "10": {
+            "b": 0.017409401279655238,
+            "mean": 0.2187881216677392,
+            "n_races": 1062,
+            "n_units": 5263,
+            "ri_p": 0.696151924037981,
+            "se": 0.04237560408846422
+          },
+          "5": {
+            "b": 0.07284327930811299,
+            "mean": 0.21493817567153672,
+            "n_races": 552,
+            "n_units": 2725,
+            "ri_p": 0.2478760619690155,
+            "se": 0.05468700185746271
+          }
+        },
+        "pre": {
+          "b": 0.046850879624899686,
+          "mean": 0.2173409821965461,
+          "n_races": 806,
+          "n_units": 3971,
+          "ri_p": 0.3698150924537731,
+          "se": 0.047677220481007525
+        },
+        "pre_fail": 0,
+        "size_limit": 0.1115
+      },
+      "months": {
+        "late": [
+          202301,
+          202409
+        ],
+        "read": [
+          202301,
+          202410
+        ]
+      },
+      "power": {
+        "limit": 0.178,
+        "margin": 0.5989766643062939,
+        "margin_post_pix": 0.64641574754462,
+        "mde": 0.13357179614030354,
+        "mde_10pct": 0.1187188660228488,
+        "mde_5pct": 0.15321029602678396,
+        "mde_post_pix": 0.14415071170245025,
+        "powered": 1,
+        "se": 0.047677220481007525,
+        "se_10pct": 0.04237560408846422,
+        "se_5pct": 0.05468700185746271,
+        "se_post_pix": 0.051453266804264555,
+        "smallest_effect": 0.223
+      },
+      "validity": {
+        "covariates": {
+          "fin_age": {
+            "b": -0.42650964398690155,
+            "n_units": 3971,
+            "ri_p": 0.7896051974012993,
+            "se": 1.592220326896728
+          },
+          "fin_female": {
+            "b": -0.016253307752452744,
+            "n_units": 3971,
+            "ri_p": 0.7396301849075462,
+            "se": 0.04772294237980712
+          },
+          "fin_higher_ed": {
+            "b": -0.04326179250850184,
+            "n_units": 3971,
+            "ri_p": 0.47876061969015493,
+            "se": 0.062108541857341104
+          },
+          "ln_population": {
+            "b": -0.01946198509596957,
+            "n_units": 3971,
+            "ri_p": 0.8545727136431784,
+            "se": 0.09899423751262731
+          },
+          "party_held_mayor": {
+            "b": 0.07460829873176102,
+            "n_units": 3971,
+            "ri_p": 0.28285857071464265,
+            "se": 0.06684391211029683
+          },
+          "share_t0": {
+            "b": 0.0031127789912133185,
+            "n_units": 3971,
+            "ri_p": 0.495752123938031,
+            "se": 0.004285649081752097
+          }
+        },
+        "min_p": 0.28285857071464265,
+        "min_p_covariate": "party_held_mayor",
+        "omnibus_p": 0.856071964017991
+      },
+      "window": {
+        "check_pcts": [
+          5.0,
+          10.0
+        ],
+        "h_pct": 7.5,
+        "source": "research/explore-runs/0010/44484340952.json"
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0043/48078892555.json",
+        "sha256": "63f216be1150a780c6484b96d94183523fdd063fdc94a026f0f4fdfcf21ac9b7"
+      },
+      {
+        "path": "research/explore-runs/0043/48078892555.md",
+        "sha256": "38f55fac4e4d86f7e8c239cea2b75d89f01eeec86d9f817e02a1526e2983f0f4"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/48078892555",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "ba5e5104ddd74319a3e899b107ef2555b1a439a2",
+      "path": "explore/0043_rerunpix_gate.py"
+    },
+    "script_name": "0043_rerunpix_gate",
+    "status": "ok",
+    "terrain_run_id": "48078892555"
+  },
+  "body_sha256": "872817e554a17adcb6261ae4f0a335d1acee8adda5b0bfd72c77a5528a1e2b0e",
+  "created_at": "2026-12-08T14:46:05.267863Z",
+  "entry_sha256": "d40a7a70ec5cc341c3f12d6888c390e53a3d5983293274e00fb57956e1d79962",
+  "id": "01M9B1WW8GBCKPBWX6YE5GE96H",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W2DG808WEK377BF7Y5WQ"
+  },
+  "origin": {
+    "date": "2026-12-08T14:14:12Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0043/48078892555.json",
+    "sha256": "63f216be1150a780c6484b96d94183523fdd063fdc94a026f0f4fdfcf21ac9b7"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,55 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Narrowly winning a council seat changes land use around the winner's\nelectoral stronghold, in a direction set by what that stronghold's voters\nvalue, and clearing is pushed onto land with no voters.",
+    "datasets": [
+      "tse_votes_by_section",
+      "tse_polling_places",
+      "polling_stations_geocoded",
+      "tse_candidates",
+      "tse_results",
+      "ibge_municipalities",
+      "mapbiomas_deforestation",
+      "funai_indigenous_lands",
+      "cnfp_public_forests",
+      "incra_settlements"
+    ],
+    "kill_criteria_text": [
+      "Too little constituency variation: after typing strongholds with FUNAI indigenous lands and INCRA settlements, fewer than 200 close-pair candidates (margin at most 0.5%, 2008-2024 pooled, exploration half) have a stronghold in or within 5 km of an indigenous land, or fewer than 200 in or within 5 km of a settlement.",
+      "A non-flat placebo: stronghold exposure in the four years before the election predicts clearing (randomisation-inference p below 0.05) on the exploration half.",
+      "Wrong signs by constituency type: the effect around indigenous-land strongholds is not below the effect around settlement or frontier strongholds, with at least 80% power for the effect size fixed in the pre-analysis plan.",
+      "No effect at all: the stronghold and displacement effects are both indistinguishable from zero, with at least 80% power for the effect size fixed in the pre-analysis plan."
+    ],
+    "post_hoc": false,
+    "prediction": "Fixed in the pre-analysis plan before outcomes are merged. Working version:\n\n- Strongholds in or next to indigenous territories: less clearing after a\n  close win.\n- Strongholds in settlements or on the agrarian frontier: more clearing after\n  a close win.\n- Unrepresented cells near newly represented strongholds: more clearing\n  (displacement).\n- The same exposure in the four pre-election years: no effect (placebo).\n\nAgainst the idea: wrong signs by constituency type, a non-flat placebo, or no\neffect at all with adequate power.\n\nThe null on the direct effect is read under a core-voter model; under a\nswing-voter model, winners may also protect areas where they lost, which the\nwinner-minus-loser contrast cannot detect. Unresolved.",
+    "question": "Electoral strongholds and the geography of deforestation",
+    "related": [
+      "0002"
+    ],
+    "terrain_id": "0001"
+  },
+  "body_sha256": "159f31a04ba0f1f306550e674114f286ceb059212eca6be398b8e39fc7820905",
+  "created_at": "2026-12-08T14:45:23.151574Z",
+  "entry_sha256": "b668c4150ec7b0569bc4c5be6fc80266303104fc899fe6cce92f7616530cf9d8",
+  "id": "01M9B1VN3HMS67HD8Q80Z9X8D8",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-01",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0001-electoral-strongholds.md",
+    "sha256": "6d1f0b1d48d63fde3a4873d843ac459825cd8940901bccb012ceaf8a4ec3e296"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWDZ1JENVTVQ5ESCNHRNDD"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

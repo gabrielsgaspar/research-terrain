@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0044 (`research/campaigns/0044-rebuilding-after-rain/`) starts when this pull request merges.",
+    "target": "01M9B1W3C4V32H6TAG349GJQTQ",
+    "to": "exploring"
+  },
+  "body_sha256": "93c4edb3288365e9d0d44ec0bd72759d91996a7f4e1c60a3bc7179a2fcf82c30",
+  "created_at": "2026-12-08T14:45:39.910789Z",
+  "entry_sha256": "4e69434380c8fa2d00be729331e889f7b6178b0dbe9b64269dc0471273c03287",
+  "id": "01M9B1W3G965H2ZMQ0AMKDGGZ1",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W3C4V32H6TAG349GJQTQ"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0046-rebuilding-after-rain.md",
+    "sha256": "729e2af7b387dfd2558b5cbd25c0a606123d7a0af5b745935ecad1113d687e71"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEB7WS995729FQ51G626T"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

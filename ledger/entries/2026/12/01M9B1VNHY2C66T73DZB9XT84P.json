@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "dead as a standalone design (see `research/lessons.md`), kept as the comparison for 0001 and as the source of the identity-versus-constituency question.",
+    "target": "01M9B1VNDYD6W9XEWFY8P8SH2Q",
+    "to": "dead"
+  },
+  "body_sha256": "92e96eaa2d21d7f6e6e31b2a221ee5156d10fc0ec86cc09da10d6aab5cbbeee2",
+  "created_at": "2026-12-08T14:45:25.570685Z",
+  "entry_sha256": "a7cae1d9a468ea326ffdaf6a966d3dc307e8f99c92820c2003b11ceff6889b24",
+  "id": "01M9B1VNHY2C66T73DZB9XT84P",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VNDYD6W9XEWFY8P8SH2Q"
+  },
+  "origin": {
+    "date": "2026-11-01",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0002-indigenous-councilors.md",
+    "sha256": "ba7950ce0aacbd41258aa8043c5cdff61fa34047f788e01857d375057b0ca36f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWDZFE83GJW96ED9XVFVJX"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

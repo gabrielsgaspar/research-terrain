@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked 2026-12-04: measure killed by k2 as pre-stated: cross-validated macro-F1 0.689 on four groups (floor 0.80; SPECIFIC 0.687, OTHER_RISK 0.281 on 46 labels, ENVIRONMENT 0.806, NONE 0.982); two-pass kappa 0.987 (same model: consistency only). Model-only measure. - Source: the first `platform_adaptation` build (run 47255679515, manifest PR #706), its `quality.json` as given in the manifest notes. Macro-F1 on the five classes 0.594 (ADAPT_GENERIC 0.296, RELIEF 0.200). - Campaign 0021 was designed but not opened: its gate would die on k2, a number already known (planner, under Gabriel's delegation of 2026-12-03). No vote and no outcome by exposure was read. - **Finding.** Under 1% of 2020 and 2024 mayoral platform segments carry specific adaptation promises (ADAPT_SPECIFIC 143 of the 15,000 labelled segments, 0.95%, in a sample stratified by exposure). Relief and generic risk promises (37 and 9 labels, 46 together) are too rare to measure with 15,000 labels. - **Reopen conditions.** A measure fork chosen by Gabriel knowing these F1s (for example SPECIFIC against the rest), or more labels targeted at the rare classes.",
+    "target": "01M9B1VV8BCGAPBH5NST5280EE",
+    "to": "parked"
+  },
+  "body_sha256": "39bb13a35ca8290a4e6bec700b4259b7cc855e1060b02a44822f17cf46bedd94",
+  "created_at": "2026-12-08T14:45:31.601146Z",
+  "entry_sha256": "44a0b8bfb60bb376606753ee8eef6bca4bde1d96dc6c5d5d45e41043151a5821",
+  "id": "01M9B1VVCAQF89Q7J1CJ4EHJHM",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VV8BCGAPBH5NST5280EE"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0020-disasters-adaptation-ballot.md",
+    "sha256": "ad691712c0fa54fdb7cd22883f8a6a6d161f316abce4a3a4519819b5edd8f23e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE4KX8BA2Y8GXCXVKWM25"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

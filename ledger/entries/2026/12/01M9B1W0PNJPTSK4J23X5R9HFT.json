@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Proposed by the worker w-pixallies from the idea screen of 2026-12-07, decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).",
+    "target": "01M9B1W0MHQC9B3K1XQKGRKYXX",
+    "to": "exploring"
+  },
+  "body_sha256": "2441d34a997b29d174da1e2289d7f47b9de2dbb36786e8ede5858dca82bd5d01",
+  "created_at": "2026-12-08T14:45:37.044594Z",
+  "entry_sha256": "a8bd8418453c11a42989761713d505c933876385353cefbb66cfec355ac2da9b",
+  "id": "01M9B1W0PNJPTSK4J23X5R9HFT",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W0MHQC9B3K1XQKGRKYXX"
+  },
+  "origin": {
+    "date": "2026-12-07",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0038-pix-allies-instrument.md",
+    "sha256": "eca50761244f500ca5dcfa016afc60c77cf4282137487bef68d341b0f4bcb41e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE91CSR4WT69QVAMWXEM1"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

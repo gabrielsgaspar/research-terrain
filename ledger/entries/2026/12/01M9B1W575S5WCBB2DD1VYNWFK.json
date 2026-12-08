@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0016",
+      "status": "accepted",
+      "title": "Repairs see the failure, and may add only bounded data rules"
+    },
+    "kind": "terrain-decision",
+    "what": "Repairs see the failure, and may add only bounded data rules"
+  },
+  "body_sha256": "3a24964c0418e0f9d4e9c0d45c3725e480f484d331ffa8304bff2e40aca91503",
+  "created_at": "2026-12-08T14:45:41.673285Z",
+  "entry_sha256": "4bb010264a31a1c4370811bf483b6d15c29b5f558846b4fbd87a128ce5fa1cf3",
+  "id": "01M9B1W575S5WCBB2DD1VYNWFK",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-19",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0016-repairs-see-the-failure.md",
+    "sha256": "4ea57e0e059d74699024ac66b6ab2fb957382279632cf6b0a9815b826ecbffb0"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWECSM6Q0S0P67Q1J6Z54J"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

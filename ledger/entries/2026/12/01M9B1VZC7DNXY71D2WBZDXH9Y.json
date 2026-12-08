@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0034 (`research/campaigns/0034-show-ban-eight-states/`) activated by the planner in campaign 0032's slot.",
+    "target": "01M9B1VZ80PAEKMK6B5VK7BHSF",
+    "to": "exploring"
+  },
+  "body_sha256": "29c28f68229f371e7bae2cf29125cce0e62893e6b4af7b664a4940a9da45c0c6",
+  "created_at": "2026-12-08T14:45:35.691444Z",
+  "entry_sha256": "19425710e7d0d84c4dff6d785375d695392bc2886971df4674f742218208b51f",
+  "id": "01M9B1VZC7DNXY71D2WBZDXH9Y",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VZ80PAEKMK6B5VK7BHSF"
+  },
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0034-show-ban-eight-states.md",
+    "sha256": "6caa1a559a5944db3d275230e7a55263219a281a36f56f17fbdf231473906098"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE7Z63ACWRXA7GVN5XJGA"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

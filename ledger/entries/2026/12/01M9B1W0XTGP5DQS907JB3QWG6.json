@@ -1,0 +1,57 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Federal deputies use floor speeches to claim credit for the amendment money\nthey send home: in a year when a deputy's individual amendment money is paid\nin one of the deputy's base towns, the deputy's speeches name that town more\noften than in the same deputy's other base towns that year, and more than\nbefore the money arrived. The parameter is how much of the money a deputy\nsends is turned into public, attributable credit by the deputy, the side of\n\"who gets the credit\" that Paper 1 could not test (dossier, section 4).",
+    "datasets": [
+      "camara_speech_towns",
+      "camara_speeches",
+      "camara_deputies",
+      "cgu_amendments",
+      "amendments_panel",
+      "tse_general",
+      "rain_exposure",
+      "municipalities",
+      "mayor_incumbency_panel"
+    ],
+    "kill_criteria_text": [
+      "Power (R-POWER, gate g1): on the exploration-half build, the minimum detectable effect at 80% power, 5% two-sided (2.8 x SE), on the yearly probability that a deputy's speech metadata name a base town, is above 25% of that probability's base rate. SE = SD / sqrt(N s (1 - s)) x F x sqrt(deff), with N the pair-years 2016-2024 whose deputy-year has a speech, s the share with a payment and F = 1 / sqrt(1 - R²) of the payment on pair and deputy-year fixed effects (treatment side), and the base rate, SD and deff from the 2011-2014 speeches of the 2010 bases (a pre-period: no payment data exist before 2016); idea 0035's 2003-2010 values (base rate 4.52%, SD 0.1646, deff 1.067) if the 2010 bases are not built. Set 2026-12-07 before any number it reads was computed on the exploration half; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).",
+      "Link (gate g2): fewer than 80% of deputies with a base, or less than 85% of the individual amendment value paid to base towns, linked from the CGU author to the deputy's Câmara id and TSE candidacy (same source and date).",
+      "Result (main run): the 95% interval of the payment coefficient lies below 25% of the base rate (a credit-claiming response smaller than the smallest worth knowing is ruled out at the upper bound), or the lead term (payment in t+1) is at least as large as the payment term (talk before money: a request, not a claim). Set 2026-12-07 (same source)."
+    ],
+    "post_hoc": false,
+    "prediction": "- **Main:** the probability that the deputy's speech metadata name a base\n  town in year t rises with an individual amendment payment from that deputy\n  to the town in year t.\n- **Claim, not request:** the payment-year term is larger than the lead\n  term (a payment in t+1). Speeches that ask a ministry for money come before\n  it; claims come with or after it. A lag term (payment in t-1) is reported.\n- **Against the idea:** a payment-year term whose 95% interval excludes 25%\n  of the base rate; or a lead term as large as the payment term (the floor\n  is used to ask, not to claim).\n- **Descriptive secondaries (not powered, no test):** Pix against tied\n  money, 2020-2024 (Pix has no ministry and no plaque, so verbal claims may\n  matter more; MDE of the difference about 0.42 of the base rate); a\n  co-partisan mayor in office (shared credit predicts fewer claims; MDE 0.42\n  to 0.57 of the base rate). Both are read as descriptions only.",
+    "question": "Credit claiming on the floor: do federal deputies name the base towns their amendment money reaches?",
+    "related": [
+      "0009",
+      "0010",
+      "0011",
+      "0012",
+      "0035"
+    ],
+    "terrain_id": "0039"
+  },
+  "body_sha256": "630768cfca1e0d0608640d94ca115c4255a424081c7e5646817602c57e248aeb",
+  "created_at": "2026-12-08T14:45:37.201256Z",
+  "entry_sha256": "8c7b6344cf78460d330f010cfbe5cd986fb3b71f580cb60e4f50a56bcea77ab6",
+  "id": "01M9B1W0XTGP5DQS907JB3QWG6",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-07",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0039-credit-claiming-floor.md",
+    "sha256": "bac2c4646ac02810e9799ef97d97df3de3a4436dc02962100d76a9ab30592cfe"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE95Z8J9E6M69EJRWSHTZ"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

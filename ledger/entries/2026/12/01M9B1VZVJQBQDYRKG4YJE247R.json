@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0036's close-out report (`research/campaigns/0036-disasters-in-the-base/report.md`); Gabriel accepts it by approving this pull request. The gate survived (MDE share 0.1689); the main run on the exploration half was killed by its precise-null rule: the effect on attention is -0.04668 of the base rate (95% interval -0.1974 to 0.104), with an upper bound below 0.25.",
+    "target": "01M9B1VZK75KBYNG0DA17ZC909",
+    "to": "dead"
+  },
+  "body_sha256": "b36c377f2ed3c6ccb63a25d6fd0ca9659c4b75ec7ae85d8e699bfb23435a7f09",
+  "created_at": "2026-12-08T14:45:36.175528Z",
+  "entry_sha256": "05f5f0a61373aeff2671385e731eeb60c8f848aa3a7f515e8b40ec4de13eb085",
+  "id": "01M9B1VZVJQBQDYRKG4YJE247R",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VZK75KBYNG0DA17ZC909"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0035-disasters-in-the-base.md",
+    "sha256": "6b7f937def623db814a93619a9853b5b0d20e22020f7b4a7b2ee82fcfdfe9366"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE8AK3DJHJD8KZQV3Y7V4"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,187 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "estimates": {
+      "checks": {
+        "gate_rows_gap": 0
+      },
+      "contrast": {
+        "b": -0.022455928617338906,
+        "ci_high": 0.009656836817504722,
+        "ci_low": -0.05456869405218254,
+        "inside_band": 1,
+        "mean_level": 856.5244234312789,
+        "n_rows": 16649,
+        "n_towns": 2781,
+        "p": 0.1706195488948814,
+        "p_state": 0.12241537068485853,
+        "se": 0.016384364934684325,
+        "se_state": 0.01404496872369537,
+        "shocked_rows": 2301
+      },
+      "counts": {
+        "by_year": {
+          "2019": {
+            "rows": 2771,
+            "shocked": 173
+          },
+          "2020": {
+            "rows": 2776,
+            "shocked": 283
+          },
+          "2021": {
+            "rows": 2778,
+            "shocked": 423
+          },
+          "2022": {
+            "rows": 2775,
+            "shocked": 462
+          },
+          "2023": {
+            "rows": 2776,
+            "shocked": 641
+          },
+          "2024": {
+            "rows": 2773,
+            "shocked": 319
+          }
+        },
+        "ext_lag_rows": 2207,
+        "negative_sums": 0,
+        "rows": 16649,
+        "share_rows": 16647,
+        "shocked_rows": 2301,
+        "towns": 2781
+      },
+      "estimates": {
+        "finite": true
+      },
+      "power": {
+        "margin": 0.4816599644195178,
+        "mde": 0.04590219460918005,
+        "se": 0.016384364934684325,
+        "se_state": 0.01404496872369537,
+        "se_town": 0.016384364934684325,
+        "smallest_effect": 0.0953
+      },
+      "reading": "against",
+      "reported": {
+        "by_function": {
+          "06": {
+            "b": -0.02438397767329839,
+            "n_rows": 16649,
+            "p": 0.29471087494984904,
+            "se": 0.023266244947498873
+          },
+          "15": {
+            "b": -0.03562939587865175,
+            "n_rows": 16649,
+            "p": 0.08653757999141565,
+            "se": 0.02078049978578396
+          },
+          "16": {
+            "b": -0.019160891573997745,
+            "n_rows": 16649,
+            "p": 0.46986091035918665,
+            "se": 0.026509097819096408
+          },
+          "17": {
+            "b": -0.024094613170368467,
+            "n_rows": 16649,
+            "p": 0.47551634968723766,
+            "se": 0.033763485573937956
+          },
+          "26": {
+            "b": 0.0234850161757745,
+            "n_rows": 16649,
+            "p": 0.4707362090400067,
+            "se": 0.032555663201444145
+          }
+        },
+        "cumulative": {
+          "b": -0.04513971076817008,
+          "n_rows": 16649,
+          "p": 0.09235122565958687,
+          "se": 0.026809768637131626
+        },
+        "drought": {
+          "b": -0.0011916224692499653,
+          "n_rows": 16649,
+          "p": 0.9273625536026753,
+          "se": 0.013070059351315982
+        },
+        "election": {
+          "b": -0.042168327730036266,
+          "n_rows": 16649,
+          "p": 0.2640503251109012,
+          "se": 0.03774820578381454
+        },
+        "ln_total": {
+          "b": -0.013549307137712347,
+          "n_rows": 16647,
+          "p": 0.029154605183719484,
+          "se": 0.0062081013282858965
+        },
+        "share": {
+          "b": -0.0003609408654422051,
+          "n_rows": 16647,
+          "p": 0.7560168810145469,
+          "se": 0.0011615294792227935
+        }
+      },
+      "smallest_effect": 0.0953,
+      "years": [
+        2019,
+        2024
+      ]
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0046/48074363475.json",
+        "sha256": "cf0c90fd761442fd59688d911cf7b53c3ffe8fe413e69063b89d9c017a9b7114"
+      },
+      {
+        "path": "research/explore-runs/0046/48074363475.md",
+        "sha256": "a15420fbd11df3d7d44c9f1f640b463c7f651035bd81be822ed318e903bb8ad4"
+      },
+      {
+        "path": "research/explore-runs/0046/48074363475/figures/coefficients.png",
+        "sha256": "6ea08df4064336af24bc195df3b44e5764edcad32ac2a400addc456fde45adf9"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/48074363475",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "c63b40bd423f30384ac58b10dd1c472c1f5ec5b3",
+      "path": "explore/0046_rebuild_main.py"
+    },
+    "script_name": "0046_rebuild_main",
+    "status": "ok",
+    "terrain_run_id": "48074363475"
+  },
+  "body_sha256": "853af06ced8aaa883f0c167531c2a7ca470ae8562f087f525694d9b03c45622e",
+  "created_at": "2026-12-08T14:46:06.707956Z",
+  "entry_sha256": "bab5b319cc4938d10a48ca870766f45d71034c52c6e3e4fd71154b3fd624f520",
+  "id": "01M9B1WXNKDQT047JV85TSZ0Z9",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W3C4V32H6TAG349GJQTQ"
+  },
+  "origin": {
+    "date": "2026-12-08T13:50:12Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0046/48074363475.json",
+    "sha256": "cf0c90fd761442fd59688d911cf7b53c3ffe8fe413e69063b89d9c017a9b7114"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

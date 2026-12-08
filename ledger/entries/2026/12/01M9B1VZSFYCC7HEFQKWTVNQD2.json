@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0036 (`research/campaigns/0036-disasters-in-the-base/`) starts when this pull request merges.",
+    "target": "01M9B1VZK75KBYNG0DA17ZC909",
+    "to": "exploring"
+  },
+  "body_sha256": "13d55776b8046a407c6885b7c9c7f85cfe8e4b60438cb91c56fc90cd070896a4",
+  "created_at": "2026-12-08T14:45:36.057742Z",
+  "entry_sha256": "415594b794d06c86275596bde2cafd328e64576e236ddbe7a345571112c82eca",
+  "id": "01M9B1VZSFYCC7HEFQKWTVNQD2",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VZK75KBYNG0DA17ZC909"
+  },
+  "origin": {
+    "date": "2026-12-07",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0035-disasters-in-the-base.md",
+    "sha256": "6b7f937def623db814a93619a9853b5b0d20e22020f7b4a7b2ee82fcfdfe9366"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE88F8C48ZBS7FYDPG9TD"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

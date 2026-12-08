@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Owner data pull request first (`municipal_neighbours`); then campaign 0027 (`research/campaigns/0027-brokers-neighbours/`), as draft until a slot frees.",
+    "target": "01M9B1VWXQME3JA3YAFY5JPDWY",
+    "to": "exploring"
+  },
+  "body_sha256": "8ee364adaba3557307fc6dcc437f9c78cfd57a381af162c259200502c277510b",
+  "created_at": "2026-12-08T14:45:33.240629Z",
+  "entry_sha256": "ce7aea0d3bbbe7f7dc26b93ec004ed81c03c8eb002bcaec1706b5b5221f9191b",
+  "id": "01M9B1VWZRK4H223HXP6JKDV2G",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VWXQME3JA3YAFY5JPDWY"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0026-brokers-neighbours.md",
+    "sha256": "fd82ac0d9b482d2a4660fc362697d09888c26fe22bf137cc91f482679b57caac"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE5X2EFEYQ31GN9X31JRE"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

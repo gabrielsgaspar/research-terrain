@@ -1,1182 +1,1832 @@
 {
  "confirm/pap/0018-flood-blame.md@3dc4bdd236d3f19886df01725fd5176f1cd9f2910b93ab942c32f59abf505dac": {
-  "id": "01M9AWEWWD9PE6VDE2BMHJZSXS",
+  "id": "01M9B1WZFSHDZS7K9BYR8X89KN",
+  "import": 2,
+  "supersedes": "01M9AWEWWD9PE6VDE2BMHJZSXS",
   "type": "decision"
  },
  "confirm/specs/0018-flood-blame.yaml@99f807b337c4c0b7f864bd03ff075eb011090679e3cca99142d6a542167c60bf": {
-  "id": "01M9AWEX1PHKG9B11YSSCN5HEE",
+  "id": "01M9B1WZK6G3C8971ZTJP083V6",
+  "import": 2,
+  "supersedes": "01M9AWEX1PHKG9B11YSSCN5HEE",
   "type": "decision"
  },
  "harness/failure-log.md#row/098fccc3b04f5ce3": {
-  "id": "01M9AWEWQ1596YFR2JJEXQ5J3X",
+  "id": "01M9B1WZACNJPGA6XHKHBTFQTD",
+  "import": 2,
+  "supersedes": "01M9AWEWQ1596YFR2JJEXQ5J3X",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/111f439de95df3fe": {
-  "id": "01M9AWEVEWS63TP7K7T55G4ME2",
+  "id": "01M9B1WY5B6DTR2J30MS2N9KH9",
+  "import": 2,
+  "supersedes": "01M9AWEVEWS63TP7K7T55G4ME2",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/151584f1dc3ffd17": {
-  "id": "01M9AWEWN09WVAFR9NQFEPYSQ1",
+  "id": "01M9B1WZ8A7DMC42TNVQCWH92F",
+  "import": 2,
+  "supersedes": "01M9AWEWN09WVAFR9NQFEPYSQ1",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/2432d4cc1a956f9f": {
-  "id": "01M9AWEV6J52FGXNDPV90G2SC0",
+  "id": "01M9B1WXX0Z30Z4C3RAHF0Q2GF",
+  "import": 2,
+  "supersedes": "01M9AWEV6J52FGXNDPV90G2SC0",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/2714190b24076217": {
-  "id": "01M9AWEVZVMMJT02Z56VBW9J62",
+  "id": "01M9B1WYKQCSAC29PM5S9TPYM9",
+  "import": 2,
+  "supersedes": "01M9AWEVZVMMJT02Z56VBW9J62",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/3d3c98c1b618dc34": {
-  "id": "01M9AWEVXY7ZD57RXJBXSYKCB1",
+  "id": "01M9B1WYHNG1W9ZPAKBNFBK9YP",
+  "import": 2,
+  "supersedes": "01M9AWEVXY7ZD57RXJBXSYKCB1",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/4468b90e88ac84be": {
-  "id": "01M9AWEW6EDE96GG0D93PT3ZEA",
+  "id": "01M9B1WYVRJHFV4DRBDH7EKKYM",
+  "import": 2,
+  "supersedes": "01M9AWEW6EDE96GG0D93PT3ZEA",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/562786e16527e903": {
-  "id": "01M9AWEV8KENWMTTHEKR18BTDX",
+  "id": "01M9B1WXZ17EV9ZJQQBAKETW19",
+  "import": 2,
+  "supersedes": "01M9AWEV8KENWMTTHEKR18BTDX",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/5fdf5d776a00f3ba": {
-  "id": "01M9AWEW26TGQCF60ATRB5CGM6",
+  "id": "01M9B1WYNRT71D70CEV8833CQ0",
+  "import": 2,
+  "supersedes": "01M9AWEW26TGQCF60ATRB5CGM6",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/6157ca9f373d577e": {
-  "id": "01M9AWEWESAA52CAHWY612XBVM",
+  "id": "01M9B1WZ1RSNEDCE6V36DEKGKB",
+  "import": 2,
+  "supersedes": "01M9AWEWESAA52CAHWY612XBVM",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/655d2449e6c8a2c0": {
-  "id": "01M9AWEVSA641DP39FNV7QNEVF",
+  "id": "01M9B1WYDN899GK1FTV697R7S8",
+  "import": 2,
+  "supersedes": "01M9AWEVSA641DP39FNV7QNEVF",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/70b9cdcfec6b8478": {
-  "id": "01M9AWEWAFKCH0Y45FSJSYXBFA",
+  "id": "01M9B1WYXSFMG26EGP99QEDP9F",
+  "import": 2,
+  "supersedes": "01M9AWEWAFKCH0Y45FSJSYXBFA",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/7668e25953e5916f": {
-  "id": "01M9AWEVK4KRBNVVRKX6AVARRS",
+  "id": "01M9B1WY7DQNSTSGY7JR2HVE64",
+  "import": 2,
+  "supersedes": "01M9AWEVK4KRBNVVRKX6AVARRS",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/a805920de7093d3e": {
-  "id": "01M9AWEVANPD7W1NP3HY3R2NA8",
+  "id": "01M9B1WY14WQZM01J7KBRGXRY3",
+  "import": 2,
+  "supersedes": "01M9AWEVANPD7W1NP3HY3R2NA8",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/a8c2479613bff9ec": {
-  "id": "01M9AWEVN9XY9G9E4Q39AT4GBW",
+  "id": "01M9B1WY9GT8S5FSJ9VXRSC9T6",
+  "import": 2,
+  "supersedes": "01M9AWEVN9XY9G9E4Q39AT4GBW",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/b031d8b220e30e95": {
-  "id": "01M9AWEWS3ZM7Q6HDX4C31F3JW",
+  "id": "01M9B1WZCEKXBFE8VM5N8TK383",
+  "import": 2,
+  "supersedes": "01M9AWEWS3ZM7Q6HDX4C31F3JW",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/c25cb83a3f3330b0": {
-  "id": "01M9AWEVCT5586ZG0FN6Y1P3ZB",
+  "id": "01M9B1WY381AD09ZCQMHKMKYFR",
+  "import": 2,
+  "supersedes": "01M9AWEVCT5586ZG0FN6Y1P3ZB",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/c7b673463664161e": {
-  "id": "01M9AWEWJZ560BNKT64FQ9WDS4",
+  "id": "01M9B1WZ5VYSP8DDFNB95ERPCZ",
+  "import": 2,
+  "supersedes": "01M9AWEWJZ560BNKT64FQ9WDS4",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/cbb46506de772340": {
-  "id": "01M9AWEVQA8AH46Y8X4J01WGXP",
+  "id": "01M9B1WYBJBXB4M0YEPTTA1G1M",
+  "import": 2,
+  "supersedes": "01M9AWEVQA8AH46Y8X4J01WGXP",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/d00a9dc0d87666ff": {
-  "id": "01M9AWEWCJM7XKDD2GE5EFJS1K",
+  "id": "01M9B1WYZRQ1BXT5R2MFN62XPA",
+  "import": 2,
+  "supersedes": "01M9AWEWCJM7XKDD2GE5EFJS1K",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/d3b310fec984dd21": {
-  "id": "01M9AWEWGVCFA1BHKNXT86QJ5T",
+  "id": "01M9B1WZ3RAA5SSFYAWC4YPQ4N",
+  "import": 2,
+  "supersedes": "01M9AWEWGVCFA1BHKNXT86QJ5T",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/df290da63c95ac5f": {
-  "id": "01M9AWEVVTS90ZKP9ZVKK556EQ",
+  "id": "01M9B1WYFPRN1BCKE17WFW5Q7F",
+  "import": 2,
+  "supersedes": "01M9AWEVVTS90ZKP9ZVKK556EQ",
   "type": "agent_failure"
  },
  "harness/failure-log.md#row/fae5e7b9b8d62785": {
-  "id": "01M9AWEW4AXM633STH2VZ79W6D",
+  "id": "01M9B1WYQSCGHH2CF2KN95S046",
+  "import": 2,
+  "supersedes": "01M9AWEW4AXM633STH2VZ79W6D",
   "type": "agent_failure"
  },
  "research/campaigns/0009-amendments-ballot-box/ledger.md": {
-  "id": "01M9AWEV3EBP4H66EWBCC2HK91",
+  "id": "01M9B1WXRT5JCN3TRGWADSFDXT",
+  "import": 2,
+  "supersedes": "01M9AWEV3EBP4H66EWBCC2HK91",
   "type": "decision"
  },
  "research/decisions/0001-split-sample.md": {
-  "id": "01M9AWEBB7ZY2YSW7F81MBDQJJ",
+  "id": "01M9B1W41WSMSVZSMSVMYCYYPC",
+  "import": 2,
+  "supersedes": "01M9AWEBB7ZY2YSW7F81MBDQJJ",
   "type": "decision"
  },
  "research/decisions/0002-repo-and-storage.md": {
-  "id": "01M9AWEBE25MYX3PN0AHM8PYW1",
+  "id": "01M9B1W443ND9MRWGMSV96NXZ7",
+  "import": 2,
+  "supersedes": "01M9AWEBE25MYX3PN0AHM8PYW1",
   "type": "decision"
  },
  "research/decisions/0003-confirmation-rows.md": {
-  "id": "01M9AWEBGREP1WSE24ENMB1FQ5",
+  "id": "01M9B1W465RGP7TJSGMC9B4VNF",
+  "import": 2,
+  "supersedes": "01M9AWEBGREP1WSE24ENMB1FQ5",
   "type": "decision"
  },
  "research/decisions/0004-exposure.md": {
-  "id": "01M9AWEBKFCDBN4K47CV066QJH",
+  "id": "01M9B1W48VT4E0H620PNX8QMG9",
+  "import": 2,
+  "supersedes": "01M9AWEBKFCDBN4K47CV066QJH",
   "type": "decision"
  },
  "research/decisions/0005-displacement-exposure.md": {
-  "id": "01M9AWEBP33J3HW28WZ3CGZN1X",
+  "id": "01M9B1W4B2EAY8XYHEB4XGPN7X",
+  "import": 2,
+  "supersedes": "01M9AWEBP33J3HW28WZ3CGZN1X",
   "type": "decision"
  },
  "research/decisions/0006-outcome-deforestation.md": {
-  "id": "01M9AWEBSBCASDP3TSDMF1DX8R",
+  "id": "01M9B1W4DBFJHXZ5WJHM495T3R",
+  "import": 2,
+  "supersedes": "01M9AWEBSBCASDP3TSDMF1DX8R",
   "type": "decision"
  },
  "research/decisions/0007-effect-size.md": {
-  "id": "01M9AWEBZ6MJMTXXV275BA69KD",
+  "id": "01M9B1W4FJR0HEMM44DAJ27P31",
+  "import": 2,
+  "supersedes": "01M9AWEBZ6MJMTXXV275BA69KD",
   "type": "decision"
  },
  "research/decisions/0008-close-race-window.md": {
-  "id": "01M9AWEC20D8Y883MH3AQTVWTW",
+  "id": "01M9B1W4J35VF7E8SEYENCNMZR",
+  "import": 2,
+  "supersedes": "01M9AWEC20D8Y883MH3AQTVWTW",
   "type": "decision"
  },
  "research/decisions/0009-pap-kill-criteria.md": {
-  "id": "01M9AWEC51MTSBVN201W2GQNPW",
+  "id": "01M9B1W4MBYYV688MBA59NR17V",
+  "import": 2,
+  "supersedes": "01M9AWEC51MTSBVN201W2GQNPW",
   "type": "decision"
  },
  "research/decisions/0010-campaigns.md": {
-  "id": "01M9AWEC7T2Y3W28MPH8AFGXMJ",
+  "id": "01M9B1W4PMZHY1A1CWFXFRZ1PV",
+  "import": 2,
+  "supersedes": "01M9AWEC7T2Y3W28MPH8AFGXMJ",
   "type": "decision"
  },
  "research/decisions/0011-national-scope.md": {
-  "id": "01M9AWECAQAF22SF62GMDS74EG",
+  "id": "01M9B1W4V07BBFW47TQF0BXPFZ",
+  "import": 2,
+  "supersedes": "01M9AWECAQAF22SF62GMDS74EG",
   "type": "decision"
  },
  "research/decisions/0012-closeout-approval.md": {
-  "id": "01M9AWECDYS47EEW64N6R3NWAZ",
+  "id": "01M9B1W4XK6W6GG8HXT32MNPVC",
+  "import": 2,
+  "supersedes": "01M9AWECDYS47EEW64N6R3NWAZ",
   "type": "decision"
  },
  "research/decisions/0013-agent-notes.md": {
-  "id": "01M9AWECGYX9QDESE86FMTN36J",
+  "id": "01M9B1W5028P57C3XEP80FGXPV",
+  "import": 2,
+  "supersedes": "01M9AWECGYX9QDESE86FMTN36J",
   "type": "decision"
  },
  "research/decisions/0014-self-repair.md": {
-  "id": "01M9AWECKWDZ59TS5RAVHNVJMV",
+  "id": "01M9B1W52ABKZ1X6PYK9HPAND4",
+  "import": 2,
+  "supersedes": "01M9AWECKWDZ59TS5RAVHNVJMV",
   "type": "decision"
  },
  "research/decisions/0015-forks.md": {
-  "id": "01M9AWECPSZHGPJFH235YRD9HW",
+  "id": "01M9B1W54WKCCV18NKCSQ1JMJH",
+  "import": 2,
+  "supersedes": "01M9AWECPSZHGPJFH235YRD9HW",
   "type": "decision"
  },
  "research/decisions/0016-repairs-see-the-failure.md": {
-  "id": "01M9AWECSM6Q0S0P67Q1J6Z54J",
+  "id": "01M9B1W575S5WCBB2DD1VYNWFK",
+  "import": 2,
+  "supersedes": "01M9AWECSM6Q0S0P67Q1J6Z54J",
   "type": "decision"
  },
  "research/decisions/0017-rd-validity.md": {
-  "id": "01M9AWECWJBKWFJNHVV1XAJK0S",
+  "id": "01M9B1W59GFGV2DZ8STG97VPR8",
+  "import": 2,
+  "supersedes": "01M9AWECWJBKWFJNHVV1XAJK0S",
   "type": "decision"
  },
  "research/decisions/0018-model-labelled-measures.md": {
-  "id": "01M9AWED2MKSSZVKTECDFZGZXK",
+  "id": "01M9B1W5BP6Z35H6M726GK850Y",
+  "import": 2,
+  "supersedes": "01M9AWED2MKSSZVKTECDFZGZXK",
   "type": "decision"
  },
  "research/decisions/0019-build-fix-round.md": {
-  "id": "01M9AWED5B11PSDENH00Z05GJK",
+  "id": "01M9B1W5EDRNYHXQVT9PGKP8WR",
+  "import": 2,
+  "supersedes": "01M9AWED5B11PSDENH00Z05GJK",
   "type": "decision"
  },
  "research/decisions/0020-plumbing-lane.md": {
-  "id": "01M9AWED879ARHQY11DKEEY7RT",
+  "id": "01M9B1W5GJ8XHY13V1ZQ4SZPBY",
+  "import": 2,
+  "supersedes": "01M9AWED879ARHQY11DKEEY7RT",
   "type": "decision"
  },
  "research/decisions/0021-contradictions.md": {
-  "id": "01M9AWEDBGYN28N9N5KBC1KJ16",
+  "id": "01M9B1W5JYYQV35XBQYPJ3YXM6",
+  "import": 2,
+  "supersedes": "01M9AWEDBGYN28N9N5KBC1KJ16",
   "type": "decision"
  },
  "research/decisions/0022-validation-without-hand-labels.md": {
-  "id": "01M9AWEDEY0AE0TDGAJADSNCBM",
+  "id": "01M9B1W5N23BFJDFK45WP9HP5H",
+  "import": 2,
+  "supersedes": "01M9AWEDEY0AE0TDGAJADSNCBM",
   "type": "decision"
  },
  "research/explore-runs/0000/41524034429.json": {
-  "id": "01M9AWEDX6S6NK2TYANE244M9N",
+  "id": "01M9B1W65H1HZ9YZA9DARVHDZK",
+  "import": 2,
+  "supersedes": "01M9AWEDX6S6NK2TYANE244M9N",
   "type": "run"
  },
  "research/explore-runs/0001/41719271978.json": {
-  "id": "01M9AWEE1PFABSTW55K2WKJCXD",
+  "id": "01M9B1W6D5WTRBKHJF66HA1JX3",
+  "import": 2,
+  "supersedes": "01M9AWEE1PFABSTW55K2WKJCXD",
   "type": "run"
  },
  "research/explore-runs/0001/41839642406.json": {
-  "id": "01M9AWEE5V4KF92FDSQ3E92J41",
+  "id": "01M9B1W6MW0DG9ZPV9VRVABNNG",
+  "import": 2,
+  "supersedes": "01M9AWEE5V4KF92FDSQ3E92J41",
   "type": "run"
  },
  "research/explore-runs/0001/41913964880.json": {
-  "id": "01M9AWEEC5H4B6VGHVKYD8X75B",
+  "id": "01M9B1W6W50JPEN6K4B7Y8VAW0",
+  "import": 2,
+  "supersedes": "01M9AWEEC5H4B6VGHVKYD8X75B",
   "type": "run"
  },
  "research/explore-runs/0001/41949908031.json": {
-  "id": "01M9AWEEGEAJJNKX6SPC25TEAM",
+  "id": "01M9B1W751SG55AXR5E5EEVXQ5",
+  "import": 2,
+  "supersedes": "01M9AWEEGEAJJNKX6SPC25TEAM",
   "type": "run"
  },
  "research/explore-runs/0001/42193625417.json": {
-  "id": "01M9AWEEMW7NRQWVT86BYHXCQV",
+  "id": "01M9B1W7CA7B0M106W6WVBGS10",
+  "import": 2,
+  "supersedes": "01M9AWEEMW7NRQWVT86BYHXCQV",
   "type": "run"
  },
  "research/explore-runs/0001/42265146230.json": {
-  "id": "01M9AWEET1KP9B7BM226TPWMK0",
+  "id": "01M9B1W7KKNMSD5X2GX55JCJ52",
+  "import": 2,
+  "supersedes": "01M9AWEET1KP9B7BM226TPWMK0",
   "type": "run"
  },
  "research/explore-runs/0001/42298466207.json": {
-  "id": "01M9AWEEZ0M5EEX9AKN5G91ZM6",
+  "id": "01M9B1W7TX6S2DENDWFDP2W3GP",
+  "import": 2,
+  "supersedes": "01M9AWEEZ0M5EEX9AKN5G91ZM6",
   "type": "run"
  },
  "research/explore-runs/0001/42366460941.json": {
-  "id": "01M9AWEF3HBBWKPF6MAD9GQ7RM",
+  "id": "01M9B1W84S6QDGATQ0R3S52E1B",
+  "import": 2,
+  "supersedes": "01M9AWEF3HBBWKPF6MAD9GQ7RM",
   "type": "run"
  },
  "research/explore-runs/0001/42384056410.json": {
-  "id": "01M9AWEFAAQKACYRH1VM2A216A",
+  "id": "01M9B1W8C31SAS3MPF06X145C1",
+  "import": 2,
+  "supersedes": "01M9AWEFAAQKACYRH1VM2A216A",
   "type": "run"
  },
  "research/explore-runs/0001/42476480500.json": {
-  "id": "01M9AWEFEKVTF3VQ6BJZ9KAGJ2",
+  "id": "01M9B1W8KJBX3M5XM4S3PNJWYG",
+  "import": 2,
+  "supersedes": "01M9AWEFEKVTF3VQ6BJZ9KAGJ2",
   "type": "run"
  },
  "research/explore-runs/0001/42514591508.json": {
-  "id": "01M9AWEFK1MG5JM69W8VB3PZ6W",
+  "id": "01M9B1W8TX3NX4HJWTP53MTMN6",
+  "import": 2,
+  "supersedes": "01M9AWEFK1MG5JM69W8VB3PZ6W",
   "type": "run"
  },
  "research/explore-runs/0001/42681937536.json": {
-  "id": "01M9AWEFQCWWV09KSMEAHD0D2D",
+  "id": "01M9B1W945VR52212TPP5MS0Q3",
+  "import": 2,
+  "supersedes": "01M9AWEFQCWWV09KSMEAHD0D2D",
   "type": "run"
  },
  "research/explore-runs/0003/42367009833.json": {
-  "id": "01M9AWEFVRP0VCSTNYEG46AEAY",
+  "id": "01M9B1W9BPYPPNN30D65WBS8YC",
+  "import": 2,
+  "supersedes": "01M9AWEFVRP0VCSTNYEG46AEAY",
   "type": "run"
  },
  "research/explore-runs/0003/42494552921.json": {
-  "id": "01M9AWEG01ATWJF0W5PA30X8PT",
+  "id": "01M9B1W9KBF79Y9NTH74RC3GZN",
+  "import": 2,
+  "supersedes": "01M9AWEG01ATWJF0W5PA30X8PT",
   "type": "run"
  },
  "research/explore-runs/0004/42384829937.json": {
-  "id": "01M9AWEG74MKEZATEHK4GB7TMN",
+  "id": "01M9B1W9V4ZQGRAM2NTZNQQJGP",
+  "import": 2,
+  "supersedes": "01M9AWEG74MKEZATEHK4GB7TMN",
   "type": "run"
  },
  "research/explore-runs/0005/42796832006.json": {
-  "id": "01M9AWEGBG6P3Z6WV56KY5MAER",
+  "id": "01M9B1WA4F5011SYX5SENSJC9M",
+  "import": 2,
+  "supersedes": "01M9AWEGBG6P3Z6WV56KY5MAER",
   "type": "run"
  },
  "research/explore-runs/0006/42935501189.json": {
-  "id": "01M9AWEGFZH4B07KN93E4EBX3C",
+  "id": "01M9B1WABT76N33R5YYFGX5YEF",
+  "import": 2,
+  "supersedes": "01M9AWEGFZH4B07KN93E4EBX3C",
   "type": "run"
  },
  "research/explore-runs/0006/42939196149.json": {
-  "id": "01M9AWEGMP94TYG36KR086ZWFZ",
+  "id": "01M9B1WAK08NEP84JRRD4QG07F",
+  "import": 2,
+  "supersedes": "01M9AWEGMP94TYG36KR086ZWFZ",
   "type": "run"
  },
  "research/explore-runs/0007/43181711849.json": {
-  "id": "01M9AWEGS81CQ18GN3PX74AT8W",
+  "id": "01M9B1WATJH59B9B8X20H19QNS",
+  "import": 2,
+  "supersedes": "01M9AWEGS81CQ18GN3PX74AT8W",
   "type": "run"
  },
  "research/explore-runs/0007/43438404852.json": {
-  "id": "01M9AWEGXXQJFA0W97G0WPK5TG",
+  "id": "01M9B1WB455KDP2TE2WTGNQ7MD",
+  "import": 2,
+  "supersedes": "01M9AWEGXXQJFA0W97G0WPK5TG",
   "type": "run"
  },
  "research/explore-runs/0008/43493015138.json": {
-  "id": "01M9AWEH2E78QP4DPEYZAEA2KP",
+  "id": "01M9B1WBBEZSWFPDB5JPH7SG1Q",
+  "import": 2,
+  "supersedes": "01M9AWEH2E78QP4DPEYZAEA2KP",
   "type": "run"
  },
  "research/explore-runs/0008/43605456014.json": {
-  "id": "01M9AWEH92YFF4G8WTK3S0Y8GE",
+  "id": "01M9B1WBK44236G07CS0QQF3HB",
+  "import": 2,
+  "supersedes": "01M9AWEH92YFF4G8WTK3S0Y8GE",
   "type": "run"
  },
  "research/explore-runs/0009/44394848609.json": {
-  "id": "01M9AWEHD81S5785QFTM37D18Q",
+  "id": "01M9B1WBTMRA0W6T2Q9GXMC71X",
+  "import": 2,
+  "supersedes": "01M9AWEHD81S5785QFTM37D18Q",
   "type": "run"
  },
  "research/explore-runs/0010/44484340952.json": {
-  "id": "01M9AWEHHYPJX22C9HQKRHZHYG",
+  "id": "01M9B1WC44D3JXNRE7MVYCR3N3",
+  "import": 2,
+  "supersedes": "01M9AWEHHYPJX22C9HQKRHZHYG",
   "type": "run"
  },
  "research/explore-runs/0010/44538371996.json": {
-  "id": "01M9AWEHQ0JXZTAF7HMTNMF6D5",
+  "id": "01M9B1WCBSFR8JT6KMJXE46J7T",
+  "import": 2,
+  "supersedes": "01M9AWEHQ0JXZTAF7HMTNMF6D5",
   "type": "run"
  },
  "research/explore-runs/0010/45034178304.json": {
-  "id": "01M9AWEHVREH61DJH3KHQAQH31",
+  "id": "01M9B1WCK32ABR5E4RT2YE74PK",
+  "import": 2,
+  "supersedes": "01M9AWEHVREH61DJH3KHQAQH31",
   "type": "run"
  },
  "research/explore-runs/0010/45036043356.json": {
-  "id": "01M9AWEJ0SWJY9GB4EDGKCCPHX",
+  "id": "01M9B1WCTD7ACZZZ0MNJK0NYKG",
+  "import": 2,
+  "supersedes": "01M9AWEJ0SWJY9GB4EDGKCCPHX",
   "type": "run"
  },
  "research/explore-runs/0010/45038011532.json": {
-  "id": "01M9AWEJ7ND1A5B4E15F079RJ4",
+  "id": "01M9B1WD3QP2HFB854MTTQSZQY",
+  "import": 2,
+  "supersedes": "01M9AWEJ7ND1A5B4E15F079RJ4",
   "type": "run"
  },
  "research/explore-runs/0010/45040009981.json": {
-  "id": "01M9AWEJC0N1JVF8FT91VE4P87",
+  "id": "01M9B1WDB47QKHYN5BPYB5RJ1E",
+  "import": 2,
+  "supersedes": "01M9AWEJC0N1JVF8FT91VE4P87",
   "type": "run"
  },
  "research/explore-runs/0010/45248303745.json": {
-  "id": "01M9AWEJGF8N36BB8RNW2XANGZ",
+  "id": "01M9B1WDJXJY6ZYXRY0W9WD3XV",
+  "import": 2,
+  "supersedes": "01M9AWEJGF8N36BB8RNW2XANGZ",
   "type": "run"
  },
  "research/explore-runs/0010/45255609706.json": {
-  "id": "01M9AWEJN8HS1W0BQEH1Y022VV",
+  "id": "01M9B1WDTH31SSTV0403NFPH5V",
+  "import": 2,
+  "supersedes": "01M9AWEJN8HS1W0BQEH1Y022VV",
   "type": "run"
  },
  "research/explore-runs/0011/44768996266.json": {
-  "id": "01M9AWEJSSY6V78NV9E4J79NXH",
+  "id": "01M9B1WE425VW5FH6R3GWMAAHY",
+  "import": 2,
+  "supersedes": "01M9AWEJSSY6V78NV9E4J79NXH",
   "type": "run"
  },
  "research/explore-runs/0012/45246860634.json": {
-  "id": "01M9AWEJYE9R2YVHR1BBPV5VD8",
+  "id": "01M9B1WEBXDGH9GCKQJKAMYE3H",
+  "import": 2,
+  "supersedes": "01M9AWEJYE9R2YVHR1BBPV5VD8",
   "type": "run"
  },
  "research/explore-runs/0012/45252259366.json": {
-  "id": "01M9AWEK6DAFHQMBM0NJDC41C5",
+  "id": "01M9B1WEKHB9169CN5NJ7ZEDK2",
+  "import": 2,
+  "supersedes": "01M9AWEK6DAFHQMBM0NJDC41C5",
   "type": "run"
  },
  "research/explore-runs/0012/45261184634.json": {
-  "id": "01M9AWEKAV1CCEKS6R51WEKVA3",
+  "id": "01M9B1WEV5XWYV0F5QRKN82XGW",
+  "import": 2,
+  "supersedes": "01M9AWEKAV1CCEKS6R51WEKVA3",
   "type": "run"
  },
  "research/explore-runs/0012/46453391050.json": {
-  "id": "01M9AWEKFFTP2B8H3E9ZDCAPM9",
+  "id": "01M9B1WF4TJ0DNXF5XJ9PR2531",
+  "import": 2,
+  "supersedes": "01M9AWEKFFTP2B8H3E9ZDCAPM9",
   "type": "run"
  },
  "research/explore-runs/0012/46475091439.json": {
-  "id": "01M9AWEKMEPZ812RG0DNV34YF7",
+  "id": "01M9B1WFC553NC0JK4KDZ2GHKH",
+  "import": 2,
+  "supersedes": "01M9AWEKMEPZ812RG0DNV34YF7",
   "type": "run"
  },
  "research/explore-runs/0013/45058610219.json": {
-  "id": "01M9AWEKRSXC7892KKFKX0SGAR",
+  "id": "01M9B1WFKZY2CNT88HGYN0310Z",
+  "import": 2,
+  "supersedes": "01M9AWEKRSXC7892KKFKX0SGAR",
   "type": "run"
  },
  "research/explore-runs/0013/45061701322.json": {
-  "id": "01M9AWEKWVD3Y9ZTJP3BGQSTAR",
+  "id": "01M9B1WFV9YTZFZXS1KBGP7MF8",
+  "import": 2,
+  "supersedes": "01M9AWEKWVD3Y9ZTJP3BGQSTAR",
   "type": "run"
  },
  "research/explore-runs/0013/46428349852.json": {
-  "id": "01M9AWEM19QXZCEB8Z9S3K1W3N",
+  "id": "01M9B1WG44D3T0M9W53TWY0XB9",
+  "import": 2,
+  "supersedes": "01M9AWEM19QXZCEB8Z9S3K1W3N",
   "type": "run"
  },
  "research/explore-runs/0014/46432676397.json": {
-  "id": "01M9AWEM7TEW17BKWY8BAA1A4K",
+  "id": "01M9B1WGBEDNBJD5XDDS2DF5TZ",
+  "import": 2,
+  "supersedes": "01M9AWEM7TEW17BKWY8BAA1A4K",
   "type": "run"
  },
  "research/explore-runs/0014/46438679466.json": {
-  "id": "01M9AWEMC1PYNW4E1Y6T5SKMCG",
+  "id": "01M9B1WGNHBJVTX2TNBZJ06DT5",
+  "import": 2,
+  "supersedes": "01M9AWEMC1PYNW4E1Y6T5SKMCG",
   "type": "run"
  },
  "research/explore-runs/0014/46442455893.json": {
-  "id": "01M9AWEMG126R5TDXTHZVZ3FZF",
+  "id": "01M9B1WGWRQ0Q0ZYKYJ2K5NDXA",
+  "import": 2,
+  "supersedes": "01M9AWEMG126R5TDXTHZVZ3FZF",
   "type": "run"
  },
  "research/explore-runs/0015/47175180511.json": {
-  "id": "01M9AWEMMQNWQ4W7YQ35MP601B",
+  "id": "01M9B1WH42HTZER3J8TK3PZ88W",
+  "import": 2,
+  "supersedes": "01M9AWEMMQNWQ4W7YQ35MP601B",
   "type": "run"
  },
  "research/explore-runs/0017/47309255719.json": {
-  "id": "01M9AWEMSD4D5WXCFMWEQ2N6JN",
+  "id": "01M9B1WHDQ3XSNBMCEEKRMR6TR",
+  "import": 2,
+  "supersedes": "01M9AWEMSD4D5WXCFMWEQ2N6JN",
   "type": "run"
  },
  "research/explore-runs/0017/47314039292.json": {
-  "id": "01M9AWEMXRZ1T64NW9RXW2SM0A",
+  "id": "01M9B1WHN5WQRTBF8M36ZWFNB1",
+  "import": 2,
+  "supersedes": "01M9AWEMXRZ1T64NW9RXW2SM0A",
   "type": "run"
  },
  "research/explore-runs/0017/47318793209.json": {
-  "id": "01M9AWEN4PQD38Z4QCK5X3J78Y",
+  "id": "01M9B1WHWEW3HPJJX7BSS1AJW6",
+  "import": 2,
+  "supersedes": "01M9AWEN4PQD38Z4QCK5X3J78Y",
   "type": "run"
  },
  "research/explore-runs/0017/47325630668.json": {
-  "id": "01M9AWEN9GXK1N6HXDY0ZD08QE",
+  "id": "01M9B1WJ3QNZZ4HS3786GCJEKC",
+  "import": 2,
+  "supersedes": "01M9AWEN9GXK1N6HXDY0ZD08QE",
   "type": "run"
  },
  "research/explore-runs/0017/47336808265.json": {
-  "id": "01M9AWENGJ2K90NK85S8PN40YD",
+  "id": "01M9B1WJD36CAW7JRT2YR2ZBV5",
+  "import": 2,
+  "supersedes": "01M9AWENGJ2K90NK85S8PN40YD",
   "type": "run"
  },
  "research/explore-runs/0019/47188786522.json": {
-  "id": "01M9AWENMZT761EM9D2G58MVWM",
+  "id": "01M9B1WJMY43RHZ844B1EWX7J7",
+  "import": 2,
+  "supersedes": "01M9AWENMZT761EM9D2G58MVWM",
   "type": "run"
  },
  "research/explore-runs/0019/47194444515.json": {
-  "id": "01M9AWENSF8R62FVECQNAJT6FF",
+  "id": "01M9B1WJW6SR6TDFN2B2S6YQAJ",
+  "import": 2,
+  "supersedes": "01M9AWENSF8R62FVECQNAJT6FF",
   "type": "run"
  },
  "research/explore-runs/0019/47199828914.json": {
-  "id": "01M9AWENYGWF38A3CKGWR17X9Z",
+  "id": "01M9B1WK2ZH7C0K90AXCYWW1RY",
+  "import": 2,
+  "supersedes": "01M9AWENYGWF38A3CKGWR17X9Z",
   "type": "run"
  },
  "research/explore-runs/0019/47204268555.json": {
-  "id": "01M9AWEP35FNVN7XKP254P38W1",
+  "id": "01M9B1WKCC8NDM5F1F3W6R10NG",
+  "import": 2,
+  "supersedes": "01M9AWEP35FNVN7XKP254P38W1",
   "type": "run"
  },
  "research/explore-runs/0019/47263869145.json": {
-  "id": "01M9AWEP7GKFAYKRGAFPWN1SNG",
+  "id": "01M9B1WKM5JDV9D1AGAXCV48KR",
+  "import": 2,
+  "supersedes": "01M9AWEP7GKFAYKRGAFPWN1SNG",
   "type": "run"
  },
  "research/explore-runs/0021/47213147293.json": {
-  "id": "01M9AWEPE5B2GHWXEPSFZFQFWB",
+  "id": "01M9B1WKVNAZ4Q0Z87EYD35T6S",
+  "import": 2,
+  "supersedes": "01M9AWEPE5B2GHWXEPSFZFQFWB",
   "type": "run"
  },
  "research/explore-runs/0021/47222098152.json": {
-  "id": "01M9AWEPJN3ZYCBE0K99AFX259",
+  "id": "01M9B1WM2XAHVDK88BT3FKT5DP",
+  "import": 2,
+  "supersedes": "01M9AWEPJN3ZYCBE0K99AFX259",
   "type": "run"
  },
  "research/explore-runs/0021/47230836851.json": {
-  "id": "01M9AWEPQAN333P4AFB8MFP8ZJ",
+  "id": "01M9B1WMCCSR0BDZAR5T2REVR9",
+  "import": 2,
+  "supersedes": "01M9AWEPQAN333P4AFB8MFP8ZJ",
   "type": "run"
  },
  "research/explore-runs/0021/47265270333.json": {
-  "id": "01M9AWEPVDTY5RFFEHY9HEFVF4",
+  "id": "01M9B1WMM6E1XT57FVY4GJNERF",
+  "import": 2,
+  "supersedes": "01M9AWEPVDTY5RFFEHY9HEFVF4",
   "type": "run"
  },
  "research/explore-runs/0022/47310231147.json": {
-  "id": "01M9AWEPZRGSMYNEGJRBD4A3Y6",
+  "id": "01M9B1WMVKDXBFB1V5EJGZGN6W",
+  "import": 2,
+  "supersedes": "01M9AWEPZRGSMYNEGJRBD4A3Y6",
   "type": "run"
  },
  "research/explore-runs/0022/47317401432.json": {
-  "id": "01M9AWEQ3VKH846R6K5JY5MF47",
+  "id": "01M9B1WN2RB73DDN3FJYPRCFQ8",
+  "import": 2,
+  "supersedes": "01M9AWEQ3VKH846R6K5JY5MF47",
   "type": "run"
  },
  "research/explore-runs/0023/47383172440.json": {
-  "id": "01M9AWEQ8HM7D3KWM4EHZ16NV3",
+  "id": "01M9B1WNCG66QQDC9C6BKZ6QTC",
+  "import": 2,
+  "supersedes": "01M9AWEQ8HM7D3KWM4EHZ16NV3",
   "type": "run"
  },
  "research/explore-runs/0025/47315732714.json": {
-  "id": "01M9AWEQFKYA30E1SJ76KDVWAF",
+  "id": "01M9B1WNM36ZEPM3XMYBBBGWEV",
+  "import": 2,
+  "supersedes": "01M9AWEQFKYA30E1SJ76KDVWAF",
   "type": "run"
  },
  "research/explore-runs/0025/47323875245.json": {
-  "id": "01M9AWEQM34TGX4A6SSGJ80NCV",
+  "id": "01M9B1WNVABDTVGBPNKX1YXT0C",
+  "import": 2,
+  "supersedes": "01M9AWEQM34TGX4A6SSGJ80NCV",
   "type": "run"
  },
  "research/explore-runs/0026/47395777638.json": {
-  "id": "01M9AWEQRY2BS7P7AW0504TB5J",
+  "id": "01M9B1WP2K1GP5DVJFCWA0P7J1",
+  "import": 2,
+  "supersedes": "01M9AWEQRY2BS7P7AW0504TB5J",
   "type": "run"
  },
  "research/explore-runs/0026/47404692973.json": {
-  "id": "01M9AWEQXC7Z4CFCSNWHGYMDQB",
+  "id": "01M9B1WPBSJM4KJJQHHCF73A7E",
+  "import": 2,
+  "supersedes": "01M9AWEQXC7Z4CFCSNWHGYMDQB",
   "type": "run"
  },
  "research/explore-runs/0026/47411876177.json": {
-  "id": "01M9AWER1TW49D5TSJT1ABEZ80",
+  "id": "01M9B1WPKBAEACCV0VDB3T1TZN",
+  "import": 2,
+  "supersedes": "01M9AWER1TW49D5TSJT1ABEZ80",
   "type": "run"
  },
  "research/explore-runs/0026/47545792756.json": {
-  "id": "01M9AWER6F7SA54XZWX7D7R5A7",
+  "id": "01M9B1WPTTMMC687QATX2S0PRT",
+  "import": 2,
+  "supersedes": "01M9AWER6F7SA54XZWX7D7R5A7",
   "type": "run"
  },
  "research/explore-runs/0027/47401418880.json": {
-  "id": "01M9AWERAJVGGDP13KP02BFZBH",
+  "id": "01M9B1WQ29JHGXM88BF17WWG48",
+  "import": 2,
+  "supersedes": "01M9AWERAJVGGDP13KP02BFZBH",
   "type": "run"
  },
  "research/explore-runs/0027/47410230417.json": {
-  "id": "01M9AWERG1WGD7PSMP1826RCGB",
+  "id": "01M9B1WQBH3EH4H3PMCJ9C22D9",
+  "import": 2,
+  "supersedes": "01M9AWERG1WGD7PSMP1826RCGB",
   "type": "run"
  },
  "research/explore-runs/0027/47418374413.json": {
-  "id": "01M9AWERKTM322FN5WTG18TZ2D",
+  "id": "01M9B1WQKBN9YKM8THNJHM3GNX",
+  "import": 2,
+  "supersedes": "01M9AWERKTM322FN5WTG18TZ2D",
   "type": "run"
  },
  "research/explore-runs/0031/47649816528.json": {
-  "id": "01M9AWERQAA89E8HAG3ZN729XY",
+  "id": "01M9B1WQT6ECAZ4X0X6X8V2T2C",
+  "import": 2,
+  "supersedes": "01M9AWERQAA89E8HAG3ZN729XY",
   "type": "run"
  },
  "research/explore-runs/0033/47677963031.json": {
-  "id": "01M9AWERTWMPEJRJ7XD5QWVPGA",
+  "id": "01M9B1WR1JAV5C6WEHZPNTP9YZ",
+  "import": 2,
+  "supersedes": "01M9AWERTWMPEJRJ7XD5QWVPGA",
   "type": "run"
  },
  "research/explore-runs/0033/47683730229.json": {
-  "id": "01M9AWERYBC74WNX2M380PGYNJ",
+  "id": "01M9B1WRATG01HD2NBF0V3MF9V",
+  "import": 2,
+  "supersedes": "01M9AWERYBC74WNX2M380PGYNJ",
   "type": "run"
  },
  "research/explore-runs/0034/47910587974.json": {
-  "id": "01M9AWES1TAPD8J3KH7TCZDY8M",
+  "id": "01M9B1WRJ2X8RKY2DX7N0YVPT6",
+  "import": 2,
+  "supersedes": "01M9AWES1TAPD8J3KH7TCZDY8M",
   "type": "run"
  },
  "research/explore-runs/0035/47956958485.json": {
-  "id": "01M9AWES7MFF4Z0RZJ0DRPVRKR",
+  "id": "01M9B1WRSC47J17SJYBFE0AW8C",
+  "import": 2,
+  "supersedes": "01M9AWES7MFF4Z0RZJ0DRPVRKR",
   "type": "run"
  },
  "research/explore-runs/0035/47986457836.json": {
-  "id": "01M9AWESB5NH4RCGB10PFT6BJC",
+  "id": "01M9B1WS0JG24M8A30FJWCZP46",
+  "import": 2,
+  "supersedes": "01M9AWESB5NH4RCGB10PFT6BJC",
   "type": "run"
  },
  "research/explore-runs/0036/47772199383.json": {
-  "id": "01M9AWESE9G4FVY411EPT9PTB5",
+  "id": "01M9B1WS9JER6A05GV1181VQ3V",
+  "import": 2,
+  "supersedes": "01M9AWESE9G4FVY411EPT9PTB5",
   "type": "run"
  },
  "research/explore-runs/0036/47779462578.json": {
-  "id": "01M9AWESHZXTXQHS8A28AG1W9V",
+  "id": "01M9B1WSHB7091QE79XEK7TGNW",
+  "import": 2,
+  "supersedes": "01M9AWESHZXTXQHS8A28AG1W9V",
   "type": "run"
  },
  "research/explore-runs/0038/47944482031.json": {
-  "id": "01M9AWESNJYJW6M0E1K8B71HCE",
+  "id": "01M9B1WSS0N6MJSMQBE906W0PN",
+  "import": 2,
+  "supersedes": "01M9AWESNJYJW6M0E1K8B71HCE",
   "type": "run"
  },
  "research/explore-runs/0038/47959494013.json": {
-  "id": "01M9AWESS9B5834WGMC4E666Z4",
+  "id": "01M9B1WT0F0C5FQKCKZE47B578",
+  "import": 2,
+  "supersedes": "01M9AWESS9B5834WGMC4E666Z4",
   "type": "run"
  },
  "research/explore-runs/0039/47962844695.json": {
-  "id": "01M9AWESWM18RP5C9T58660D87",
+  "id": "01M9B1WT9ZBCD7W9YFM09VFMF0",
+  "import": 2,
+  "supersedes": "01M9AWESWM18RP5C9T58660D87",
   "type": "run"
  },
  "research/explore-runs/0039/47971748030.json": {
-  "id": "01M9AWET22JNPWBBC353MYM381",
+  "id": "01M9B1WTHJ01YZ2JAH3VSNWPHD",
+  "import": 2,
+  "supersedes": "01M9AWET22JNPWBBC353MYM381",
   "type": "run"
  },
  "research/explore-runs/0040/47981207586.json": {
-  "id": "01M9AWET5SDE1004G5JHX54WRN",
+  "id": "01M9B1WTRY89TEYQ7SDQ2MZDDR",
+  "import": 2,
+  "supersedes": "01M9AWET5SDE1004G5JHX54WRN",
   "type": "run"
  },
  "research/explore-runs/0040/47989412184.json": {
-  "id": "01M9AWET986YJJ8VBAYGV56B06",
+  "id": "01M9B1WV2BNM1RHEXZQY5VE2TA",
+  "import": 2,
+  "supersedes": "01M9AWET986YJJ8VBAYGV56B06",
   "type": "run"
  },
  "research/explore-runs/0041/48002623822.json": {
-  "id": "01M9AWETD0J7Q6P6SCKY7N621A",
+  "id": "01M9B1WV9MBJMQH6QNYMDSY42V",
+  "import": 2,
+  "supersedes": "01M9AWETD0J7Q6P6SCKY7N621A",
   "type": "run"
  },
  "research/explore-runs/0041/48014369348.json": {
-  "id": "01M9AWETGN302YN888SVQW6MBG",
+  "id": "01M9B1WVGX45KMZT9DATXJ1A46",
+  "import": 2,
+  "supersedes": "01M9AWETGN302YN888SVQW6MBG",
   "type": "run"
  },
  "research/explore-runs/0042/47992443349.json": {
-  "id": "01M9AWETMCWTV3HFQYMS1VSC1R",
+  "id": "01M9B1WVR6NRRBV3AJXARK1X1T",
+  "import": 2,
+  "supersedes": "01M9AWETMCWTV3HFQYMS1VSC1R",
   "type": "run"
  },
  "research/explore-runs/0042/48011014992.json": {
-  "id": "01M9AWETQQVWNJ967X2886K9A4",
+  "id": "01M9B1WW1ECGYM02S0EXPYF5BA",
+  "import": 2,
+  "supersedes": "01M9AWETQQVWNJ967X2886K9A4",
+  "type": "run"
+ },
+ "research/explore-runs/0043/48078892555.json": {
+  "id": "01M9B1WW8GBCKPBWX6YE5GE96H",
+  "import": 2,
   "type": "run"
  },
  "research/explore-runs/0044/48036879711.json": {
-  "id": "01M9AWETX5EQTHAQBF7T2BM642",
+  "id": "01M9B1WWFRC0FHRNZYKW3Z79JR",
+  "import": 2,
+  "supersedes": "01M9AWETX5EQTHAQBF7T2BM642",
+  "type": "run"
+ },
+ "research/explore-runs/0044/48049798562.json": {
+  "id": "01M9B1WWPE7JC3Q14271Y8JG2N",
+  "import": 2,
   "type": "run"
  },
  "research/explore-runs/0045/48045835354.json": {
-  "id": "01M9AWEV0GM9RTPP26J5WFZ4RK",
+  "id": "01M9B1WX0AXRPJXPQH5PA9JGGM",
+  "import": 2,
+  "supersedes": "01M9AWEV0GM9RTPP26J5WFZ4RK",
+  "type": "run"
+ },
+ "research/explore-runs/0045/48057534355.json": {
+  "id": "01M9B1WX74Y22WT1NPZAS6QVB9",
+  "import": 2,
+  "type": "run"
+ },
+ "research/explore-runs/0046/48053554656.json": {
+  "id": "01M9B1WXEDPTNRZDKKZMG7RWRZ",
+  "import": 2,
+  "type": "run"
+ },
+ "research/explore-runs/0046/48074363475.json": {
+  "id": "01M9B1WXNKDQT047JV85TSZ0Z9",
+  "import": 2,
   "type": "run"
  },
  "research/ideas/0001-electoral-strongholds.md": {
-  "id": "01M9AWDZ1JENVTVQ5ESCNHRNDD",
+  "id": "01M9B1VN3HMS67HD8Q80Z9X8D8",
+  "import": 2,
+  "supersedes": "01M9AWDZ1JENVTVQ5ESCNHRNDD",
   "type": "idea"
  },
  "research/ideas/0001-electoral-strongholds.md#status/2026-11-01/proposed": {
-  "id": "01M9AWDZ4ES8RWP6FZ9FP80J0M",
+  "id": "01M9B1VN5JXB9MEC1PGTVYFKZY",
+  "import": 2,
+  "supersedes": "01M9AWDZ4ES8RWP6FZ9FP80J0M",
   "type": "status_change"
  },
  "research/ideas/0001-electoral-strongholds.md#status/2026-11-03/exploring": {
-  "id": "01M9AWDZ6H49NMVWGTYKHB8QQ8",
+  "id": "01M9B1VN7M9MH62EYRACYB7TF3",
+  "import": 2,
+  "supersedes": "01M9AWDZ6H49NMVWGTYKHB8QQ8",
   "type": "status_change"
  },
  "research/ideas/0001-electoral-strongholds.md#status/2026-11-23/parked": {
-  "id": "01M9AWDZAYE87A8WYRQWVVCP42",
+  "id": "01M9B1VN9P1H5JN4G75ZXZNZPK",
+  "import": 2,
+  "supersedes": "01M9AWDZAYE87A8WYRQWVVCP42",
   "type": "status_change"
  },
  "research/ideas/0002-indigenous-councilors.md": {
-  "id": "01M9AWDZD8HE0NSSDDWZR5FC03",
+  "id": "01M9B1VNDYD6W9XEWFY8P8SH2Q",
+  "import": 2,
+  "supersedes": "01M9AWDZD8HE0NSSDDWZR5FC03",
   "type": "idea"
  },
  "research/ideas/0002-indigenous-councilors.md#status/2026-11-01/dead": {
-  "id": "01M9AWDZFE83GJW96ED9XVFVJX",
+  "id": "01M9B1VNHY2C66T73DZB9XT84P",
+  "import": 2,
+  "supersedes": "01M9AWDZFE83GJW96ED9XVFVJX",
   "type": "status_change"
  },
  "research/ideas/0003-mayoral-close-races.md": {
-  "id": "01M9AWDZHVS7A6GK1CTGPQFP1A",
+  "id": "01M9B1VNP07CPEJ2DG68Y0F1QH",
+  "import": 2,
+  "supersedes": "01M9AWDZHVS7A6GK1CTGPQFP1A",
   "type": "idea"
  },
  "research/ideas/0003-mayoral-close-races.md#status/2026-11-07/dead": {
-  "id": "01M9AWDZREB48J17KG1RN0H4P0",
+  "id": "01M9B1VNT37G3VWYGCKFVKRDVD",
+  "import": 2,
+  "supersedes": "01M9AWDZREB48J17KG1RN0H4P0",
   "type": "status_change"
  },
  "research/ideas/0003-mayoral-close-races.md#status/2026-11-07/proposed": {
-  "id": "01M9AWDZM6AJXQHA4Q8BDKQ1GE",
+  "id": "01M9B1VNR29ZM01ACF7JH8S3A1",
+  "import": 2,
+  "supersedes": "01M9AWDZM6AJXQHA4Q8BDKQ1GE",
   "type": "status_change"
  },
  "research/ideas/0004-mayor-alignment.md": {
-  "id": "01M9AWDZTPDPXAQ7877CJVPZ6N",
+  "id": "01M9B1VNXZYBVB2XSWZNEMA77W",
+  "import": 2,
+  "supersedes": "01M9AWDZTPDPXAQ7877CJVPZ6N",
   "type": "idea"
  },
  "research/ideas/0004-mayor-alignment.md#status/2026-11-07/dead": {
-  "id": "01M9AWDZYXGG917CR8M6NTF6TW",
+  "id": "01M9B1VP22D42JGNKFJ59XQ4W5",
+  "import": 2,
+  "supersedes": "01M9AWDZYXGG917CR8M6NTF6TW",
   "type": "status_change"
  },
  "research/ideas/0004-mayor-alignment.md#status/2026-11-07/proposed": {
-  "id": "01M9AWDZWPHRQ07Q4N1Q3C0EWP",
+  "id": "01M9B1VP03E7V34MCWWCRD1NRZ",
+  "import": 2,
+  "supersedes": "01M9AWDZWPHRQ07Q4N1Q3C0EWP",
   "type": "status_change"
  },
  "research/ideas/0005-enforcement-shielding.md": {
-  "id": "01M9AWE01BDET82SX2QPTT7HZY",
+  "id": "01M9B1VP6M0SMEF5501PTV0G8V",
+  "import": 2,
+  "supersedes": "01M9AWE01BDET82SX2QPTT7HZY",
   "type": "idea"
  },
  "research/ideas/0005-enforcement-shielding.md#status/2026-11-09/proposed": {
-  "id": "01M9AWE03K1E5VSHSE54EZRYBP",
+  "id": "01M9B1VP8PM2S4ZX0PVA9S9FB7",
+  "import": 2,
+  "supersedes": "01M9AWE03K1E5VSHSE54EZRYBP",
   "type": "status_change"
  },
  "research/ideas/0005-enforcement-shielding.md#status/2026-11-10/parked": {
-  "id": "01M9AWE05R640ZQ8KCMXWE7YVS",
+  "id": "01M9B1VPAQTW60XBQ1EPSSB578",
+  "import": 2,
+  "supersedes": "01M9AWE05R640ZQ8KCMXWE7YVS",
   "type": "status_change"
  },
  "research/ideas/0006-geography-of-representation.md": {
-  "id": "01M9AWE0A7FP7VKSEB58DDBNNC",
+  "id": "01M9B1VPEC5ZC6GWMKCGPD2M3Z",
+  "import": 2,
+  "supersedes": "01M9AWE0A7FP7VKSEB58DDBNNC",
   "type": "idea"
  },
  "research/ideas/0006-geography-of-representation.md#status/2026-11-10/proposed": {
-  "id": "01M9AWE0CHVB1W1ENK75ZS4BMM",
+  "id": "01M9B1VPGMHJZ5H9A45KC5Q4Q6",
+  "import": 2,
+  "supersedes": "01M9AWE0CHVB1W1ENK75ZS4BMM",
   "type": "status_change"
  },
  "research/ideas/0006-geography-of-representation.md#status/2026-11-11/parked": {
-  "id": "01M9AWE0EP66VAH2NYH76DJKE3",
+  "id": "01M9B1VPJRJJ7H2B5BNG75CFEH",
+  "import": 2,
+  "supersedes": "01M9AWE0EP66VAH2NYH76DJKE3",
   "type": "status_change"
  },
  "research/ideas/0007-gold-and-the-ballot.md": {
-  "id": "01M9AWE0H6ZC3N03YDHMNZ6DXE",
+  "id": "01M9B1VPPS045HW8ZNG7ZBBP9B",
+  "import": 2,
+  "supersedes": "01M9AWE0H6ZC3N03YDHMNZ6DXE",
   "type": "idea"
  },
  "research/ideas/0007-gold-and-the-ballot.md#status/2026-11-11/proposed": {
-  "id": "01M9AWE0KE33X32KQFF7AJ7KJ8",
+  "id": "01M9B1VPV1ZG0ZQW44TABW4QSB",
+  "import": 2,
+  "supersedes": "01M9AWE0KE33X32KQFF7AJ7KJ8",
   "type": "status_change"
  },
  "research/ideas/0007-gold-and-the-ballot.md#status/2026-11-13/dead": {
-  "id": "01M9AWE0NHAGD1JRZ8AP3286SE",
+  "id": "01M9B1VPXA86V3H0ESK5Q03KD4",
+  "import": 2,
+  "supersedes": "01M9AWE0NHAGD1JRZ8AP3286SE",
   "type": "status_change"
  },
  "research/ideas/0008-gold-ballot-yes-no.md": {
-  "id": "01M9AWE0QRDDMG368X17ATGF69",
+  "id": "01M9B1VQ1N5KQJV7B13SEYFP5W",
+  "import": 2,
+  "supersedes": "01M9AWE0QRDDMG368X17ATGF69",
   "type": "idea"
  },
  "research/ideas/0008-gold-ballot-yes-no.md#status/2026-11-13/exploring": {
-  "id": "01M9AWE0WEYPHRD2QHE9AB5NBS",
+  "id": "01M9B1VQ5V0TB76G75GVRG1ZN3",
+  "import": 2,
+  "supersedes": "01M9AWE0WEYPHRD2QHE9AB5NBS",
   "type": "status_change"
  },
  "research/ideas/0008-gold-ballot-yes-no.md#status/2026-11-13/proposed": {
-  "id": "01M9AWE0T79CB7AYYC00SZHAJR",
+  "id": "01M9B1VQ3KN2YEEX9DKZBS75CA",
+  "import": 2,
+  "supersedes": "01M9AWE0T79CB7AYYC00SZHAJR",
   "type": "status_change"
  },
  "research/ideas/0008-gold-ballot-yes-no.md#status/2026-11-14/parked": {
-  "id": "01M9AWE0YH30HGRXZNF7357YQ4",
+  "id": "01M9B1VQ7VZ3TT5YMHWWYEHQVW",
+  "import": 2,
+  "supersedes": "01M9AWE0YH30HGRXZNF7357YQ4",
   "type": "status_change"
  },
  "research/ideas/0009-amendments-ballot-box.md": {
-  "id": "01M9AWE115TWVXW5JEBWXCEYKN",
+  "id": "01M9B1VQC9S0Y9AKJW03KQRYJS",
+  "import": 2,
+  "supersedes": "01M9AWE115TWVXW5JEBWXCEYKN",
   "type": "idea"
  },
  "research/ideas/0009-amendments-ballot-box.md#status/2026-11-15/exploring": {
-  "id": "01M9AWE1831J9P9P5F0W6GDV2E",
+  "id": "01M9B1VQGFS81482APEFAGV47E",
+  "import": 2,
+  "supersedes": "01M9AWE1831J9P9P5F0W6GDV2E",
   "type": "status_change"
  },
  "research/ideas/0009-amendments-ballot-box.md#status/2026-11-15/proposed": {
-  "id": "01M9AWE15XVKS6W4Y26K00GH73",
+  "id": "01M9B1VQEEAB61M36HQBMNYXJB",
+  "import": 2,
+  "supersedes": "01M9AWE15XVKS6W4Y26K00GH73",
   "type": "status_change"
  },
  "research/ideas/0009-amendments-ballot-box.md#status/2026-11-18/dead": {
-  "id": "01M9AWE1ERXEAJXAJ8TRD2ZW0J",
+  "id": "01M9B1VQPSGY3GCJ20CXFP5G7T",
+  "import": 2,
+  "supersedes": "01M9AWE1ERXEAJXAJ8TRD2ZW0J",
   "type": "status_change"
  },
  "research/ideas/0009-amendments-ballot-box.md#status/2026-11-18/exploring": {
-  "id": "01M9AWE1CHP35HZ45WMR9TP9TZ",
+  "id": "01M9B1VQMND0V1KP1TFF6QWGRK",
+  "import": 2,
+  "supersedes": "01M9AWE1CHP35HZ45WMR9TP9TZ",
   "type": "status_change"
  },
  "research/ideas/0009-amendments-ballot-box.md#status/2026-11-18/parked": {
-  "id": "01M9AWE1AC1T3CN08P59NG464G",
+  "id": "01M9B1VQJH8X6N49NZZ54Q60S8",
+  "import": 2,
+  "supersedes": "01M9AWE1AC1T3CN08P59NG464G",
   "type": "status_change"
  },
  "research/ideas/0010-amendments-share-of-quota.md": {
-  "id": "01M9AWE1HFYBBA0C92KQ5NYKBB",
+  "id": "01M9B1VQVTFT8HE90C5JE0VDVP",
+  "import": 2,
+  "supersedes": "01M9AWE1HFYBBA0C92KQ5NYKBB",
   "type": "idea"
  },
  "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-19/exploring": {
-  "id": "01M9AWE1NTE0WRAXW468VKJNWR",
+  "id": "01M9B1VR1VSF69EMXVF9G1Y156",
+  "import": 2,
+  "supersedes": "01M9AWE1NTE0WRAXW468VKJNWR",
   "type": "status_change"
  },
  "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-19/promising": {
-  "id": "01M9AWE1QW84V56ETPNGWTT95J",
+  "id": "01M9B1VR41DTDNPC5J28CZ1KRF",
+  "import": 2,
+  "supersedes": "01M9AWE1QW84V56ETPNGWTT95J",
   "type": "status_change"
  },
  "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-19/proposed": {
-  "id": "01M9AWE1KMRMMZK2ER57SZVJBX",
+  "id": "01M9B1VQXWXFHCFGMBRJQYGB7N",
+  "import": 2,
+  "supersedes": "01M9AWE1KMRMMZK2ER57SZVJBX",
   "type": "status_change"
  },
  "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-22/exploring": {
-  "id": "01M9AWE1T1K4SEPM6WGCBMS0RK",
+  "id": "01M9B1VR62AZ1S79SE40YCX26F",
+  "import": 2,
+  "supersedes": "01M9AWE1T1K4SEPM6WGCBMS0RK",
   "type": "status_change"
  },
  "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-23/promising": {
-  "id": "01M9AWE1Y6NBD2P5BXC9ZHRZ97",
+  "id": "01M9B1VR81D9CRVCRM3JC9J2TQ",
+  "import": 2,
+  "supersedes": "01M9AWE1Y6NBD2P5BXC9ZHRZ97",
   "type": "status_change"
  },
  "research/ideas/0011-who-gains-from-pix.md": {
-  "id": "01M9AWE20YNKWJARFG6NN96RJW",
+  "id": "01M9B1VRCSQYNT00NB9MXXAG63",
+  "import": 2,
+  "supersedes": "01M9AWE20YNKWJARFG6NN96RJW",
   "type": "idea"
  },
  "research/ideas/0011-who-gains-from-pix.md#status/2026-11-20/dead": {
-  "id": "01M9AWE27PERGMDEPWBBF1FSNC",
+  "id": "01M9B1VRJTGZ4BADSVW053YJVG",
+  "import": 2,
+  "supersedes": "01M9AWE27PERGMDEPWBBF1FSNC",
   "type": "status_change"
  },
  "research/ideas/0011-who-gains-from-pix.md#status/2026-11-20/exploring": {
-  "id": "01M9AWE25JRKPQ79BB1HXVJ318",
+  "id": "01M9B1VRGTR76GABCZ1CEJXGYJ",
+  "import": 2,
+  "supersedes": "01M9AWE25JRKPQ79BB1HXVJ318",
   "type": "status_change"
  },
  "research/ideas/0011-who-gains-from-pix.md#status/2026-11-20/proposed": {
-  "id": "01M9AWE23CKT39Q4C4HEETCZNK",
+  "id": "01M9B1VRET6HTRQW6J2GMRZW5F",
+  "import": 2,
+  "supersedes": "01M9AWE23CKT39Q4C4HEETCZNK",
   "type": "status_change"
  },
  "research/ideas/0012-incumbency-curse.md": {
-  "id": "01M9AWE29SJDHW5853MGJEWGCJ",
+  "id": "01M9B1VRQ206F34X50SR1JZ26Y",
+  "import": 2,
+  "supersedes": "01M9AWE29SJDHW5853MGJEWGCJ",
   "type": "idea"
  },
  "research/ideas/0012-incumbency-curse.md#status/2026-11-22/exploring": {
-  "id": "01M9AWE2E1RWTE4TEZN3V464ZH",
+  "id": "01M9B1VRV4WWP07MW9ZVKYX31J",
+  "import": 2,
+  "supersedes": "01M9AWE2E1RWTE4TEZN3V464ZH",
   "type": "status_change"
  },
  "research/ideas/0012-incumbency-curse.md#status/2026-11-22/proposed": {
-  "id": "01M9AWE2BYB0SBSAVCDSR2T6W4",
+  "id": "01M9B1VRS4JXKG035BQVE7EMDX",
+  "import": 2,
+  "supersedes": "01M9AWE2BYB0SBSAVCDSR2T6W4",
   "type": "status_change"
  },
  "research/ideas/0012-incumbency-curse.md#status/2026-11-23/promising": {
-  "id": "01M9AWE2G6HDSRKNZKDCXB0166",
+  "id": "01M9B1VRX6EPS7G4XRBV4HHNVG",
+  "import": 2,
+  "supersedes": "01M9AWE2G6HDSRKNZKDCXB0166",
   "type": "status_change"
  },
  "research/ideas/0012-incumbency-curse.md#status/2026-11-30/exploring": {
-  "id": "01M9AWE2JE34NRMKW21KB93GHF",
+  "id": "01M9B1VRZ5E308GD6APMBXX6E7",
+  "import": 2,
+  "supersedes": "01M9AWE2JE34NRMKW21KB93GHF",
   "type": "status_change"
  },
  "research/ideas/0012-incumbency-curse.md#status/2026-11-30/promising": {
-  "id": "01M9AWE2MADFEDV591JD672X06",
+  "id": "01M9B1VS1AZ5XPXNRQYDE4SMF4",
+  "import": 2,
+  "supersedes": "01M9AWE2MADFEDV591JD672X06",
   "type": "status_change"
  },
  "research/ideas/0013-what-allies-get.md": {
-  "id": "01M9AWE2RXXXENMY3YYMC0FB7F",
+  "id": "01M9B1VS80G1DW13QC46HG6G5J",
+  "import": 2,
+  "supersedes": "01M9AWE2RXXXENMY3YYMC0FB7F",
   "type": "idea"
  },
  "research/ideas/0013-what-allies-get.md#status/2026-11-22/exploring": {
-  "id": "01M9AWE2X0VJCTMCMM55FQZ8RE",
+  "id": "01M9B1VSC5R2YVGNVDDJQ88GED",
+  "import": 2,
+  "supersedes": "01M9AWE2X0VJCTMCMM55FQZ8RE",
   "type": "status_change"
  },
  "research/ideas/0013-what-allies-get.md#status/2026-11-22/proposed": {
-  "id": "01M9AWE2TY0V16J4F2W122SFSY",
+  "id": "01M9B1VSA3HG2NEB9PV7C90QTV",
+  "import": 2,
+  "supersedes": "01M9AWE2TY0V16J4F2W122SFSY",
   "type": "status_change"
  },
  "research/ideas/0013-what-allies-get.md#status/2026-11-30/promising": {
-  "id": "01M9AWE2Z64FTTEK5V227VFBD4",
+  "id": "01M9B1VSER7H4HW5RFZ60HZVZ8",
+  "import": 2,
+  "supersedes": "01M9AWE2Z64FTTEK5V227VFBD4",
   "type": "status_change"
  },
  "research/ideas/0014-seat-holders-and-incumbency.md": {
-  "id": "01M9AWE31NZ4T2C1M2WQNJRHV0",
+  "id": "01M9B1VSK2XC7JQBES2B1Z01GC",
+  "import": 2,
+  "supersedes": "01M9AWE31NZ4T2C1M2WQNJRHV0",
   "type": "idea"
  },
  "research/ideas/0014-seat-holders-and-incumbency.md#status/2026-11-30/exploring": {
-  "id": "01M9AWE366F9RWVN5MH82Q0XXN",
+  "id": "01M9B1VSPWV05FV8VR02AZSXW8",
+  "import": 2,
+  "supersedes": "01M9AWE366F9RWVN5MH82Q0XXN",
   "type": "status_change"
  },
  "research/ideas/0014-seat-holders-and-incumbency.md#status/2026-11-30/parked": {
-  "id": "01M9AWE386WZ4KP07J09PYEPQG",
+  "id": "01M9B1VSS76BBQYHPD3M790SJZ",
+  "import": 2,
+  "supersedes": "01M9AWE386WZ4KP07J09PYEPQG",
   "type": "status_change"
  },
  "research/ideas/0014-seat-holders-and-incumbency.md#status/2026-11-30/proposed": {
-  "id": "01M9AWE33V954HM7JCZ2B1FV4T",
+  "id": "01M9B1VSN19X2JCDBC28ZVZEFJ",
+  "import": 2,
+  "supersedes": "01M9AWE33V954HM7JCZ2B1FV4T",
   "type": "status_change"
  },
  "research/ideas/0015-same-show-different-price.md": {
-  "id": "01M9AWE3AW82ZETWHWYT8QPJ6F",
+  "id": "01M9B1VSXNYGAE97XHQSSNQ8Q2",
+  "import": 2,
+  "supersedes": "01M9AWE3AW82ZETWHWYT8QPJ6F",
   "type": "idea"
  },
  "research/ideas/0015-same-show-different-price.md#status/2026-12-03/dead": {
-  "id": "01M9AWE3KDZM8EK57M57EX1SYR",
+  "id": "01M9B1VT44G777DS4D7S4T00SG",
+  "import": 2,
+  "supersedes": "01M9AWE3KDZM8EK57M57EX1SYR",
   "type": "status_change"
  },
  "research/ideas/0015-same-show-different-price.md#status/2026-12-03/exploring": {
-  "id": "01M9AWE3H612XZMCZ32R2QARWS",
+  "id": "01M9B1VT1JF7EC0W5AXBZ2VABE",
+  "import": 2,
+  "supersedes": "01M9AWE3H612XZMCZ32R2QARWS",
   "type": "status_change"
  },
  "research/ideas/0015-same-show-different-price.md#status/2026-12-03/proposed": {
-  "id": "01M9AWE3CX921WKXBXBP1B94S4",
+  "id": "01M9B1VSZV0QN8HE7DFTXC8QCF",
+  "import": 2,
+  "supersedes": "01M9AWE3CX921WKXBXBP1B94S4",
   "type": "status_change"
  },
  "research/ideas/0016-strategic-vagueness.md": {
-  "id": "01M9AWE3P1ZJYKQ33B0C8RGXZ6",
+  "id": "01M9B1VT8XGDHTHE25253WX8HZ",
+  "import": 2,
+  "supersedes": "01M9AWE3P1ZJYKQ33B0C8RGXZ6",
   "type": "idea"
  },
  "research/ideas/0016-strategic-vagueness.md#status/2026-12-03/parked": {
-  "id": "01M9AWE3R528QAWEM2V91GEDQB",
+  "id": "01M9B1VTB02J1XSFF7TCBP0R0E",
+  "import": 2,
+  "supersedes": "01M9AWE3R528QAWEM2V91GEDQB",
   "type": "status_change"
  },
  "research/ideas/0017-landowner-mayors.md": {
-  "id": "01M9AWE3TPR2QY5XDPSZGZ0R99",
+  "id": "01M9B1VTH1XJTZ7C2JTBZYAPHZ",
+  "import": 2,
+  "supersedes": "01M9AWE3TPR2QY5XDPSZGZ0R99",
   "type": "idea"
  },
  "research/ideas/0017-landowner-mayors.md#status/2026-12-03/exploring": {
-  "id": "01M9AWE3WVZVPH04WGK7HMQXJ1",
+  "id": "01M9B1VTK7VV7WB8MRM1DAQGZ5",
+  "import": 2,
+  "supersedes": "01M9AWE3WVZVPH04WGK7HMQXJ1",
   "type": "status_change"
  },
  "research/ideas/0017-landowner-mayors.md#status/2026-12-04/promising": {
-  "id": "01M9AWE3Z48YZNRYS2YWS5W77P",
+  "id": "01M9B1VTN3MQFM87TPDX1V37NV",
+  "import": 2,
+  "supersedes": "01M9AWE3Z48YZNRYS2YWS5W77P",
   "type": "status_change"
  },
  "research/ideas/0018-flood-blame.md": {
-  "id": "01M9AWE41Q2VWQ8V6SFZG4WGVD",
+  "id": "01M9B1VTSS5V8W3M5B6VJ18VKA",
+  "import": 2,
+  "supersedes": "01M9AWE41Q2VWQ8V6SFZG4WGVD",
   "type": "idea"
  },
  "research/ideas/0018-flood-blame.md#status/2026-12-03/parked": {
-  "id": "01M9AWE43WTMVSNWAJNXJTYZZP",
+  "id": "01M9B1VTVSDXJ7QVGEVHTPMQB9",
+  "import": 2,
+  "supersedes": "01M9AWE43WTMVSNWAJNXJTYZZP",
   "type": "status_change"
  },
  "research/ideas/0019-show-timing.md": {
-  "id": "01M9AWE469EXV9E90QVGKCT2X4",
+  "id": "01M9B1VTZXT56RMBH109T2KG7P",
+  "import": 2,
+  "supersedes": "01M9AWE469EXV9E90QVGKCT2X4",
   "type": "idea"
  },
  "research/ideas/0019-show-timing.md#status/2026-12-03/exploring": {
-  "id": "01M9AWE48CS3VR5SA6X40EVV9H",
+  "id": "01M9B1VV2573YRNSC6EXQNN9AX",
+  "import": 2,
+  "supersedes": "01M9AWE48CS3VR5SA6X40EVV9H",
   "type": "status_change"
  },
  "research/ideas/0019-show-timing.md#status/2026-12-04/promising": {
-  "id": "01M9AWE4D2H68HK2EYFS32RA1M",
+  "id": "01M9B1VV45SXSY9PZHQTCC6EA6",
+  "import": 2,
+  "supersedes": "01M9AWE4D2H68HK2EYFS32RA1M",
   "type": "status_change"
  },
  "research/ideas/0020-disasters-adaptation-ballot.md": {
-  "id": "01M9AWE4FKFS4S3WPZSQ96TVWQ",
+  "id": "01M9B1VV8BCGAPBH5NST5280EE",
+  "import": 2,
+  "supersedes": "01M9AWE4FKFS4S3WPZSQ96TVWQ",
   "type": "idea"
  },
  "research/ideas/0020-disasters-adaptation-ballot.md#status/2026-12-03/exploring": {
-  "id": "01M9AWE4HSDBZ4GB506J1QT360",
+  "id": "01M9B1VVACCFSWZWR6F5VTW4NW",
+  "import": 2,
+  "supersedes": "01M9AWE4HSDBZ4GB506J1QT360",
   "type": "status_change"
  },
  "research/ideas/0020-disasters-adaptation-ballot.md#status/2026-12-04/parked": {
-  "id": "01M9AWE4KX8BA2Y8GXCXVKWM25",
+  "id": "01M9B1VVCAQF89Q7J1CJ4EHJHM",
+  "import": 2,
+  "supersedes": "01M9AWE4KX8BA2Y8GXCXVKWM25",
   "type": "status_change"
  },
  "research/ideas/0021-brokers-on-the-ballot.md": {
-  "id": "01M9AWE4PNKZM2YAQMM2TKX6V9",
+  "id": "01M9B1VVGMC3AEPT95R9Z430JX",
+  "import": 2,
+  "supersedes": "01M9AWE4PNKZM2YAQMM2TKX6V9",
   "type": "idea"
  },
  "research/ideas/0021-brokers-on-the-ballot.md#status/2026-12-03/exploring": {
-  "id": "01M9AWE4RXF4KCTTN5N1RRFEXQ",
+  "id": "01M9B1VVJMPW17TYVNS9X9BHTC",
+  "import": 2,
+  "supersedes": "01M9AWE4RXF4KCTTN5N1RRFEXQ",
   "type": "status_change"
  },
  "research/ideas/0021-brokers-on-the-ballot.md#status/2026-12-04/promising": {
-  "id": "01M9AWE4V03J45GP32AJK882A7",
+  "id": "01M9B1VVMNTPG737XEBZ2CWY2E",
+  "import": 2,
+  "supersedes": "01M9AWE4V03J45GP32AJK882A7",
   "type": "status_change"
  },
  "research/ideas/0022-churches.md": {
-  "id": "01M9AWE4XKW01R564SGBXDBJFG",
+  "id": "01M9B1VVTJZPS9RX0M02VSW0FX",
+  "import": 2,
+  "supersedes": "01M9AWE4XKW01R564SGBXDBJFG",
   "type": "idea"
  },
  "research/ideas/0022-churches.md#status/2026-12-03/exploring": {
-  "id": "01M9AWE4ZQ1K2AG1GJ8BK3FMX6",
+  "id": "01M9B1VVWRRZZVVKA6J4RJNKBV",
+  "import": 2,
+  "supersedes": "01M9AWE4ZQ1K2AG1GJ8BK3FMX6",
   "type": "status_change"
  },
  "research/ideas/0022-churches.md#status/2026-12-04/parked": {
-  "id": "01M9AWE51J0DTV0MZRAW95VFDH",
+  "id": "01M9B1VVYS21X8XNWBQK5PH1QQ",
+  "import": 2,
+  "supersedes": "01M9AWE51J0DTV0MZRAW95VFDH",
   "type": "status_change"
  },
  "research/ideas/0023-smoke-green-platforms.md": {
-  "id": "01M9AWE567KTTTFD03E9EP1K1C",
+  "id": "01M9B1VW3B6N25ZWYB7N4WNRBW",
+  "import": 2,
+  "supersedes": "01M9AWE567KTTTFD03E9EP1K1C",
   "type": "idea"
  },
  "research/ideas/0023-smoke-green-platforms.md#status/2026-12-04/dead": {
-  "id": "01M9AWE5ADTPJGYBDC38KR7SQW",
+  "id": "01M9B1VW7M0H22N3DGRTVF4AXG",
+  "import": 2,
+  "supersedes": "01M9AWE5ADTPJGYBDC38KR7SQW",
   "type": "status_change"
  },
  "research/ideas/0023-smoke-green-platforms.md#status/2026-12-04/exploring": {
-  "id": "01M9AWE58ATWK9HWVV2P2DM9G8",
+  "id": "01M9B1VW5K02PBWZA1F81BQQKV",
+  "import": 2,
+  "supersedes": "01M9AWE58ATWK9HWVV2P2DM9G8",
   "type": "status_change"
  },
  "research/ideas/0024-culture-war-normalisation.md": {
-  "id": "01M9AWE5CS6QK3B4PNXT30WB82",
+  "id": "01M9B1VWC10Y3BE5H50F7GN64M",
+  "import": 2,
+  "supersedes": "01M9AWE5CS6QK3B4PNXT30WB82",
   "type": "idea"
  },
  "research/ideas/0024-culture-war-normalisation.md#status/2026-12-04/exploring": {
-  "id": "01M9AWE5EW3KNQS62VEFXR16DJ",
+  "id": "01M9B1VWE4XAJ55ZR1AQ6Y02GT",
+  "import": 2,
+  "supersedes": "01M9AWE5EW3KNQS62VEFXR16DJ",
   "type": "status_change"
  },
  "research/ideas/0024-culture-war-normalisation.md#status/2026-12-04/parked": {
-  "id": "01M9AWE5H6NRWSTDST9NV6W682",
+  "id": "01M9B1VWGA7SFF8TWTZNJESD2T",
+  "import": 2,
+  "supersedes": "01M9AWE5H6NRWSTDST9NV6W682",
   "type": "status_change"
  },
  "research/ideas/0025-pentecostal-mayors-culture.md": {
-  "id": "01M9AWE5KHK3KTPM5WQP0PX2QX",
+  "id": "01M9B1VWMYXWPY53EBB6ZQFM9S",
+  "import": 2,
+  "supersedes": "01M9AWE5KHK3KTPM5WQP0PX2QX",
   "type": "idea"
  },
  "research/ideas/0025-pentecostal-mayors-culture.md#status/2026-12-04/dead": {
-  "id": "01M9AWE5QX4VE4Q10588F7FYXK",
+  "id": "01M9B1VWRJQD78R7GRXEKMTNWE",
+  "import": 2,
+  "supersedes": "01M9AWE5QX4VE4Q10588F7FYXK",
   "type": "status_change"
  },
  "research/ideas/0025-pentecostal-mayors-culture.md#status/2026-12-04/exploring": {
-  "id": "01M9AWE5NS0XA9XVWJPK9NBEXJ",
+  "id": "01M9B1VWQ1XB91XF1XEM929C9P",
+  "import": 2,
+  "supersedes": "01M9AWE5NS0XA9XVWJPK9NBEXJ",
   "type": "status_change"
  },
  "research/ideas/0026-brokers-neighbours.md": {
-  "id": "01M9AWE5TQKDXPEYMV13BBXZRV",
+  "id": "01M9B1VWXQME3JA3YAFY5JPDWY",
+  "import": 2,
+  "supersedes": "01M9AWE5TQKDXPEYMV13BBXZRV",
   "type": "idea"
  },
  "research/ideas/0026-brokers-neighbours.md#status/2026-12-04/exploring": {
-  "id": "01M9AWE5X2EFEYQ31GN9X31JRE",
+  "id": "01M9B1VWZRK4H223HXP6JKDV2G",
+  "import": 2,
+  "supersedes": "01M9AWE5X2EFEYQ31GN9X31JRE",
   "type": "status_change"
  },
  "research/ideas/0026-brokers-neighbours.md#status/2026-12-06/parked": {
-  "id": "01M9AWE61HZZKZKA81YGG417B3",
+  "id": "01M9B1VX3Q6SS46K2SKSBZ3YHH",
+  "import": 2,
+  "supersedes": "01M9AWE61HZZKZKA81YGG417B3",
   "type": "status_change"
  },
  "research/ideas/0027-show-early-rise.md": {
-  "id": "01M9AWE649MX21YR46EJ5WS0TZ",
+  "id": "01M9B1VX865JSJZMFZMBN150JP",
+  "import": 2,
+  "supersedes": "01M9AWE649MX21YR46EJ5WS0TZ",
   "type": "idea"
  },
  "research/ideas/0027-show-early-rise.md#status/2026-12-04/exploring": {
-  "id": "01M9AWE66JXN10ESGR7BMK4KPS",
+  "id": "01M9B1VXA80Q1M4M08C7ZY21ZM",
+  "import": 2,
+  "supersedes": "01M9AWE66JXN10ESGR7BMK4KPS",
   "type": "status_change"
  },
  "research/ideas/0027-show-early-rise.md#status/2026-12-05/parked": {
-  "id": "01M9AWE68SPF8G9E50J9H4GNN6",
+  "id": "01M9B1VXCF629K5KY6BWRPQA8V",
+  "import": 2,
+  "supersedes": "01M9AWE68SPF8G9E50J9H4GNN6",
   "type": "status_change"
  },
  "research/ideas/0028-pix-label.md": {
-  "id": "01M9AWE6BHBE1ZR32BH9FHME9Y",
+  "id": "01M9B1VXHQ4CHAM3PJN5ZP7H6W",
+  "import": 2,
+  "supersedes": "01M9AWE6BHBE1ZR32BH9FHME9Y",
   "type": "idea"
  },
  "research/ideas/0028-pix-label.md#status/2026-12-04/exploring": {
-  "id": "01M9AWE6DVPQE9VSN2TRKZWVGM",
+  "id": "01M9B1VXKSYW2HVJZFGGTNRP49",
+  "import": 2,
+  "supersedes": "01M9AWE6DVPQE9VSN2TRKZWVGM",
   "type": "status_change"
  },
  "research/ideas/0028-pix-label.md#status/2026-12-07/parked": {
-  "id": "01M9AWE6G0TC5NT1QWJE5H6YN1",
+  "id": "01M9B1VXNQHXCF6E3W8VBSH4NY",
+  "import": 2,
+  "supersedes": "01M9AWE6G0TC5NT1QWJE5H6YN1",
   "type": "status_change"
  },
  "research/ideas/0029-landowner-sorting.md": {
-  "id": "01M9AWE6JSM9AWV0Q4WCZ5Q9JH",
+  "id": "01M9B1VXTMWBA2B3BQ7YVG0NWH",
+  "import": 2,
+  "supersedes": "01M9AWE6JSM9AWV0Q4WCZ5Q9JH",
   "type": "idea"
  },
  "research/ideas/0029-landowner-sorting.md#status/2026-12-04/exploring": {
-  "id": "01M9AWE6MEXY253EHFC0PVB2XZ",
+  "id": "01M9B1VXWRE3R3VMV2M6WGK654",
+  "import": 2,
+  "supersedes": "01M9AWE6MEXY253EHFC0PVB2XZ",
   "type": "status_change"
  },
  "research/ideas/0029-landowner-sorting.md#status/2026-12-05/parked": {
-  "id": "01M9AWE6Q97KZ750MB9C6SRZTZ",
+  "id": "01M9B1VXYWQJA75KP7ZDWWGMV3",
+  "import": 2,
+  "supersedes": "01M9AWE6Q97KZ750MB9C6SRZTZ",
   "type": "status_change"
  },
  "research/ideas/0030-flood-learning.md": {
-  "id": "01M9AWE6W65ZFHEFG9ASC4DYFX",
+  "id": "01M9B1VY391FBFJPAFNC49CGJP",
+  "import": 2,
+  "supersedes": "01M9AWE6W65ZFHEFG9ASC4DYFX",
   "type": "idea"
  },
  "research/ideas/0030-flood-learning.md#status/2026-12-04/exploring": {
-  "id": "01M9AWE6YF58Z2TAJA33DDQ91J",
+  "id": "01M9B1VY5HH2JY45DJARE49R4R",
+  "import": 2,
+  "supersedes": "01M9AWE6YF58Z2TAJA33DDQ91J",
   "type": "status_change"
  },
  "research/ideas/0031-money-weight-reversal.md": {
-  "id": "01M9AWE70ZWB7DAJ1DH37S9R70",
+  "id": "01M9B1VY9H5T9ABSXKC1R244E8",
+  "import": 2,
+  "supersedes": "01M9AWE70ZWB7DAJ1DH37S9R70",
   "type": "idea"
  },
  "research/ideas/0031-money-weight-reversal.md#status/2026-12-05/exploring": {
-  "id": "01M9AWE75F935QQQ87BW7C3551",
+  "id": "01M9B1VYFR61MDR5YNQDM4R99N",
+  "import": 2,
+  "supersedes": "01M9AWE75F935QQQ87BW7C3551",
   "type": "status_change"
  },
  "research/ideas/0031-money-weight-reversal.md#status/2026-12-05/proposed": {
-  "id": "01M9AWE736WT4JE3XCRFJ5N31J",
+  "id": "01M9B1VYBMGCKBN0G1V3P4Q34R",
+  "import": 2,
+  "supersedes": "01M9AWE736WT4JE3XCRFJ5N31J",
   "type": "status_change"
  },
  "research/ideas/0031-money-weight-reversal.md#status/2026-12-06/dead": {
-  "id": "01M9AWE77PDTB5Z1C2DBTDWRM4",
+  "id": "01M9B1VYHWZ369A72PYGBBNE7D",
+  "import": 2,
+  "supersedes": "01M9AWE77PDTB5Z1C2DBTDWRM4",
   "type": "status_change"
  },
  "research/ideas/0032-what-the-money-buys.md": {
-  "id": "01M9AWE7AD60PVQJ0C2YCMCA74",
+  "id": "01M9B1VYPHABEQ7V7A7D2D1M66",
+  "import": 2,
+  "supersedes": "01M9AWE7AD60PVQJ0C2YCMCA74",
   "type": "idea"
  },
  "research/ideas/0032-what-the-money-buys.md#status/2026-12-05/parked": {
-  "id": "01M9AWE7CMC1CARS9626C00389",
+  "id": "01M9B1VYRKR575SJ9MJECQTQWA",
+  "import": 2,
+  "supersedes": "01M9AWE7CMC1CARS9626C00389",
   "type": "status_change"
  },
  "research/ideas/0033-rp9-reversal.md": {
-  "id": "01M9AWE7EYCHT1XYZ01TT9N76J",
+  "id": "01M9B1VYX0SBXJKWAF3VB6XJPG",
+  "import": 2,
+  "supersedes": "01M9AWE7EYCHT1XYZ01TT9N76J",
   "type": "idea"
  },
  "research/ideas/0033-rp9-reversal.md#status/2026-12-06/dead": {
-  "id": "01M9AWE7QWKF027CNCFH6PPP5K",
+  "id": "01M9B1VZ3C2N3DZC8EWFEG67EA",
+  "import": 2,
+  "supersedes": "01M9AWE7QWKF027CNCFH6PPP5K",
   "type": "status_change"
  },
  "research/ideas/0033-rp9-reversal.md#status/2026-12-06/exploring": {
-  "id": "01M9AWE7K52S040ME346CV8FYB",
+  "id": "01M9B1VZ1965FRBFFRJMD906WD",
+  "import": 2,
+  "supersedes": "01M9AWE7K52S040ME346CV8FYB",
   "type": "status_change"
  },
  "research/ideas/0033-rp9-reversal.md#status/2026-12-06/proposed": {
-  "id": "01M9AWE7H4J268Z0FR5MDCEB3M",
+  "id": "01M9B1VYZ85MQ1RV9ER04WJXBB",
+  "import": 2,
+  "supersedes": "01M9AWE7H4J268Z0FR5MDCEB3M",
   "type": "status_change"
  },
  "research/ideas/0034-show-ban-eight-states.md": {
-  "id": "01M9AWE7TFDB5KJT3B77HV9JGA",
+  "id": "01M9B1VZ80PAEKMK6B5VK7BHSF",
+  "import": 2,
+  "supersedes": "01M9AWE7TFDB5KJT3B77HV9JGA",
   "type": "idea"
  },
  "research/ideas/0034-show-ban-eight-states.md#status/2026-12-06/exploring": {
-  "id": "01M9AWE7Z63ACWRXA7GVN5XJGA",
+  "id": "01M9B1VZC7DNXY71D2WBZDXH9Y",
+  "import": 2,
+  "supersedes": "01M9AWE7Z63ACWRXA7GVN5XJGA",
   "type": "status_change"
  },
  "research/ideas/0034-show-ban-eight-states.md#status/2026-12-06/proposed": {
-  "id": "01M9AWE7WTC25W6NDKPN6GS7X3",
+  "id": "01M9B1VZA7RQ2R2B7ZMHQBQD6P",
+  "import": 2,
+  "supersedes": "01M9AWE7WTC25W6NDKPN6GS7X3",
   "type": "status_change"
  },
  "research/ideas/0034-show-ban-eight-states.md#status/2026-12-07/parked": {
-  "id": "01M9AWE81GEYD0GQ96J7E0S94N",
+  "id": "01M9B1VZEE6GQEEMQAYB5RQDP7",
+  "import": 2,
+  "supersedes": "01M9AWE81GEYD0GQ96J7E0S94N",
   "type": "status_change"
  },
  "research/ideas/0035-disasters-in-the-base.md": {
-  "id": "01M9AWE847JN9VEVNK7A2C587A",
+  "id": "01M9B1VZK75KBYNG0DA17ZC909",
+  "import": 2,
+  "supersedes": "01M9AWE847JN9VEVNK7A2C587A",
   "type": "idea"
  },
  "research/ideas/0035-disasters-in-the-base.md#status/2026-12-06/proposed": {
-  "id": "01M9AWE867KY8TP5V1VF46HZF0",
+  "id": "01M9B1VZNAF0GMDB96TJR17MB4",
+  "import": 2,
+  "supersedes": "01M9AWE867KY8TP5V1VF46HZF0",
   "type": "status_change"
  },
  "research/ideas/0035-disasters-in-the-base.md#status/2026-12-07/exploring": {
-  "id": "01M9AWE88F8C48ZBS7FYDPG9TD",
+  "id": "01M9B1VZSFYCC7HEFQKWTVNQD2",
+  "import": 2,
+  "supersedes": "01M9AWE88F8C48ZBS7FYDPG9TD",
   "type": "status_change"
  },
  "research/ideas/0035-disasters-in-the-base.md#status/2026-12-08/dead": {
-  "id": "01M9AWE8AK3DJHJD8KZQV3Y7V4",
+  "id": "01M9B1VZVJQBQDYRKG4YJE247R",
+  "import": 2,
+  "supersedes": "01M9AWE8AK3DJHJD8KZQV3Y7V4",
   "type": "status_change"
  },
  "research/ideas/0036-munic-adaptation-after-rain.md": {
-  "id": "01M9AWE8CY8AW45Z8YMTVS48VJ",
+  "id": "01M9B1W00GEG0HGPV90EHNSXQH",
+  "import": 2,
+  "supersedes": "01M9AWE8CY8AW45Z8YMTVS48VJ",
   "type": "idea"
  },
  "research/ideas/0036-munic-adaptation-after-rain.md#status/2026-12-06/exploring": {
-  "id": "01M9AWE8K7SXMX70CPR9Q7RNEY",
+  "id": "01M9B1W04Q4VE78J07MCT7A78B",
+  "import": 2,
+  "supersedes": "01M9AWE8K7SXMX70CPR9Q7RNEY",
   "type": "status_change"
  },
  "research/ideas/0036-munic-adaptation-after-rain.md#status/2026-12-06/proposed": {
-  "id": "01M9AWE8H6FAE61MYEFPPM67XE",
+  "id": "01M9B1W02HZ29DF7WRA1SBMWBS",
+  "import": 2,
+  "supersedes": "01M9AWE8H6FAE61MYEFPPM67XE",
   "type": "status_change"
  },
  "research/ideas/0036-munic-adaptation-after-rain.md#status/2026-12-07/dead": {
-  "id": "01M9AWE8N8FQ70GQQS83E7JTBJ",
+  "id": "01M9B1W06Q3M87ZD72G1CSEXC3",
+  "import": 2,
+  "supersedes": "01M9AWE8N8FQ70GQQS83E7JTBJ",
   "type": "status_change"
  },
  "research/ideas/0037-fiscal-cycle-curse.md": {
-  "id": "01M9AWE8QVBER1HMC7PNKFKWSY",
+  "id": "01M9B1W0BRC8K0BZ6F8WRJA3R3",
+  "import": 2,
+  "supersedes": "01M9AWE8QVBER1HMC7PNKFKWSY",
   "type": "idea"
  },
  "research/ideas/0037-fiscal-cycle-curse.md#status/2026-12-07/parked": {
-  "id": "01M9AWE8WEVY447MRV7KZSJAVQ",
+  "id": "01M9B1W0FVWAGT0RMQ8RPDASAF",
+  "import": 2,
+  "supersedes": "01M9AWE8WEVY447MRV7KZSJAVQ",
   "type": "status_change"
  },
  "research/ideas/0037-fiscal-cycle-curse.md#status/2026-12-07/proposed": {
-  "id": "01M9AWE8T0HE90QSR4NQWMYMMT",
+  "id": "01M9B1W0DT0RRBN4KWESCVWBKS",
+  "import": 2,
+  "supersedes": "01M9AWE8T0HE90QSR4NQWMYMMT",
   "type": "status_change"
  },
  "research/ideas/0038-pix-allies-instrument.md": {
-  "id": "01M9AWE8Z67GE7CXPVHA3G9GZZ",
+  "id": "01M9B1W0MHQC9B3K1XQKGRKYXX",
+  "import": 2,
+  "supersedes": "01M9AWE8Z67GE7CXPVHA3G9GZZ",
   "type": "idea"
  },
  "research/ideas/0038-pix-allies-instrument.md#status/2026-12-07/exploring": {
-  "id": "01M9AWE91CSR4WT69QVAMWXEM1",
+  "id": "01M9B1W0PNJPTSK4J23X5R9HFT",
+  "import": 2,
+  "supersedes": "01M9AWE91CSR4WT69QVAMWXEM1",
   "type": "status_change"
  },
  "research/ideas/0038-pix-allies-instrument.md#status/2026-12-08/promising": {
-  "id": "01M9AWE93JXQV1YJFMPQHW3H1E",
+  "id": "01M9B1W0RR9MG4A8MFKPQQE3RE",
+  "import": 2,
+  "supersedes": "01M9AWE93JXQV1YJFMPQHW3H1E",
   "type": "status_change"
  },
  "research/ideas/0039-credit-claiming-floor.md": {
-  "id": "01M9AWE95Z8J9E6M69EJRWSHTZ",
+  "id": "01M9B1W0XTGP5DQS907JB3QWG6",
+  "import": 2,
+  "supersedes": "01M9AWE95Z8J9E6M69EJRWSHTZ",
   "type": "idea"
  },
  "research/ideas/0039-credit-claiming-floor.md#status/2026-12-07/proposed": {
-  "id": "01M9AWE9853ZP61CRRT33FX0JG",
+  "id": "01M9B1W0ZXQ0J9M4AWDMT3CEND",
+  "import": 2,
+  "supersedes": "01M9AWE9853ZP61CRRT33FX0JG",
   "type": "status_change"
  },
  "research/ideas/0039-credit-claiming-floor.md#status/2026-12-08/exploring": {
-  "id": "01M9AWE9C8HWH7R1CYY3N4V3TV",
+  "id": "01M9B1W13XYXAYXRYPV3NE1VFM",
+  "import": 2,
+  "supersedes": "01M9AWE9C8HWH7R1CYY3N4V3TV",
   "type": "status_change"
  },
  "research/ideas/0039-credit-claiming-floor.md#status/2026-12-08/parked": {
-  "id": "01M9AWE9EHC8FX3TPZHYT31Y2V",
+  "id": "01M9B1W15V9562XYVK94W7D366",
+  "import": 2,
+  "supersedes": "01M9AWE9EHC8FX3TPZHYT31Y2V",
   "type": "status_change"
  },
  "research/ideas/0040-claiming-the-secret-budget.md": {
-  "id": "01M9AWE9GRZJ721STJ258F9NYZ",
+  "id": "01M9B1W1AD6027BC56DDR4AG73",
+  "import": 2,
+  "supersedes": "01M9AWE9GRZJ721STJ258F9NYZ",
   "type": "idea"
  },
  "research/ideas/0040-claiming-the-secret-budget.md#status/2026-12-07/proposed": {
-  "id": "01M9AWE9K7FFM375P87B0CHWQS",
+  "id": "01M9B1W1CF3XWE09QGQH2HZAK0",
+  "import": 2,
+  "supersedes": "01M9AWE9K7FFM375P87B0CHWQS",
   "type": "status_change"
  },
  "research/ideas/0040-claiming-the-secret-budget.md#status/2026-12-08/dead": {
-  "id": "01M9AWE9QDTK90DT8MYNFN66ZM",
+  "id": "01M9B1W1GJQ9HQPHE7RTJ1HV2S",
+  "import": 2,
+  "supersedes": "01M9AWE9QDTK90DT8MYNFN66ZM",
   "type": "status_change"
  },
  "research/ideas/0040-claiming-the-secret-budget.md#status/2026-12-08/exploring": {
-  "id": "01M9AWE9N8QHMNZNHZ3CEC95E4",
+  "id": "01M9B1W1EFRSFD6H9G5G3E40C6",
+  "import": 2,
+  "supersedes": "01M9AWE9N8QHMNZNHZ3CEC95E4",
   "type": "status_change"
  },
  "research/ideas/0041-pix-buys-visible-works.md": {
-  "id": "01M9AWE9SWQ00YHFQBJR6844CK",
+  "id": "01M9B1W1MWZ931E10CMQK9AFGF",
+  "import": 2,
+  "supersedes": "01M9AWE9SWQ00YHFQBJR6844CK",
   "type": "idea"
  },
  "research/ideas/0041-pix-buys-visible-works.md#status/2026-12-08/exploring": {
-  "id": "01M9AWE9Y6YWYB0H74Y0SBDAVV",
+  "id": "01M9B1W1S2J97EXX549AJKM0C0",
+  "import": 2,
+  "supersedes": "01M9AWE9Y6YWYB0H74Y0SBDAVV",
   "type": "status_change"
  },
  "research/ideas/0041-pix-buys-visible-works.md#status/2026-12-08/parked": {
-  "id": "01M9AWEA0TEDZ9B1K1DBBMTZWG",
+  "id": "01M9B1W1VEWMPMFG6TPCTAS85J",
+  "import": 2,
+  "supersedes": "01M9AWEA0TEDZ9B1K1DBBMTZWG",
   "type": "status_change"
  },
  "research/ideas/0041-pix-buys-visible-works.md#status/2026-12-08/proposed": {
-  "id": "01M9AWE9W3DZ125FG0ATD9G5SC",
+  "id": "01M9B1W1PZAKKYFKD1MX64KTA7",
+  "import": 2,
+  "supersedes": "01M9AWE9W3DZ125FG0ATD9G5SC",
   "type": "status_change"
  },
  "research/ideas/0042-money-for-mayors-who-can-run.md": {
-  "id": "01M9AWEA5K3C1SA33RBGH11RY5",
+  "id": "01M9B1W20G5AS00J08PJ71K9BZ",
+  "import": 2,
+  "supersedes": "01M9AWEA5K3C1SA33RBGH11RY5",
   "type": "idea"
  },
  "research/ideas/0042-money-for-mayors-who-can-run.md#status/2026-12-08/dead": {
-  "id": "01M9AWEABRC9M611EYQ32MDR22",
+  "id": "01M9B1W26KWGHKFRDVHAW93BST",
+  "import": 2,
+  "supersedes": "01M9AWEABRC9M611EYQ32MDR22",
   "type": "status_change"
  },
  "research/ideas/0042-money-for-mayors-who-can-run.md#status/2026-12-08/exploring": {
-  "id": "01M9AWEA9R8GS1Z9BK0D7HRDPE",
+  "id": "01M9B1W24HX9GEPV6F95994NGG",
+  "import": 2,
+  "supersedes": "01M9AWEA9R8GS1Z9BK0D7HRDPE",
   "type": "status_change"
  },
  "research/ideas/0042-money-for-mayors-who-can-run.md#status/2026-12-08/proposed": {
-  "id": "01M9AWEA7JST1KHF56MHWQENA4",
+  "id": "01M9B1W22E1C1GBNYT8KAXGR2E",
+  "import": 2,
+  "supersedes": "01M9AWEA7JST1KHF56MHWQENA4",
   "type": "status_change"
  },
  "research/ideas/0043-allied-pix-before-the-rerun.md": {
-  "id": "01M9AWEAEHDJNHQTTNB23GRVJ3",
+  "id": "01M9B1W2DG808WEK377BF7Y5WQ",
+  "import": 2,
+  "supersedes": "01M9AWEAEHDJNHQTTNB23GRVJ3",
   "type": "idea"
  },
+ "research/ideas/0043-allied-pix-before-the-rerun.md#status/2026-12-08/exploring": {
+  "id": "01M9B1W2HSYZCG6DVAEPWMM7D7",
+  "import": 2,
+  "type": "status_change"
+ },
  "research/ideas/0043-allied-pix-before-the-rerun.md#status/2026-12-08/proposed": {
-  "id": "01M9AWEAGJH9CBPJ9NQ810TRDP",
+  "id": "01M9B1W2FNQ3Q5214FPV2TE4J2",
+  "import": 2,
+  "supersedes": "01M9AWEAGJH9CBPJ9NQ810TRDP",
   "type": "status_change"
  },
  "research/ideas/0044-allied-pix-before-the-deputy-runs.md": {
-  "id": "01M9AWEAJXKDQV2W5JB48E1HW1",
+  "id": "01M9B1W2P7QFZR8G8XW8XC07W2",
+  "import": 2,
+  "supersedes": "01M9AWEAJXKDQV2W5JB48E1HW1",
   "type": "idea"
  },
+ "research/ideas/0044-allied-pix-before-the-deputy-runs.md#status/2026-12-08/dead": {
+  "id": "01M9B1W2WGKFGF8JKT6JEP0J9S",
+  "import": 2,
+  "type": "status_change"
+ },
  "research/ideas/0044-allied-pix-before-the-deputy-runs.md#status/2026-12-08/exploring": {
-  "id": "01M9AWEAQBR3EYXZ0BN040NSPQ",
+  "id": "01M9B1W2TDK7GDD1GYPPB9HFRZ",
+  "import": 2,
+  "supersedes": "01M9AWEAQBR3EYXZ0BN040NSPQ",
   "type": "status_change"
  },
  "research/ideas/0044-allied-pix-before-the-deputy-runs.md#status/2026-12-08/proposed": {
-  "id": "01M9AWEAN2A6HSGD2AFHJ7T3JT",
+  "id": "01M9B1W2RA9R0TMQYGMBVA9W8Q",
+  "import": 2,
+  "supersedes": "01M9AWEAN2A6HSGD2AFHJ7T3JT",
   "type": "status_change"
  },
  "research/ideas/0045-weather-and-the-mayors-party.md": {
-  "id": "01M9AWEAT3XWE28WJTGD1D88WD",
+  "id": "01M9B1W31D7ZS3B9HARB79TZCW",
+  "import": 2,
+  "supersedes": "01M9AWEAT3XWE28WJTGD1D88WD",
   "type": "idea"
  },
+ "research/ideas/0045-weather-and-the-mayors-party.md#status/2026-12-08/dead": {
+  "id": "01M9B1W37JM8P22Q5PWRSJ2TZR",
+  "import": 2,
+  "type": "status_change"
+ },
  "research/ideas/0045-weather-and-the-mayors-party.md#status/2026-12-08/exploring": {
-  "id": "01M9AWEB0B62YSGZ2HZJPQK4AA",
+  "id": "01M9B1W35FVK1N35AA06DNV3FV",
+  "import": 2,
+  "supersedes": "01M9AWEB0B62YSGZ2HZJPQK4AA",
   "type": "status_change"
  },
  "research/ideas/0045-weather-and-the-mayors-party.md#status/2026-12-08/proposed": {
-  "id": "01M9AWEAW7JMHP3T7WX8FXQFQT",
+  "id": "01M9B1W33E75GWY0J9RYWE5717",
+  "import": 2,
+  "supersedes": "01M9AWEAW7JMHP3T7WX8FXQFQT",
   "type": "status_change"
  },
  "research/ideas/0046-rebuilding-after-rain.md": {
-  "id": "01M9AWEB2X2B231D7DA508ED4X",
+  "id": "01M9B1W3C4V32H6TAG349GJQTQ",
+  "import": 2,
+  "supersedes": "01M9AWEB2X2B231D7DA508ED4X",
   "type": "idea"
  },
  "research/ideas/0046-rebuilding-after-rain.md#status/2026-12-08/exploring": {
-  "id": "01M9AWEB7WS995729FQ51G626T",
+  "id": "01M9B1W3G965H2ZMQ0AMKDGGZ1",
+  "import": 2,
+  "supersedes": "01M9AWEB7WS995729FQ51G626T",
   "type": "status_change"
  },
  "research/ideas/0046-rebuilding-after-rain.md#status/2026-12-08/proposed": {
-  "id": "01M9AWEB578H6Y87EF7EH9CG7S",
+  "id": "01M9B1W3E6720TRA63CAHNT3NM",
+  "import": 2,
+  "supersedes": "01M9AWEB578H6Y87EF7EH9CG7S",
+  "type": "status_change"
+ },
+ "research/ideas/0047-lame-duck-money.md": {
+  "id": "01M9B1W3PHNM1GEQ19QZHDDXB8",
+  "import": 2,
+  "type": "idea"
+ },
+ "research/ideas/0047-lame-duck-money.md#status/2026-12-08/proposed": {
+  "id": "01M9B1W3RMPRBJVRENVS1EYXWW",
+  "import": 2,
+  "type": "status_change"
+ },
+ "research/ideas/0048-churches-after-weather-shocks.md": {
+  "id": "01M9B1W3XJXF6SSKC5S5KTA0T7",
+  "import": 2,
+  "type": "idea"
+ },
+ "research/ideas/0048-churches-after-weather-shocks.md#status/2026-12-08/proposed": {
+  "id": "01M9B1W3ZM09CEN0A08YNPE3RG",
+  "import": 2,
   "type": "status_change"
  }
 }

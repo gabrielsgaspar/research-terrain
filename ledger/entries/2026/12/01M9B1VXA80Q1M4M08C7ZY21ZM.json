@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Campaign 0028 (`research/campaigns/0028-show-early-rise/`), as draft until a slot frees.",
+    "target": "01M9B1VX865JSJZMFZMBN150JP",
+    "to": "exploring"
+  },
+  "body_sha256": "fcd184f9a0b1b1c1352e84a582d82ec6518e0a7fd04f8d206d8da43a62d855ae",
+  "created_at": "2026-12-08T14:45:33.581633Z",
+  "entry_sha256": "7a6e054917ff1fdbebb1180183d5ee80ba1462e7f74a1df66cfdc4aff13d24e1",
+  "id": "01M9B1VXA80Q1M4M08C7ZY21ZM",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VX865JSJZMFZMBN150JP"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0027-show-early-rise.md",
+    "sha256": "9c4c28387b7086e1b805302f5772d83ce4f096e6cac90f96b6d6c56a11a9e16b"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE66JXN10ESGR7BMK4KPS"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

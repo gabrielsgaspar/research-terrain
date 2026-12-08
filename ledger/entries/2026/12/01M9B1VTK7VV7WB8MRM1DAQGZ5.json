@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Designed for campaign 0019 under the planner's delegation of 2026-12-03; the campaign pull request follows the data pull requests.",
+    "target": "01M9B1VTH1XJTZ7C2JTBZYAPHZ",
+    "to": "exploring"
+  },
+  "body_sha256": "76cf803c9eabcbf203705b5798bf567b708e2a47de6b2eaf6577593d21dab682",
+  "created_at": "2026-12-08T14:45:30.790929Z",
+  "entry_sha256": "d62979e89ec501b851e3c12458304ecef6b965af68032e55c90c0abf57f28ae4",
+  "id": "01M9B1VTK7VV7WB8MRM1DAQGZ5",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VTH1XJTZ7C2JTBZYAPHZ"
+  },
+  "origin": {
+    "date": "2026-12-03",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0017-landowner-mayors.md",
+    "sha256": "f90f502774e39655d39e958088fa2afeba6f2fe2810227456767cfba081f5d0b"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE3WVZVPH04WGK7HMQXJ1"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

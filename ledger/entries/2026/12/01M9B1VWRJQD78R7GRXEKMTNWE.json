@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0026's close-out report (`research/campaigns/0026-pentecostal-culture/report.md`); Gabriel accepts it by approving this pull request. The gate was killed on power (456 races; minimum detectable effect 0.565 SD against a limit of 0.25 SD), and the one fork (change-form stand-in, 0.721 SD) was killed too.",
+    "target": "01M9B1VWMYXWPY53EBB6ZQFM9S",
+    "to": "dead"
+  },
+  "body_sha256": "c1aae048329052012fe885db1e962366fbce4e9c857aacf74feb48d487f12197",
+  "created_at": "2026-12-08T14:45:33.030625Z",
+  "entry_sha256": "cf6e698938a7aa07a7a2c91258a4cad8f6bb48b9581680d4bbeaddcd8c38f24a",
+  "id": "01M9B1VWRJQD78R7GRXEKMTNWE",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VWMYXWPY53EBB6ZQFM9S"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0025-pentecostal-mayors-culture.md",
+    "sha256": "7bd35809d26c8ef2a2286fcb1d5d6df2641b88ba0fa98411d3ca487721c9cb7b"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE5QX4VE4Q10588F7FYXK"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

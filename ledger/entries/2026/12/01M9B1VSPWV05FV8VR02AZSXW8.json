@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0016 (`research/campaigns/0016-budget-power-link/`) starts when this pull request merges.",
+    "target": "01M9B1VSK2XC7JQBES2B1Z01GC",
+    "to": "exploring"
+  },
+  "body_sha256": "21b63649edc7986ed1091c711207fbfe3a901df64e0f68a30cf972ab1605c072",
+  "created_at": "2026-12-08T14:45:29.893964Z",
+  "entry_sha256": "8db56b06ff3ce2037b1fc7f3010af85d2c0b70be5b4f13316d6ff93b7ff84476",
+  "id": "01M9B1VSPWV05FV8VR02AZSXW8",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VSK2XC7JQBES2B1Z01GC"
+  },
+  "origin": {
+    "date": "2026-11-30",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0014-seat-holders-and-incumbency.md",
+    "sha256": "e84593b31cea0c8f98b5bd249f25c7f995851787e42726972cfd375ff9b451f4"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE366F9RWVN5MH82Q0XXN"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

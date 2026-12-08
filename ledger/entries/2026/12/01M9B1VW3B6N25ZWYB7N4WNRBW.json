@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Personal experience of environmental harm raises demand for environmental\npolicy. In late August and September 2024, smoke from record Amazon and\nPantanal fires covered much of Brazil, including towns far from any fire.\nMayoral platforms had been filed with the candidacies by 15 August 2024,\nbefore the smoke. So in towns that got more smoke, candidates whose filed\nplatform held environmental commitments gained votes, relative to the other\ncandidates in the same race, over towns that got less.",
+    "datasets": [
+      "modis_smoke",
+      "smoke_exposure",
+      "platform_segments",
+      "platform_adaptation",
+      "tse_candidates",
+      "tse_results",
+      "municipalities",
+      "ibge_boundaries_2024"
+    ],
+    "kill_criteria_text": [
+      "Scale (k1): fewer than 400 exploration-half 2024 mayoral races (round 1) in the analysis sample (no local fire, AOD data in 2020 and 2024) with exactly one green-platform candidate by the keyword measure. A green platform has a share of keyword segments at or above the 75th percentile of 2020 exploration-half platforms with text (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Exposure (k2): in the same sample, the mean AOD difference (2024 minus 2020, 25 August to 5 October) of the top tercile of towns minus that of the bottom tercile is below 0.1 AOD (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Power (k3): the minimum detectable effect (80% power, 5% two-sided) of the green-candidate x top-versus-bottom-tercile interaction on vote share is above 3 percentage points, computed from 2020 races' spread of the green candidate's vote share minus the other candidates' mean, with no 2024 vote read (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Measure (k4, at the measure step): on platform_adaptation's labels, the cross-validated F1 of the merged GREEN class (ADAPT_SPECIFIC, ADAPT_GENERIC or ENV_OTHER, against RELIEF and NONE; quality.json cv_f1_green) below 0.80, or two-pass Cohen's kappa on the classes below 0.70. Set by the planner under Gabriel's delegation of 2026-12-03, on 2026-12-04, AFTER idea 0020's group F1s were seen (forking-paths flag for Gabriel). Under the earlier four-group reading (macro-F1 0.689) the measure fails. The result (0.8119) was foreseeable from ENV_OTHER's F1 (0.806): treat k4 as not pre-registered (see Provenance)."
+    ],
+    "post_hoc": false,
+    "prediction": "Written before any 2024 vote was read.\n\n- Main: within a race (mayoral round 1, 2024), the vote share of the\n  green-platform candidate minus the other candidates' rises with smoke (the\n  2024 minus 2020 AOD difference): a positive green x smoke interaction.\n- No difference, or a negative one, counts against the idea. Monteiro (2024)\n  finds no green turn after fires in Brazil, so a null is a live outcome.\n- Secondary: the incumbent party's vote change, 2020 to 2024, falls with\n  smoke (blame for the shock), as air pollution hurts incumbents in Germany\n  (Bellani et al. 2024).",
+    "question": "Smoke and green platforms in the 2024 municipal election",
+    "related": [
+      "0020",
+      "0018"
+    ],
+    "terrain_id": "0023"
+  },
+  "body_sha256": "16eaa03d4d2a11eb0adbc4b6515d5d0081ba9438b68a66fc01f81bd405590164",
+  "created_at": "2026-12-08T14:45:32.265362Z",
+  "entry_sha256": "55af8e845a1287b8bc40adf0b349bfeb14ee6f5d6d8ae548a52f4f431a4394a6",
+  "id": "01M9B1VW3B6N25ZWYB7N4WNRBW",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0023-smoke-green-platforms.md",
+    "sha256": "1e77621dfbe28df545263332ceafa615467380e224730d39a253893e999a8768"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE567KTTTFD03E9EP1K1C"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

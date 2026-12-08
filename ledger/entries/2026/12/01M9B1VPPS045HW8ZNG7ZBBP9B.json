@@ -1,0 +1,56 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Gold prices are set in London, Shanghai and by central banks, so no\nBrazilian municipality controls them, and geology sets where gold lies.\nWhen the world gold price rises, illegal and artisanal gold mining\n(*garimpo*) spreads where gold lies, and it reshapes local democracy there:\nwho runs, who wins, how competitive council and mayoral races are, how\nmuch campaign money comes from mining, and how violent the place becomes.",
+    "datasets": [
+      "mining_panel",
+      "politics_panel",
+      "mapbiomas_coverage_national",
+      "tse_candidates",
+      "tse_results",
+      "municipalities",
+      "ibge_boundaries_2024",
+      "cnfp_public_forests"
+    ],
+    "kill_criteria_text": [
+      "Too few gold municipalities: fewer than 150 exploration-half municipalities with at least one Geological Survey gold occurrence (stated by Gabriel in his brief; confirmed 2026-11-11).",
+      "Exposure in too few states: fewer than 3 states with at least 10 exposed exploration-half municipalities (stated by Gabriel; confirmed 2026-11-11).",
+      "Title years missing: less than 90% of active ANM gold titles carry a valid request year (stated by Gabriel; confirmed 2026-11-11).",
+      "One state dominates: more than 60% of the exposed exploration-half municipalities are in one state (stated by Gabriel; confirmed 2026-11-11).",
+      "Weak first stage: the municipality-clustered F statistic of gold exposure x log real gold price (t-1) on garimpo area share, 1990-2024, is below 10 (stated by Gabriel; confirmed 2026-11-11).",
+      "Pre-boom trends: the absolute mean event-study coefficient for 1990-2001 (base 2000) is more than half the absolute mean coefficient for 2002-2024 (stated by Gabriel; confirmed 2026-11-11)."
+    ],
+    "post_hoc": false,
+    "prediction": "1. **First stage.** Garimpo area rises with E_m × ln P_{t-1}, where E_m is\n   the municipality's gold occurrences per km² (Geological Survey) and P is\n   the real LBMA gold price in US dollars. Positive, almost certainly; if\n   it is absent, the rest is moot.\n2. **Politics.** Two directions are plausible, and the test is two-sided:\n   - *capture*, as Carreri and Dube (2017) found for oil in Colombia: fewer\n     candidates per seat, wider mayoral margins, fewer effective\n     candidates, more mining-linked candidates and councillors, more\n     mining money, more homicides;\n   - *no effect*, because Brazilian garimpo is less mediated by armed\n     groups than Colombian oil.\n3. **Legal regimes.** The price response should be larger under the 2013\n   \"good faith\" rule (Law 12.844, art. 39 §4: gold presumed legal on the\n   seller's word, July 2013 to April 2023) and smaller after the Supreme\n   Court suspended it in 2023. Post-2023 data are short: reported, not\n   claimed.\n\nA null first stage, or pre-2002 event-study coefficients half as large as\nthe post-2002 ones, counts against the design. Null politics with a strong\nfirst stage is a result (\"Brazil's local elections withstood the gold\nrush\").",
+    "question": "Gold, crime and the ballot box: does the gold price reshape local democracy where gold lies?",
+    "related": [
+      "0001",
+      "0006"
+    ],
+    "terrain_id": "0007"
+  },
+  "body_sha256": "a764a30550613839f3e00cf65516702748afb7cad3c554d6a652274d499b22b3",
+  "created_at": "2026-12-08T14:45:26.763584Z",
+  "entry_sha256": "a8ab87f82271cda6b3ab0d938e6ac0b564270efa6092381eab4adc3552421721",
+  "id": "01M9B1VPPS045HW8ZNG7ZBBP9B",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-11",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0007-gold-and-the-ballot.md",
+    "sha256": "9cace4f8f9541b411d8cdf0e28c2289f2e3bd7ddbd9e1fea172d658d5a6dd229"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE0H6ZC3N03YDHMNZ6DXE"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

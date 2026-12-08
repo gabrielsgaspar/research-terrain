@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0041 (`research/campaigns/0041-pix-buys-visible-works/`) starts when this pull request merges.",
+    "target": "01M9B1W1MWZ931E10CMQK9AFGF",
+    "to": "exploring"
+  },
+  "body_sha256": "110cd62d221e80609f8386aee08fdd506537098d8d5db4cbbaacf94080088d38",
+  "created_at": "2026-12-08T14:45:38.158779Z",
+  "entry_sha256": "9c3776d0407055a7d8662b789c14001101bdf5a1316d9b1d4d6ab553712b6847",
+  "id": "01M9B1W1S2J97EXX549AJKM0C0",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W1MWZ931E10CMQK9AFGF"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0041-pix-buys-visible-works.md",
+    "sha256": "f00aaeb8140673dc2f7e81669363bee2eccae8d43f7df13ca7c55fd6cd51efe6"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE9Y6YWYB0H74Y0SBDAVV"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

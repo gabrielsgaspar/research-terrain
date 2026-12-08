@@ -1,0 +1,49 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "From the 2020 budget to the 2022 budget, the rapporteur-general of the\nbudget committee allocated a large discretionary pot, the rapporteur\namendments (RP9, \"emendas de relator\", the \"orçamento secreto\"), largely\nto the government's allies, until the Supreme Court struck them down in\nDecember 2022. If money that reaches the town hall helps whoever holds\nit, the reversal of the mayor's party incumbency curse in the 2020 cohort\n(re-run in 2024) should be larger where the town got more RP9 money.",
+    "datasets": [
+      "rp9_panel",
+      "mayor_incumbency_panel",
+      "cgu_amendments"
+    ],
+    "kill_criteria_text": [
+      "Coverage (gate): fewer than 95% of the exploration-half race rows used (2008-2020 race rows, and 2020 rows inside h) have an rp9_panel row with a population (decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05).",
+      "Too little power (gate): neither design can see RP9 explaining a third of the swing (0.072): the close-race design needs CV(Z_pre) >= 1.45 among 2020 rows inside h, the national design needs its pure-noise MDE <= 0.072 x CV(Z_nat); no outcome read (same source).",
+      "Pre-trend (main run, when the national design is the primary): the 2008 lead per SD of Z_nat is larger than half the effect worth knowing (0.036 x CV(Z_nat)) with clustered p below 0.05 (same source).",
+      "Any gate or main-run estimate, standard error or p-value not finite (same source)."
+    ],
+    "post_hoc": false,
+    "prediction": "**Close races (R2), the 2020 cohort.** Rows of 2020 inside h = 0.135\n(triangular kernel), the estimator of `explore/0012_incumbency_main.py`\nwith `win`, `margin`, `win x margin`, `Z_pre_z`, `Z_pre_z x margin`,\n`win x Z_pre_z`, `win x Z_pre_z x margin`; the estimate is\n`win x Z_pre_z`, errors clustered by town, randomisation inference\nre-flipping races (2,000 draws). Predicted sign: positive.\n\n- **R2b (secondary):** the same with `Z_term_z`, reported next to the\n  jump of Z_term at the cutoff (does winning in 2020 bring RP9?). With a\n  jump, R2b reads as money that came with winning, not as a moderator.\n- **R2c (secondary):** the 2016 cohort (re-run in 2020) with `Z_pre_z`,\n  money in the last year of its term: predicted small and positive.\n- **Balance:** the jump of Z_pre at the cutoff in 2020 (predetermined:\n  predicted 0).\n\n**National (R1).** One row per race (the winner's row, every margin),\nelections 2008, 2012, 2016, 2020; outcome `party_wins_next`. Regressors\n`Z_nat_z x [e = 2020]` (the estimate), `Z_nat_z x [e = 2016]` (secondary)\nand `Z_nat_z x [e = 2008]` (the lead; 2012 is the base); town fixed\neffects, state x election and party x election fixed effects (the\nwinner's party, so a national wave of the government's allies in 2024 is\nabsorbed); errors clustered by town. Predicted sign: positive.\n\n**Which is primary, fixed now.** The close-race R2 if the gate finds it\npowered (CV(Z_pre) >= 1.45); else the national R1 if powered; else\nnothing runs. When both are powered, both are reported with Holm over\ntwo.\n\n**Readings, declared before any run:**\n\n- **Supports the RP9 link:** the primary > 0 with p < 0.05 (RI p for\n  R2), and for R1 the lead did not fail.\n- **Against it:** the primary's 95% upper bound is below the effect\n  worth knowing, 0.072 x CV of its exposure per SD: RP9 paid to town\n  halls explains less than a third of the swing, in this design.\n- **Anything else:** undecided, and the report says so.",
+    "question": "Did rapporteur (RP9) money end the incumbency curse? The 2020 cohort's jump against the RP9 money its town got",
+    "related": [
+      "0012",
+      "0014"
+    ],
+    "terrain_id": "0033"
+  },
+  "body_sha256": "a857a55d6dd367631887b37b6e16e1fe7ddcd42ad3475d277a414e44c6e0c811",
+  "created_at": "2026-12-08T14:45:35.138865Z",
+  "entry_sha256": "0675698fc44de6bdce3236a19e89250e4698f7dab93edc28cef1e68cf33f1bc1",
+  "id": "01M9B1VYX0SBXJKWAF3VB6XJPG",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0033-rp9-reversal.md",
+    "sha256": "6b5645f960efe2e7bf9351b86cfc0f708d14a1aebe506266a93f4ad9f34b41f3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE7EYCHT1XYZ01TT9N76J"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

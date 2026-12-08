@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0033 (`research/campaigns/0033-rp9-reversal/`) activated by the planner in campaign 0027's slot, after the `rp9_panel` build (run 47645392707) merged.",
+    "target": "01M9B1VYX0SBXJKWAF3VB6XJPG",
+    "to": "exploring"
+  },
+  "body_sha256": "964bb72e171c27bd9bb7f26505b9536deef552024912f2df4e16fdeae59d2362",
+  "created_at": "2026-12-08T14:45:35.340673Z",
+  "entry_sha256": "1887b5245add91a003140784287fbede32222dbfd2514ada0ecf8e81e19bf6a7",
+  "id": "01M9B1VZ1965FRBFFRJMD906WD",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VYX0SBXJKWAF3VB6XJPG"
+  },
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0033-rp9-reversal.md",
+    "sha256": "6b5645f960efe2e7bf9351b86cfc0f708d14a1aebe506266a93f4ad9f34b41f3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE7K52S040ME346CV8FYB"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

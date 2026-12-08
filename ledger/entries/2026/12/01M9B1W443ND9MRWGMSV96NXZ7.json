@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0002",
+      "status": "accepted",
+      "title": "Public repository, GCS for data, Overleaf for the paper"
+    },
+    "kind": "terrain-decision",
+    "what": "Public repository, GCS for data, Overleaf for the paper"
+  },
+  "body_sha256": "e5ee6a4bdea5e0a2ac693daf66ffaaf137bc1e0e6668ffe31b971550000143e6",
+  "created_at": "2026-12-08T14:45:40.544768Z",
+  "entry_sha256": "10a84358fdb41f96eb5dda92e92f7472ea26caaa5c1b443e888d3fa56d9c76d3",
+  "id": "01M9B1W443ND9MRWGMSV96NXZ7",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-01",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0002-repo-and-storage.md",
+    "sha256": "f7aed2f62486c460590b6abda2c21c92d9f44b08d6b5a0557320454382d8225f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEBE25MYX3PN0AHM8PYW1"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

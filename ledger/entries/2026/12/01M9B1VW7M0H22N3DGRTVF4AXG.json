@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0024's close-out report (`research/campaigns/0024-smoke-green-platforms/report.md`); Gabriel accepts it by approving this pull request. The gate passed the race count (689) and the smoke gap (0.2200 AOD) but the minimum detectable effect was 7.062 pp against a limit of 3 pp (k3), and no fork was declared.",
+    "target": "01M9B1VW3B6N25ZWYB7N4WNRBW",
+    "to": "dead"
+  },
+  "body_sha256": "71d9b587eba3473344bd3547fd462df5a2cfb5cc312b7635fae1aa24c92fab39",
+  "created_at": "2026-12-08T14:45:32.470525Z",
+  "entry_sha256": "c638db5fd721cd87362510ba84734e92f523f57d4e685fd1c67b589b39f5afd9",
+  "id": "01M9B1VW7M0H22N3DGRTVF4AXG",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VW3B6N25ZWYB7N4WNRBW"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0023-smoke-green-platforms.md",
+    "sha256": "1e77621dfbe28df545263332ceafa615467380e224730d39a253893e999a8768"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE5ADTPJGYBDC38KR7SQW"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,49 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Mayors allied to federal deputies who hold seats get amendment money, and\nthat money keeps their party in office. If so, the incumbency effect of a\nmayor's party should be larger where the town's federal-deputy vote went\nto the party's seat holders, who hold amendment quota, than where it did\nnot, at the same party strength.",
+    "datasets": [
+      "mayor_incumbency_panel",
+      "amendments_panel"
+    ],
+    "kill_criteria_text": [
+      "Weak join: fewer than 90% of the amendment panel's (cycle, municipality, party) cells of cycles A and B on the exploration half are found in the incumbency panel (stated by Gabriel in his brief, 2026-11-30).",
+      "Unbalanced design: the omnibus randomisation p of the high-minus-low jump in fin_female, fin_age, fin_higher_ed, finalist_eligible and ln_pop is below 0.05 (decision 0017; stated by Gabriel in his brief, 2026-11-30).",
+      "Placebo jump: for party_held_mayor_lag or ln(1 + pre-window amendment money per inhabitant), the high-minus-low jump is larger than a quarter of that variable's standard deviation and its randomisation p is below 0.05 (stated by Gabriel in his brief, 2026-11-30).",
+      "Too little power: the minimum detectable high-minus-low incumbency effect (80% power, alpha 0.05, scaled to any 0/1 outcome) is above 0.23, half the personal swing of 0.468 in run 45252259366 (stated by Gabriel in his brief, 2026-11-30).",
+      "Too few races: fewer than 300 exploration-half races inside h in the smallest of the cells 2016 low, 2016 high, 2020 low, 2020 high (stated by Gabriel in his brief, 2026-11-30)."
+    ],
+    "post_hoc": false,
+    "prediction": "Close mayoral races, exploration half only (decision 0011), elections\n2016 and 2020, outcomes at e+4 (2020 and 2024).\n\n**The measure.** For a race at e, town m and finalist party p, join\n`mayor_incumbency_panel` (election e) to `amendments_panel` (cycle A for\n2016, B for 2020) on `cd_ibge` and the party number. `amendments_panel`\nhas rows exactly where the deputy's t0 party number had a finalist at m\n(`data/contracts/amendments_panel.md`, \"Columns\"), so the numbers are\nequal by construction; the gate counts the matches.\n\n- **S** (seat-holder share) = the sum of `share_t0` over the party's\n  panel deputies in that town: how much of the town's federal-deputy\n  vote, two years before the mayoral race, went to deputies of this party\n  who hold seats and so hold amendment quota.\n- **P** = `party_share_t0`: the party's total federal-deputy share in the\n  town, seat holders or not.\n- A finalist party with no row in `amendments_panel` has no seat holder in\n  the state: S = 0 and P is unknown.\n- **high** = 1 if S is at or above the median of S among joined rows\n  inside h (2016 and 2020 pooled), else 0. The gate computes the median\n  and writes it to its `results.json`; the main run reads it from the\n  gate's record and never recomputes it.\n\nS and P are both fixed two years before the mayoral race. **S is not\nrandomised.** Conditional on P, S differs by whether the town's preferred\ncandidates of the party won seats, which is closer to luck than party\nstrength is.\n\n**Estimator** (decision 0017): that of `explore/0012_incumbency_main.py`,\nloaded with importlib. Per cell an intercept, a slope in the margin and a\nwin × margin slope; triangular kernel with h = 0.135 (Klašnja and\nTitiunik 2017); errors clustered by municipality; randomisation inference\nre-flipping races, 2,000 draws. The cell is election × high.\n\n**Declared estimates (three, Holm-adjusted):**\n\n- **L1 (primary, alpha 0.05).** Outcome `party_wins_next`, joined rows\n  (the party has a seat holder in the state). The incumbency effect for\n  high minus low, 2016 and 2020 pooled with equal weights, is positive.\n- **L2.** The same model with S and P as standardised continuous terms\n  (weighted least squares with the kernel weights): win, win × S, win ×\n  P, S, P, and each interacted with the margin, with per-election\n  intercepts and slopes. The estimate is win × S.\n- **L3. The personal effect.** `finalist_wins_next` on rows with\n  `finalist_eligible` true, high minus low, pooled.\n\n**Descriptive:**\n\n- **L4.** L1 for 2016 and for 2020, each on its own, and 2020 minus 2016.\n- **L5. Does exposure predict money?** Outcome ln(1 + the party's panel\n  deputies' summed `amend_post_total` / `population_m`), one row per (e,\n  m, p); the jump for high minus low.\n- **L6.** All rows (S = 0 where there is no seat holder): L1 with three\n  cells, no seat holder, low and high.\n- **Robustness, all reported:** terciles of S; the uniform kernel at 10%;\n  adding `fin_female`, `fin_age`, `fin_higher_ed` and `ln_pop`.\n\n**Readings, declared before the run:**\n\n- L5 positive and L1 or L2 positive: supports the link.\n- L5 positive, and L1 and L2 near 0 with intervals that exclude 0.23:\n  speaks against it.\n- Anything else: undecided, and the report says so.\n- **If L5 is flat, S does not measure access to money, and L1 to L3\n  cannot be read as a link.**",
+    "question": "Did legislators' budget power end the incumbency curse? Seat holders' vote share and the mayor's party winning again",
+    "related": [
+      "0012",
+      "0010"
+    ],
+    "terrain_id": "0014"
+  },
+  "body_sha256": "c7a867edc6620447e70b4ce1398d87039e8cb4d852f8e239201f7b10af4890e2",
+  "created_at": "2026-12-08T14:45:29.699691Z",
+  "entry_sha256": "9b3c8a879b81aee375abe3138c6de8cc84e9089b163a3c52e353e3e6e39837c3",
+  "id": "01M9B1VSK2XC7JQBES2B1Z01GC",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-30",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0014-seat-holders-and-incumbency.md",
+    "sha256": "e84593b31cea0c8f98b5bd249f25c7f995851787e42726972cfd375ff9b451f4"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE31NZ4T2C1M2WQNJRHV0"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

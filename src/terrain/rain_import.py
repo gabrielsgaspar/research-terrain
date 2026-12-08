@@ -333,7 +333,7 @@ class Importer:
         # Saved after every entry, so a crash mid-run never leads to a second write.
         self.map_file.parent.mkdir(parents=True, exist_ok=True)
         self.map_file.write_text(
-            json.dumps(self.map, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(self.map, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         return entry_id
 
@@ -772,5 +772,7 @@ def render_report(report: Report, map_: dict[str, dict[str, Any]]) -> str:
 def import_terrain(root: Path, log: Log, git: Git | None = None) -> Report:
     importer = Importer(root, log, git)
     report = importer.run()
-    (root / REPORT_PATH).write_text(render_report(report, importer.map), encoding="utf-8")
+    (root / REPORT_PATH).write_text(
+        render_report(report, importer.map), encoding="utf-8", newline="\n"
+    )
     return report
