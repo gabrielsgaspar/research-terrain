@@ -2841,6 +2841,24 @@ datasets:
       bases. link.parquet: the deputy and author link counts per term.
       Built by src/terrain/builds/deputy_base_panel.py.
 
+  - name: deputy_base_rp9
+    source: built from deputy_base_panel, rp9_panel, camara_speech_towns, rain_exposure and the two exploration lists; exploration half only
+    licence: "as its sources: TSE, Câmara and CGU open data, CHIRPS public domain, IBGE"
+    derived: data/derived/deputy_base_rp9/
+    status: planned
+    contract: data/contracts/deputy_base_rp9.md
+    notes: >
+      Idea 0040, campaign 0039 (entry added by the owner PR of the
+      campaign; the build, its contract and tests are step s1). Exploration
+      half only (both exploration lists): no sealed line; an owner build
+      adds the confirmation half later. Writes no name, CPF or voter id.
+      pair_years.parquet: one row per 2018 base pair of deputy_base_panel
+      and year 2019-2023, with the panel's speech, rain and own-payment
+      columns (2023 rows added from camara_speech_towns and rain_exposure)
+      and the RP9 money of rp9_panel paid to the town in t, t + 1 and
+      t - 1. Built by src/terrain/builds/deputy_base_rp9.py; it reads
+      deputy_base_panel's output and never changes its code.
+
   - name: anm_sigmine
     source: "ANM SIGMINE, ArcGIS feature service, layer 0 'Processos minerários ativos' (active processes only)"
     licence: "No dataset licence found; ANM publishes SIGMINE as open data (gov.br/anm dados abertos); the gov.br site footer states CC BY-ND 3.0. Only municipality-level shares are published."

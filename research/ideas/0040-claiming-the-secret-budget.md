@@ -1,9 +1,9 @@
 ---
 id: "0040"
 title: "Claiming the secret budget: did federal deputies name on the floor the base towns that got rapporteur (RP9) money?"
-status: proposed
+status: exploring
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 datasets:
   - camara_speech_towns
   - camara_speeches
@@ -137,6 +137,9 @@ public against secret amendments, from the deputies' own words.
 - 2026-12-07: proposed. Power pre-check passes from national treatment-side
   counts (MDE 0.201 of the base rate against 0.25). Needs the shared owner
   build before a campaign.
+- 2026-12-08: exploring. Campaign 0039
+  (`research/campaigns/0039-claiming-the-secret-budget/`) starts when this pull
+  request merges.
 
 ## Log
 
