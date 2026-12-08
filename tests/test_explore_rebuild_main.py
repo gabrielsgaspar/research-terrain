@@ -228,7 +228,7 @@ def test_year_outside_2019_2024_raises():
 # --- Done when 6: results keys
 
 
-@pytest.mark.parametrize("seed", SEEDS[:2])
+@pytest.mark.parametrize("seed", SEEDS)
 def test_results_keys_and_finite(seed, tmp_path):
     panel, shock = make_data(seed, towns=160)
     results, _ = em.build_results(panel, shock, gate_rows=100)
@@ -278,14 +278,16 @@ def test_results_keys_and_finite(seed, tmp_path):
     json.dumps(results)
 
 
-def test_gate_rows_gap_is_null_without_a_record():
-    panel, shock = make_data(1, towns=100)
+@pytest.mark.parametrize("seed", SEEDS)
+def test_gate_rows_gap_is_null_without_a_record(seed):
+    panel, shock = make_data(seed, towns=100)
     results, _ = em.build_results(panel, shock)
     assert results["checks"]["gate_rows_gap"] is None
 
 
-def test_finite_is_false_when_a_reported_fit_is_not_finite(tmp_path):
-    panel, shock = make_data(1, towns=100, no_total=True)  # share and ln_total have no rows
+@pytest.mark.parametrize("seed", SEEDS)
+def test_finite_is_false_when_a_reported_fit_is_not_finite(seed, tmp_path):
+    panel, shock = make_data(seed, towns=100, no_total=True)  # share and ln_total have no rows
     results, _ = em.build_results(panel, shock)
     assert results["reported"]["share"]["b"] is None
     assert results["reported"]["ln_total"]["b"] is None
