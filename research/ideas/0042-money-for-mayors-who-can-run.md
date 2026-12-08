@@ -13,7 +13,7 @@ kill_criteria:
   - "Coverage (k1): fewer than 5,000 exploration-half linked base pair-years in 2020 or 2024 with an eligible (first-term) mayor, or fewer than 800 such towns (counted 2026-12-08: about 11,650 pair-years with D = 1 among 68,778 linked pair-years in 2,774 towns). Set 2026-12-08 before any payment was compared by eligibility or election year; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07)."
   - "Power at the gate (k2, R-POWER with margin): 2.8 x SD / sqrt(N x V) x 1.75 is above 0.8 x 25% of the base rate, with N the linked pair-years 2017-2024 with a known mayor eligibility, V the residual variance of D (eligible mayor x municipal election year) on pair x mayor-term and deputy-year effects, and the base rate and residual SD of any payment (paid_now_any) on the same rows with the same effects and no D; 1.75 is campaign 0038's realised-to-projected SE factor. Computed 2026-12-08: 0.0258 against 0.0393. Same date and delegation."
   - "Power at the main run (k3): the realised MDE of the D term, 2.8 x the larger of its deputy-clustered and town-clustered SEs, is above 25% of the base rate on the fitted rows: the run is inconclusive and cannot count as a test. Same date and delegation."
-  - "Placebo (k4): the eligible x first-year-of-term term (2017, 2021), fitted in the same model, is at least 25% of the base rate in absolute value with p below 0.05: eligibility moves money in years with no election, so the election-year term is not read as electoral. Same date and delegation."
+  - "Placebo (k4), one-sided: the eligible x first-year-of-term term (2017, 2021), fitted in the same model, is at least +25% of the base rate (the same sign as the claim) with p below 0.05: eligibility moves money in years with no election, so the election-year term is not read as electoral. A negative placebo term is reported, not a kill, with the four-year-cell general-election model beside it. Set 2026-12-08 and amended 2026-12-08 by the planner before any payment was compared by eligibility or year; reason: two-year pair x mayor-term cells make the placebo year's reference the deputy's general-election year; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07)."
   - "Against the idea (k5): the 95% upper bound of the D term is below 25% of the base rate: deputies do not tilt election-year money toward mayors who can run. Same date and delegation."
 related: ["0010", "0012", "0013", "0035", "0038", "0039"]
 ---
@@ -45,7 +45,8 @@ is a link between deputies and their bases that runs through the mayor.
   term-limited, against the same pair in other years of the mayor's term and
   the same deputy's other base towns that year, by at least 25% of the base
   rate.
-- **Placebo:** no such gap in the first year of the mayor's term (k4).
+- **Placebo:** no positive gap of that size in the first year of the mayor's
+  term (k4, one-sided; amended 2026-12-08, see below).
 - **Against the idea:** a 95% upper bound below 25% of the base rate (k5).
 - **Declared secondaries (descriptive, no test):** Pix in the year (from
   2020; the previous row's `pix_next`) against tied payments; 2020 against
@@ -69,6 +70,10 @@ is a link between deputies and their bases that runs through the mayor.
   other years).
 - Every rule above was set on 2026-12-08, before any payment was compared by
   eligibility or year.
+- k4 made one-sided: amended 2026-12-08 by the planner before any payment was compared by eligibility or year; reason: two-year pair x mayor-term cells make the placebo year's reference the deputy's general-election year. In those cells the broker logic of the
+  claim predicts more money to eligible mayors in the general-election year,
+  so a valid design can give a negative placebo term; only a positive one of
+  at least 25% of the base rate with p below 0.05 kills.
 
 ## Design
 

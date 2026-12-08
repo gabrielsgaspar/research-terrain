@@ -73,7 +73,7 @@ steps:
         value: 0.25
         confirmed: true
       - id: k2
-        says: "Placebo (idea 0042 k4): the eligible x first-year-of-term term (2017, 2021), fitted in the same model, is at least 25% of the base rate in absolute value with p below 0.05"
+        says: "Placebo (idea 0042 k4, one-sided, amended 2026-12-08): the eligible x first-year-of-term term (2017, 2021), fitted in the same model, is at least +25% of the base rate (the sign of the claim) with p below 0.05; a negative placebo term is reported, not a kill"
         field: placebo.fail
         op: "=="
         value: 1
@@ -172,8 +172,8 @@ check and its sources.
   elections apart; Pix in the year against tied payments (2017-2022);
   reais per inhabitant; the general-election years 2018 and 2022.
 - **s4** (run): dies if the realised MDE is above 25% of the base rate
-  (inconclusive), if the placebo term is at least 25% of the base rate
-  with p below 0.05, if the 95% upper bound is below 25% of the base
+  (inconclusive), if the placebo term is at least +25% of the base rate
+  with p below 0.05 (one-sided), if the 95% upper bound is below 25% of the base
   rate (against the idea), or if a number is not finite.
 
 **No new build.** Both panels are on main (manifests
@@ -197,12 +197,16 @@ Choices set now, before any outcome (flagged so the reviewer sees them):
   the placebo term (first year of the term) is read against the
   general-election year in its cell (2018 or 2022), the deputy's own
   race. A placebo term then also carries any tilt of money toward
-  eligible mayors in the deputy's own election year. The idea's k4 is
-  kept as written; s3 reports the `general_election` model, with
+  eligible mayors in the deputy's own election year, with a negative
+  sign: the claim's broker logic predicts more money to eligible mayors
+  in that year. So k4 is one-sided (idea 0042, amended 2026-12-08 by the
+  planner before any payment was compared by eligibility or year): only a
+  placebo term of at least +25% of the base rate with p below 0.05 kills;
+  a negative one is reported. s3 reports the `general_election` model, with
   (deputy, town) x mayor-term cells, where pairs that are a base in two
   consecutive terms have four-year cells and the general-election term
   is identified beside the placebo (24,040 rows in four-year cells), so
-  a reader can tell the two apart if k4 is met.
+  a reader can tell the two apart.
 - **The mayor.** The winner of the 2016 election holds 2017-2020 and the
   winner of 2020 holds 2021-2024 (`win` in `mayor_incumbency_panel`), as
   the idea says; a mayor removed during the term is not followed (towns
@@ -270,11 +274,13 @@ The rules:
   `power_mde_share`, realised: 2.8 x the larger of the deputy-clustered
   and town-clustered SEs over the base rate on the fit rows.
 - **s4 k2** `placebo.fail == 1`: the idea's k4. The script writes 1 when
-  the placebo term is at least 25% of the base rate in absolute value
-  and its p-value (from the larger SE) is below 0.05. Under a valid
-  design it stops at most 5% of the time, and far less with the size
-  bar: at the projected SE, 25% of the base rate is about five SEs. Its
-  reference year is the general-election year (above).
+  the placebo term is at least +25% of the base rate (the sign of the
+  claim) and its two-sided p-value (from the larger SE) is below 0.05.
+  Under a valid design it stops at most 2.5% of the time, and far less
+  with the size bar: at the projected SE, 25% of the base rate is about
+  five SEs. One-sided because its reference year is the general-election
+  year (above); amended in the idea on 2026-12-08 by the planner, before
+  any payment was compared by eligibility or year.
 - **s4 k3** `main.ci_high_share < 0.25`: the idea's k5, the 95% upper
   bound of the D term (larger SE) over the base rate.
 
@@ -333,11 +339,16 @@ officials only.
   times the projection (the inflated gate share is 0.131 against 0.25).
   Pooling the 2012 mayors (the 2015-2016 rows, with `panel_2012`) adds one
   election; it would need its own power check.
-- **s4 k2 met (placebo):** read the `general_election` row first: if the
-  general-election term carries the gap, deputies tilt money to eligible
-  mayors in their own race too, and the election-year term is not a
-  municipal-election effect alone. Redesign with longer cells, as a new
-  campaign.
+- **s4 k2 met (placebo):** eligible mayors' towns get more in the first
+  year of the term than in the general-election year: eligibility moves
+  money outside elections, and the election-year term is not read as
+  electoral. Read the `general_election` row beside it; redesign with
+  longer cells, as a new campaign.
+- **A large negative placebo term (no kill):** deputies tilt money to
+  eligible mayors in their own election year too; the
+  `general_election` row shows how much. The D term is then a
+  municipal-election effect over a general-election one, not over a
+  quiet year.
 - **s4 k3 met (against the idea):** deputies do not tilt election-year
   money toward mayors who can run; the credit for amendments, if any,
   does not shape where deputies send money in the mayor's race. The idea
@@ -365,6 +376,17 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, extended
 - status `active`, set by the planner on 2026-12-08 under Gabriel's
   delegation of 2026-12-07, in the slot freed by campaign 0038's
   close-out (#944).
+
+Decided by the planner on 2026-12-08 under Gabriel's delegation of
+2026-12-07 (message on PR #948), before any payment was compared by
+eligibility or year:
+
+- k4 one-sided: a kill only if the placebo term is at least +25% of the
+  base rate with p below 0.05; a negative placebo term is reported, not a
+  kill, with the `general_election` four-year-cell model beside it.
+  Written as a dated amendment in idea 0042's kill criteria and "When and
+  why"; reason: two-year pair x mayor-term cells make the placebo year's
+  reference the deputy's general-election year.
 
 Suggested by the designer (w-mayorcamp), within the brief:
 
