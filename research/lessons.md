@@ -16,6 +16,25 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Does Pix money buy the works it declares: a large estimate, but the main run was killed on power and cannot count as a test (idea 0041, issue #964)
+- Tried: campaign 0041 ran a gate (`research/explore-runs/0041/48002623822.md`)
+  and a main run (`research/explore-runs/0041/48014369348.md`) on the
+  exploration half: whether a real of Pix declared in accepted plans for
+  works, events or farm machinery raises the town's spending on those official
+  functions in the plan year and the next, against the town's own marginal
+  share (0.17); 41634 town-class-years in 2781 towns.
+- Result: the gate survived (2601 towns with a visible plan, MDE 0.1645
+  against 0.2). The main run was killed by the power rule: the realised MDE
+  was 0.3936, above 0.25. The estimate was 1.348 reais per real (95% interval
+  1.073 to 1.623), the lead was 0.2004 (p 0.00193, below the 0.25 bar) and the
+  flypaper slope on total spending was 3.644.
+- Why: the SE on the real outcome was 2.386 times the gate's stand-in, so the
+  stand-in understated it. A slope that large on total spending suggests the
+  timing of Pix follows the towns' own plans.
+- Implication: the idea is recommended `parked`: inconclusive, not against
+  it. Nothing here is a finding. A stand-in SE from lagged spending can be too
+  small by more than twice.
+
 ## 2026-12-08: Money for mayors who can run: no sign deputies tilt election-year payments toward eligible mayors, a precise null on the exploration half (idea 0042, issue #950)
 - Tried: campaign 0040 ran a gate (`research/explore-runs/0042/47992443349.md`)
   and a main run (`research/explore-runs/0042/48011014992.md`) on the

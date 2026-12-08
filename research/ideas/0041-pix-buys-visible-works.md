@@ -1,7 +1,7 @@
 ---
 id: "0041"
 title: "Does Pix money buy the works it declares? Town spending on the official functions of visible Pix plans, 2020-2024"
-status: exploring
+status: parked
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -199,6 +199,7 @@ URLs are in `research/papers/idea-candidates-2026-12-08.md` ("Sources").
   against 0.20). No campaign file written.
 - 2026-12-08: exploring. Campaign 0041 (`research/campaigns/0041-pix-buys-visible-works/`)
   starts when this pull request merges.
+- 2026-12-08: parked, the recommendation of campaign 0041's close-out report (`research/campaigns/0041-pix-buys-visible-works/report.md`); Gabriel accepts it by approving this pull request. The gate survived, but the main run was killed on power (realised MDE 0.3936 against 0.25), so its estimate of 1.348 (95% interval 1.073 to 1.623) cannot count as a test.
 
 ## Log
 

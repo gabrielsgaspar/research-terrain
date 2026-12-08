@@ -86,3 +86,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0036 | 6 | 0 | 5 | 0 | 6.3 | 1 | 0 | 0 |
 | 0039 | 6 | 0 | 0 | 0 | 2.8 | 0 | 0 | 0 |
 | 0040 | 4 | 0 | 3 | 0 | 3.4 | 1 | 0 | 0 |
+| 0041 | 4 | 0 | 0 | 0 | 2.4 | 0 | 0 | 0 |
