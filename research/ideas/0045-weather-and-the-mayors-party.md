@@ -1,7 +1,7 @@
 ---
 id: "0045"
 title: "Does the weather vote? Extreme rain or drought in the year before a municipal election and the mayor's party keeping the town, 2008-2024"
-status: proposed
+status: exploring
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -202,6 +202,8 @@ p99 rule. The effective number of candidates for the reported C6 line is in
 - 2026-12-08: proposed (worker w-ideas7, wave 10; decided by the planner
   under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Not post
   hoc.
+- 2026-12-08: exploring. Campaign 0043 (`research/campaigns/0043-weather-mayors/`)
+  starts when this pull request merges.
 
 ## Log
 
