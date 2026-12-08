@@ -16,6 +16,23 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Money for mayors who can run: no sign deputies tilt election-year payments toward eligible mayors, a precise null on the exploration half (idea 0042, issue #950)
+- Tried: campaign 0040 ran a gate (`research/explore-runs/0042/47992443349.md`)
+  and a main run (`research/explore-runs/0042/48011014992.md`) on the
+  exploration half: whether a deputy is more likely to pay a base town in the
+  municipal election year (2020, 2024) when the mayor is eligible for
+  re-election, against the same pair in other years of the term and the same
+  deputy's other base towns; 68778 pair-years.
+- Result: the gate survived (11652 treated pair-years in 2686 towns, MDE share
+  0.131 against 0.2). The main run was killed by the precise-null rule: the D
+  term was -0.0103 (-0.0526 of the base rate, 95% interval -0.132 to 0.0265),
+  so the upper bound was below 0.25. The realised MDE share was 0.113 and the
+  placebo term was -0.0313 of the base rate (no fail).
+- Why: eligibility did not move the deputy's fixed yearly quota toward
+  first-term mayors in election years. Reported-only terms (2024 alone, Pix,
+  general-election years) are not tests.
+- Implication: the idea is recommended `dead`. Nothing here is a finding.
+
 ## 2026-12-08: Claiming the secret budget: no sign deputies name base towns more when RP9 reaches the town hall, a null just short of well powered (idea 0040, issue #937)
 - Tried: campaign 0039 ran a gate (`research/explore-runs/0040/47981207586.md`)
   and a main run (`research/explore-runs/0040/47989412184.md`) on the

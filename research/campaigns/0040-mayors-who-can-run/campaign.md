@@ -1,7 +1,7 @@
 ---
 id: "0040"
 title: "Money for mayors who can run: do federal deputies pay their base towns more in the municipal election year when the mayor is eligible for re-election?"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; slot freed by campaign 0038's close-out (#944)
+status: done  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; slot freed by campaign 0038's close-out (#944)
 idea: "0042"
 owner: gabrielsgaspar
 created: 2026-12-08
