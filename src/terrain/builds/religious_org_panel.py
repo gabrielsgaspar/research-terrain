@@ -328,8 +328,10 @@ def town_year(
     years: list[int],
 ) -> pl.DataFrame:
     """One row per town of `munis` and year of `years` (TOWN_YEAR_SCHEMA)."""
+    # Each kind is one boolean per row, summed per town-year. `all` must be a row condition:
+    # a bare pl.lit(True) is one value per group, so its sum was 1, not the count (to 2026-12-08).
     kind = {
-        "all": pl.lit(True),
+        "all": pl.col("open_year").is_not_null(),
         "matriz": pl.col("matriz_filial") == "1",
         "natureza_3220": pl.col("natureza") == RELIGIOUS_NATUREZA,
         "cnae_9491": (pl.col("cnae_principal") == RELIGIOUS_CNAE)
