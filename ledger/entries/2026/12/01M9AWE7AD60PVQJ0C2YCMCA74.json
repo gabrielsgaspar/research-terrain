@@ -1,0 +1,43 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Federal deputies send Pix money (transferências especiais, EC 105/2019) to\ntown halls, which choose what to spend it on. If mayors use it to be\nre-elected, then in the municipal election year (2024) mayors who can run\nagain tilt Pix money towards visible goods (investment, and the functions\nUrbanismo, Transporte, Cultura, Desporto e Lazer) more than term-limited\nmayors do, and towns where more Pix money went to visible goods keep the\nmayor's party more often.",
+    "datasets": [
+      "cgu_amendments",
+      "amendments_objects",
+      "mayor_incumbency_panel",
+      "function_spending_panel",
+      "tesouro_siconfi_dca",
+      "tcepr_shows_panel"
+    ],
+    "kill_criteria_text": [
+      "Power (R-POWER): the minimum detectable effect at 80% power, 5% two-sided (2.8 x SE), from non-outcome inputs only, is above the smallest effect worth knowing stated in this file (decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05)).",
+      "Coverage: less than 90% of the exploration-half Pix plan value of a year 2021-2024 has an official function code and a capital/current split (decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05))."
+    ],
+    "prediction": "- **H1 (composition cycle).** The visible share of a town's Pix plan value\n  rises more from 2021-2023 to 2024 where the 2020 winner may run again\n  (eligible) than where the winner is term-limited (difference in\n  differences, sign positive).\n- **H1b.** The same rise in 2024 against 2021-2023, all towns, no\n  eligibility contrast.\n- **H2 (town spending).** Eligible mayors raise capital spending (Siconfi,\n  despesas de capital) in the election year more than term-limited mayors\n  (Klein and Sakurai's design, replicated in the Pix era).\n- **H3 (re-election link, predictive).** Given total Pix money per\n  inhabitant, more visible Pix money per inhabitant in 2024 goes with a\n  higher chance that the 2020 winner's party wins in 2024. National\n  cross-section of exploration-half towns; selection on observables only,\n  so it predicts and does not identify a causal effect.\n- **Post hoc, descriptive only:** the same composition in allied against\n  other towns (campaign 0015's close-race design); shows paid with Pix in\n  Paraná (`tcepr_shows_panel`).",
+    "question": "What the money buys: is Pix money spent on visible goods in the election year, and does that predict the mayor's party keeping the town?",
+    "related": [
+      "0013",
+      "0028",
+      "0012"
+    ],
+    "source_date": "2026-12-05",
+    "source_path": "research/ideas/0032-what-the-money-buys.md",
+    "terrain_id": "0032"
+  },
+  "body_sha256": "a1a07b5407bd93690f13ac569ac4ce002b03cca7bea539ef3ccecf2366d34f36",
+  "created_at": "2026-12-08T13:10:42.253368Z",
+  "id": "01M9AWE7AD60PVQJ0C2YCMCA74",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

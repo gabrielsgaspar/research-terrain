@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked, the recommendation of campaign 0009's close-out report (`research/campaigns/0009-amendments-ballot-box/report.md`); Gabriel accepts it by approving this pull request. The panel build (s5) failed in 4 runs, so the power gate and the main run never ran and the idea was not tested.",
+    "source_date": "2026-11-18",
+    "source_path": "research/ideas/0009-amendments-ballot-box.md",
+    "target": "01M9AWE115TWVXW5JEBWXCEYKN",
+    "to": "parked"
+  },
+  "body_sha256": "b5834a38de684a52fb1db704424ce0582b6d34b26ee4cb021d5beb61c673400c",
+  "created_at": "2026-12-08T13:10:36.108115Z",
+  "id": "01M9AWE1AC1T3CN08P59NG464G",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE115TWVXW5JEBWXCEYKN"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

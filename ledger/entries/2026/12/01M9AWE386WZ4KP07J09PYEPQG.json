@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked, the recommendation of campaign 0016's close-out report (`research/campaigns/0016-budget-power-link/report.md`); Gabriel accepts it by approving this pull request. No kill criterion was met, but money per head did not rise with S, so the main run's reading is undecided (L1 -0.0862, randomisation p 0.112).",
+    "source_date": "2026-11-30",
+    "source_path": "research/ideas/0014-seat-holders-and-incumbency.md",
+    "target": "01M9AWE31NZ4T2C1M2WQNJRHV0",
+    "to": "parked"
+  },
+  "body_sha256": "f554544beb327cb806c5145919748e4d6c66af6b7dbf3a44c1be90ba2255a0fa",
+  "created_at": "2026-12-08T13:10:38.086727Z",
+  "id": "01M9AWE386WZ4KP07J09PYEPQG",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE31NZ4T2C1M2WQNJRHV0"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

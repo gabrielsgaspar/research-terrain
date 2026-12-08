@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0042 (`research/campaigns/0042-allied-pix-deputy-year/`) starts when this pull request merges.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0044-allied-pix-before-the-deputy-runs.md",
+    "target": "01M9AWEAJXKDQV2W5JB48E1HW1",
+    "to": "exploring"
+  },
+  "body_sha256": "e5a132e1e477d9877b8911defc68c5740d7c6133bbf26b11c31260f7622201fa",
+  "created_at": "2026-12-08T13:10:45.739473Z",
+  "id": "01M9AWEAQBR3EYXZ0BN040NSPQ",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWEAJXKDQV2W5JB48E1HW1"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

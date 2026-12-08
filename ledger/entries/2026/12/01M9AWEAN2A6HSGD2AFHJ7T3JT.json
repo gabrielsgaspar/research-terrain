@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas6, wave 9; decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05 and 2026-12-07). Post hoc: needs the post-hoc slot.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0044-allied-pix-before-the-deputy-runs.md",
+    "target": "01M9AWEAJXKDQV2W5JB48E1HW1",
+    "to": "proposed"
+  },
+  "body_sha256": "794c477af9c23570725348d80240f5a6badfb085181e457b27c6c395d17de458",
+  "created_at": "2026-12-08T13:10:45.666586Z",
+  "id": "01M9AWEAN2A6HSGD2AFHJ7T3JT",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWEAJXKDQV2W5JB48E1HW1"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

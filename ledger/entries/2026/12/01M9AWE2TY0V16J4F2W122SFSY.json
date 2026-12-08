@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (Gabriel's brief, 2026-11-22).",
+    "source_date": "2026-11-22",
+    "source_path": "research/ideas/0013-what-allies-get.md",
+    "target": "01M9AWE2RXXXENMY3YYMC0FB7F",
+    "to": "proposed"
+  },
+  "body_sha256": "783e4ac9fb1f9b8d3714bde8c87fe35dbcb795ee5daa17148119bdb442078277",
+  "created_at": "2026-12-08T13:10:37.662489Z",
+  "id": "01M9AWE2TY0V16J4F2W122SFSY",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE2RXXXENMY3YYMC0FB7F"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

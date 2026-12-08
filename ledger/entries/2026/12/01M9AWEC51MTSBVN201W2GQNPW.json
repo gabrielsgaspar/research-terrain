@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "date": "2026-11-07",
+      "number": "0009",
+      "source_path": "research/decisions/0009-pap-kill-criteria.md",
+      "status": "accepted",
+      "supersedes": "0007",
+      "title": "How the pre-analysis plan reads idea 0001's kill criteria on the confirmation half"
+    },
+    "kind": "terrain-decision",
+    "source_date": "2026-11-07",
+    "source_path": "research/decisions/0009-pap-kill-criteria.md",
+    "what": "How the pre-analysis plan reads idea 0001's kill criteria on the confirmation half"
+  },
+  "body_sha256": "9772b551167c0396af67bfd6eb266a3f17e10bfe21854b19d3be89903b671d7e",
+  "created_at": "2026-12-08T13:10:47.201209Z",
+  "id": "01M9AWEC51MTSBVN201W2GQNPW",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEBZ6MJMTXXV275BA69KD"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

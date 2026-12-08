@@ -1,0 +1,179 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0041-pix-buys-visible-works",
+        "source_path": "research/campaigns/0041-pix-buys-visible-works/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "estimates": {
+      "benchmark": {
+        "eventos": 0.029558226925555587,
+        "maquinas": 0.03947796293030816,
+        "n": 19026,
+        "obras": 0.22362152324712115,
+        "weighted": 0.16762824818985808
+      },
+      "coverage": {
+        "mean_x": {
+          "eventos": 5.379462990040607,
+          "maquinas": 6.647051249977811,
+          "obras": 28.477778476329785
+        },
+        "panel_towns": 2783,
+        "plans": {
+          "CIENTE": 26356,
+          "IMPEDIDO": 2276,
+          "Impedido por Rejeição do Plano de Trabalho": 244
+        },
+        "reported_by_year": {
+          "2020": 2776,
+          "2021": 2778,
+          "2022": 2775,
+          "2023": 2776,
+          "2024": 2773
+        },
+        "reported_share": 0.9992813510600072,
+        "reported_towns": 2781,
+        "rows_dropped_population": 0,
+        "rows_f": 41634,
+        "share_treated": {
+          "eventos": 0.1767545755872604,
+          "maquinas": 0.1535523850698948,
+          "obras": 0.4587116299178556
+        },
+        "towns_f": 2781,
+        "visible_towns": 2601,
+        "visible_towns_by_year": {
+          "2020": 557,
+          "2021": 1274,
+          "2022": 1747,
+          "2023": 1906,
+          "2024": 2026
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "idea": {
+        "benchmark": 0.17,
+        "mde": 0.165,
+        "se": 0.0587
+      },
+      "power": {
+        "margin": 0.6580543693308616,
+        "mde": 0.1645135923327154,
+        "n": 41208,
+        "n_fit": 41199,
+        "rows_null_lag": 0,
+        "se": 0.058721609205064605,
+        "towns": 2780
+      },
+      "power_alt": {
+        "mde": 0.181508398701664,
+        "n": 41208,
+        "n_fit": 41199,
+        "se": 0.06478774856754868
+      },
+      "power_lead": {
+        "mde": 0.08229113194011231,
+        "n": 32916,
+        "n_fit": 32913,
+        "rows_null_lead": 0,
+        "se": 0.02937306044023898
+      },
+      "power_same_year": {
+        "mde": 0.11783235435228402,
+        "n": 41208,
+        "n_fit": 41199,
+        "se": 0.042059171925404086
+      },
+      "thresholds": {
+        "mde_max": 0.2,
+        "reported_share_min": 0.95,
+        "visible_towns_min": 1500
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "coverage.visible_towns",
+        "id": "k1",
+        "met": false,
+        "observed": 2601,
+        "op": "<",
+        "says": "Coverage (idea 0041 k1, plans): fewer than 1,500 exploration-half towns of the fit rows with an accepted (CIENTE) Pix plan of plan year 2020-2024 that puts value on function 13, 15, 20, 26 or 27",
+        "value": 1500
+      },
+      {
+        "field": "coverage.reported_share",
+        "id": "k2",
+        "met": false,
+        "observed": 0.9992813510600072,
+        "op": "<",
+        "says": "Coverage (idea 0041 k1, accounts): fewer than 95% of the exploration-half towns have a reported Siconfi year in 2020-2024",
+        "value": 0.95
+      },
+      {
+        "field": "power.mde",
+        "id": "k3",
+        "met": false,
+        "observed": 0.1645135923327154,
+        "op": ">",
+        "says": "Power at the gate (idea 0041 k2): 2.8 x the town-clustered SE of beta_0 + beta_1, from the primary model run on the real fit rows and real treatment with each town's class spending of year t-5 x 1.33 per inhabitant of year t in place of its spending of year t, is above 0.20 (0.8 x 0.25)",
+        "value": 0.2
+      },
+      {
+        "field": "estimates.finite",
+        "id": "k4",
+        "met": false,
+        "observed": true,
+        "op": "!=",
+        "says": "Some gate number (a count, a share, a standard error, an MDE) is not a finite number",
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0041/48002623822.json",
+        "sha256": "02a81499fb66bdb1c55db33fa5fa8e143acf258c6c9d961d683eaaf78be7ab99"
+      },
+      {
+        "path": "research/explore-runs/0041/48002623822.md",
+        "sha256": "8cb1eb5298cd1eb8677467179c55f009c9893198e14641ccef6da6480e79bff5"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/48002623822",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0041_pixworks_gate.py",
+      "sha256": "4599a8ef15715955ba51f2d9da262e0372725b6619abd32fe37dde960a94a941"
+    },
+    "script_commit": "bdd37da3260f86775ca3475f5d422d31482ba443",
+    "script_name": "0041_pixworks_gate",
+    "source_date": "2026-12-08T06:29:50Z",
+    "source_path": "research/explore-runs/0041/48002623822.json",
+    "status": "ok",
+    "terrain_run_id": "48002623822"
+  },
+  "body_sha256": "a357b4fc26f523c831cb92231c702d19effa3e9ab91ab38a05dfde4dfe4a291c",
+  "created_at": "2026-12-08T13:11:01.792526Z",
+  "id": "01M9AWETD0J7Q6P6SCKY7N621A",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE9SWQ00YHFQBJR6844CK"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

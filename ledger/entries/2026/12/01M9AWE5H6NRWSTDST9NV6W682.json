@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked 2026-12-04 at the counts check: the keyword rule finds ~2% culture-war finalists; 72 exploration-half close races at h=0.135 (167 at any margin) vs k1 floor 400; 2016 extractable text 84.9% (k4 85%). No outcome read. Decided by the planner under Gabriel's delegation of 2026-12-03; campaign 0025 was not opened. kappa ≥ 0.70) that finds at least about 5 times the keyword rule's culture-war finalists (about 9-10% of finalists with text), so that close races could reach the k1 floor of 400; or",
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0024-culture-war-normalisation.md",
+    "target": "01M9AWE5CS6QK3B4PNXT30WB82",
+    "to": "parked"
+  },
+  "body_sha256": "5231fbd481c9d41ac06ea0d54f4eab97989e5aeaf54f5c3d5d7ddb32662dd31a",
+  "created_at": "2026-12-08T13:10:40.422640Z",
+  "id": "01M9AWE5H6NRWSTDST9NV6W682",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE5CS6QK3B4PNXT30WB82"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "promising",
+    "reason": "exploring. Campaign 0013 (`research/campaigns/0013-amendments-mechanisms/`) starts when this pull request merges.",
+    "source_date": "2026-11-22",
+    "source_path": "research/ideas/0010-amendments-share-of-quota.md",
+    "target": "01M9AWE1HFYBBA0C92KQ5NYKBB",
+    "to": "exploring"
+  },
+  "body_sha256": "3360f371a31a3c0721593a9d30e999f12a31e5c70e116ff4083870c12d35b1e6",
+  "created_at": "2026-12-08T13:10:36.609929Z",
+  "id": "01M9AWE1T1K4SEPM6WGCBMS0RK",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE1HFYBBA0C92KQ5NYKBB"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,65 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "estimates": {
+      "computed_not_reported": [
+        "direct_pre",
+        "direct_adj",
+        "ring2_adj",
+        "ring5_adj",
+        "direct_pre_adj",
+        "align",
+        "balance"
+      ],
+      "first_mismatches": [],
+      "max_relative_difference": 1.4430860839795497e-14,
+      "mismatches": 0,
+      "numbers_compared": {
+        "effects": 821,
+        "kill_criterion_1": 54
+      },
+      "reproduced": true,
+      "window": 0.005
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0001/42476480500.json",
+        "sha256": "eb84d603839c9f09059efcb2e257ed94da379e28d7217cde08b2180b9202ec1e"
+      },
+      {
+        "path": "research/explore-runs/0001/42476480500.md",
+        "sha256": "27c2d5db12abe2c14e4e70fa7d8df2f7a5bc526028620cdf18f14d9a6b013617"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/42476480500",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0001_registered_check.py",
+      "sha256": "b8c8db184e3506cf929bd2118ca31946f5e74812b17e42de9f52b2692b2952be"
+    },
+    "script_commit": "7156972c00871cf48452932515b0fc9aa3813468",
+    "script_name": "0001_registered_check",
+    "source_date": "2026-11-08T12:20:25Z",
+    "source_path": "research/explore-runs/0001/42476480500.json",
+    "status": "ok",
+    "terrain_run_id": "42476480500"
+  },
+  "body_sha256": "94911590af7a5c3e01e35741ba0d816ffa82848a9de7e03bace08099040e9740",
+  "created_at": "2026-12-08T13:10:50.579907Z",
+  "id": "01M9AWEFEKVTF3VQ6BJZ9KAGJ2",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWDZ1JENVTVQ5ESCNHRNDD"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

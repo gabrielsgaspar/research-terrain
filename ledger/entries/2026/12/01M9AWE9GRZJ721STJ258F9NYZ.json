@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Rapporteur amendments (RP9, budget years 2020-2022) carried large sums with\nno public author: the record names only the rapporteur-general. A deputy who\nsteered RP9 money to a town could earn credit only by saying so. If deputies\ndid, their speeches name a base town more in the years RP9 money reaches its\ntown hall. The parameter is how far legislators turn anonymous money into\npublic credit, and so whether the \"secret\" budget was secret only on paper.",
+    "datasets": [
+      "camara_speech_towns",
+      "camara_speeches",
+      "camara_deputies",
+      "rp9_panel",
+      "cgu_amendments",
+      "tse_general",
+      "rain_exposure",
+      "municipalities"
+    ],
+    "kill_criteria_text": [
+      "Power (R-POWER, gate g1): on the exploration-half build, the minimum detectable effect at 80% power, 5% two-sided (2.8 x SE), on the yearly probability that a deputy's speech metadata name a base town, is above 25% of that probability's base rate. SE = SD / sqrt(N s (1 - s)) x F x sqrt(deff), with N the 2018-base pair-years 2020-2023 whose deputy-year has a speech, s the share whose town government was paid RP9 of budget years 2020-2022 in the year (rp9_panel), F = 1 / sqrt(1 - R²) of that indicator on pair and deputy-year fixed effects (treatment side), and the base rate, SD and deff from the 2015-2018 speeches of the 2014 bases (before any RP9), each year's term scaled by its town-tag share. Set 2026-12-07 before any number it reads was computed on the exploration half; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).",
+      "Coverage (gate g2): fewer than 1,000 exploration-half base pair-years with RP9 paid to the town government in 2020-2023, or fewer than 300 exploration-half towns ever paid (same source and date).",
+      "Result (main run): the 95% interval of the RP9 coefficient lies below 25% of the base rate, or the lead term (RP9 in t+1) is at least as large as the RP9 term (same source and date)."
+    ],
+    "prediction": "- **Main:** the probability that a deputy's speech metadata name a base\n  town in year t rises when the town government is paid RP9 money of budget\n  years 2020-2022 in t, against the same deputy's other base towns that\n  year and the same pair in other years.\n- **Claim, not request:** the RP9 term is larger than the lead term (RP9 in\n  t+1).\n- **Against the idea:** a 95% interval that excludes 25% of the base rate:\n  RP9 money was not claimed on the floor (deputies kept it off the record, or\n  claimed it only locally).\n- **Descriptive secondaries (no test):** the RP9 term against idea 0039's\n  individual-payment term in the same model (secret against public money);\n  deputies of parties in the government's coalition against the rest, with\n  the party list fixed in the campaign file before any outcome is read. The\n  sponsor is unknown, so the average per base pair dilutes a claim made by\n  one of the town's about 2.85 base deputies (idea 0035's count).",
+    "question": "Claiming the secret budget: did federal deputies name on the floor the base towns that got rapporteur (RP9) money?",
+    "related": [
+      "0012",
+      "0033",
+      "0035",
+      "0039"
+    ],
+    "source_date": "2026-12-07",
+    "source_path": "research/ideas/0040-claiming-the-secret-budget.md",
+    "terrain_id": "0040"
+  },
+  "body_sha256": "90185d00a3312ce59ac465dad0a3ba0997e928b729e07d3e8f01454fdf778a11",
+  "created_at": "2026-12-08T13:10:44.504156Z",
+  "id": "01M9AWE9GRZJ721STJ258F9NYZ",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

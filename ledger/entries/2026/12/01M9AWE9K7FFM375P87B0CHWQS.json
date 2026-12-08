@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. Power pre-check passes from national treatment-side counts (MDE 0.201 of the base rate against 0.25). Needs the shared owner build before a campaign.",
+    "source_date": "2026-12-07",
+    "source_path": "research/ideas/0040-claiming-the-secret-budget.md",
+    "target": "01M9AWE9GRZJ721STJ258F9NYZ",
+    "to": "proposed"
+  },
+  "body_sha256": "b743b757a9c31a59bf201d7a82b7f985aca16d79d30ec2edbeda17915dac6277",
+  "created_at": "2026-12-08T13:10:44.583689Z",
+  "id": "01M9AWE9K7FFM375P87B0CHWQS",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE9GRZJ721STJ258F9NYZ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

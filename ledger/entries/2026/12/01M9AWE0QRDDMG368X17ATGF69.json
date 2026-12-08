@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "When the world gold price rises, garimpo (illegal and artisanal gold\nmining) grows in the municipalities that have gold, and their local\npolitics change: who runs, who wins, how competitive races are, and how\nviolent the place is. \"Has gold\" is a yes/no measure: 1 if the Geological\nSurvey (SGB) records any gold occurrence in the municipality, else 0\n(`geo_exposed` in `gold_exposure`).",
+    "datasets": [
+      "mining_panel",
+      "gold_exposure",
+      "politics_panel",
+      "tse_candidates",
+      "tse_results",
+      "municipalities"
+    ],
+    "kill_criteria_text": [
+      "Weak first stage: the municipality-clustered F statistic of (has gold) x log real gold price (t-1) on garimpo area share, 1990-2024, is below 10 (stated by Gabriel in his brief, idea 0007's rule and threshold unchanged; confirmed 2026-11-13).",
+      "Pre-boom trends: the absolute mean event-study coefficient for 1990-2001 (base 2000) is more than half the absolute mean coefficient for 2002-2024 (stated by Gabriel, idea 0007's rule and threshold unchanged; confirmed 2026-11-13)."
+    ],
+    "prediction": "1. **First stage.** Garimpo area share rises with D_m × ln P_{t-1}, where\n   D_m is the yes/no gold measure and P the real gold price (World Bank\n   Pink Sheet, deflated by US CPI). Positive; if absent, the rest is moot.\n2. **Politics.** Two directions are plausible, and the test is two-sided:\n   - *capture*, as Carreri and Dube (2017) found for oil in Colombia:\n     fewer candidates per seat, wider mayoral margins, fewer effective\n     candidates, more mining-linked candidates and councillors, more\n     mining money, more homicides;\n   - *no effect*, because Brazilian garimpo is less mediated by armed\n     groups than Colombian oil.\n3. **Legal regimes.** The price response should be larger under the 2013\n   \"good faith\" rule (Law 12.844, art. 39 §4, July 2013 to April 2023).\n   Reported, not claimed.\n\nA clustered F below 10, or pre-2002 event-study coefficients more than half\nas large as the post-2002 ones, counts against the design (the kill\ncriteria above, idea 0007's own rules and thresholds). Null politics with a\nstrong first stage is a result.",
+    "question": "Gold and the ballot, yes/no: does the gold price move garimpo and local politics in municipalities that have gold?",
+    "related": [
+      "0007"
+    ],
+    "source_date": "2026-11-13",
+    "source_path": "research/ideas/0008-gold-ballot-yes-no.md",
+    "terrain_id": "0008"
+  },
+  "body_sha256": "6926bce79014af12e9ef0ff872e7247bbbd16bccac3c73a1a9dfd5bc9bce3d7b",
+  "created_at": "2026-12-08T13:10:35.512666Z",
+  "id": "01M9AWE0QRDDMG368X17ATGF69",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

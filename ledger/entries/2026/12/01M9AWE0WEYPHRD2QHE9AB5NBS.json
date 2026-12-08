@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0008 (`research/campaigns/0008-gold-ballot-yes-no/`) starts when this pull request merges.",
+    "source_date": "2026-11-13",
+    "source_path": "research/ideas/0008-gold-ballot-yes-no.md",
+    "target": "01M9AWE0QRDDMG368X17ATGF69",
+    "to": "exploring"
+  },
+  "body_sha256": "75bf0cb281dea2431f78d3dadd98c47e892af730721c792c4b15b72a7f4511c8",
+  "created_at": "2026-12-08T13:10:35.662513Z",
+  "id": "01M9AWE0WEYPHRD2QHE9AB5NBS",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE0QRDDMG368X17ATGF69"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

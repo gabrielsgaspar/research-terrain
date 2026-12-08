@@ -1,0 +1,342 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0016-budget-power-link",
+        "source_path": "research/campaigns/0016-budget-power-link/ledger.md",
+        "step": "s6 (f1)",
+        "verdict": "survived (fork)"
+      }
+    ],
+    "diagnostics": {
+      "design": {
+        "draws": 2000,
+        "estimator": "explore/0012_incumbency_main.py",
+        "h": 0.135,
+        "kernel": "triangular",
+        "seed": 20261122
+      }
+    },
+    "estimates": {
+      "balance": {
+        "covariates": {
+          "fin_age": {
+            "b": -1.0753952604473442,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.4052973513243378,
+            "se": 1.3058417754884035
+          },
+          "fin_female": {
+            "b": 0.04876899318611976,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.2708645677161419,
+            "se": 0.042465725089356136
+          },
+          "fin_higher_ed": {
+            "b": 0.0869597228852299,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.14792603698150925,
+            "se": 0.05999829273320483
+          },
+          "finalist_eligible": {
+            "b": 0.011783659828810638,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.8070964517741129,
+            "se": 0.0499592102992229
+          },
+          "ln_pop": {
+            "b": 0.04876433953294586,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.6901549225387307,
+            "se": 0.12361929425173118
+          }
+        },
+        "min_p": 0.14792603698150925,
+        "min_p_covariate": "fin_higher_ed",
+        "omnibus_p": 0.5487256371814093
+      },
+      "counts": {
+        "both_joined_races_h": {
+          "e2016": 1098,
+          "e2020": 999
+        },
+        "cell_races": {
+          "e2016_high": 988,
+          "e2016_low": 939,
+          "e2020_high": 892,
+          "e2020_low": 921
+        },
+        "cell_rows": {
+          "e2016_high": 1307,
+          "e2016_low": 1202,
+          "e2020_high": 1116,
+          "e2020_low": 1220
+        },
+        "join_by_cycle": {
+          "A": {
+            "cells": 4598,
+            "found": 4598,
+            "rate": 1.0
+          },
+          "B": {
+            "cells": 4502,
+            "found": 4502,
+            "rate": 1.0
+          }
+        },
+        "join_cells": 9100,
+        "join_found": 9100,
+        "join_rate": 1.0,
+        "joined_bench0": {
+          "e2016": 34,
+          "e2020": 32
+        },
+        "joined_rows_h": {
+          "e2016": 2509,
+          "e2020": 2336
+        },
+        "margin_mismatch": 0,
+        "min_cell_races": 892,
+        "no_seat_rows_h": {
+          "e2016": 385,
+          "e2020": 420
+        },
+        "p_varies": 0,
+        "party_unparsed": 0,
+        "substitute_rows_h": {
+          "e2016": 590,
+          "e2020": 427
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "fork": "fK",
+      "measure": {
+        "bin_edges": [
+          0.0,
+          0.02,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "corr_rp": {
+          "e2016": 0.4467151054045139,
+          "e2020": 0.33505499370100533
+        },
+        "corr_rs": {
+          "e2016": 0.5936736311938507,
+          "e2020": 0.5614902931941561
+        },
+        "median_r": 0.9009228927282703,
+        "median_s": 0.07221985513421389,
+        "n_s_above_p": {
+          "e2016": 789,
+          "e2020": 637
+        },
+        "p_bins": {
+          "e2016": [
+            528,
+            353,
+            341,
+            238,
+            201,
+            361,
+            272,
+            140,
+            72,
+            3
+          ],
+          "e2020": [
+            401,
+            402,
+            359,
+            294,
+            210,
+            333,
+            204,
+            95,
+            37,
+            1
+          ]
+        },
+        "p_mean": {
+          "e2016": 0.15708113475682825,
+          "e2020": 0.14224886538914489
+        },
+        "r_bins": {
+          "e2016": [
+            74,
+            43,
+            59,
+            46,
+            43,
+            98,
+            100,
+            90,
+            321,
+            846,
+            789
+          ],
+          "e2020": [
+            120,
+            45,
+            73,
+            54,
+            46,
+            83,
+            76,
+            99,
+            315,
+            788,
+            637
+          ]
+        },
+        "r_bins_edges": [
+          0.0,
+          0.02,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.75,
+          1.0,
+          "inf"
+        ],
+        "r_mean": {
+          "e2016": 0.7614193071862545,
+          "e2020": 0.7233351289154639
+        },
+        "r_p_zero": {
+          "e2016": 6,
+          "e2020": 3
+        },
+        "s_bins": {
+          "e2016": [
+            798,
+            263,
+            290,
+            211,
+            176,
+            332,
+            236,
+            131,
+            70,
+            2
+          ],
+          "e2020": [
+            748,
+            314,
+            316,
+            249,
+            164,
+            258,
+            164,
+            85,
+            36,
+            2
+          ]
+        },
+        "s_mean": {
+          "e2016": 0.14189662484820897,
+          "e2020": 0.11855625032871275
+        },
+        "tercile_cuts": [
+          0.0229878659775492,
+          0.15565454537516304
+        ],
+        "tercile_cuts_r": [
+          0.6918390236414529,
+          0.9873184774267351
+        ]
+      },
+      "parent_run": "46432676397",
+      "placebo": {
+        "fail": 0,
+        "party_held_mayor_lag": {
+          "b": 0.0317715013224493,
+          "bound": 0.11023659815401436,
+          "fail_one": 0,
+          "n_races": 2748,
+          "n_units": 4845,
+          "ri_p": 0.5517241379310345,
+          "sd": 0.44094639261605745,
+          "se": 0.05285737414379487
+        },
+        "pre_money_pc": {
+          "b": 0.06871987054478038,
+          "bound": 0.25533814982993236,
+          "fail_one": 0,
+          "n_null": 0,
+          "n_races": 2748,
+          "n_units": 4845,
+          "ri_p": 0.5782108945527237,
+          "sd": 1.0213525993197294,
+          "se": 0.12434409081289331
+        }
+      },
+      "power": {
+        "mde_link": 0.1630168382349219,
+        "mean_stand_in": 0.26418988648090813,
+        "scale": 1.1340417246854233,
+        "sd_link": 0.05133876302987436,
+        "var_stand_in": 0.194393590362113
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0014/46442455893.json",
+        "sha256": "c3e4dca3f52edc14170e86c1b29cc1cfb4c87c234df357c49ad6df1e18a8c747"
+      },
+      {
+        "path": "research/explore-runs/0014/46442455893.md",
+        "sha256": "0101762604971ddf877ecbbf593667abd822c1d887ac310a903026c81cc021ca"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/46442455893",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0014_link_gate_ratio_f1.py",
+      "sha256": "c87b57e5dbcca0a7d439788bae730fa504e39ee475d6536ab14c5433df287c6b"
+    },
+    "script_commit": "4a3589f734fb730daa585612b8432e46751cc238",
+    "script_name": "0014_link_gate_ratio_f1",
+    "source_date": "2026-11-30T14:45:47Z",
+    "source_path": "research/explore-runs/0014/46442455893.json",
+    "status": "ok",
+    "terrain_run_id": "46442455893"
+  },
+  "body_sha256": "bf962aa2af7b35061eb50b05effbdb3c0d592fa31513fc57e053bada992e3f97",
+  "created_at": "2026-12-08T13:10:55.745582Z",
+  "id": "01M9AWEMG126R5TDXTHZVZ3FZF",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE31NZ4T2C1M2WQNJRHV0"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

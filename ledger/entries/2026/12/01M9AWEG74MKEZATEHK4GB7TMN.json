@@ -1,0 +1,178 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "diagnostics": {
+      "elections": [
+        2008,
+        2012,
+        2016,
+        2020,
+        2024
+      ]
+    },
+    "estimates": {
+      "implied_power": {
+        "K": 3.0769867278766094,
+        "base_pairs": 2328,
+        "base_power": 0.868,
+        "even_split_best_case": 0.33669258322211687,
+        "formula": "Phi(K * sqrt((1/2328) / (1/n_a + 1/n_u)) - 1.96)",
+        "n_aligned_2008_2020": 1100,
+        "n_unaligned_2008_2020": 1219,
+        "power": 0.3348694276547401
+      },
+      "kill_criterion_1": {
+        "met": false,
+        "minimum_each": 200
+      },
+      "per_election": {
+        "2008": {
+          "aligned": 235,
+          "close_pairs": 478,
+          "coalitions_without_rows": 0,
+          "left_out_mayor": 2,
+          "left_out_side": 3,
+          "mayors": 385,
+          "mayors_without_main_row": 2,
+          "mixed": 0,
+          "not_eleito": 0,
+          "runoff": 3,
+          "sides_not_matched": 5,
+          "ties": 0,
+          "unaligned": 238
+        },
+        "2012": {
+          "aligned": 258,
+          "close_pairs": 578,
+          "coalitions_without_rows": 0,
+          "left_out_mayor": 0,
+          "left_out_side": 0,
+          "mayors": 386,
+          "mayors_without_main_row": 0,
+          "mixed": 2,
+          "not_eleito": 0,
+          "runoff": 4,
+          "sides_not_matched": 0,
+          "ties": 0,
+          "unaligned": 318
+        },
+        "2016": {
+          "aligned": 287,
+          "close_pairs": 596,
+          "coalitions_without_rows": 0,
+          "left_out_mayor": 0,
+          "left_out_side": 0,
+          "mayors": 385,
+          "mayors_without_main_row": 0,
+          "mixed": 2,
+          "not_eleito": 0,
+          "runoff": 4,
+          "sides_not_matched": 0,
+          "ties": 0,
+          "unaligned": 307
+        },
+        "2020": {
+          "aligned": 320,
+          "close_pairs": 676,
+          "coalitions_without_rows": 0,
+          "left_out_mayor": 0,
+          "left_out_side": 0,
+          "mayors": 385,
+          "mayors_without_main_row": 0,
+          "mixed": 0,
+          "not_eleito": 3,
+          "runoff": 3,
+          "sides_not_matched": 0,
+          "ties": 0,
+          "unaligned": 356
+        },
+        "2024": {
+          "aligned": 314,
+          "close_pairs": 541,
+          "coalitions_without_rows": 0,
+          "left_out_mayor": 0,
+          "left_out_side": 0,
+          "mayors": 386,
+          "mayors_without_main_row": 0,
+          "mixed": 0,
+          "not_eleito": 1,
+          "runoff": 4,
+          "sides_not_matched": 0,
+          "ties": 0,
+          "unaligned": 227
+        }
+      },
+      "pooled_2008_2020": {
+        "aligned": 1100,
+        "close_pairs": 2328,
+        "coalitions_without_rows": 0,
+        "left_out_mayor": 2,
+        "left_out_side": 3,
+        "mayors": 1541,
+        "mayors_without_main_row": 2,
+        "mixed": 4,
+        "not_eleito": 3,
+        "runoff": 14,
+        "sides_not_matched": 5,
+        "ties": 0,
+        "unaligned": 1219
+      },
+      "pooled_2008_2024": {
+        "aligned": 1414,
+        "close_pairs": 2869,
+        "coalitions_without_rows": 0,
+        "left_out_mayor": 2,
+        "left_out_side": 3,
+        "mayors": 1927,
+        "mayors_without_main_row": 2,
+        "mixed": 4,
+        "not_eleito": 4,
+        "runoff": 18,
+        "sides_not_matched": 5,
+        "ties": 0,
+        "unaligned": 1446
+      },
+      "window": 0.0025
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0004/42384829937.json",
+        "sha256": "3dc3c360486f3b025d33cd14bc280c2fb1db9b8938e36cef396668b4e1ab8803"
+      },
+      {
+        "path": "research/explore-runs/0004/42384829937.md",
+        "sha256": "17e6ba2bf230a4d48453c52ab501ace71014a6b64e37b4d8cee9ac8c82e6cb90"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/42384829937",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0004_alignment_counts.py",
+      "sha256": "3e0459159aa1801fa7d4413f13f6ecfcabf88ca49a5d63f30ecd35faedd6acd3"
+    },
+    "script_commit": "bb59caa194682fdce85420b99fd0f745fe9d5b78",
+    "script_name": "0004_alignment_counts",
+    "source_date": "2026-11-07T15:07:56Z",
+    "source_path": "research/explore-runs/0004/42384829937.json",
+    "status": "ok",
+    "terrain_run_id": "42384829937"
+  },
+  "body_sha256": "ae036d6b14ffde00d283fac42508cd1b933ad68bbf639f28e741d0b8b383fa42",
+  "created_at": "2026-12-08T13:10:51.364910Z",
+  "id": "01M9AWEG74MKEZATEHK4GB7TMN",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWDZTPDPXAQ7877CJVPZ6N"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

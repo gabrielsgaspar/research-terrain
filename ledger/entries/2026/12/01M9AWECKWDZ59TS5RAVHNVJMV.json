@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "date": "2026-11-11",
+      "number": "0014",
+      "source_path": "research/decisions/0014-self-repair.md",
+      "status": "accepted",
+      "title": "Self-repair: a campaign may fix its own failing data steps, within limits"
+    },
+    "kind": "terrain-decision",
+    "source_date": "2026-11-11",
+    "source_path": "research/decisions/0014-self-repair.md",
+    "what": "Self-repair: a campaign may fix its own failing data steps, within limits"
+  },
+  "body_sha256": "ad88785a403e69c1d193792a7e3fde84cc0f22bd6a92cb1371664c59ebe37d76",
+  "created_at": "2026-12-08T13:10:47.676926Z",
+  "id": "01M9AWECKWDZ59TS5RAVHNVJMV",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "decision",
+  "visibility": "process"
+}

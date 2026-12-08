@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Mayors are federal deputies' vote brokers: a co-partisan mayor raises the\ndeputy's vote in the town (Baião and Couto 2017; here, the deputy's party\ngains 0.0268 of the vote in narrowly allied towns,\n`research/explore-runs/0010/45034178304.md`). If the allied Pix premium of\ncampaign 0037 (0.254 log points over 2021-2022 and 2025-2026) is payment\nfor brokerage, it should be paid close to the deputy's own election: in\nJanuary-September of the general-election year (2022, 2026) more than in\nthe year before (2021, 2025). If it is a reward for the mayor's\nprogramme, it has no reason to bunch there.",
+    "datasets": [
+      "amendments_panel",
+      "amendments_monthly"
+    ],
+    "kill_criteria_text": [
+      "Power at the gate (R-POWER with margin): 2.8016 x the municipality-clustered SE of the primary model (cycle B rows only, h = 7.5%, uniform kernel, local linear, deputy fixed effects) fitted to the pre-window timing placebo ln(1 + all individual money, January-September 2020 / population_m) - ln(1 + all individual money, 2019 / population_m) is above 0.178 (0.8 x 0.223). Computed 2026-12-08 by the worker: 0.109. Proposed by the worker w-ideas6, decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07).",
+      "Placebo timing (gate, decision 0017 lagged outcome): the jump of that pre-window timing placebo on cycle B rows at h is larger than 0.1115 in absolute value and its randomisation p is below 0.05: allied money was already back-loaded before the alliance existed. Same date and delegation; set after seeing (corrected 2026-12-08 by campaign 0042's drafting: campaign 0013 s6 and fork f2 recorded the allied jump by month for all money and for Pix in cycles B and C).",
+      "Validity (gate, decision 0017): the omnibus randomisation p on the six predetermined covariates, cycles B and C pooled at h, is below 0.05. Set after seeing (R-RULES): campaign 0037's gate ran this test on these rows (p 0.956).",
+      "Power at the main run: the realised MDE, 2.8016 x the municipality-clustered SE of the timing jump (cycles B and C pooled), is above 0.223: inconclusive. Same date and delegation.",
+      "Against the idea (main run): the 95% upper bound of the timing jump is below 0.223. Same date and delegation.",
+      "Any gate or main-run estimate, standard error or p-value is not a finite number (the library rule `finite`)."
+    ],
+    "prediction": "- Primary: the jump at the cutoff, cycles B and C pooled, of\n  `d_time = ln(1 + Pix, January-September of t1 / population_m) -\n  ln(1 + Pix, January-December of t1 - 1 / population_m)`, with t1 = 2022\n  (B) and 2026 (C), is above 0.\n- Readings: *consistent* (confirmation list only) if b > 0 with\n  randomisation p < 0.05; *against* if the 95% upper bound is below\n  0.223; else *undecided*.\n- Reported, not tested: each cycle; the two terms apart; all individual\n  money instead of Pix; tied money alone; h = 5% and 10%; months April-June\n  of t1 against the same months of t1 - 1 (before the three-month ban on\n  voluntary transfers).",
+    "question": "Paying the broker before the deputy runs: is allied towns' extra Pix paid in the deputy's own election year rather than the year before? (post hoc)",
+    "related": [
+      "0038",
+      "0010",
+      "0039",
+      "0043"
+    ],
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0044-allied-pix-before-the-deputy-runs.md",
+    "terrain_id": "0044"
+  },
+  "body_sha256": "fe4f2c711ee68f24c6d235bcf16d9dea9d3d05c2461e45a042d2edc29e3ca057",
+  "created_at": "2026-12-08T13:10:45.597852Z",
+  "id": "01M9AWEAJXKDQV2W5JB48E1HW1",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

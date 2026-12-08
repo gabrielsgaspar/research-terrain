@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0034 (`research/campaigns/0034-show-ban-eight-states/`) activated by the planner in campaign 0032's slot.",
+    "source_date": "2026-12-06",
+    "source_path": "research/ideas/0034-show-ban-eight-states.md",
+    "target": "01M9AWE7TFDB5KJT3B77HV9JGA",
+    "to": "exploring"
+  },
+  "body_sha256": "fc8c8e8e69a42a15588238dffa00b02ad8d5265c3585507bec08e62199927122",
+  "created_at": "2026-12-08T13:10:42.918949Z",
+  "id": "01M9AWE7Z63ACWRXA7GVN5XJGA",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE7TFDB5KJT3B77HV9JGA"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0009 (`research/campaigns/0009-amendments-ballot-box/`) starts when this pull request merges.",
+    "source_date": "2026-11-15",
+    "source_path": "research/ideas/0009-amendments-ballot-box.md",
+    "target": "01M9AWE115TWVXW5JEBWXCEYKN",
+    "to": "exploring"
+  },
+  "body_sha256": "1e9a6183178cf98de8c32a7889c51109fff559f360a25abba01fd74079a40ddd",
+  "created_at": "2026-12-08T13:10:36.035798Z",
+  "id": "01M9AWE1831J9P9P5F0W6GDV2E",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE115TWVXW5JEBWXCEYKN"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

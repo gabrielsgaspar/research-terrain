@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Owner data pull requests in preparation (acquires, the reader dependency, the panel build); campaign 0026 to follow.",
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0025-pentecostal-mayors-culture.md",
+    "target": "01M9AWE5KHK3KTPM5WQP0PX2QX",
+    "to": "exploring"
+  },
+  "body_sha256": "3754e4aa5f86577e7fb8c4a20272f1bd941a30a0552dbe927eaf6f7610e275fe",
+  "created_at": "2026-12-08T13:10:40.569143Z",
+  "id": "01M9AWE5NS0XA9XVWJPK9NBEXJ",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE5KHK3KTPM5WQP0PX2QX"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

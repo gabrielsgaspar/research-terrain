@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked, the recommendation of campaign 0023's close-out report (`research/campaigns/0023-churches/report.md`); Gabriel accepts it by approving this pull request. The gate was killed on power and on usable designs (design A: 456 races, effect share 0.619; design B: 641 pairs, below its count of 1,000), and the one fork (design B at 1.00%: 901 pairs) was killed too.",
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0022-churches.md",
+    "target": "01M9AWE4XKW01R564SGBXDBJFG",
+    "to": "parked"
+  },
+  "body_sha256": "109b655fbea74194d28ff26fe7afb9b731657d81a2819f150dd157fb37842ba3",
+  "created_at": "2026-12-08T13:10:39.922889Z",
+  "id": "01M9AWE51J0DTV0MZRAW95VFDH",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE4XKW01R564SGBXDBJFG"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

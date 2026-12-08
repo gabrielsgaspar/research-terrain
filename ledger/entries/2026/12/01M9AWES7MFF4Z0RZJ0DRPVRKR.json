@@ -1,0 +1,153 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0036-disasters-in-the-base",
+        "source_path": "research/campaigns/0036-disasters-in-the-base/ledger.md",
+        "step": "s4",
+        "verdict": "survived"
+      }
+    ],
+    "estimates": {
+      "coverage": {
+        "base_towns_per_deputy": 18.05344934742076,
+        "drought_share": 0.09940580557179038,
+        "pair_years": 98352,
+        "pair_years_spoke": 82156,
+        "pairs": {
+          "2014": 10547,
+          "2018": 9581,
+          "2022": 8920
+        },
+        "shock_known_share": 0.9996591849651881,
+        "shock_share_by_year": {
+          "2015": 0.1478177763618987,
+          "2016": 0.13510788465416415,
+          "2017": 0.1659790542684862,
+          "2018": 0.08769737589458139,
+          "2019": 0.06407487401007919,
+          "2020": 0.10335570469798658,
+          "2021": 0.15996718621821165,
+          "2022": 0.1686127328329163,
+          "2023": 0.255921589980942,
+          "2024": 0.1334976083490361
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "link": {
+        "money_share": {
+          "2014": 0.9131875830839876,
+          "2018": 0.9114047181652953,
+          "2022": 0.9226398609953111
+        },
+        "speech_share": {
+          "2014": 0.9966205512725737,
+          "2018": 0.9957011018677465,
+          "2022": 0.9924543288324067
+        },
+        "speech_share_min": 0.9924543288324067
+      },
+      "money": {
+        "base": 0.17017463335737548,
+        "deff": 1.2147420849254964,
+        "f": 1.561357858191514,
+        "m": 3.3454957589938576,
+        "mde_share": 0.06497311232163965,
+        "n": 91506,
+        "powered": 1,
+        "r2": 0.5898005315447523,
+        "sd": 0.243862281310233,
+        "shock_share": 0.14422005114418726
+      },
+      "power": {
+        "deff": 1.1857642526668692,
+        "f": 1.5994427992406208,
+        "idea_mde_share": 0.167,
+        "m": 3.0289887143173266,
+        "mde": 0.005821753564685829,
+        "mde_share": 0.1688884945002919,
+        "n": 82128,
+        "r2": 0.6091027871275712,
+        "shock_share": 0.14076806935515293
+      },
+      "power_all": {
+        "deff": 1.235660349444232,
+        "f": 1.5640820770063184,
+        "m": 3.573973100690658,
+        "mde": 0.005271588116002315,
+        "mde_share": 0.15292824930580975,
+        "n": 98320,
+        "r2": 0.5912282059032283,
+        "shock_share": 0.1433380797396257
+      },
+      "pre": {
+        "base": 0.03447098976109215,
+        "icc": 0.0915550940998563,
+        "idea_base": 0.0452,
+        "idea_icc": 0.036,
+        "idea_sd": 0.1646,
+        "n": 26370,
+        "sd": 0.11898187296672952
+      },
+      "thresholds": {
+        "link_min": 0.9,
+        "mde_max": 0.25,
+        "money_mde_max": 0.25,
+        "shock_known_min": 0.95,
+        "vote_mde_max_pp": 1.0
+      },
+      "votes": {
+        "f": 1.2794613784365585,
+        "mde_pp": 0.7319715816454646,
+        "n": 22228,
+        "powered": 1,
+        "r2": 0.38913444353992144,
+        "sd": 0.14521780347582305,
+        "shock_share": 0.3491992082058665
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0035/47956958485.json",
+        "sha256": "edbe4f627082852eefc74568819c8bfbaa3ea2ea5a189d172e7a2ae745bf8da7"
+      },
+      {
+        "path": "research/explore-runs/0035/47956958485.md",
+        "sha256": "5f46b3a3cbab970e4334ea978bcae0914f45a35dd5e12b38c907aabf27d84689"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47956958485",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0035_base_gate.py",
+      "sha256": "e34069779ed409b2205e816222cf774af5703458a2f926193da45c123ddb2287"
+    },
+    "script_commit": "f9dce1870f1edbf32874f601dc35d8657bc09de5",
+    "script_name": "0035_base_gate",
+    "source_date": "2026-12-08T00:48:15Z",
+    "source_path": "research/explore-runs/0035/47956958485.json",
+    "status": "ok",
+    "terrain_run_id": "47956958485"
+  },
+  "body_sha256": "dc53832dab1112eca9bbf23daa10f0172a0dd36fd785d44e1ef9f048f69c6fa3",
+  "created_at": "2026-12-08T13:11:00.596167Z",
+  "id": "01M9AWES7MFF4Z0RZJ0DRPVRKR",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE847JN9VEVNK7A2C587A"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

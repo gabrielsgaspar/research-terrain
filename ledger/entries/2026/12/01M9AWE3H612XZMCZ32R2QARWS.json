@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0018 (`research/campaigns/0018-same-show-different-price/`) starts when this pull request merges.",
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0015-same-show-different-price.md",
+    "target": "01M9AWE3AW82ZETWHWYT8QPJ6F",
+    "to": "exploring"
+  },
+  "body_sha256": "bde9f80e67ca03f0c6329cd95310c397f1771c90f6fdc0f98c9d86a55a5abc3e",
+  "created_at": "2026-12-08T13:10:38.374874Z",
+  "id": "01M9AWE3H612XZMCZ32R2QARWS",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE3AW82ZETWHWYT8QPJ6F"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

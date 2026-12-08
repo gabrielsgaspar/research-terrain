@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "A federal deputy picks which of her base towns get her fixed yearly quota of\nindividual amendments. If she expects the town's incumbent mayor to get the\ncredit for that money at the municipal election, and wants that mayor (a\nbroker for her own campaign two years later) to win, she moves money in the\nmunicipal election year toward base towns whose mayor can run again (first\nterm) and away from towns whose mayor is term-limited. The parameter is how\nmuch of a legislator's discretionary money follows the local incumbent's\nelectoral incentive. For Paper 1 it is the supply side of \"does the local\nincumbent get the credit\" (W4, which fails R-POWER on votes); for Paper 2 it\nis a link between deputies and their bases that runs through the mayor.",
+    "datasets": [
+      "deputy_base_panel",
+      "mayor_incumbency_panel",
+      "cgu_amendments",
+      "municipalities"
+    ],
+    "kill_criteria_text": [
+      "Coverage (k1): fewer than 5,000 exploration-half linked base pair-years in 2020 or 2024 with an eligible (first-term) mayor, or fewer than 800 such towns (counted 2026-12-08: about 11,650 pair-years with D = 1 among 68,778 linked pair-years in 2,774 towns). Set 2026-12-08 before any payment was compared by eligibility or election year; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07).",
+      "Power at the gate (k2, R-POWER with margin): 2.8 x SD / sqrt(N x V) x 1.75 is above 0.8 x 25% of the base rate, with N the linked pair-years 2017-2024 with a known mayor eligibility, V the residual variance of D (eligible mayor x municipal election year) on pair x mayor-term and deputy-year effects, and the base rate and residual SD of any payment (paid_now_any) on the same rows with the same effects and no D; 1.75 is campaign 0038's realised-to-projected SE factor. Computed 2026-12-08: 0.0258 against 0.0393. Same date and delegation.",
+      "Power at the main run (k3): the realised MDE of the D term, 2.8 x the larger of its deputy-clustered and town-clustered SEs, is above 25% of the base rate on the fitted rows: the run is inconclusive and cannot count as a test. Same date and delegation.",
+      "Placebo (k4), one-sided: the eligible x first-year-of-term term (2017, 2021), fitted in the same model, is at least +25% of the base rate (the same sign as the claim) with p below 0.05: eligibility moves money in years with no election, so the election-year term is not read as electoral. A negative placebo term is reported, not a kill, with the four-year-cell general-election model beside it. Set 2026-12-08 and amended 2026-12-08 by the planner before any payment was compared by eligibility or year; reason: two-year pair x mayor-term cells make the placebo year's reference the deputy's general-election year; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07).",
+      "Against the idea (k5): the 95% upper bound of the D term is below 25% of the base rate: deputies do not tilt election-year money toward mayors who can run. Same date and delegation."
+    ],
+    "prediction": "- **Main:** in 2020 and 2024, the probability that the deputy pays the town\n  (any individual amendment payment in the year, `paid_now_any`) is higher\n  where the mayor is eligible for re-election than where the mayor is\n  term-limited, against the same pair in other years of the mayor's term and\n  the same deputy's other base towns that year, by at least 25% of the base\n  rate.\n- **Placebo:** no positive gap of that size in the first year of the mayor's\n  term (k4, one-sided; amended 2026-12-08, see below).\n- **Against the idea:** a 95% upper bound below 25% of the base rate (k5).\n- **Declared secondaries (descriptive, no test):** Pix in the year (from\n  2020; the previous row's `pix_next`) against tied payments; 2020 against\n  2024; reais per inhabitant; the general-election years 2018 and 2022 (the\n  deputy's own race; not a placebo, since a deputy may also reward mayors who\n  will campaign for her); co-partisan mayors, if the deputy's party is added\n  later (not in `deputy_base_panel`).",
+    "question": "Money for mayors who can run: do federal deputies pay their base towns more in the municipal election year when the mayor is eligible for re-election?",
+    "related": [
+      "0010",
+      "0012",
+      "0013",
+      "0035",
+      "0038",
+      "0039"
+    ],
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0042-money-for-mayors-who-can-run.md",
+    "terrain_id": "0042"
+  },
+  "body_sha256": "4e908300c5fe02ee962cd24dd489b2215069dfbc6cb14df812085cbe010f61d9",
+  "created_at": "2026-12-08T13:10:45.171955Z",
+  "id": "01M9AWEA5K3C1SA33RBGH11RY5",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "date": "2026-11-22",
+      "number": "0017",
+      "source_path": "research/decisions/0017-rd-validity.md",
+      "status": "accepted",
+      "title": "Regression discontinuity designs from idea 0012 on"
+    },
+    "kind": "terrain-decision",
+    "source_date": "2026-11-22",
+    "source_path": "research/decisions/0017-rd-validity.md",
+    "what": "Regression discontinuity designs from idea 0012 on"
+  },
+  "body_sha256": "a7fe278ca0771522cde063b470dfeb0941e3eadfaf7b8cd26c7509aac5ce2fdf",
+  "created_at": "2026-12-08T13:10:47.954657Z",
+  "id": "01M9AWECWJBKWFJNHVV1XAJK0S",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "decision",
+  "visibility": "process"
+}

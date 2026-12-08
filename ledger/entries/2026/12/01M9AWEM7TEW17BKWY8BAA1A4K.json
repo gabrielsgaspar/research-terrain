@@ -1,0 +1,277 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0016-budget-power-link",
+        "source_path": "research/campaigns/0016-budget-power-link/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "diagnostics": {
+      "design": {
+        "draws": 2000,
+        "estimator": "explore/0012_incumbency_main.py",
+        "h": 0.135,
+        "kernel": "triangular",
+        "seed": 20261122
+      }
+    },
+    "estimates": {
+      "balance": {
+        "covariates": {
+          "fin_age": {
+            "b": -0.1474568800972697,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.9075462268865567,
+            "se": 1.31559412059762
+          },
+          "fin_female": {
+            "b": 0.008084951462437581,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.8480759620189905,
+            "se": 0.04060082185895358
+          },
+          "fin_higher_ed": {
+            "b": 0.03918152306455679,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.5412293853073463,
+            "se": 0.06209693115078076
+          },
+          "finalist_eligible": {
+            "b": -0.06278220443939012,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.22788605697151423,
+            "se": 0.0503180224851419
+          },
+          "ln_pop": {
+            "b": 0.08081800118212056,
+            "n_races": 2748,
+            "n_units": 4845,
+            "ri_p": 0.5092453773113443,
+            "se": 0.12750421513428062
+          }
+        },
+        "min_p": 0.22788605697151423,
+        "min_p_covariate": "finalist_eligible",
+        "omnibus_p": 0.7251374312843578
+      },
+      "counts": {
+        "both_joined_races_h": {
+          "e2016": 1098,
+          "e2020": 999
+        },
+        "cell_races": {
+          "e2016_high": 998,
+          "e2016_low": 946,
+          "e2020_high": 897,
+          "e2020_low": 940
+        },
+        "cell_rows": {
+          "e2016_high": 1308,
+          "e2016_low": 1201,
+          "e2020_high": 1115,
+          "e2020_low": 1221
+        },
+        "join_by_cycle": {
+          "A": {
+            "cells": 4598,
+            "found": 4598,
+            "rate": 1.0
+          },
+          "B": {
+            "cells": 4502,
+            "found": 4502,
+            "rate": 1.0
+          }
+        },
+        "join_cells": 9100,
+        "join_found": 9100,
+        "join_rate": 1.0,
+        "joined_bench0": {
+          "e2016": 34,
+          "e2020": 32
+        },
+        "joined_rows_h": {
+          "e2016": 2509,
+          "e2020": 2336
+        },
+        "margin_mismatch": 0,
+        "min_cell_races": 897,
+        "no_seat_rows_h": {
+          "e2016": 385,
+          "e2020": 420
+        },
+        "p_varies": 0,
+        "party_unparsed": 0,
+        "substitute_rows_h": {
+          "e2016": 590,
+          "e2020": 427
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "measure": {
+        "bin_edges": [
+          0.0,
+          0.02,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "median_s": 0.07221985513421389,
+        "n_s_above_p": {
+          "e2016": 789,
+          "e2020": 637
+        },
+        "p_bins": {
+          "e2016": [
+            528,
+            353,
+            341,
+            238,
+            201,
+            361,
+            272,
+            140,
+            72,
+            3
+          ],
+          "e2020": [
+            401,
+            402,
+            359,
+            294,
+            210,
+            333,
+            204,
+            95,
+            37,
+            1
+          ]
+        },
+        "p_mean": {
+          "e2016": 0.15708113475682825,
+          "e2020": 0.14224886538914489
+        },
+        "s_bins": {
+          "e2016": [
+            798,
+            263,
+            290,
+            211,
+            176,
+            332,
+            236,
+            131,
+            70,
+            2
+          ],
+          "e2020": [
+            748,
+            314,
+            316,
+            249,
+            164,
+            258,
+            164,
+            85,
+            36,
+            2
+          ]
+        },
+        "s_mean": {
+          "e2016": 0.14189662484820897,
+          "e2020": 0.11855625032871275
+        },
+        "tercile_cuts": [
+          0.0229878659775492,
+          0.15565454537516304
+        ]
+      },
+      "placebo": {
+        "fail": 0,
+        "party_held_mayor_lag": {
+          "b": 0.03634774507609245,
+          "bound": 0.11023659815401436,
+          "fail_one": 0,
+          "n_races": 2748,
+          "n_units": 4845,
+          "ri_p": 0.4852573713143428,
+          "sd": 0.44094639261605745,
+          "se": 0.052015773793083656
+        },
+        "pre_money_pc": {
+          "b": 0.07832752971531023,
+          "bound": 0.25533814982993236,
+          "fail_one": 0,
+          "n_null": 0,
+          "n_races": 2748,
+          "n_units": 4845,
+          "ri_p": 0.5182408795602199,
+          "sd": 1.0213525993197294,
+          "se": 0.11946607174739018
+        }
+      },
+      "power": {
+        "mde_link": 0.16478410305689184,
+        "mean_stand_in": 0.26418988648090813,
+        "scale": 1.1340417246854233,
+        "sd_link": 0.051895326332711815,
+        "var_stand_in": 0.194393590362113
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0014/46432676397.json",
+        "sha256": "77566e774459718175cb409bd388b021870c77925df1d88912268fe1a2eb716c"
+      },
+      {
+        "path": "research/explore-runs/0014/46432676397.md",
+        "sha256": "adcf95df12776426d9d510044205b8182eb8103df61b828c03aed909c96df574"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/46432676397",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0014_link_gate.py",
+      "sha256": "76971dc630d3a9a6194e3c42a63212fea69d68e80ae6aac3d0ff5be53f26684b"
+    },
+    "script_commit": "44d3caac3d15e95da7768041ea515e8b3f9c1a87",
+    "script_name": "0014_link_gate",
+    "source_date": "2026-11-30T13:52:08Z",
+    "source_path": "research/explore-runs/0014/46432676397.json",
+    "status": "ok",
+    "terrain_run_id": "46432676397"
+  },
+  "body_sha256": "1c49cfc847e15891d0d507c1eb5e1a22ad3efa1e49ae0d205b08cc506e9b93e3",
+  "created_at": "2026-12-08T13:10:55.482275Z",
+  "id": "01M9AWEM7TEW17BKWY8BAA1A4K",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE31NZ4T2C1M2WQNJRHV0"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

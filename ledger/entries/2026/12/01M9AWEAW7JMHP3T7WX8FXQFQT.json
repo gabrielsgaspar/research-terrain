@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas7, wave 10; decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Not post hoc.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0045-weather-and-the-mayors-party.md",
+    "target": "01M9AWEAT3XWE28WJTGD1D88WD",
+    "to": "proposed"
+  },
+  "body_sha256": "a2cde5f54fdba644775cf33f04c64017e9ba9c171069e15bd321709e587c54b2",
+  "created_at": "2026-12-08T13:10:45.895232Z",
+  "id": "01M9AWEAW7JMHP3T7WX8FXQFQT",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWEAT3XWE28WJTGD1D88WD"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

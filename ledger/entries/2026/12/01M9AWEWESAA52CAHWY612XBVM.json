@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "#522 (review stall block; fresh build branch names)",
+      "hours_lost": "149",
+      "terrain_category": "plumbing",
+      "where": "0015 s6 (#482, #513)"
+    },
+    "role": "unrecorded",
+    "source_date": "2026-11-30",
+    "source_path": "harness/failure-log.md",
+    "what": "CI passed on #513, but every Agent review run stopped in its guard: GitHub's activity log for `agent/issue-482` still held the deletion of #483's branch. The guard posts nothing on the PR, so the step showed \"in review\" and nothing was \"Waiting on you\"."
+  },
+  "body_sha256": "f03966f968d32133fd2cde289489714b7dace24db27922813bc9cce810adfdf7",
+  "created_at": "2026-12-08T13:11:03.897797Z",
+  "id": "01M9AWEWESAA52CAHWY612XBVM",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "agent_failure",
+  "visibility": "process"
+}

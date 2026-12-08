@@ -1,0 +1,149 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0035-munic-adaptation",
+        "source_path": "research/campaigns/0035-munic-adaptation/ledger.md",
+        "step": "s4",
+        "verdict": "killed"
+      }
+    ],
+    "estimates": {
+      "estimates": {
+        "finite": true
+      },
+      "gate": {
+        "n_known": {
+          "2013_2017": 2780,
+          "2017_2020": 2723,
+          "2020_2025": 2722
+        },
+        "run_id": 47772199383
+      },
+      "main": {
+        "b_pp": 0.6358030050615973,
+        "ci_high_pp": 3.291265337376755,
+        "ci_low_pp": -2.019659327253561,
+        "mde_pp_realised": 3.793587295727086,
+        "n_exposed_by_pair": {
+          "2013_2017": 808,
+          "2017_2020": 364,
+          "2020_2025": 1273
+        },
+        "n_rows": 8225,
+        "n_rows_by_pair": {
+          "2013_2017": 2780,
+          "2017_2020": 2723,
+          "2020_2025": 2722
+        },
+        "n_towns": 2781,
+        "p": 0.6388706831067962,
+        "se_pp": 1.3548526056168164
+      },
+      "reading": {
+        "against": 1,
+        "not_a_test": true,
+        "supports": 0,
+        "verdict": "against"
+      },
+      "secondary": {
+        "max_ratio": {
+          "b_pp": 5.227692605884812,
+          "n_rows": 8225,
+          "p": 0.0768904244174297,
+          "se_pp": 2.955133696568233
+        },
+        "months_above_p99": {
+          "b_pp": 0.6612212890546743,
+          "n_rows": 8225,
+          "p": 0.39066915886737696,
+          "se_pp": 0.77029105779886
+        },
+        "n_new": {
+          "b": -0.025586584225553263,
+          "p": 0.7127775683223306,
+          "se": 0.06950452891449965
+        },
+        "town_fe": {
+          "b_pp": 2.829952745260476,
+          "n_rows": 8225,
+          "p": 0.0926692259309321,
+          "se_pp": 1.6830104896526878
+        }
+      },
+      "split_election": {
+        "exposed": {
+          "b_pp": 0.8735368843122026,
+          "p": 0.7701134600847241,
+          "se_pp": 2.9892460752250427
+        },
+        "exposed_x_election": {
+          "b_pp": -0.30487003194370893,
+          "p": 0.9283572177196056,
+          "se_pp": 3.3907636529279825
+        },
+        "n_rows": 8225
+      },
+      "split_mayor": {
+        "can_run": {
+          "b_pp": 1.768671936041482,
+          "p": 0.21420231229154477,
+          "se_pp": 1.4239450449713487
+        },
+        "exposed": {
+          "b_pp": -0.11911764011744087,
+          "p": 0.9568301005105502,
+          "se_pp": 2.200508482529867
+        },
+        "exposed_x_can_run": {
+          "b_pp": 1.1966193242230294,
+          "p": 0.6245065396209695,
+          "se_pp": 2.4447072661157323
+        },
+        "n_rows": 7902,
+        "n_rows_left_out": 323
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0036/47779462578.json",
+        "sha256": "e54cc46bf5c404a49a565b33b8973c47aa4ffc298b82c2224860aa298b9dd6e5"
+      },
+      {
+        "path": "research/explore-runs/0036/47779462578.md",
+        "sha256": "a024cbd5ad0b8747f3491f4da94b909b994fb1c68bb7559162d004a02b06d312"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47779462578",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0036_munic_main.py",
+      "sha256": "8a2cd0fafe286c5e9dce5a865f7c9e75a2622b47a4251b8cf519ccfa92ca4dc6"
+    },
+    "script_commit": "7cbc428a4474dc050d3af11d608d0c4d608d74c4",
+    "script_name": "0036_munic_main",
+    "source_date": "2026-12-07T08:21:07Z",
+    "source_path": "research/explore-runs/0036/47779462578.json",
+    "status": "killed",
+    "terrain_run_id": "47779462578"
+  },
+  "body_sha256": "793e213baf3abcdd2eb1b9cf3ef62382f29a571663dde2d5cf4c3a1e51452eca",
+  "created_at": "2026-12-08T13:11:00.927695Z",
+  "id": "01M9AWESHZXTXQHS8A28AG1W9V",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE8CY8AW45Z8YMTVS48VJ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,46 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "The reversal of the incumbency curse sits in one cohort: mayors' parties\nthat narrowly won in 2020 and re-ran in 2024\n(`research/papers/budget-power-incumbency.md`, section 2). Campaign 0037\nfound, post hoc, that a deputy's allied towns (her party narrowly won the\nmayoralty) get more of her money as Pix in the 21 months after the election\n(0.254 log points, `research/explore-runs/0038/47959494013.md`). If deputies\nuse Pix to keep allied mayors in office, the premium should still be there,\nor grow, in the 21 months before the allied mayor's re-run: January 2023 to\nSeptember 2024. That is Paper 1's open link in its sharpest form: money to\nthe local incumbent's town, from her party's deputy, just before the\nelection where the curse reversed.",
+    "datasets": [
+      "amendments_panel",
+      "amendments_monthly",
+      "cgu_amendments"
+    ],
+    "kill_criteria_text": [
+      "Coverage (gate): fewer than 150 cycle B rows inside h = 7.5% (win and lose sides pooled, no contrast) have any late-window Pix (January 2023 to September 2024) from the row's deputy. Set 2026-12-08 before any late-window payment was read; proposed by the worker w-ideas6, decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07).",
+      "Power at the gate (R-POWER with margin): 2.8016 x the municipality-clustered SE of the primary model (cycle B rows, h = 7.5%, uniform kernel, local linear, deputy fixed effects) fitted to the pre-window outcome ln(1 + amend_pre_total / population_m) is above 0.178 (0.8 x 0.223). Computed 2026-12-08 by the worker: 0.134. Same date and delegation.",
+      "Validity (gate, decision 0017): the omnibus randomisation p of the estimator fitted to the six predetermined covariates of idea 0038 on cycle B rows at h is below 0.05. Set after seeing (R-RULES): decision 0008's balance tables and campaign 0037's omnibus test include these rows.",
+      "Lagged outcome (gate, decision 0017): the jump in ln(1 + amend_pre_total / population_m) on cycle B rows at h is larger than 0.1115 in absolute value (half the smallest effect worth knowing) and its randomisation p is below 0.05. Set after seeing (R-RULES): a pre-window money placebo on rows that include cycle B was read in campaign 0011's gate.",
+      "Power at the main run: the realised MDE, 2.8016 x the municipality-clustered SE of the late-window jump, is above 0.223: the run is inconclusive and cannot count as a test. Same date and delegation.",
+      "Against the idea (main run): the 95% upper bound of the late-window jump is below 0.223: allies' premium in the re-run's approach, if any, is smaller than a 25% rise. Same date and delegation.",
+      "Any gate or main-run estimate, standard error or p-value is not a finite number (the library rule `finite`)."
+    ],
+    "prediction": "- **Allied premium in the re-run's approach:** the jump at the cutoff of\n  `y_late = ln(1 + Pix paid by the row's deputy to the town, 2023-01 to\n  2024-09, / population_m)` is above 0.\n- Readings of the main run: *consistent* (confirmation list only) if b > 0\n  with randomisation p < 0.05; *against* if the 95% upper bound is below\n  0.223; anything else *undecided*.\n- Reported, not tested: the same with all individual money (Pix, health and\n  tied); Pix from amendments of budget years 2023-2024 only (new money,\n  not old commitments paid late); 2024 (January-September) and 2023 apart;\n  the late-minus-early contrast `y_late - ln(1 + Pix 2021-01 to 2022-09 /\n  population_m)`; h = 5% and 10%; rows of deputies re-elected in 2022\n  apart from the rest (a count of each is reported first).",
+    "question": "Pix to allies before the mayor's re-run: do towns whose mayoralty the deputy's party narrowly won in 2020 get more of that deputy's Pix in January 2023 to September 2024? (post hoc)",
+    "related": [
+      "0038",
+      "0012",
+      "0010",
+      "0042"
+    ],
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0043-allied-pix-before-the-rerun.md",
+    "terrain_id": "0043"
+  },
+  "body_sha256": "7d321a02f17c0834565fc5e0b911bc69781822775b6b64a605d124d3d4558ac0",
+  "created_at": "2026-12-08T13:10:45.457553Z",
+  "id": "01M9AWEAEHDJNHQTTNB23GRVJ3",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (Gabriel's brief, 2026-11-20).",
+    "source_date": "2026-11-20",
+    "source_path": "research/ideas/0011-who-gains-from-pix.md",
+    "target": "01M9AWE20YNKWJARFG6NN96RJW",
+    "to": "proposed"
+  },
+  "body_sha256": "9ced00948b0216e5bd8033c9036780f2f18b8f05862dd3e9eacabc524bb1141e",
+  "created_at": "2026-12-08T13:10:36.908278Z",
+  "id": "01M9AWE23CKT39Q4C4HEETCZNK",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE20YNKWJARFG6NN96RJW"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

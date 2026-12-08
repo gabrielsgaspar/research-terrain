@@ -1,0 +1,42 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Idea 0021 (`research/ideas/0021-brokers-on-the-ballot.md`) asks whether\nthe arrival of SAMU 192, the federal mobile emergency service, shrinks\nthe market for council candidates who claim a health service in their\nballot name (\"Zé da Ambulância\"). Campaign 0022 tested it on the\nexploration half and named two limits of its own design\n(`research/campaigns/0022-brokers-on-the-ballot/report.md`, \"Limits\"\nand decision 3):\n\n1. A SAMU base also serves the towns around it. Towns served from a\n   neighbour's base sat among the controls, and treated towns may have\n   been served from next door before their own base arrived.\n2. The outcome was a share of candidacies. A share can fall because\n   fewer brokers run or because more other candidates run.\n\nThis idea asks the same question with both limits fixed: towns that\nborder a town with an earlier SAMU unit are dropped, and the count of\nhealth-claim candidacies is a second outcome. Since campaign 0022 found\na pre-trend in the treated towns, the main specification keeps the\ntriple difference against other-service claims and adds a linear trend\nfor the treated towns of each stack.",
+    "datasets": [
+      "tse_candidates",
+      "municipalities",
+      "samu_panel",
+      "ibge_boundaries_2024",
+      "municipal_neighbours"
+    ],
+    "kill_criteria_text": [
+      "Treated towns (gate): fewer than 300 exploration-half towns first treated 2012-2023 are left after towns that border a town with an earlier SAMU unit are dropped (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Power (gate): the minimum detectable effect at 80% power is above 25% of the baseline health-claim share (library rule power_mde_share), computed on the pre-period placebo of the main specification (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Pre-trend placebo (gate, decision 0017 point 3 style): the placebo coefficient of the main specification at a false treatment date one cycle before the unit is larger in absolute value than the minimum detectable effect and its p is below 0.05 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Main run: the minimum detectable effect at 80% power is above 25% of the baseline health-claim share (library rule power_mde_share), or an estimate is not finite (library rule finite) (decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "prediction": "Declared before any outcome of this idea was read (campaign 0022's\nresults were read; see Provenance).\n\n- After the first SAMU unit is based in a town that no neighbour served\n  first, the health-claim share falls relative to the other-service\n  share in the same town (the triple difference, with the treated\n  trend), and the count of health-claim candidacies falls relative to\n  the count of other-service claims.\n- Against the idea: no fall, or the same fall in other-service claims.",
+    "question": "Brokers on the ballot, follow-up: health-claim candidacies after a SAMU base, without towns served from next door, in shares and counts",
+    "related": [
+      "0021"
+    ],
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0026-brokers-neighbours.md",
+    "terrain_id": "0026"
+  },
+  "body_sha256": "39b91f25ad7f0211b713bec5734edc21a1bbb4e1972c839a1fd72fb7c8eb86a9",
+  "created_at": "2026-12-08T13:10:40.727698Z",
+  "id": "01M9AWE5TQKDXPEYMV13BBXZRV",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

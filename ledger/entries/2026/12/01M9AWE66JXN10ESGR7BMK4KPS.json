@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Campaign 0028 (`research/campaigns/0028-show-early-rise/`), as draft until a slot frees.",
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0027-show-early-rise.md",
+    "target": "01M9AWE649MX21YR46EJ5WS0TZ",
+    "to": "exploring"
+  },
+  "body_sha256": "ec3ddd5f82086b4acd25b30efe031a8af9f1dc431a8f26b0572b23a311cfe716",
+  "created_at": "2026-12-08T13:10:41.106442Z",
+  "id": "01M9AWE66JXN10ESGR7BMK4KPS",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE649MX21YR46EJ5WS0TZ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

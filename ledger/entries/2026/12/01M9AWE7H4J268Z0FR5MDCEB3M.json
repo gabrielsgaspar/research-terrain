@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (brief w-rp9 of the planner, 2026-12-05; decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05). The campaign waits for the `rp9_panel` run.",
+    "source_date": "2026-12-06",
+    "source_path": "research/ideas/0033-rp9-reversal.md",
+    "target": "01M9AWE7EYCHT1XYZ01TT9N76J",
+    "to": "proposed"
+  },
+  "body_sha256": "cbf6e7f9a5491d19e2542729575cc36be10e5c7d26b823291d55bddcaef6b11a",
+  "created_at": "2026-12-08T13:10:42.468237Z",
+  "id": "01M9AWE7H4J268Z0FR5MDCEB3M",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE7EYCHT1XYZ01TT9N76J"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

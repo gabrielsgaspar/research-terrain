@@ -1,0 +1,327 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0040-mayors-who-can-run",
+        "source_path": "research/campaigns/0040-mayors-who-can-run/ledger.md",
+        "step": "s4",
+        "verdict": "killed"
+      }
+    ],
+    "estimates": {
+      "by_election": {
+        "b_d2020": -0.001335599019427088,
+        "b_d2020_p": 0.8918732327943281,
+        "b_d2020_se_deputy": 0.009334014591076033,
+        "b_d2020_se_town": 0.009825328726435116,
+        "b_d2020_se_used": 0.009825328726435116,
+        "b_d2024": -0.017227255128202477,
+        "b_d2024_p": 0.13598586641339092,
+        "b_d2024_se_deputy": 0.011237955496683622,
+        "b_d2024_se_town": 0.011554881065401371,
+        "b_d2024_se_used": 0.011554881065401371,
+        "b_p": -0.0061529670220633855,
+        "b_p_p": 0.42855098362479815,
+        "b_p_se_deputy": 0.007772100197584046,
+        "b_p_se_town": 0.007514628849347928,
+        "b_p_se_used": 0.007772100197584046,
+        "error": null,
+        "n": 68778,
+        "n_cells": 34389,
+        "n_clusters_deputy": 933,
+        "n_clusters_town": 2774,
+        "n_d2020": 6513,
+        "n_d2024": 5139,
+        "n_deputies": 933,
+        "n_fit": 68550,
+        "n_p": 12831,
+        "n_towns": 2774
+      },
+      "by_year": {
+        "2017": {
+          "n_d": 0,
+          "n_p": 7434,
+          "rows": 9582
+        },
+        "2018": {
+          "n_d": 0,
+          "n_p": 0,
+          "rows": 9582
+        },
+        "2019": {
+          "n_d": 0,
+          "n_p": 0,
+          "rows": 8339
+        },
+        "2020": {
+          "n_d": 6513,
+          "n_p": 0,
+          "rows": 8339
+        },
+        "2021": {
+          "n_d": 0,
+          "n_p": 5397,
+          "rows": 8407
+        },
+        "2022": {
+          "n_d": 0,
+          "n_p": 0,
+          "rows": 8407
+        },
+        "2023": {
+          "n_d": 0,
+          "n_p": 0,
+          "rows": 8061
+        },
+        "2024": {
+          "n_d": 5139,
+          "n_p": 0,
+          "rows": 8061
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "general_election": {
+        "b_d": -0.010337777514415936,
+        "b_d_p": 0.19229187222503016,
+        "b_d_se_deputy": 0.007468225736115456,
+        "b_d_se_town": 0.007928782871959207,
+        "b_d_se_used": 0.007928782871959207,
+        "b_g": -0.026748246569637927,
+        "b_g_p": 0.0368604731569119,
+        "b_g_se_deputy": 0.011906472077950371,
+        "b_g_se_town": 0.012814721562541907,
+        "b_g_se_used": 0.012814721562541907,
+        "b_p": -0.032901213591701305,
+        "b_p_p": 0.011188945464989462,
+        "b_p_se_deputy": 0.01296987105172941,
+        "b_p_se_town": 0.012827980626828432,
+        "b_p_se_used": 0.01296987105172941,
+        "error": null,
+        "n": 68778,
+        "n_cells": 28379,
+        "n_clusters_deputy": 933,
+        "n_clusters_town": 2774,
+        "n_d": 11652,
+        "n_deputies": 933,
+        "n_fit": 68550,
+        "n_g": 12831,
+        "n_p": 12831,
+        "n_towns": 2774,
+        "rows_four_year_cells": 24040
+      },
+      "main": {
+        "b_d": -0.010337777514416032,
+        "b_d_p": 0.19228845414828727,
+        "b_d_se_deputy": 0.007468171260697316,
+        "b_d_se_town": 0.007928721922345516,
+        "b_d_se_used": 0.007928721922345516,
+        "b_p": -0.006152967022063417,
+        "b_p_p": 0.4285476156010347,
+        "b_p_se_deputy": 0.007772043505616901,
+        "b_p_se_town": 0.007514571083391556,
+        "b_p_se_used": 0.007772043505616901,
+        "base": 0.19661810462647938,
+        "ci_high_share": 0.026458560513920083,
+        "ci_low_share": -0.13161446702675095,
+        "effect_share": -0.052577953256415434,
+        "error": null,
+        "n": 68778,
+        "n_cells": 34389,
+        "n_clusters_deputy": 933,
+        "n_clusters_town": 2774,
+        "n_d": 11652,
+        "n_deputies": 933,
+        "n_fit": 68550,
+        "n_p": 12831,
+        "n_rows_f": 68778,
+        "n_towns": 2774
+      },
+      "per_capita": {
+        "b_d": -0.07021233782656171,
+        "b_d_p": 0.9297463212063567,
+        "b_d_se_deputy": 0.7963832098775567,
+        "b_d_se_town": 0.7931044908352186,
+        "b_d_se_used": 0.7963832098775567,
+        "b_p": -0.09474518597522613,
+        "b_p_p": 0.8265356810596909,
+        "b_p_se_deputy": 0.4323365795222833,
+        "b_p_se_town": 0.4226215674360847,
+        "b_p_se_used": 0.4323365795222833,
+        "error": null,
+        "mean_y": 7.571873539075079,
+        "n": 68778,
+        "n_cells": 34389,
+        "n_clusters_deputy": 933,
+        "n_clusters_town": 2774,
+        "n_d": 11652,
+        "n_deputies": 933,
+        "n_fit": 68550,
+        "n_p": 12831,
+        "n_towns": 2774
+      },
+      "pix_tied": {
+        "diff": {
+          "b_d": 0.006978892750357819,
+          "b_d_p": 0.5139137648380865,
+          "b_d_se_deputy": 0.009715890532253236,
+          "b_d_se_town": 0.01069143077387046,
+          "b_d_se_used": 0.01069143077387046,
+          "b_p": 0.02007310255631418,
+          "b_p_p": 0.015208322909269097,
+          "b_p_se_deputy": 0.008269452539156397,
+          "b_p_se_town": 0.008169642897179223,
+          "b_p_se_used": 0.008269452539156397,
+          "error": null,
+          "n": 52315,
+          "n_cells": 26328,
+          "n_clusters_deputy": 732,
+          "n_clusters_town": 2770,
+          "n_d": 6513,
+          "n_deputies": 732,
+          "n_fit": 51822,
+          "n_p": 12580,
+          "n_towns": 2770
+        },
+        "pix": {
+          "b_d": 0.000626820898034892,
+          "b_d_p": 0.90684453382031,
+          "b_d_se_deputy": 0.004802118090237488,
+          "b_d_se_town": 0.005356546940885384,
+          "b_d_se_used": 0.005356546940885384,
+          "b_p": 0.005577036758514775,
+          "b_p_p": 0.20121238841072248,
+          "b_p_se_deputy": 0.003955966995869735,
+          "b_p_se_town": 0.004363519850267276,
+          "b_p_se_used": 0.004363519850267276,
+          "error": null,
+          "n": 52315,
+          "n_cells": 26328,
+          "n_clusters_deputy": 732,
+          "n_clusters_town": 2770,
+          "n_d": 6513,
+          "n_deputies": 732,
+          "n_fit": 51822,
+          "n_p": 12580,
+          "n_towns": 2770
+        },
+        "rows_2017_2022": 52656,
+        "rows_dropped": 341,
+        "tied": {
+          "b_d": -0.006352071852322927,
+          "b_d_p": 0.49149892615071056,
+          "b_d_se_deputy": 0.008765944197024646,
+          "b_d_se_town": 0.009233646002132589,
+          "b_d_se_used": 0.009233646002132589,
+          "b_p": -0.014496065797799381,
+          "b_p_p": 0.04925131298563665,
+          "b_p_se_deputy": 0.007371844423310902,
+          "b_p_se_town": 0.006877327681271765,
+          "b_p_se_used": 0.007371844423310902,
+          "error": null,
+          "n": 52315,
+          "n_cells": 26328,
+          "n_clusters_deputy": 732,
+          "n_clusters_town": 2770,
+          "n_d": 6513,
+          "n_deputies": 732,
+          "n_fit": 51822,
+          "n_p": 12580,
+          "n_towns": 2770
+        }
+      },
+      "placebo": {
+        "b": -0.006152967022063417,
+        "fail": 0,
+        "p": 0.4285476156010347,
+        "se_used": 0.007772043505616901,
+        "share": -0.03129400028421783
+      },
+      "power": {
+        "mde_share": 0.1129753039699474,
+        "worth_knowing": 0.25,
+        "z": 2.801585218112968
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "power.mde_share",
+        "id": "k1",
+        "met": false,
+        "observed": 0.1129753039699474,
+        "op": ">",
+        "says": "Power at the main run (idea 0042 k3): the realised MDE of the D term, 2.8 x the larger of its deputy-clustered and town-clustered SEs, is above 25% of the base rate on the fit rows; the run is inconclusive and cannot count as a test",
+        "value": 0.25
+      },
+      {
+        "field": "placebo.fail",
+        "id": "k2",
+        "met": false,
+        "observed": 0,
+        "op": "==",
+        "says": "Placebo (idea 0042 k4, one-sided, amended 2026-12-08): the eligible x first-year-of-term term (2017, 2021), fitted in the same model, is at least +25% of the base rate (the sign of the claim) with p below 0.05; a negative placebo term is reported, not a kill",
+        "value": 1
+      },
+      {
+        "field": "main.ci_high_share",
+        "id": "k3",
+        "met": true,
+        "observed": 0.026458560513920083,
+        "op": "<",
+        "says": "Against the idea (idea 0042 k5): the 95% upper bound of the D term is below 25% of the base rate",
+        "value": 0.25
+      },
+      {
+        "field": "estimates.finite",
+        "id": "k4",
+        "met": false,
+        "observed": true,
+        "op": "!=",
+        "says": "Some primary estimate, standard error, p-value or share is not a finite number",
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0042/48011014992.json",
+        "sha256": "ac9f659368905eba7eaa4cb7c8253871ba8d4b686a744e6ce8f25519eb57f97b"
+      },
+      {
+        "path": "research/explore-runs/0042/48011014992.md",
+        "sha256": "c285eac20bd1617960b754171dfc0084e2e72f6ab6067a86490b9d4a8606c832"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/48011014992",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0042_mayor_main.py",
+      "sha256": "6f99d3f1e6bed9c41e1bf20e3471df4be6892cbd5d99e74eacd3c36739d39188"
+    },
+    "script_commit": "f2e58e01048868d86d5be9380d90ba8b7feb660a",
+    "script_name": "0042_mayor_main",
+    "source_date": "2026-12-08T07:29:40Z",
+    "source_path": "research/explore-runs/0042/48011014992.json",
+    "status": "killed",
+    "terrain_run_id": "48011014992"
+  },
+  "body_sha256": "76030a0341248bf88407329e446fded3f2cd4d807338a46bb4206a9102b48ce2",
+  "created_at": "2026-12-08T13:11:02.135325Z",
+  "id": "01M9AWETQQVWNJ967X2886K9A4",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWEA5K3C1SA33RBGH11RY5"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "After a town suffers extreme rain, its new urban land moves away from low-lying, flood-prone\nground: towns learn from floods. The rival claim is moral hazard: growth into the floodplain\ngoes on, or speeds up once relief money arrives. If towns learn, the response fades with time\nsince the event.",
+    "datasets": [
+      "mapbiomas_coverage_national",
+      "rain_exposure",
+      "ibge_boundaries_2024"
+    ],
+    "kill_criteria_text": [
+      "Too few events (gate, k1): fewer than 400 exploration-half towns with a first extreme-rain month in 2008-2020, at least 4 years after 2004, and at least 50 fringe cells (from the planner's idea list, wave 5, 2026-12-04; carried here by brief w-next2, decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "No within-town contrast (gate, k2): in most such towns the low-HAND share of fringe cells is below 10% or above 90% (same source).",
+      "Too little power (gate, k3): the minimum detectable effect on the low-HAND share of new urban land in the 4 years after the event, from the 2004-2008 spread, is above 5 percentage points (same source)."
+    ],
+    "prediction": "Written before any outcome was read (no MapBiomas urban value and no HAND value has been read\nfor this idea).\n\n- **Learning:** in the years after a town's first extreme-rain month, the share of its new\n  urban land that lies on low ground (height above the nearest drainage, HAND, of 3 m or less)\n  falls, against the same town's high-HAND fringe and against towns not yet hit. The fall is\n  largest in the first years and fades.\n- **Moral hazard:** no fall, or a rise, more so where the town received federal disaster money.\n- **Against the idea:** a jump near zero at a power that detects 5 percentage points.\n- **Heterogeneity, declared now:** re-election-eligible against term-limited mayors (zoning is\n  municipal), and towns that got federal disaster money against those that did not. No other\n  cut.",
+    "question": "Do towns learn from floods? Where cities grow after extreme rain",
+    "related": [
+      "0018",
+      "0020"
+    ],
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0030-flood-learning.md",
+    "terrain_id": "0030"
+  },
+  "body_sha256": "c0e22e209fa2b1bc80adb3aba9bf0216d39adf00072bd83fb7548fc459ef247e",
+  "created_at": "2026-12-08T13:10:41.798894Z",
+  "id": "01M9AWE6W65ZFHEFG9ASC4DYFX",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

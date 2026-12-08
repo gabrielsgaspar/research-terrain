@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "date": "2026-11-06",
+      "number": "0007",
+      "source_path": "research/decisions/0007-effect-size.md",
+      "status": "accepted",
+      "title": "The effect size for kill criteria 3 and 4, and the design's power at it"
+    },
+    "kind": "terrain-decision",
+    "source_date": "2026-11-06",
+    "source_path": "research/decisions/0007-effect-size.md",
+    "what": "The effect size for kill criteria 3 and 4, and the design's power at it"
+  },
+  "body_sha256": "87502f0a54c7834bc6d953002ef727493b2f8b7893cb9f903ac441d9b803e113",
+  "created_at": "2026-12-08T13:10:47.014833Z",
+  "id": "01M9AWEBZ6MJMTXXV275BA69KD",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "decision",
+  "visibility": "process"
+}

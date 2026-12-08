@@ -1,0 +1,204 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0033-rp9-reversal",
+        "source_path": "research/campaigns/0033-rp9-reversal/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "close_rows": {
+          "2016": {
+            "covered_races": 1447,
+            "covered_rows": 2894,
+            "races": 1447,
+            "rows": 2894
+          },
+          "2020": {
+            "covered_races": 1378,
+            "covered_rows": 2756,
+            "races": 1378,
+            "rows": 2756
+          }
+        },
+        "national_rows": {
+          "2008": {
+            "all": 2624,
+            "covered": 2624,
+            "ties": 1
+          },
+          "2012": {
+            "all": 2668,
+            "covered": 2668,
+            "ties": 1
+          },
+          "2016": {
+            "all": 2670,
+            "covered": 2670,
+            "ties": 1
+          },
+          "2020": {
+            "all": 2684,
+            "covered": 2684,
+            "ties": 1
+          }
+        },
+        "towns": {
+          "above_zero": {
+            "z_nat": 2169,
+            "z_nat_agreed": 1662,
+            "z_nat_all": 2298,
+            "z_pre": 490,
+            "z_pre_agreed": 187,
+            "z_pre_all": 987,
+            "z_term": 2092
+          },
+          "exploration_half": 2783,
+          "with_population": 2782
+        }
+      }
+    },
+    "estimates": {
+      "coverage": {
+        "by_election": {
+          "2008": 1.0,
+          "2012": 1.0,
+          "2016": 1.0,
+          "2020": 1.0
+        },
+        "row_share": 1.0,
+        "row_share_close": 1.0,
+        "row_share_national": 1.0,
+        "rp9_value_share_agreed": 0.7392808483148551,
+        "rp9_value_share_gov": 0.22146811584754944
+      },
+      "estimates": {
+        "finite": true
+      },
+      "exposure": {
+        "z_nat": {
+          "cap": 877.6491744799331,
+          "mean_towns": 85.48622996161312,
+          "n_positive": 2169,
+          "n_towns": 2782,
+          "sd_towns": 142.38748673841243
+        },
+        "z_nat_agreed": {
+          "cap": 1223.3498561543427,
+          "mean_towns": 83.91611636867339,
+          "n_positive": 1662,
+          "n_towns": 2782,
+          "sd_towns": 171.29404914466895
+        },
+        "z_nat_all": {
+          "cap": 940.3943081041704,
+          "mean_towns": 95.65328291167837,
+          "n_positive": 2298,
+          "n_towns": 2782,
+          "sd_towns": 152.49717412282806
+        },
+        "z_pre": {
+          "cap": 110.57862398694512,
+          "mean_towns": 1.4748331155818566,
+          "n_positive": 490,
+          "n_towns": 2782,
+          "sd_towns": 7.974722096670832
+        },
+        "z_pre_agreed": {
+          "cap": 749.9581572741607,
+          "mean_towns": 5.896799261037448,
+          "n_positive": 187,
+          "n_towns": 2782,
+          "sd_towns": 41.05258174514688
+        },
+        "z_pre_all": {
+          "cap": 116.04717782107552,
+          "mean_towns": 4.009831068083388,
+          "n_positive": 987,
+          "n_towns": 2782,
+          "sd_towns": 13.687532808128614
+        },
+        "z_term": {
+          "cap": 873.4066233473533,
+          "mean_towns": 82.01413179826592,
+          "n_positive": 2092,
+          "n_towns": 2782,
+          "sd_towns": 140.22907551415827
+        }
+      },
+      "power": {
+        "bar": 0.072,
+        "close_powered": 1,
+        "cv_close": 5.587320658375584,
+        "cv_close_2016": 5.535368006464178,
+        "cv_close_min": 1.45,
+        "cv_nat": 1.6665731956046876,
+        "cv_reported": {
+          "z_nat_agreed": 2.041920400700438,
+          "z_nat_all": 1.594943446060091,
+          "z_pre_agreed": 7.003498537967398,
+          "z_pre_all": 3.440109274467969
+        },
+        "cv_term_close": 1.6416851884472967,
+        "effect_close": 0.40228708740304203,
+        "effect_national": 0.1199932700835375,
+        "mde_close": 0.07262101795416072,
+        "mde_national": 0.043174586839325034,
+        "national_powered": 1,
+        "noise_draws": 200,
+        "noise_seed": 20261206,
+        "powered_designs": 2,
+        "primary": "close",
+        "se_close": 0.025921402456240555,
+        "se_national": 0.015410770502424929,
+        "shortfall_close": -0.3296660694488813,
+        "shortfall_national": -0.07681868324421245,
+        "swing": 0.216
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0033/47677963031.json",
+        "sha256": "081a7f4f78d41960e13eb3ddb971646079d005713e789279684acb5f8f666a97"
+      },
+      {
+        "path": "research/explore-runs/0033/47677963031.md",
+        "sha256": "a01bda9880510463652368aa070cde708661d621e88a08cbc34a95f98aa3d66d"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47677963031",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0033_rp9_gate.py",
+      "sha256": "2cdbdc392a03ea54c49c71ac8608ef1d0cbaaaa44d28f1d3b664e783781aee6f"
+    },
+    "script_commit": "c1a43804a87937295b913536260cbb1b55e1eb5d",
+    "script_name": "0033_rp9_gate",
+    "source_date": "2026-12-06T17:15:39Z",
+    "source_path": "research/explore-runs/0033/47677963031.json",
+    "status": "ok",
+    "terrain_run_id": "47677963031"
+  },
+  "body_sha256": "690846660fa625e5dd5aa4cd71193761476bd8648afb629fbc41eeab74a396a9",
+  "created_at": "2026-12-08T13:11:00.188461Z",
+  "id": "01M9AWERTWMPEJRJ7XD5QWVPGA",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE7EYCHT1XYZ01TT9N76J"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

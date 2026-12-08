@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0011 (`research/campaigns/0011-amendments-share-of-quota/`) starts when this pull request merges.",
+    "source_date": "2026-11-19",
+    "source_path": "research/ideas/0010-amendments-share-of-quota.md",
+    "target": "01M9AWE1HFYBBA0C92KQ5NYKBB",
+    "to": "exploring"
+  },
+  "body_sha256": "3d5078439a69095133b34608881e32881591754ee81c20eb92de42e6b0ba0f33",
+  "created_at": "2026-12-08T13:10:36.474068Z",
+  "id": "01M9AWE1NTE0WRAXW468VKJNWR",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE1HFYBBA0C92KQ5NYKBB"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,46 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "After a town is hit by extreme rainfall or drought in the four years\nbefore a municipal election, mayoral candidates commit to adaptation in\nthe platforms they file with the TSE, and they do it specifically\n(drainage, slope containment, early warning, Defesa Civil, water\nsecurity, relocation), not only as relief or reconstruction. Candidates\nwho promise specific adaptation win more votes in hit towns than in\nothers.",
+    "datasets": [
+      "tse_platforms",
+      "platform_segments",
+      "tse_candidates",
+      "tse_results",
+      "municipalities",
+      "ibge_population_annual",
+      "mayor_incumbency_panel",
+      "chirps_monthly",
+      "rain_exposure",
+      "platform_adaptation"
+    ],
+    "kill_criteria_text": [
+      "Coverage (k1): under 85% of exploration-half mayoral platforms have extractable text in either cycle, 2020 or 2024; a platform is a filed PDF, so the denominator is candidacies with at least one PDF (decided by the planner under Gabriel's delegation of 2026-12-03; the reading was chosen on 2026-12-04 after the coverage counts were seen).",
+      "Measure quality (k2): the classifier's cross-validated macro-F1 on four groups (ADAPT_SPECIFIC; ADAPT_GENERIC and RELIEF; ENV_OTHER; NONE) is under 0.80, or two-pass Cohen's kappa on the codebook's classes is under 0.70; ADAPT_SPECIFIC's own F1 is reported with no kill rule (decided by the planner under Gabriel's delegation of 2026-12-03; changed from macro-F1 on the five classes before any label, because ADAPT_GENERIC and RELIEF are expected to be rare).",
+      "Power (k3): the minimum detectable effect on the adaptation-specific share of segments is above 25% of its mean, computed from design counts and the measure's spread in never-exposed towns, with no exposed-town outcome read (decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "prediction": "Written before any platform or vote was read.\n\n- Supply: the adaptation-specific share of a platform's segments rises in\n  towns exposed in the four years before the election, against the same\n  town in another cycle (town and cycle fixed effects).\n- Relief, not prevention: voters reward relief more than preparedness\n  (Healy and Malhotra 2009), so the reconstruction/relief share may rise\n  more than the specific-adaptation share. A rise in relief only, with no\n  rise in specific adaptation, counts against the \"adaptation on the\n  ballot\" claim.\n- Demand: the vote share of candidates who promise specific adaptation is\n  higher in exposed towns than in unexposed ones. No difference counts\n  against it.\n- A null on supply in both cycles, with the measure passing k1 and k2 and\n  k3 passing, counts against the idea.",
+    "question": "Do disasters put adaptation on the ballot? What mayoral platforms promise after floods, landslides and droughts",
+    "related": [
+      "0018"
+    ],
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0020-disasters-adaptation-ballot.md",
+    "terrain_id": "0020"
+  },
+  "body_sha256": "b8ddde0b443ecfea44ce05cf3d7a2c128cd93555de8297b2c6255ba141c52356",
+  "created_at": "2026-12-08T13:10:39.347999Z",
+  "id": "01M9AWE4FKFS4S3WPZSQ96TVWQ",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

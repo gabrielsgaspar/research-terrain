@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Proposed by the worker w-pixallies from the idea screen of 2026-12-07, decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).",
+    "source_date": "2026-12-07",
+    "source_path": "research/ideas/0038-pix-allies-instrument.md",
+    "target": "01M9AWE8Z67GE7CXPVHA3G9GZZ",
+    "to": "exploring"
+  },
+  "body_sha256": "755a1070613a0be0e2c872cd932a3874d7ac60e0d775e051778343869da62988",
+  "created_at": "2026-12-08T13:10:44.012354Z",
+  "id": "01M9AWE91CSR4WT69QVAMWXEM1",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE8Z67GE7CXPVHA3G9GZZ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

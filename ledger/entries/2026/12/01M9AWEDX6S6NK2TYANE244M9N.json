@@ -1,0 +1,58 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "estimates": {
+      "by_state": {
+        "AC": 11,
+        "AM": 31,
+        "AP": 8,
+        "MA": 91,
+        "MT": 71,
+        "PA": 72,
+        "RO": 26,
+        "RR": 8,
+        "TO": 69
+      },
+      "exploration_half": 387,
+      "legal_amazon": 773
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0000/41524034429.json",
+        "sha256": "ca2c9a887544d0a7cffb03a306aaaacb5c1dd2d490f148e1e7498d05cb753bd1"
+      },
+      {
+        "path": "research/explore-runs/0000/41524034429.md",
+        "sha256": "d4d6880485847fa30596ae3ee717dc7ce70996de4de952916179be1d75daca2e"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/41524034429",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0000_smoke.py",
+      "sha256": "e77b9cc9053ef73681f6041b00c98db0a1640287fabc6cc52f8e3b3d7b59465d"
+    },
+    "script_commit": "c3809e94cdce52ae3157dd67f4a754daf6610da9",
+    "script_name": "0000_smoke",
+    "source_date": "2026-11-02T21:01:09Z",
+    "source_path": "research/explore-runs/0000/41524034429.json",
+    "status": "ok",
+    "terrain_run_id": "41524034429"
+  },
+  "body_sha256": "d357f3fc13ec849eb095fca583ce1874c9f7ad28e17776a5b209a4aaa3deab4b",
+  "created_at": "2026-12-08T13:10:48.998134Z",
+  "id": "01M9AWEDX6S6NK2TYANE244M9N",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

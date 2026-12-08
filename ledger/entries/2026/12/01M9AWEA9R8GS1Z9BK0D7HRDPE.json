@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0040 (`research/campaigns/0040-mayors-who-can-run/`) starts when this pull request merges.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0042-money-for-mayors-who-can-run.md",
+    "target": "01M9AWEA5K3C1SA33RBGH11RY5",
+    "to": "exploring"
+  },
+  "body_sha256": "a73eee0c4b8aba996c71b1c569e07dc9c921a9901435846da8fb9d1129c98c24",
+  "created_at": "2026-12-08T13:10:45.304922Z",
+  "id": "01M9AWEA9R8GS1Z9BK0D7HRDPE",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWEA5K3C1SA33RBGH11RY5"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "promising, the recommendation of campaign 0022's close-out report (`research/campaigns/0022-brokers-on-the-ballot/report.md`); Gabriel accepts it by approving this pull request. The gate and the main run survived their kill rules, and both forks survived (2 forks tried at s4); the health-claim share rises after the first SAMU unit rather than falling, which is the opposite of the declared prediction, and nothing here is a finding.",
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0021-brokers-on-the-ballot.md",
+    "target": "01M9AWE4PNKZM2YAQMM2TKX6V9",
+    "to": "promising"
+  },
+  "body_sha256": "171db549bfc9cd117106f61b426dbd282dd17de51b0d5b114382de31f7c22888",
+  "created_at": "2026-12-08T13:10:39.712564Z",
+  "id": "01M9AWE4V03J45GP32AJK882A7",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE4PNKZM2YAQMM2TKX6V9"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

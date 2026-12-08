@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "spec",
+    "details": {
+      "fixed_by": "#486, then decision 0021",
+      "hours_lost": "-",
+      "terrain_category": "spec",
+      "where": "0015 (#482)"
+    },
+    "role": "unrecorded",
+    "source_date": "2026-11-24",
+    "source_path": "harness/failure-log.md",
+    "what": "A review must-fix item contradicted a Done-when item."
+  },
+  "body_sha256": "52ce646f7b06b206a7c2010db4acef4d3980fb4680b3b3d2de935567c4ee8de7",
+  "created_at": "2026-12-08T13:11:03.290511Z",
+  "id": "01M9AWEVVTS90ZKP9ZVKK556EQ",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "agent_failure",
+  "visibility": "process"
+}

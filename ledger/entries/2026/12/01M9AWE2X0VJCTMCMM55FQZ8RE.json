@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0015 (`research/campaigns/0015-amendment-objects/`) starts when this pull request merges.",
+    "source_date": "2026-11-22",
+    "source_path": "research/ideas/0013-what-allies-get.md",
+    "target": "01M9AWE2RXXXENMY3YYMC0FB7F",
+    "to": "exploring"
+  },
+  "body_sha256": "2c05d6d178c4035c1fb5fbfbb2fe615bb2fa0ed0f1dd87a88827a0590c9aeadc",
+  "created_at": "2026-12-08T13:10:37.728545Z",
+  "id": "01M9AWE2X0VJCTMCMM55FQZ8RE",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE2RXXXENMY3YYMC0FB7F"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

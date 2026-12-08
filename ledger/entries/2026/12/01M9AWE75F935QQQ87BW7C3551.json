@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0032 (`research/campaigns/0032-money-weight-post-hoc/`) starts when this pull request merges.",
+    "source_date": "2026-12-05",
+    "source_path": "research/ideas/0031-money-weight-reversal.md",
+    "target": "01M9AWE70ZWB7DAJ1DH37S9R70",
+    "to": "exploring"
+  },
+  "body_sha256": "738b10f19d7cd4e4093896740b285b052b88011ea84a4e55a3d2d068aa64152c",
+  "created_at": "2026-12-08T13:10:42.095595Z",
+  "id": "01M9AWE75F935QQQ87BW7C3551",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE70ZWB7DAJ1DH37S9R70"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

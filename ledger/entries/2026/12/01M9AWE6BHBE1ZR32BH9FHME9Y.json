@@ -1,0 +1,46 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Pix transfers (transferências especiais, art. 166-A of the Constitution,\nEC 105/2019) are legally unconditional cash from a federal deputy to a\ntown. The town declares a use in a work plan, but the money enters its\ngeneral budget. If a town receives R$ 1 declared for health, does its\nhealth spending (Siconfi function 10) rise by about R$ 1, as the label\nsays? Or does it rise only by the town's ordinary marginal share for\nhealth, as full fungibility predicts? And does total spending rise one\nfor one (the flypaper effect) or by much less?",
+    "datasets": [
+      "amendments_objects",
+      "cgu_amendments",
+      "camara_deputies",
+      "tesouro_siconfi_dca",
+      "function_spending_panel",
+      "transferegov_pix_plans"
+    ],
+    "kill_criteria_text": [
+      "Scale (k1): fewer than 1,000 exploration-half towns with Pix money declared for health (class saude) in any year 2020-2024 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "First stage (k2a): the town-clustered first-stage F of the shift-share instrument (Pix money on predicted Pix money) is below 10 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Plan coverage (k2b): more than 50% of exploration-half Pix value 2020-2024 has no matched work plan (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Power (k3): the minimum detectable effect on beta_saude (health spending per real declared for health), from the spread of function-10 spending in 2013-2019, is above 0.5 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Measure (k4): the cross-validated F1 of the saude class in amendments_objects' measurement.parquet is below 0.75 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Measure (k4b): on exploration-half single-function plans 2020-2024 with out-of-sample texts, the count-weighted F1 of v_saude against the official function code (transferegov_pix_plans) is below 0.75; then the model class is not used for health (decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05))."
+    ],
+    "prediction": "Declared before any spending of the Pix years is read.\n\n- **Label sticks.** beta_c, the spending on the functions of class c per\n  real of Pix declared for c, is near 1, and well above the town's\n  marginal budget share for those functions.\n- **Full fungibility.** beta_c is near the town's marginal share (for\n  health, about 0.25 of the budget), the same whatever the declared\n  class.\n- **Flypaper.** Total spending rises by about R$ 1 per real of Pix\n  (against much less if the town cuts its own revenue or saves it).\n\nEach Pix class is mapped to Siconfi functions before any spending is read\n(`function_spending_panel` columns):\n\n| Pix class (`amendments_objects`) | Functions |\n| --- | --- |\n| saude | 10 Saúde (`fn_10`) |\n| educ_social | 12 Educação, 08 Assistência Social (`fn_12`, `fn_08`) |\n| obra_viaria | 26 Transporte, 15 Urbanismo (`fn_26`, `fn_15`) |\n| obra_predial | 15 Urbanismo (`fn_15`) |\n| eventos | 13 Cultura, 27 Desporto e Lazer (`fn_13`, `fn_27`) |\n| maquinas | 20 Agricultura (`fn_20`) |\n| custeio_admin | 04 Administração (`fn_04`) |\n\n`vago`, `misto` and `no_plan` money has no mapped function; it enters\ntotal spending only.",
+    "question": "Does the label stick? Declared use and actual spending of Pix money",
+    "related": [
+      "0013",
+      "0016"
+    ],
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0028-pix-label.md",
+    "terrain_id": "0028"
+  },
+  "body_sha256": "adea7febc67b38e49ca60d224c89c5205516a759a52d385849f623bac09cfae3",
+  "created_at": "2026-12-08T13:10:41.265161Z",
+  "id": "01M9AWE6BHBE1ZR32BH9FHME9Y",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

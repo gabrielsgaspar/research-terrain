@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (Gabriel's brief, 2026-11-22).",
+    "source_date": "2026-11-22",
+    "source_path": "research/ideas/0012-incumbency-curse.md",
+    "target": "01M9AWE29SJDHW5853MGJEWGCJ",
+    "to": "proposed"
+  },
+  "body_sha256": "dfafb2cee49e91c0bc00beabdba91e837a254f16361a09f85093b88d2a6b54b3",
+  "created_at": "2026-12-08T13:10:37.182467Z",
+  "id": "01M9AWE2BYB0SBSAVCDSR2T6W4",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE29SJDHW5853MGJEWGCJ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

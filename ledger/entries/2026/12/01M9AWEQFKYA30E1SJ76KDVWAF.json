@@ -1,0 +1,140 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0026-pentecostal-culture",
+        "source_path": "research/campaigns/0026-pentecostal-culture/ledger.md",
+        "step": "s2",
+        "verdict": "killed"
+      }
+    ],
+    "diagnostics": {
+      "coverage": {
+        "town_years": 41745,
+        "town_years_reported": 40704,
+        "towns": 2783
+      }
+    },
+    "estimates": {
+      "counts": {
+        "by_election": {
+          "e2008": 76,
+          "e2012": 103,
+          "e2016": 103,
+          "e2020": 174
+        },
+        "by_party": {
+          "p10": 252,
+          "p20": 204
+        },
+        "races_all": 841,
+        "races_h": 456,
+        "with_pre_share": 432,
+        "with_share_lag": 447
+      },
+      "estimates": {
+        "finite": true
+      },
+      "placebo": {
+        "b": 0.003255677907770572,
+        "fail": 0,
+        "n_units": 447,
+        "ri_p": 0.2288855572213893,
+        "sd": 0.012001454113766876,
+        "se": 0.0025425828008986055
+      },
+      "power": {
+        "mde": 0.005949923047534332,
+        "mde_sd": 0.565348180720861,
+        "mean_y": 0.0113462651051954,
+        "n_units": 432,
+        "sd_b": 0.0021249725169765472,
+        "sd_y": 0.01052435163043726
+      },
+      "validity": {
+        "covariates": {
+          "fin_age": {
+            "b": -0.9361361894434158,
+            "ri_p": 0.6481759120439781,
+            "se": 2.0839478901713804,
+            "units": 456
+          },
+          "fin_female": {
+            "b": 0.04897405097528708,
+            "ri_p": 0.4577711144427786,
+            "se": 0.0664580168387914,
+            "units": 456
+          },
+          "fin_higher_ed": {
+            "b": 0.0844460952322245,
+            "ri_p": 0.3793103448275862,
+            "se": 0.0937296279550638,
+            "units": 456
+          },
+          "ln_pop": {
+            "b": 0.15815131208300406,
+            "ri_p": 0.4567716141929036,
+            "se": 0.19662836354528543,
+            "units": 456
+          },
+          "ln_spend_pc_lag": {
+            "b": -0.10851927362314089,
+            "ri_p": 0.11144427786106946,
+            "se": 0.06429963113944297,
+            "units": 447
+          },
+          "party_held_mayor_lag": {
+            "b": -0.1333296587886097,
+            "ri_p": 0.04897551224387806,
+            "se": 0.06329643556114008,
+            "units": 456
+          }
+        },
+        "min_p": 0.04897551224387806,
+        "min_p_covariate": "party_held_mayor_lag",
+        "omnibus_p": 0.25087456271864067
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0025/47315732714.json",
+        "sha256": "3c676a878fb33351bd3acb742ec09af9d03b9bc0b2173843a641a4695537b6e4"
+      },
+      {
+        "path": "research/explore-runs/0025/47315732714.md",
+        "sha256": "46d4035d79a0a0d2a1f4d1fb6e7527c8ae6664b06b60636d76aa43c0f2dc1fbf"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47315732714",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0025_culture_gate.py",
+      "sha256": "4c0a2dc3092d796d7b29729469a8ce7efe9cc636c76a343fdfe81423dca88f67"
+    },
+    "script_commit": "9dee8514b2afb6f9355b50d8bd9d58bc7a5d0f38",
+    "script_name": "0025_culture_gate",
+    "source_date": "2026-12-04T10:25:43Z",
+    "source_path": "research/explore-runs/0025/47315732714.json",
+    "status": "killed",
+    "terrain_run_id": "47315732714"
+  },
+  "body_sha256": "4d7f63b6b8a9e07aa30891adcf908c155420ee8fdb2ef682700c321fefc02f37",
+  "created_at": "2026-12-08T13:10:58.803449Z",
+  "id": "01M9AWEQFKYA30E1SJ76KDVWAF",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE5KHK3KTPM5WQP0PX2QX"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

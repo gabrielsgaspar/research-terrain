@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. Alignment with the elected mayor is the only moderator, fixed before any outcome is read. No task yet; the first step would count aligned, unaligned and mixed close pairs (kill criterion 1).",
+    "source_date": "2026-11-07",
+    "source_path": "research/ideas/0004-mayor-alignment.md",
+    "target": "01M9AWDZTPDPXAQ7877CJVPZ6N",
+    "to": "proposed"
+  },
+  "body_sha256": "7db43f5368387755af5e5dd22e33cbc588d6bf9553eee4bb17e08b9c09b08b60",
+  "created_at": "2026-12-08T13:10:34.646278Z",
+  "id": "01M9AWDZWPHRQ07Q4N1Q3C0EWP",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWDZTPDPXAQ7877CJVPZ6N"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

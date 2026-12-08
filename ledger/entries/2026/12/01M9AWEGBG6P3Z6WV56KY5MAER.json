@@ -1,0 +1,120 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0004-enforcement-shielding",
+        "source_path": "research/campaigns/0004-enforcement-shielding/ledger.md",
+        "step": "s7",
+        "verdict": "killed"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "pre_reach_actions": 20296
+      }
+    },
+    "estimates": {
+      "coverage": {
+        "e2008": {
+          "share_geolocated": 0.33929981574098445
+        },
+        "e2012": {
+          "share_geolocated": 0.5998745509494212
+        },
+        "e2016": {
+          "share_geolocated": 0.8668640675549707
+        },
+        "e2020": {
+          "share_geolocated": 0.8854611711485297
+        },
+        "elections_ok": 3
+      },
+      "placebo": {
+        "ri_p_050": 0.12443778110944528
+      },
+      "power": {
+        "mde_share_025": 0.770152469390949,
+        "mde_share_050": 0.6697988681013538
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "coverage.elections_ok",
+        "id": "k1",
+        "met": false,
+        "observed": 3,
+        "op": "<",
+        "says": "Fewer than 3 of the elections 2008-2020 have at least half of their pre-election flora fines and embargoes located inside their own municipality (too few elections with usable locations)",
+        "value": 3
+      },
+      {
+        "field": "counts.pre_reach_actions",
+        "id": "k2",
+        "met": false,
+        "observed": 20296,
+        "op": "<",
+        "says": "Fewer than 400 located pre-election flora fines and embargoes, pooled 2008-2020, in the cells exposed to close pairs at 0.50% (enforcement too rare near strongholds to estimate anything)",
+        "value": 400
+      },
+      {
+        "field": "power.mde_share_025",
+        "id": "k3",
+        "met": true,
+        "observed": 0.770152469390949,
+        "op": ">",
+        "says": "The minimum detectable effect at 80% power (5%, two-sided) at the registered 0.25% window is above 25% of the pre-election baseline mean (could not detect a 25% change)",
+        "value": 0.25
+      },
+      {
+        "field": "placebo.ri_p_050",
+        "id": "k4",
+        "met": false,
+        "observed": 0.12443778110944528,
+        "op": "<",
+        "says": "Pre-election placebo at 0.50%: randomisation-inference p below 0.10 (winners' and losers' areas already differed in enforcement before the election)",
+        "value": 0.1
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0005/42796832006.json",
+        "sha256": "143995ad96dba2ad1ce9d4174debe7c5c416f8b5260c9be5dcd318e511446ee0"
+      },
+      {
+        "path": "research/explore-runs/0005/42796832006.md",
+        "sha256": "2fb2ea44fda7f07072eaac30d009db2e0cc6531c3c5e75e33f8b8ba871ca7ac1"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/42796832006",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0005_enforcement_power.py",
+      "sha256": "f6c06e5a0c7614edba9b48a6b76a2b94a7b9d789e3b7c92d5d4839231be66c15"
+    },
+    "script_commit": "4f07198f701209a8923ff0148c5807ff86b1261a",
+    "script_name": "0005_enforcement_power",
+    "source_date": "2026-11-10T10:14:08Z",
+    "source_path": "research/explore-runs/0005/42796832006.json",
+    "status": "killed",
+    "terrain_run_id": "42796832006"
+  },
+  "body_sha256": "84db34308ca456526d6612419e4553161668d3876e41b5227246bad271ce225c",
+  "created_at": "2026-12-08T13:10:51.504177Z",
+  "id": "01M9AWEGBG6P3Z6WV56KY5MAER",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE01BDET82SX2QPTT7HZY"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

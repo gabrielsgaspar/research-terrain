@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. First step is the feasibility census: how many close pairs exist, and how many candidates have rural strongholds.",
+    "source_date": "2026-11-01",
+    "source_path": "research/ideas/0001-electoral-strongholds.md",
+    "target": "01M9AWDZ1JENVTVQ5ESCNHRNDD",
+    "to": "proposed"
+  },
+  "body_sha256": "22dedac3c730f5be7d29fea2b36a7ce0da30f1d5ace71ed81b44ab395918800c",
+  "created_at": "2026-12-08T13:10:33.870886Z",
+  "id": "01M9AWDZ4ES8RWP6FZ9FP80J0M",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWDZ1JENVTVQ5ESCNHRNDD"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

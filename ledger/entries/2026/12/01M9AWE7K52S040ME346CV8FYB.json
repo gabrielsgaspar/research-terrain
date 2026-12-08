@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0033 (`research/campaigns/0033-rp9-reversal/`) activated by the planner in campaign 0027's slot, after the `rp9_panel` build (run 47645392707) merged.",
+    "source_date": "2026-12-06",
+    "source_path": "research/ideas/0033-rp9-reversal.md",
+    "target": "01M9AWE7EYCHT1XYZ01TT9N76J",
+    "to": "exploring"
+  },
+  "body_sha256": "7182bc1fc82a880c3ab5dc3aa688848d05b3b7045ffb9d29ea8e9a81e6a51385",
+  "created_at": "2026-12-08T13:10:42.533126Z",
+  "id": "01M9AWE7K52S040ME346CV8FYB",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE7EYCHT1XYZ01TT9N76J"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

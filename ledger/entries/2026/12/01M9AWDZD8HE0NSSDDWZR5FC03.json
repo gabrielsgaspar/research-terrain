@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Electing an indigenous councilor changes deforestation in the municipality,\nwith effects that differ inside and outside indigenous territories and by\nalignment with the mayor's coalition.",
+    "datasets": [
+      "tse_candidates"
+    ],
+    "kill_criteria_text": [
+      "Met 2026-11-01: the headline estimate is implausibly large, about a 75% rise in yearly deforestation from one councilor on a council of nine or more.",
+      "Met 2026-11-01: indigenous identity is measured from names, which mostly finds candidates who use an ethnonym as a political surname.",
+      "Met 2026-11-01: inference rests on 139 municipality-elections with grid cells treated as independent."
+    ],
+    "prediction": "Legacy result: more deforestation overall, concentrated outside indigenous\nterritories and when the councilor is not in the mayor's coalition. Under idea\n0001 this is a special case: protection where indigenous voters are, displacement\nelsewhere.",
+    "question": "Indigenous councilors and deforestation (the original design)",
+    "related": [
+      "0001"
+    ],
+    "source_date": "2026-11-01",
+    "source_path": "research/ideas/0002-indigenous-councilors.md",
+    "terrain_id": "0002"
+  },
+  "body_sha256": "f6632bae2f6a548d0c1363552a7bde345ee9b580b3ef9a2449ba1604a7735b2e",
+  "created_at": "2026-12-08T13:10:34.152627Z",
+  "id": "01M9AWDZD8HE0NSSDDWZR5FC03",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

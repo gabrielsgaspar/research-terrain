@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "dead. Gabriel confirmed the three kill criteria as drafted, after reviewing the run report; kill criterion 1 is met (power 4.4%, 5.2% and 7.2% at 8%, all below 0.50, run 42367009833). No design on close mayoral races, municipal or stronghold, is pursued. Recorded by Claude Code at his request.",
+    "source_date": "2026-11-07",
+    "source_path": "research/ideas/0003-mayoral-close-races.md",
+    "target": "01M9AWDZHVS7A6GK1CTGPQFP1A",
+    "to": "dead"
+  },
+  "body_sha256": "19df33e494cdbbeec6f1291b458485cc50e32fc75167a6e1b06dd937063881c6",
+  "created_at": "2026-12-08T13:10:34.510087Z",
+  "id": "01M9AWDZREB48J17KG1RN0H4P0",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWDZHVS7A6GK1CTGPQFP1A"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

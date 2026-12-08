@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas5). Passes R-POWER with margin (0.165 against 0.20). No campaign file written.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0041-pix-buys-visible-works.md",
+    "target": "01M9AWE9SWQ00YHFQBJR6844CK",
+    "to": "proposed"
+  },
+  "body_sha256": "7afa5931869d3fc512d90dbdf46472edd3bb731d9b9a474d631fe5e2ca01d4bc",
+  "created_at": "2026-12-08T13:10:44.867122Z",
+  "id": "01M9AWE9W3DZ125FG0ATD9G5SC",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE9SWQ00YHFQBJR6844CK"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

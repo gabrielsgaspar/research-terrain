@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "kind": "agent",
+    "runtime": "claude-code"
+  },
+  "body": {
+    "by": "rain init",
+    "details": {
+      "created": [
+        "RESEARCH.md",
+        "data/raw/.gitkeep",
+        "ledger/entries/.gitkeep",
+        "outputs/.gitkeep",
+        "paper/.gitkeep",
+        "rain.toml",
+        ".rain/.gitignore"
+      ],
+      "credibility_mode": "split",
+      "skipped": [
+        "AGENTS.md"
+      ]
+    },
+    "kind": "init",
+    "what": "Project 'research-terrain' set up with Rain in split mode."
+  },
+  "body_sha256": "4df13348e60110cf9d1e3b4a4e25312003fb78b620e714738b9ed1882a3e569d",
+  "created_at": "2026-12-08T11:37:45.261202Z",
+  "id": "01M9AQ411D771RK9MKDB8W39PG",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "decision",
+  "visibility": "process"
+}

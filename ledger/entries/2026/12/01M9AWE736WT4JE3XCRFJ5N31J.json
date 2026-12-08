@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (brief w-money of the planner, 2026-12-05).",
+    "source_date": "2026-12-05",
+    "source_path": "research/ideas/0031-money-weight-reversal.md",
+    "target": "01M9AWE70ZWB7DAJ1DH37S9R70",
+    "to": "proposed"
+  },
+  "body_sha256": "247e96fd8161ad7a525f5bc00e083c89963f71146934cf494fe4c66236bc92e8",
+  "created_at": "2026-12-08T13:10:42.022521Z",
+  "id": "01M9AWE736WT4JE3XCRFJ5N31J",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE70ZWB7DAJ1DH37S9R70"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

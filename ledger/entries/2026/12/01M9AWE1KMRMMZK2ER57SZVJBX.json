@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed, from Gabriel's brief of 2026-11-18, after idea 0009 died in campaign 0010.",
+    "source_date": "2026-11-19",
+    "source_path": "research/ideas/0010-amendments-share-of-quota.md",
+    "target": "01M9AWE1HFYBBA0C92KQ5NYKBB",
+    "to": "proposed"
+  },
+  "body_sha256": "7859d304e52f5fc29125b0c58ac9e0afb6a70f641c63df0cbf159c606c6120d6",
+  "created_at": "2026-12-08T13:10:36.404715Z",
+  "id": "01M9AWE1KMRMMZK2ER57SZVJBX",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE1HFYBBA0C92KQ5NYKBB"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

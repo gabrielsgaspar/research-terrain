@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "path": "confirm/pap/0018-flood-blame.md",
+      "sha256": "3dc4bdd236d3f19886df01725fd5176f1cd9f2910b93ab942c32f59abf505dac"
+    },
+    "kind": "registration",
+    "source_date": "2026-12-04T18:55:36Z",
+    "source_date_kind": "git: first commit of the file",
+    "source_path": "confirm/pap/0018-flood-blame.md",
+    "what": "Registration file confirm/pap/0018-flood-blame.md"
+  },
+  "body_sha256": "58ba530653945a6c507ea59383a1a87694d0e279f17d8bb3767c049fc1173973",
+  "created_at": "2026-12-08T13:11:04.333493Z",
+  "id": "01M9AWEWWD9PE6VDE2BMHJZSXS",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "decision",
+  "visibility": "process"
+}

@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas6, wave 9; decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05 and 2026-12-07). Post hoc: needs the post-hoc slot.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0043-allied-pix-before-the-rerun.md",
+    "target": "01M9AWEAEHDJNHQTTNB23GRVJ3",
+    "to": "proposed"
+  },
+  "body_sha256": "5e6d6f643ee8dea2ded6742179a950b4b6831e190cc7d1c48c6d34b582b2b89e",
+  "created_at": "2026-12-08T13:10:45.522772Z",
+  "id": "01M9AWEAGJH9CBPJ9NQ810TRDP",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWEAEHDJNHQTTNB23GRVJ3"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}
