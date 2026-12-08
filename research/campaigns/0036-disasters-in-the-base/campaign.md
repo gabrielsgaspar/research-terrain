@@ -144,16 +144,26 @@ against rain.
 
 | Part of the idea | Verdict | Evidence |
 | --- | --- | --- |
-| Legislators' speech after disasters in their district | partly explored outside | Kaplan, Spenkuch and Yuan (2025, AEJ: Policy): no rise in US Congress disaster talk (unverified beyond the abstract) |
+| Legislators' speech after disasters in their district | partly explored outside | Gagliarducci, Paserman and Patacchini (2019, NBER w25835): members from hurricane-hit districts sponsor more green bills. Kaplan, Spenkuch and Yuan (2025, AEJ: Economic Policy) study news attention and House roll calls after disasters, not legislators' talk (corrected 2026-12-08: an earlier version said they found no rise in US Congress disaster talk) |
 | Voters and disaster relief | explored outside | Healy and Malhotra (2009, APSR); Bechtel and Hainmueller (2011, AJPS) |
 | Open-list deputies, base towns, speech metadata, amendments and votes after rain, Brazil | new, as far as found | idea 0035, "Literature" |
 
 ## Read before this runs
 
-- **Kaplan, Spenkuch and Yuan (2025)**, "Natural disasters, moral hazard,
-  and special interests in Congress", AEJ: Economic Policy (unverified
-  beyond the abstract): the closest paper, and the null this campaign
-  answers. Not asked (planner run).
+- **Kaplan, Spenkuch and Yuan (2025)**, "Pandering in the shadows: how
+  natural disasters affect special interest politics", AEJ: Economic
+  Policy 17(3): 441-470, doi:10.1257/pol.20230783 (working paper: CESifo
+  WP 7408, 2018, "Natural disasters, moral hazard, and special interests
+  in Congress"; published abstract checked on RePEc/IDEAS): disasters
+  anywhere in the US draw news attention away from politics; news
+  coverage of politics and of individual legislators falls, and House
+  members vote with their special-interest donors' positions more often.
+  It does not measure legislators' speech about disasters, nor disasters
+  in their own districts, so it is not a null this campaign answers. Its
+  relevance: a disaster can also lower voters' attention to what their
+  deputy does. (Corrected 2026-12-08, as in idea 0035's "Literature": an
+  earlier version called it the closest paper and the null this campaign
+  answers.) Not asked (planner run).
 - **Healy and Malhotra (2009)**, "Myopic voters and natural disaster
   policy", APSR 103(3). Not asked.
 - **Ames (2001)**, *The Deadlock of Democracy in Brazil*: the base
@@ -204,8 +214,10 @@ its record PR #903 has merged, so s2 can read its manifest on main.
 Power pre-check (idea 0035, "Power pre-check" and "Result of the power
 gate"): smallest effect worth knowing, **25% of the base rate** of naming
 a base town in a year (planner's wave 6 list, 2026-12-05: a quarter of
-normal attention, the size at which a null answers Kaplan, Spenkuch and
-Yuan for Brazil). MDE at 80% power, 5% two-sided (2.8 x SE), from
+normal attention; corrected 2026-12-08: an earlier version added "the
+size at which a null answers Kaplan, Spenkuch and Yuan for Brazil", but
+that paper reports no null on legislators' talk, and the bar does not
+rest on it). MDE at 80% power, 5% two-sided (2.8 x SE), from
 non-outcome inputs: 0.167 of the base rate on national bases, F measured
 at 1.536 (g1 passed, PR #882).
 
@@ -343,8 +355,9 @@ the count form and the two splits are reported in s5 instead.
   2010 munzona file and would be a new campaign.
 - **k2 met:** the name link fails for a term; a link by the Câmara API's
   state field would need a re-acquire.
-- **s6 k2 met (precise null):** counts against the idea, as Kaplan,
-  Spenkuch and Yuan found for the US; the idea goes to `dead` or `parked`
+- **s6 k2 met (precise null):** counts against the idea (corrected
+  2026-12-08: an earlier version added "as Kaplan, Spenkuch and Yuan found
+  for the US"; they report no such result); the idea goes to `dead` or `parked`
   for attention, whatever money and votes show.
 - **Attention rises but money and votes do not:** talk without money;
   the report should say whether money was powered.
