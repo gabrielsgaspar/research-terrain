@@ -51,6 +51,7 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N029] (planner) For a repair task, read N002 first, then restate the failing run's error and the files it touches, so the answer is never "Needs clarification". From: campaign 0034, s2 repair answered 'Needs clarification' (23.1 hours). Added 2026-12-07.
 - [N030] (builder) Before a pipeline build is merged, run it on the messiest real-file shape the issue describes, because the s2 build failed five runs in a row. From: campaign 0034, s2 runs ended in failure on the data. Added 2026-12-07.
 - [N031] (builder) When a review sends a task back, fix every item it lists in one commit and rerun ruff and pytest before finishing, so a second fix round is not needed. From: campaign 0036, s1 and s5 had 2 fix rounds each. Added 2026-12-08.
+- [N032] (builder) For a task that adds a main-run script, list every item the issue and the referee rows ask of it before the first commit and test each, because s3 needed 3 fix rounds. From: campaign 0040, s3 had 3 fix rounds. Added 2026-12-08.
 
 ## Scoreboard
 
@@ -84,3 +85,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0038 | 4 | 0 | 0 | 0 | 2.4 | 0 | 0 | 0 |
 | 0036 | 6 | 0 | 5 | 0 | 6.3 | 1 | 0 | 0 |
 | 0039 | 6 | 0 | 0 | 0 | 2.8 | 0 | 0 | 0 |
+| 0040 | 4 | 0 | 3 | 0 | 3.4 | 1 | 0 | 0 |

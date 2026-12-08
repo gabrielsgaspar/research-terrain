@@ -156,3 +156,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-08: campaign 0039 (Claiming the secret budget: do federal deputies name the base towns whose town hall got rapporteur (RP9) money?)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-08: campaign 0040 (Money for mayors who can run: do federal deputies pay their base towns more in the municipal election year when the mayor is eligible for re-election?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
