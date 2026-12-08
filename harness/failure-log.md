@@ -160,3 +160,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-08: campaign 0040 (Money for mayors who can run: do federal deputies pay their base towns more in the municipal election year when the mayor is eligible for re-election?)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-08: campaign 0041 (Does Pix money buy the works it declares? Town spending on the official functions of visible Pix plans, 2020-2024)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

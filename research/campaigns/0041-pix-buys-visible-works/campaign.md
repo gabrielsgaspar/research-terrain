@@ -1,7 +1,7 @@
 ---
 id: "0041"
 title: "Does Pix money buy the works it declares? Town spending on the official functions of visible Pix plans, 2020-2024"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; slot freed by campaign 0036's close-out (#957)
+status: done  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; slot freed by campaign 0036's close-out (#957)
 idea: "0041"
 owner: gabrielsgaspar
 created: 2026-12-08
