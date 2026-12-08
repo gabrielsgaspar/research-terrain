@@ -419,8 +419,9 @@ def no_dots(value):
     return True
 
 
-def test_results_keys_and_finite_flag(monkeypatch):
-    shock, placebo_rows, test = placebo_inputs(1, n_towns=60)
+@pytest.mark.parametrize("seed", SEEDS)
+def test_results_keys_and_finite_flag(monkeypatch, seed):
+    shock, placebo_rows, test = placebo_inputs(seed, n_towns=60)
     results = gate.build_results(shock, test, placebo_rows)
     for top, keys in KEYS.items():
         assert top in results
@@ -472,8 +473,9 @@ def test_a_fit_without_rows_or_variation_raises():
         gate._fit_one(flat, "cd_ibge")
 
 
-def test_summary_has_the_header_and_statements():
-    shock, placebo_rows, test = placebo_inputs(2, n_towns=60)
+@pytest.mark.parametrize("seed", SEEDS)
+def test_summary_has_the_header_and_statements(seed):
+    shock, placebo_rows, test = placebo_inputs(seed, n_towns=60)
     results = gate.build_results(shock, test, placebo_rows)
     text = gate.summary_md(results, "123")
     assert text.startswith("# 0046_rebuild_gate, run 123")
