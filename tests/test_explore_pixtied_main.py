@@ -132,6 +132,30 @@ def test_outcomes_by_hand_on_three_rows():
     assert third["d_ext"] == -1.0
 
 
+@pytest.mark.parametrize("seed", SEEDS)
+def test_towns_outside_the_half_are_dropped_before_the_outcomes(seed):
+    panel, objects = make_data(seed, races=4)
+    half = frozenset({"1500000", "1500001"})  # towns 1500002 and 1500003 are outside
+
+    def read(name: str, columns: list[str]) -> pl.DataFrame:
+        source = panel if name.startswith("panel") else objects
+        return source.filter(pl.col("cycle") == name[-1]).select(columns)
+
+    p = em.load_panels(read, half)
+    o = em.load_objects(read, half)
+    assert set(p["cd_ibge"]) == half
+    assert set(o["cd_ibge"]) == half
+    assert set(p["cycle"]) == {"B", "C"}
+    assert {"1500002", "1500003"}.isdisjoint(set(p["cd_ibge"]))
+    joined = em.join_tables(p, o)
+    table, _ = em.add_outcomes(joined, H)
+    out = em.add_main_outcomes(table)
+    assert set(out["cd_ibge"]) <= half
+    assert out.height == joined.height == 2 * 2 * 2  # two towns, two deputies, two cycles
+    for column in ("d_post", "d_health", "d_nonpix", "d_ext"):
+        assert column in out.columns
+
+
 def test_both_instruments_positive_gives_zero_extensive():
     rows = pl.DataFrame(
         {
@@ -325,8 +349,9 @@ def test_results_have_every_key(seed):
     json.dumps(r)  # NaN was cleaned to null
 
 
-def test_estimates_finite_is_false_when_a_cycle_has_no_rows_inside_h():
-    joined = joined_for(1, races=40, cycles=("B",))
+@pytest.mark.parametrize("seed", SEEDS)
+def test_estimates_finite_is_false_when_a_cycle_has_no_rows_inside_h(seed):
+    joined = joined_for(seed, races=40, cycles=("B",))
     r = em.build_results(joined, H, em.sum_gap(joined))
     assert r["reported"]["by_cycle"]["C"]["b"] is None
     assert r["reported"]["by_cycle"]["C"]["n_units"] == 0
@@ -337,8 +362,9 @@ def test_estimates_finite_is_false_when_a_cycle_has_no_rows_inside_h():
     em.summarize(r)
 
 
-def test_terms_gap_raises_above_the_limit(monkeypatch):
-    prepared, draws = prepared_for(joined_for(1, races=30))
+@pytest.mark.parametrize("seed", SEEDS)
+def test_terms_gap_raises_above_the_limit(monkeypatch, seed):
+    prepared, draws = prepared_for(joined_for(seed, races=30))
     assert em.terms_gap(prepared, draws, H) < 1e-8
     real = em.full_fit
 
@@ -371,16 +397,18 @@ def test_summary_has_the_required_sentences(seed):
     assert f"**{r['reading']}**" in text
 
 
-def test_figure_is_a_small_png(tmp_path):
-    prepared, _ = prepared_for(joined_for(1, races=60))
+@pytest.mark.parametrize("seed", SEEDS)
+def test_figure_is_a_small_png(tmp_path, seed):
+    prepared, _ = prepared_for(joined_for(seed, races=60))
     path = em.write_figure(prepared, H, tmp_path)
     assert path == tmp_path / "figures" / "contrast_binned.png"
     assert path.read_bytes()[:4] == b"\x89PNG"
     assert path.stat().st_size < 400 * 1024
 
 
-def test_binned_means_use_half_point_bins():
-    prepared, _ = prepared_for(joined_for(2, races=60))
+@pytest.mark.parametrize("seed", SEEDS)
+def test_binned_means_use_half_point_bins(seed):
+    prepared, _ = prepared_for(joined_for(seed, races=60))
     data = em.binned(prepared, H)
     steps = np.diff(data["x"])
     assert np.all(steps > 0)
