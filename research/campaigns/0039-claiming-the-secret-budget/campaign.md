@@ -1,7 +1,7 @@
 ---
 id: "0039"
 title: "Claiming the secret budget: do federal deputies name the base towns whose town hall got rapporteur (RP9) money?"
-status: draft
+status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; slot freed by campaign 0037's close-out (#933)
 idea: "0040"
 owner: gabrielsgaspar
 created: 2026-12-08
@@ -25,7 +25,6 @@ steps:
     type: build
     draft: drafts/s1.md
     allowed_paths:
-      - data/catalog.yaml
       - data/contracts/deputy_base_rp9.md
       - src/terrain/builds/deputy_base_rp9.py
       - pipeline/build/deputy_base_rp9.py
@@ -143,8 +142,15 @@ of the sibling campaigns 0036 and 0038 had run when this file was
 written (2026-12-08): no 2015-2024 mention has been read against any
 treatment.
 
-**Draft.** Campaigns 0036 and 0038 are active on `deputy_base_panel`;
-the planner sets this one active when a slot is free.
+**Active:** set by the planner on 2026-12-08 under Gabriel's delegation
+of 2026-12-07, in the slot freed by campaign 0037's close-out (#933);
+campaigns 0036 and 0038 are the other two active campaigns.
+
+**The gate's power rule is close.** The step-0 profile puts s4 k1 at
+about 0.234 of the base rate against the bar of 0.25 (passing for F up
+to about 1.50; the strict F is 1.499). A gate kill on power is a likely
+and acceptable outcome (planner, 2026-12-08): it stops the campaign
+before any 2019-2023 mention is read against RP9.
 
 ## Already known
 
@@ -190,6 +196,9 @@ the RP9 literature.
   government and to any recipient in the town, in reais, any, and per
   inhabitant, in t, t + 1 and t - 1. Exploration half only, no sealed
   folder.
+  Its `data/catalog.yaml` entry is added by this campaign's owner pull
+  request, because campaign 0036 (active) lists `data/catalog.yaml` among
+  its paths and two active campaigns may not share one.
 - **s2** (pipeline run): the build. `self_repair: true`: s1 writes the
   build, so it cannot be dry-run before this campaign (skill, stage
   10.4).
@@ -206,9 +215,10 @@ the RP9 literature.
   deputy's own individual payment in t and the rain shock, pair and
   deputy-year fixed effects, two-way clustered. Reported only: the
   count form, reais per inhabitant, RP9 to any recipient in the town,
-  the model without the own-payment control, and the secret-against-
-  public comparison (RP9 term against the own-payment term on deputies
-  with a linked author).
+  the model without the own-payment control, the model without the
+  2023 rows, the model on deputies with a linked author only, and the
+  secret-against-public comparison (RP9 term against the own-payment
+  term on deputies with a linked author).
 - **s6** (run): dies if the realised MDE is above 25% of the base rate,
   if the 95% upper bound is below 25% of the base rate (a precise null),
   if the lead term is at least as large as the RP9 term, or if a number
@@ -221,7 +231,12 @@ Choices set now, before any outcome (flagged so the reviewer sees them):
   count only where the deputy spoke in 2023 (in practice, deputies who
   sat again in legislature 57; 295 of the 525 deputies with a 2018
   exploration-half base). The deputy-year effects compare such a
-  deputy's 2018 bases with each other in 2023.
+  deputy's 2018 bases with each other in 2023. They stay in the main
+  model (planner, 2026-12-08), but they are a selected set: re-election
+  in 2022 may itself depend on claiming credit, so the 2023 rows can be
+  selected on the outcome's cause. s5 reports the main model without the
+  2023 rows (`no_2023`, no kill rule) to show how much the estimate
+  rests on them.
 - **The lag.** RP9 of budget years 2020-2022 cannot be paid before
   2020, so the lag (t - 1) is 0 for 2019 and 2020 rows, not missing;
   every year 2019-2023 enters the primary model. The lead of a 2023 row
@@ -231,7 +246,8 @@ Choices set now, before any outcome (flagged so the reviewer sees them):
   CGU author; the main run sets it to 0 there. `author_linked` is fixed
   per deputy and term, so the deputy-year effects absorb the fill, and
   the control's coefficient comes from linked deputies only. No row is
-  dropped for the link.
+  dropped for the link. s5 reports the main model on deputies with a
+  linked author only (`linked_only`, no kill rule).
 - **k1's N follows the idea:** pair-years 2020-2023 (the RP9 years),
   with a speech and a known shock. The main model also holds 2019.
 - **Town-tag scaling (the idea's "each year's term scaled by its
@@ -248,11 +264,10 @@ Choices set now, before any outcome (flagged so the reviewer sees them):
 
 Declared in the idea, not run (set before any outcome was read):
 
-- **Coalition split: declared in the idea, not run.** Neither
-  `deputy_base_panel` nor the new build holds a deputy party, and the
-  party at the 2018 election is a poor marker of the 2020-2022
-  government base (many deputies changed party in the 2022 window). A
-  later owner build could add it.
+- **Coalition split: declared in the idea, not run: no deputy party in
+  the data; set before any outcome was read.** (The party at the 2018
+  election would also be a poor marker of the 2020-2022 government base:
+  many deputies changed party in the 2022 window.)
 
 ## Kill rules and why
 
@@ -372,8 +387,8 @@ main run).
 
 Forks: none. Idea 0040 lists no variants; the count form, reais per
 inhabitant, RP9 to any recipient, the model without the own-payment
-control and the secret-against-public comparison are reported in s5
-instead.
+control, the model without the 2023 rows, the linked-deputies model and
+the secret-against-public comparison are reported in s5 instead.
 
 ## New data
 
@@ -423,12 +438,27 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, extended
   (`deputy_base_rp9`) that reads its output and never changes its code;
   exploration half only, no sealed folder; a gate step (g1 on the real
   rows, coverage, finite) then the main run; kill rules from the idea's
-  text; no forks; status `draft`;
+  text; no forks;
 - step 0 (RP9 rows and reais by year in exploration-half base towns,
   pair-years with RP9, the MDE share from the idea's recipe on the built
   panel) before filing, with a stop if the MDE share was above 0.25 or
   RP9 could not be placed in towns for a year the idea needs. Neither
   happened (profile above).
+
+Decided by the planner on 2026-12-08 under Gabriel's delegation of
+2026-12-07 (message on PR #935):
+
+- the 2023 rows stay in the main model, with the model without them as a
+  reported check (no kill rule), because re-election may depend on
+  claiming and the 2023 rows can be selected on the outcome's cause;
+- the own-payment fill with 0 for unlinked deputies is accepted, with the
+  model on linked deputies only as a reported check (no kill rule);
+- the coalition split declared in the idea, not run: no deputy party in
+  the data; set before any outcome was read;
+- status `active`, set by the planner on 2026-12-08 under Gabriel's
+  delegation of 2026-12-07, in the slot freed by campaign 0037's
+  close-out (#933); the s4 power rule is close (about 0.234 against
+  0.25), and a gate kill on power is a likely, acceptable outcome.
 
 Suggested by the designer (w-rp9camp), within the brief:
 
@@ -442,7 +472,8 @@ Suggested by the designer (w-rp9camp), within the brief:
 - the coverage rules counted on k1's rows;
 - the realised-MDE rule (s6 k1) with the larger of two clustered SEs, as
   campaign 0038;
-- the coalition split left out (no deputy party in the panel);
+- the coalition split left out (no deputy party in the panel); accepted
+  by the planner (above);
 - the reported rows of s5, `self_repair: true`, the budget and `end_by`
   21 days.
 

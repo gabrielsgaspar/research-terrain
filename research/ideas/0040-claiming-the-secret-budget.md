@@ -138,8 +138,8 @@ public against secret amendments, from the deputies' own words.
   counts (MDE 0.201 of the base rate against 0.25). Needs the shared owner
   build before a campaign.
 - 2026-12-08: exploring. Campaign 0039
-  (`research/campaigns/0039-claiming-the-secret-budget/`) is filed as draft; the
-  planner sets it active when a slot is free.
+  (`research/campaigns/0039-claiming-the-secret-budget/`) starts when this pull
+  request merges.
 
 ## Log
 
