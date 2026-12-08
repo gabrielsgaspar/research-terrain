@@ -1,7 +1,7 @@
 ---
 id: "0043"
 title: "Pix to allies before the mayor's re-run: do towns whose mayoralty the deputy's party narrowly won in 2020 get more of that deputy's Pix in January 2023 to September 2024? (post hoc)"
-status: proposed
+status: exploring
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -185,6 +185,8 @@ campaigns 0011 and 0037.
 - 2026-12-08: proposed (worker w-ideas6, wave 9; decided by the planner
   under Gabriel's delegation of 2026-12-03, extended 2026-12-05 and
   2026-12-07). Post hoc: needs the post-hoc slot.
+- 2026-12-08: exploring. Campaign 0045 (`research/campaigns/0045-allied-pix-rerun/`)
+  starts when this pull request merges.
 
 ## Log
 
