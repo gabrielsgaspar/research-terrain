@@ -398,13 +398,16 @@ def _fmt(value: float | None, digits: int = 3) -> str:
     return "n/a" if value is None else f"{value:.{digits}g}"
 
 
-def summarize(results: dict[str, Any]) -> str:
+def summarize(results: dict[str, Any], run_id: str | None = None) -> str:
+    run_id = run_id or os.environ.get("GITHUB_RUN_ID", "local")
     w, c, cov = results["window"], results["counts"], results["coverage"]
     v, lg, pw = results["validity"], results["lagged"], results["power"]
     m = results["months"]
     h = c["h"]
     lines = [
-        f"Window h = {w['h_pct']:g}%, read from `{w['source']}`; checks at "
+        f"# 0043_rerunpix_gate, run {run_id}",
+        "",
+        f"Window h ={w['h_pct']:g}%, read from `{w['source']}`; checks at "
         f"{', '.join(f'{x:g}%' for x in w['check_pcts'])}. Cycle B, exploration half. "
         f"`estimates.finite` = {results['estimates']['finite']}.",
         "",

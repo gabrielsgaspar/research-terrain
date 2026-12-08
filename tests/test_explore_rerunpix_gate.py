@@ -356,7 +356,8 @@ def test_results_have_every_key(seed):
     for path, k in keys:
         if k in banned:
             assert path and path[0] in {"validity", "decision_0008", "lagged"}, (path, k)
-    text = eg.summarize(r)
+    text = eg.summarize(r, "123")
+    assert text.splitlines()[0] == "# 0043_rerunpix_gate, run 123"
     assert "post hoc" in text and "information only, decision 0017" in text
     assert "mostly zeros" in text and "fits no late-window outcome" in text
     assert "both sides together" in text
