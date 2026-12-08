@@ -1,7 +1,7 @@
 ---
 id: "0042"
 title: "Money for mayors who can run: do federal deputies pay their base towns more in the municipal election year when the mayor is eligible for re-election?"
-status: proposed
+status: exploring
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -179,6 +179,8 @@ URLs are in `research/papers/idea-candidates-2026-12-08.md` ("Sources").
 
 - 2026-12-08: proposed (worker w-ideas5). Passes R-POWER with margin (0.0258
   inflated against 0.0393). No campaign file written.
+- 2026-12-08: exploring. Campaign 0040 (`research/campaigns/0040-mayors-who-can-run/`)
+  starts when this pull request merges.
 
 ## Log
 
