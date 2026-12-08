@@ -1,9 +1,9 @@
 ---
 id: "0038"
 title: "Do allied towns get their deputy's money as Pix rather than as tied transfers? The close-race jump in Pix minus tied, cycles B and C (post hoc)"
-status: exploring
+status: promising
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 datasets:
   - amendments_panel
   - amendments_objects
@@ -237,6 +237,7 @@ in the bucket. Nothing new; no personal identifier is read.
 - 2026-12-07: exploring. Campaign 0037 (`research/campaigns/0037-pix-allies-post-hoc/`)
   starts when this pull request merges (active, set by the planner under
   Gabriel's delegation of 2026-12-07; the post-hoc slot).
+- 2026-12-08: promising, the recommendation of campaign 0037's close-out report (`research/campaigns/0037-pix-allies-post-hoc/report.md`); Gabriel accepts it by approving this pull request. The gate was valid and powered (omnibus p 0.956, MDE 0.13), and the main run's jump was 0.254 log points (95% interval 0.163 to 0.345, randomisation p 0.0005, reading "consistent"); the idea is post hoc, so this goes to the confirmation list only and is not a finding.
 
 ## Log
 

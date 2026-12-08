@@ -16,6 +16,22 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Pix minus tied transfers in close races: a consistent tilt on the exploration half, post hoc (idea 0038, issue #911)
+- Tried: campaign 0037 ran a gate (`research/explore-runs/0038/47944482031.md`)
+  and a main run (`research/explore-runs/0038/47959494013.md`) on the
+  exploration half, cycles B and C: the jump at the cutoff of ln(1 + Pix per
+  inhabitant) minus ln(1 + tied per inhabitant), h = 7.5%, 8371 rows in 1429
+  races.
+- Result: no kill rule was met. The gate was valid and powered (omnibus p 0.956,
+  pre-window jump 0.0125, MDE 0.13 against 0.223). The main run gave 0.254
+  (95% interval 0.163 to 0.345, randomisation p 0.0005), reading "consistent".
+  The tied term alone is 0.0156 (p 0.561); the outcome is mostly zeros.
+- Why: the contrast is mostly the Pix term, and most of it moves with whether a
+  town gets any Pix at all (extensive margin 0.0675).
+- Implication: the idea is recommended `promising`, for the confirmation list
+  only: it is post hoc and four rules were set after seeing, so nothing here is
+  a finding.
+
 ## 2026-12-07: The ban on paid shows in seven new states: the gate was underpowered (idea 0034, issue #867)
 - Tried: campaign 0034 ran a gate (`research/explore-runs/0034/47910587974.md`)
   on the exploration half of MG, SP, RS, CE, PB and RJ (PE and SC had no rows

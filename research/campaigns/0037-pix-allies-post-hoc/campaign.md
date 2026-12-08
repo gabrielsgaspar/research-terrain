@@ -1,7 +1,7 @@
 ---
 id: "0037"
 title: "Do allied towns get their deputy's money as Pix rather than tied transfers? The close-race jump in Pix minus tied, cycles B and C (post hoc)"
-status: active  # set by the planner on 2026-12-07; decided under Gabriel's delegation of 2026-12-07; post-hoc slot
+status: done  # set by the planner on 2026-12-07; decided under Gabriel's delegation of 2026-12-07; post-hoc slot
 idea: "0038"
 owner: gabrielsgaspar
 created: 2026-12-07
