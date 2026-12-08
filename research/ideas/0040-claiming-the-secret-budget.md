@@ -1,7 +1,7 @@
 ---
 id: "0040"
 title: "Claiming the secret budget: did federal deputies name on the floor the base towns that got rapporteur (RP9) money?"
-status: exploring
+status: dead
 created: 2026-12-07
 updated: 2026-12-08
 datasets:
@@ -140,6 +140,7 @@ public against secret amendments, from the deputies' own words.
 - 2026-12-08: exploring. Campaign 0039
   (`research/campaigns/0039-claiming-the-secret-budget/`) starts when this pull
   request merges.
+- 2026-12-08: dead, the recommendation of campaign 0039's close-out report (`research/campaigns/0039-claiming-the-secret-budget/report.md`); Gabriel accepts it by approving this pull request. The gate survived (MDE share 0.2004); the main run on the exploration half was killed by its precise-null rule: the RP9 term is -0.0823 of the base rate (95% interval -0.264 to 0.0992), with an upper bound below 0.25, though the realised MDE share (0.259) was just above 0.25.
 
 ## Log
 

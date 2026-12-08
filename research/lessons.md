@@ -16,6 +16,25 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Claiming the secret budget: no sign deputies name base towns more when RP9 reaches the town hall, a null just short of well powered (idea 0040, issue #937)
+- Tried: campaign 0039 ran a gate (`research/explore-runs/0040/47981207586.md`)
+  and a main run (`research/explore-runs/0040/47989412184.md`) on the
+  exploration half: whether a deputy's speeches name a base town more in a
+  year when the town government is paid rapporteur (RP9) money, against the
+  same deputy's other base towns and the same pair in other years; 35357
+  pair-years.
+- Result: the gate survived (MDE share 0.2004 against 0.25; 9722 RP9
+  pair-years in 1967 towns). The main run was killed twice: the RP9 term was
+  -0.0823 of the base rate (95% interval -0.264 to 0.0992), so the upper
+  bound was below 0.25 (k2), and the realised MDE share was 0.259, just above
+  0.25 (k1). The lead term (-0.00233) was not larger than the RP9 term
+  (-0.00212).
+- Why: money reaching the town hall did not raise how often deputies name the
+  town. The treatment is the town's, shared by about three base deputies, so
+  a claim by one sponsor is diluted; the gate's MDE (0.2004) was optimistic
+  against the realised one (0.259).
+- Implication: the idea is recommended `dead`. Nothing here is a finding.
+
 ## 2026-12-08: Disasters in the base: deputies do not name base towns more after extreme rain, a precise null on the exploration half (idea 0035, issue #909)
 - Tried: campaign 0036 ran a gate (`research/explore-runs/0035/47956958485.md`)
   and a main run (`research/explore-runs/0035/47986457836.md`) on the

@@ -152,3 +152,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-08: campaign 0036 (Disasters in the base: do federal deputies name, pay and win votes in their base towns after extreme rain?)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-08: campaign 0039 (Claiming the secret budget: do federal deputies name the base towns whose town hall got rapporteur (RP9) money?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
