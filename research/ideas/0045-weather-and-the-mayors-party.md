@@ -1,7 +1,7 @@
 ---
 id: "0045"
 title: "Does the weather vote? Extreme rain or drought in the year before a municipal election and the mayor's party keeping the town, 2008-2024"
-status: exploring
+status: dead
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -204,6 +204,7 @@ p99 rule. The effective number of candidates for the reported C6 line is in
   hoc.
 - 2026-12-08: exploring. Campaign 0043 (`research/campaigns/0043-weather-mayors/`)
   starts when this pull request merges.
+- 2026-12-08: dead, the recommendation of campaign 0043's close-out report (`research/campaigns/0043-weather-mayors/report.md`); Gabriel accepts it by approving this pull request. The gate survived, and the main run was killed by the against-the-idea rule: the effect of a shock was -0.58 points (95% interval -2.88 to 1.71), inside the 5 points worth knowing.
 
 ## Log
 

@@ -16,6 +16,24 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Does the weather vote: a shock year moves the mayor's party by about -0.6 points, with a tight interval around zero (idea 0045, issue #991)
+- Tried: campaign 0043 ran a gate (`research/explore-runs/0045/48045835354.md`)
+  and a main run (`research/explore-runs/0045/48057534355.md`) on the
+  exploration half: whether a month of extreme rain or a severe drought from
+  October of the year before to September of the election year changes the
+  chance that the mayor's party wins again; 13336 rows, 3327 with a shock,
+  2780 towns.
+- Result: the gate survived (placebo b -0.0062, p 0.589; MDE 0.0322 against
+  the bar 0.04). The main run was killed by the against-the-idea rule: the
+  effect was -0.58 points (SE 1.17, p 0.6186), 95% interval -2.88 to 1.71, so
+  the larger end (0.0288) is below 0.05. The realised MDE was 3.28 points.
+- Why: the run was well powered for 5 points, so the data rule out an effect
+  that size. CHIRPS is coarse and a month above the 99th percentile is not
+  always a disaster, which dilutes the estimate toward zero.
+- Implication: the idea is recommended `dead`. Nothing here is a finding. The
+  split by whether the mayor could run again (p 6.77e-06) is a forking path
+  and is reported only.
+
 ## 2026-12-08: Allied Pix before the deputy runs: the election-year jump is negative, not positive, on the exploration half (idea 0044, issue #983)
 - Tried: campaign 0042 ran a gate (`research/explore-runs/0044/48036879711.md`)
   and a main run (`research/explore-runs/0044/48049798562.md`) on the
