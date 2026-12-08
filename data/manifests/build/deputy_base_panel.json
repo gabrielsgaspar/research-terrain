@@ -1,0 +1,45 @@
+{
+  "dataset": "deputy_base_panel",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/deputy_base_panel/faff4c7370835611/",
+  "created_at": "2026-12-07T23:52:10.583472+00:00",
+  "code_commit": "42e3fd3f22c534ebb0e3fa256fc98f467f2269f8",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/deputy_base_panel/faff4c7370835611/pairs.parquet",
+      "sha256": "c81029e9affab9b4266bc6a352d7a49f0da24a9621d0b62f4b5c7fbe24d0d12f",
+      "bytes": 882192
+    },
+    {
+      "path": "data/derived/deputy_base_panel/faff4c7370835611/pair_years.parquet",
+      "sha256": "464c126f0f3551d16d8b0f83ad7a16c102f035f475d58031036aa3375f4e9676",
+      "bytes": 619746
+    },
+    {
+      "path": "data/derived/deputy_base_panel/faff4c7370835611/pre_pair_years.parquet",
+      "sha256": "88c614c2b903981ca4c9f78f4ad40d2be9ad9038b98c9e1a6ea252008d8e1fea",
+      "bytes": 40452
+    },
+    {
+      "path": "data/derived/deputy_base_panel/faff4c7370835611/link.parquet",
+      "sha256": "05a77adeb53d4c437c257ee448ba90fe6e567341e39fb5a180abcf771df64f68",
+      "bytes": 6641
+    }
+  ],
+  "notes": "2014: deputies=623, linked_civil=606, linked_ballot=13, unlinked=4, double_links=0, speeches_all=94690, speeches_civil=92805, speeches_ballot=1565, speeches_unlinked=320, base_pairs_all_towns=21071, base_pairs_exploration=10547, mean_base_towns_per_deputy=19.14, pair_years=42188, pair_years_spoke=37604, shock_known=42172, shock_true=5724, town_years_null_shock=4, authors=678, authors_linked=557, authors_no_deputy=5, senators=68, ambiguous=19, unmatched=48, money_share=0.9132, t1_unlinked_cpfs=0; 2018: deputies=613, linked_civil=591, linked_ballot=16, unlinked=6, double_links=0, speeches_all=68157, speeches_civil=66029, speeches_ballot=1835, speeches_unlinked=293, base_pairs_all_towns=19133, base_pairs_exploration=9581, mean_base_towns_per_deputy=18.25, pair_years=38324, pair_years_spoke=30299, shock_known=38316, shock_true=4838, town_years_null_shock=4, authors=655, authors_linked=532, authors_no_deputy=3, senators=71, ambiguous=22, unmatched=49, money_share=0.9114, t1_unlinked_cpfs=0; 2022: deputies=648, linked_civil=627, linked_ballot=14, unlinked=7, double_links=0, speeches_all=27698, speeches_civil=27145, speeches_ballot=344, speeches_unlinked=209, base_pairs_all_towns=17872, base_pairs_exploration=8920, mean_base_towns_per_deputy=16.74, pair_years=17840, pair_years_spoke=14253, shock_known=17832, shock_true=3531, town_years_null_shock=2, authors=647, authors_linked=556, authors_no_deputy=4, senators=63, ambiguous=1, unmatched=24, money_share=0.9226, t1_unlinked_cpfs=0; pre-period 2011-2014: legislature-54 deputies=671, linked to a 2014 candidacy=455, pairs=7489, pair_years=29956, with spoke=26370; recipient rows with no municipality=2015:6,2016:67,2017:32,2018:44,2019:156,2020:195,2021:229,2022:279,2023:193,2024:325,2025:324,2026:2791; unmatched=2015:40,2016:169,2017:356,2018:256,2019:134,2020:111,2021:85,2022:59,2023:79,2024:75,2025:187,2026:158; amendment rows without code=17810",
+  "inputs": [
+    "data/raw/tse/general/2026-11-16/_MANIFEST.json",
+    "data/raw/camara/deputies/2026-11-19/_MANIFEST.json",
+    "data/raw/camara/speeches/leg54/2026-12-07/_MANIFEST.json",
+    "data/raw/camara/speeches/leg55/2026-12-07/_MANIFEST.json",
+    "data/raw/camara/speeches/leg56/2026-12-07/_MANIFEST.json",
+    "data/raw/camara/speeches/leg57/2026-12-07/_MANIFEST.json",
+    "data/derived/camara_speech_towns/2000447c4b678222/_MANIFEST.json",
+    "data/raw/cgu/amendments/2026-11-16/_MANIFEST.json",
+    "data/derived/rain_exposure/38cf32cb2cceabf5/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json",
+    "data/raw/ibge/municipalities/2026-11-02/_MANIFEST.json"
+  ]
+}
