@@ -1,7 +1,7 @@
 ---
 id: "0042"
 title: "Is allied towns' extra Pix paid in the deputy's own election year? The close-race jump in election-year minus prior-year Pix, cycles B and C (post hoc)"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; post-hoc slot
+status: done
 idea: "0044"
 owner: gabrielsgaspar
 created: 2026-12-08
