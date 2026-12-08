@@ -1,0 +1,23 @@
+{
+  "dataset": "deputy_base_rp9",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/deputy_base_rp9/5134205dba113bfd/",
+  "created_at": "2026-12-08T03:03:33.255931+00:00",
+  "code_commit": "9115f72c5e0d5f0eee0cc48dab0e0571365f9f7c",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/deputy_base_rp9/5134205dba113bfd/pair_years.parquet",
+      "sha256": "ce11d44a317231e60577beb8e6f58b23c4c42978461f0479b2684bb6b27264cf",
+      "bytes": 801594
+    }
+  ],
+  "notes": "pairs=9581, deputies=525, pair_years=2019:9581/2020:9581/2021:9581/2022:9581/2023:9581; pair_years_spoke=2019:8335/2020:7452/2021:7316/2022:7196/2023:5067; null_shock=2019:2/2020:2/2021:2/2022:2/2023:2; author_linked_rows=43520; rp9_gov_any=2019:0/2020:2504/2021:3314/2022:3779/2023:4715; rp9_all_any=2019:0/2020:4117/2021:4544/2022:4146/2023:4880; towns_rp9_gov_any_2020_2023=2024; self_check_disagreements spoke=0, mentions=0, shock=0",
+  "inputs": [
+    "data/derived/deputy_base_panel/faff4c7370835611/_MANIFEST.json",
+    "data/derived/rp9_panel/dd57a3323046c303/_MANIFEST.json",
+    "data/derived/camara_speech_towns/2000447c4b678222/_MANIFEST.json",
+    "data/derived/rain_exposure/38cf32cb2cceabf5/_MANIFEST.json"
+  ]
+}
