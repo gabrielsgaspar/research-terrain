@@ -1,7 +1,7 @@
 ---
 id: "0039"
 title: "Claiming the secret budget: do federal deputies name the base towns whose town hall got rapporteur (RP9) money?"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; slot freed by campaign 0037's close-out (#933)
+status: done    # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; slot freed by campaign 0037's close-out (#933)
 idea: "0040"
 owner: gabrielsgaspar
 created: 2026-12-08
