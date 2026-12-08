@@ -1,0 +1,25 @@
+{
+  "dataset": "amendments_monthly_2024",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/amendments_monthly_2024/1aead8985a6a4ca4/",
+  "created_at": "2026-12-08T09:23:56.148325+00:00",
+  "code_commit": "9f40327c945bfcdf7829c8065ad2bc9cb780ce29",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/amendments_monthly_2024/1aead8985a6a4ca4/monthly_B.parquet",
+      "sha256": "f03b12b98c1b2f70d154333db9bb6df66776dda7d4da72e6ce882b526e247e03",
+      "bytes": 167295
+    }
+  ],
+  "notes": "B: rows=898701, panel_rows=12830, months=70 (2019-01..2024-10), deputy_authors=530, money_share=0.9258; B_rows_with_payments=9728, rows_without_payments=888973; B_payment_rows_by_budget_year=2015:93,2016:472,2017:1164,2018:1231,2019:1293,2020:1308,2021:1397,2022:1717,2023:1673,2024:504; B_floored_to_zero=amend_total:21,amend_pix:0; amendment_codes_with_several_years=0, amendment_rows_without_code=17810; dropped_recipient_rows_no_municipality=2019:156,2020:195,2021:229,2022:279,2023:193,2024:256; dropped_recipient_rows_unmatched=2019:134,2020:111,2021:85,2022:59,2023:79,2024:32; placeholder_recipient_rows=2019:155,2020:195,2021:224,2022:277,2023:192,2024:256; placeholder_recipient_value_brl=2019:3018904.12,2020:5409931.59,2021:6916628.77,2022:6876172.83,2023:5804889.17,2024:2952060.88; placeholder_recipient_value_share=2019:0.0004,2020:0.0006,2021:0.0007,2022:0.0006,2023:0.0003,2024:0.0002; top_unmatched_recipients_2019=(empty)/INVALIDO:60, MG/BRASOPOLIS:10, SP/EMBU:6, BA/MUQUEM DE SAO FRANCISCO:5, MG/BARAO DE MONTE ALTO:5, SE/GRACHO CARDOSO:5, PA/SANTA ISABEL DO PARA:4, RJ/TRAJANO DE MORAIS:4, RN/OLHODAGUA DO BORGES:4, SP/BIRITIBAMIRIM:4; top_unmatched_recipients_2020=SP/EMBU:21, MG/BARAO DE MONTE ALTO:10, RN/AUGUSTO SEVERO:10, MG/DONA EUSEBIA:9, MT/POXOREO:6, SE/AMPARO DE SAO FRANCISCO:6, PA/SANTA ISABEL DO PARA:5, RN/OLHODAGUA DO BORGES:5, PA/ELDORADO DOS CARAJAS:4, TO/FORTALEZA DO TABOCAO:4; top_unmatched_recipients_2021=SP/EMBU:14, MG/DONA EUSEBIA:8, PA/ELDORADO DOS CARAJAS:7, PA/SANTA ISABEL DO PARA:6, RN/AUGUSTO SEVERO:6, CE/ITAPAGE:5, SP/BIRITIBAMIRIM:5, TO/FORTALEZA DO TABOCAO:5, MT/POXOREO:3, MT/SANTO ANTONIO DO LEVERGER:3; top_unmatched_recipients_2022=SP/EMBU:9, PE/IGUARACI:6, SP/BIRITIBAMIRIM:6, PA/SANTA ISABEL DO PARA:5, RN/AUGUSTO SEVERO:4, MG/DONA EUSEBIA:3, MT/POXOREO:3, MT/SANTO ANTONIO DO LEVERGER:3, CE/ITAPAGE:2, MG/SAO THOME DAS LETRAS:2; top_unmatched_recipients_2023=MT/POXOREO:9, MG/BARAO DE MONTE ALTO:6, SP/BIRITIBAMIRIM:6, SP/EMBU:6, PA/ELDORADO DOS CARAJAS:5, PE/IGUARACI:5, MG/BRASOPOLIS:4, MG/SAO THOME DAS LETRAS:4, SE/AMPARO DE SAO FRANCISCO:4, SE/GRACHO CARDOSO:3; top_unmatched_recipients_2024=RN/PRESIDENTE JUSCELINO:4, CE/ITAPAGE:3, MG/BARAO DE MONTE ALTO:3, MT/SANTO ANTONIO DO LEVERGER:3, MG/BRASOPOLIS:2, PA/SANTA ISABEL DO PARA:2, SP/EMBU:2, SP/SAO LUIS DO PARAITINGA:2, BA/SANTA TERESINHA:1, MG/DONA EUSEBIA:1; first_payment_month=2014-06, last=2026-11",
+  "inputs": [
+    "data/raw/tse/general/2026-11-16/_MANIFEST.json",
+    "data/raw/cgu/amendments/2026-11-16/_MANIFEST.json",
+    "data/derived/tse_results/6f2af3d28c84af90/_MANIFEST.json",
+    "data/derived/tse_candidates/73af2aca241094a0/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json",
+    "data/raw/camara/deputies/2026-11-19/_MANIFEST.json"
+  ]
+}
