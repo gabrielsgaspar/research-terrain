@@ -1,0 +1,117 @@
+{
+  "coverage": {
+    "by_year": {
+      "2019": {
+        "rows": 2771,
+        "shocked": 173
+      },
+      "2020": {
+        "rows": 2776,
+        "shocked": 283
+      },
+      "2021": {
+        "rows": 2778,
+        "shocked": 423
+      },
+      "2022": {
+        "rows": 2775,
+        "shocked": 462
+      },
+      "2023": {
+        "rows": 2776,
+        "shocked": 641
+      },
+      "2024": {
+        "rows": 2773,
+        "shocked": 319
+      }
+    },
+    "cells": 156,
+    "cells_no_variation": 36,
+    "ext_lag_rows": 2207,
+    "fit_rows": 16649,
+    "left_out": {
+      "function_null": 0,
+      "no_population": 0,
+      "no_shock": 0,
+      "not_declared": 49
+    },
+    "rows": 16649,
+    "rows_in_those_cells": 3342,
+    "shocked_rows": 2301,
+    "towns": 2781
+  },
+  "estimates": {
+    "finite": true
+  },
+  "placebo": {
+    "b": 0.00032674910891920226,
+    "b_lead2": -0.0027054800796350435,
+    "left_out": {
+      "function_null": 0,
+      "no_population": 0,
+      "no_shock": 0,
+      "not_declared": 413
+    },
+    "n_rows": 16285,
+    "n_towns": 2780,
+    "negative_sums": 0,
+    "p_state": 0.9891807953642049,
+    "p_town": 0.9871138722770914,
+    "se_lead2_town": 0.019243397201938447,
+    "se_state": 0.0238563077023662,
+    "se_town": 0.02022898447648543,
+    "shocked_rows": 1828,
+    "validity_fail": 0
+  },
+  "power": {
+    "limit": 0.0762,
+    "margin": 0.7013166738478877,
+    "mde": 0.06683547901770369,
+    "powered": 1,
+    "se": 0.0238563077023662,
+    "se_state": 0.0238563077023662,
+    "se_town": 0.02022898447648543,
+    "smallest_effect": 0.0953
+  },
+  "reporting": {
+    "not_shocked": {
+      "declared_share": 0.9973585430279438,
+      "rows": 14386
+    },
+    "shocked": {
+      "declared_share": 0.9978317432784042,
+      "rows": 2306
+    }
+  },
+  "shock": {
+    "rule": "ext = 1 if some month of the calendar year has precip_mm strictly above the town's p99 of its 1981-2010 monthly totals (linear percentile); null for a town with a null or missing month",
+    "share_by_year": {
+      "2012": 0.05787203450754853,
+      "2013": 0.16211358734723222,
+      "2014": 0.10783608914450037,
+      "2015": 0.1261682242990654,
+      "2016": 0.13191948238677212,
+      "2017": 0.1488138030194105,
+      "2018": 0.08159597411933861,
+      "2019": 0.0625449317038102,
+      "2020": 0.101725377426312,
+      "2021": 0.1520488856937455,
+      "2022": 0.1667864845434939,
+      "2023": 0.23076923076923078,
+      "2024": 0.11502516175413371
+    },
+    "towns": 2783,
+    "towns_no_shock": 1
+  },
+  "years": {
+    "placebo": [
+      2013,
+      2018
+    ],
+    "test": [
+      2019,
+      2024
+    ]
+  }
+}
