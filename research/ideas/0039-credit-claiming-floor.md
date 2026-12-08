@@ -165,7 +165,7 @@ secondary describes whether the move to direct transfers changed claiming.
   counts (MDE 0.170 of the base rate against 0.25). Needs the shared owner
   build before a campaign.
 - 2026-12-08: exploring. Campaign 0038 (`research/campaigns/0038-credit-claiming/`)
-  starts when the planner activates it.
+  starts when this pull request merges.
 
 ## Log
 

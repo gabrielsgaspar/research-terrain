@@ -1,7 +1,7 @@
 ---
 id: "0038"
 title: "Credit claiming on the floor: do federal deputies name the base towns their amendment money reaches?"
-status: draft            # the planner activates it; decided under Gabriel's delegation of 2026-12-03 (extended 2026-12-05)
+status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; third slot (0036, 0037 active)
 idea: "0039"
 owner: gabrielsgaspar
 created: 2026-12-08
@@ -117,6 +117,10 @@ criteria. Exploration half only (decisions 0001 and 0011).
 main run have not run, and no 2015-2024 mention has been read by anyone
 when this file is written (2026-12-08).
 
+**Active:** set by the planner on 2026-12-08 under Gabriel's delegation
+of 2026-12-07, in the third active slot (campaigns 0036 and 0037 are
+active). The build's record PR #920 merges first.
+
 ## Already known
 
 Repository: idea 0035 (campaign 0036) uses the same panel and outcome with
@@ -158,7 +162,9 @@ Paper 2 dossier (`research/papers/deputies-and-their-bases.md`, section
   `mention` on the payment in t, t + 1 and t - 1 and the rain shock, pair
   and deputy-year fixed effects, two-way clustered. Reported only: the
   count form, reais per t0 valid vote, the model without the lag on all
-  years, and the Pix-against-tied split (descriptive).
+  years, the primary model with the town-year count of other actors'
+  payments as a control (a reported check, no kill rule), and the
+  Pix-against-tied split (descriptive).
 - **s4** (run): dies if the realised MDE is above 25% of the base rate,
   if the 95% upper bound is below 25% of the base rate (a precise null),
   if the lead term is at least as large as the payment term, or if a
@@ -176,14 +182,31 @@ any outcome): it is missing in the first year of the 2018 and 2022 terms
 (2019 and 2023), so the primary model, which holds the lag as the idea
 asks ("lead (t+1) and lag (t-1) payment terms in the same model"), runs
 on 2016-2018, 2020-2022 and 2024. The model without the lag on all nine
-years is reported beside it. Three parts of the idea are not covered: the
-reais-per-inhabitant form uses reais per t0 valid vote instead (no
-population column; pair fixed effects absorb a fixed town size either
-way); the town-government-recipient row and the co-partisan mayor split
-are not run (the panel has no recipient type and no deputy party). All
-three are reported-only rows in the idea; none is a kill rule input. A
-build that adds them would change the panel under the active campaign
-0036, so it is left for a later owner build.
+years is reported beside it.
+
+Declared in the idea, not run, or run with a stand-in (all three are
+reported-only rows of the idea; none is a kill-rule input):
+
+- **Co-partisan mayor split: declared in the idea, not run: the panel has
+  no deputy party; set before any outcome was read.**
+- **Town-government-recipient row: declared in the idea, not run: the
+  panel has no recipient type; set before any outcome was read.**
+- **Reais per inhabitant: run with reais per t0 valid vote as the declared
+  stand-in (the panel has no population column; pair fixed effects absorb
+  a fixed town size either way); set before any outcome was read.**
+
+A build that adds the missing columns would change the panel under the
+active campaign 0036, so it is left for a later owner build.
+
+**Other actors' money (reported check, no kill rule).** The treatment is
+the deputy's own money. Senators and deputies who no longer sit also pay
+individual amendments into the same towns (see the profile below), and a
+town-year with much outside money may bring both the deputy's payment and
+talk about the town. s3 re-runs the primary model with
+`other_authors`, the number of other individual-amendment authors who
+paid anything to the town that year (all authors in `cgu_amendments`,
+less the deputy's own), as a control. It is reported beside the primary
+model and no rule reads it.
 
 ## Kill rules and why
 
@@ -205,12 +228,17 @@ mention, mention count, deputy-year speech flag or vote read):
   0.985 / 0.947; 2016 0.916 / 0.923; 2017 0.920 / 0.921; 2018 0.927 /
   0.919; 2019 0.950 / 0.948; 2020 0.933 / 0.939; 2021 0.927 / 0.929;
   2022 0.910 / 0.920; 2023 0.941 / 0.925; 2024 0.939 / 0.932. Every year
-  is above the brief's 80% and the idea's 85% (reais). Of **all**
-  individual payments to those towns in a year, the same linked share is
-  0.39-0.73 of reais in 2016-2024: the rest is senators' money (4-16% of
-  reais) and money paid out by authors of an earlier legislature who do
-  not sit in the term (most of 2016, 2019 and 2023), which has no
-  deputy-term pair to be a treatment of.
+  is above the brief's 80% and the idea's 85% (reais). **The link rules
+  read against this pool (decided by the planner under Gabriel's
+  delegation of 2026-12-07):** the treatment is the deputy's own money,
+  so senators' money and the money of deputies who no longer sit belong
+  to other actors and are not mismeasured treatment.
+- Descriptive only, no rule reads it: of **all** individual payments to
+  those towns in a year, the same linked share is 0.39-0.73 of reais in
+  2016-2024. The rest is senators' money (4-16% of reais) and money paid
+  out by authors of an earlier legislature who do not sit in the term
+  (most of 2016, 2019 and 2023), which has no deputy-term pair to be a
+  treatment of. s3's `other_authors` control covers it.
 - `link.parquet` `money_share` (all towns, same pool): 0.9132, 0.9114 and
   0.9226 for the 2014, 2018 and 2022 terms. k3's bar is 0.85.
 - Deputies with an exploration-half base whose author is linked: 495 of
@@ -287,11 +315,12 @@ Sized from campaign 0036's gate and main pair (the same panel and shape).
   steps; no build.
 - `max_model_jobs` 12: 5 for each explore task (plan, build, a fix round,
   review, one spare), 2 spare.
-- `end_by` 2026-12-29: 21 days, room to wait for a free active slot (the
-  campaign starts as draft) and for #920 to merge.
+- `end_by` 2026-12-29: 21 days, ample for four steps and for #920 to
+  merge first.
 
 Forks: none. Idea 0039 lists no variants; the count form, the reais form,
-the all-years model and the Pix split are reported in s3 instead.
+the all-years model, the other-actors check and the Pix split are
+reported in s3 instead.
 
 ## New data
 
@@ -299,14 +328,18 @@ None. `deputy_base_panel` (exploration half; contract
 `data/contracts/deputy_base_panel.md`) was built for campaign 0036 (run
 47948114889, record PR #920) and holds every column the primary model
 needs. It holds the Câmara's numeric deputy id of public officials and no
-name, CPF or author code.
+name, CPF or author code. For the reported other-actors check, s3 also
+reads `cgu_amendments` (`EmendasParlamentares.zip`) and `municipalities`,
+both already in the bucket; author codes and names stay in memory and
+only a count per town and year is used.
 
 ## What would change the plan
 
 - **s2 k1 met:** payments cluster more within pairs and deputy-years on
   the real speech rows than the profile shows (F above about 2.2 at k1's
-  rows, against 1.70 in the profile). Redesign: the model without the lag on all nine years (MDE about
-  0.163 in the profile) as a new campaign.
+  rows, against 1.70 in the profile). Redesign: the model without the
+  lag on all nine years (MDE about 0.163 in the profile) as a new
+  campaign.
 - **s2 k2 or k3 met:** the author link failed for a term; the link rule of
   `amendments_panel` would need work before any money-on-speech design.
 - **s4 k2 met (precise null):** deputies do not claim on the floor;
@@ -329,17 +362,32 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, extended
   clustering, the 25% bar and the three kill criteria (g1, g2 and the
   result rule), all as fixed in idea 0039 on 2026-12-07;
 - reuse of `deputy_base_panel` with no new build; a gate step (g1 on the
-  real rows, the author link, finite) then the main run; no forks; status
-  `draft` (the planner activates the campaign); step 0 (the link share by
-  year and the power inputs on the built panel) before filing, with a stop
-  if the linked money share was under 80% in any year or the MDE above
-  0.25.
+  real rows, the author link, finite) then the main run; no forks; step 0
+  (the link share by year and the power inputs on the built panel) before
+  filing, with a stop if the linked money share was under 80% in any year
+  or the MDE above 0.25.
+
+Decided by the planner on 2026-12-08 under Gabriel's delegation of
+2026-12-07 (message on PR #921):
+
+- the link rules read against the sitting deputies' individual payments
+  (senators' and departed deputies' money is other actors', not
+  mismeasured treatment); the all-payments share is a descriptive line;
+- the other-actors control as a reported check, no kill rule;
+- the co-partisan and town-government rows declared in the idea, not run,
+  and reais per t0 valid vote as the declared stand-in for reais per
+  inhabitant, all set before any outcome was read;
+- status `active`, set by the planner on 2026-12-08 under Gabriel's
+  delegation of 2026-12-07: this campaign takes the third active slot
+  (campaigns 0036 and 0037 are active); it is not post hoc and needs no
+  new data. The planner merges #920 before this pull request.
 
 Suggested by the designer (w-claimcamp), within the brief:
 
 - the step-0 denominator: the term's sitting deputies' individual
   payments, senators' excluded (the `money_share` pool), not all
-  individual payments to the towns (see the profile);
+  individual payments to the towns (see the profile); accepted by the
+  planner (above);
 - the lag from the pair's previous-year row and the primary rows that
   follow from it (2019 and 2023 out), with the all-years model reported;
 - N of k1 restricted to the primary rows (stricter); `power_strict` as a
@@ -350,7 +398,9 @@ Suggested by the designer (w-claimcamp), within the brief:
   lead rule (s4 k3) from the idea's third criterion, with the larger of
   two clustered SEs;
 - reais per t0 valid vote for reais per inhabitant; the co-partisan and
-  town-government rows left out;
+  town-government rows left out (accepted by the planner, above);
+- `other_authors` (distinct other authors paying the town that year) as
+  the count for the other-actors check;
 - `self_repair: false` (no pipeline step), the budget and `end_by` 21
   days.
 
