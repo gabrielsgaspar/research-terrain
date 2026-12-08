@@ -1,0 +1,25 @@
+{
+  "dataset": "deputy_t1_status",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/deputy_t1_status/cd734cc25f06148f/",
+  "created_at": "2026-12-08T13:36:33.984085+00:00",
+  "code_commit": "07e479435ed5162cbf1eabc12c488fd7938a5d2e",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/deputy_t1_status/cd734cc25f06148f/deputy_t1_status.parquet",
+      "sha256": "9152e9976627f96ffd9670065894823ae1138705be88b8163ba617f007803c86",
+      "bytes": 10417
+    }
+  ],
+  "notes": "2014: deputies=623, linked_t0=619, double_links=0, elected_t0=510, t1_unlinked=4, t1_unlinked_cpf=0, ran_t1=436, won_t1=250, lost_t1=186, ran_t1_other_office=95, other_office_not_ran_t1=94; 2018: deputies=613, linked_t0=607, double_links=0, elected_t0=504, t1_unlinked=6, t1_unlinked_cpf=0, ran_t1=482, won_t1=296, lost_t1=186, ran_t1_other_office=62, other_office_not_ran_t1=62; 2022: deputies=648, linked_t0=641, double_links=0, elected_t0=507, t1_unlinked=7, t1_unlinked_cpf=0, ran_t1=484, won_t1=302, lost_t1=182, ran_t1_other_office=75, other_office_not_ran_t1=75",
+  "inputs": [
+    "data/raw/tse/general/2026-11-16/_MANIFEST.json",
+    "data/raw/camara/deputies/2026-11-19/_MANIFEST.json",
+    "data/raw/camara/speeches/leg55/2026-12-07/_MANIFEST.json",
+    "data/raw/camara/speeches/leg56/2026-12-07/_MANIFEST.json",
+    "data/raw/camara/speeches/leg57/2026-12-07/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ]
+}
