@@ -136,7 +136,7 @@ None. The campaign had no block, fix round, retry or repair.
 
 ## Suggested next variants (not run)
 
-- A sponsor-level treatment (the deputy's own RP9 request reaching the base town), only for the 2022 budget from the CMO list described in the idea's redesign check. That check found its MDE (0.265 to 0.358 of the base rate) above 0.25, so it would need a different design first.
+- A sponsor-level treatment (the deputy's own RP9 request reaching the base town), only for the 2022 budget from the CMO list described in the idea's redesign check. The idea's redesign check found its minimum detectable effect above the 0.25 share limit, so it would need a different design first.
 - The count form of mention, which the main run reports only. It was not powered as a primary test, so it would need its own power check first.
 
 These are suggestions and were not run.
