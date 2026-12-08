@@ -116,7 +116,8 @@ source for this section.
   The design was fixed before any outcome was read (decision 0017), and
   the test is run once on a sealed half.
 - **The alliance premium in the instrument, not only the amount.** That
-  allied towns get more amendment money is known (Baião and Couto 2017);
+  allied (co-partisan) towns get more amendment money is known (Baião and
+  Couto 2017);
   a close-race estimate of which instrument the money comes in (Pix
   against tied transfers) was not found
   (`research/ideas/0038-pix-allies-instrument.md`, "Literature and what is
@@ -124,14 +125,16 @@ source for this section.
 
 **What is not new.**
 
-- The curse and its size: Klašnja and Titiunik (2017); de Magalhães (2015)
-  shows cohort swings before 2016 (a strong advantage for the 2004 cohort
-  in 2008, abstract); Araújo et al. (2020) show the disadvantage falling
-  to 2008 and growing in 2012 and 2016; De Magalhães, Gemignani and
+- The curse and its size: Klašnja and Titiunik (2017); de Magalhães (2012
+  working paper, published 2015) shows cohort swings before 2016 (a strong
+  advantage for the 2004 cohort in 2008, working-paper abstract); Araújo
+  Júnior and Pires (2020) show the disadvantage falling to 2008 and
+  growing in 2012 and 2016; De Magalhães, Gemignani and
   Hirvonen (2025) find no advantage for mayors, 1998-2014.
 - The 2016 cohort's null at its 2020 re-run: Ballester Molina and Mazza
-  (2023) find a slight, non-significant disadvantage and no interaction
-  with Covid cases or deaths.
+  (2023) find a slight disadvantage, not significant at the optimal
+  bandwidth without covariates (significant at a 5% bandwidth and with
+  covariates), and no interaction with Covid cases or deaths.
 - That money paid to towns helps incumbents: formula transfers at
   population thresholds (Brollo, Nannicini, Perotti and Tabellini 2013;
   Litschig and Morrison 2013; Passos 2019), oil royalties (Monteiro and
@@ -161,10 +164,10 @@ shows budget power caused the reversal.
 
 ## 3. Institutional background
 
-Terms below are as stated in the repository's records. Before
-submission they must be checked against the constitutional texts and the
-TSE's rules (the dossier's own to-do, `research/papers/budget-power-incumbency.md`,
-section 7).
+Terms below were checked against the constitutional texts, the laws
+and the Supreme Court's decisions on 2026-12-08 (appendix "Fact check
+(2026-12-08)"), as the dossier's own to-do asked
+(`research/papers/budget-power-incumbency.md`, section 7).
 
 ### 3.1 Municipal elections
 
@@ -202,10 +205,11 @@ matter here.
 - **Individual amendments, mandatory since EC 86/2015.** Each legislator
   directs a fixed yearly quota to projects and places of her choice, and
   the executive must pay them. EC 126/2022 raised the quota from 1.2% to
-  2% of net current revenue (`research/ideas/0028-pix-label.md`). Before
-  2015 the executive chose which amendments to pay, and used payment to
-  reward loyalty (Baião et al. 2018; Bonfim et al. 2023, as cited in
-  `research/papers/deputies-and-their-bases.md`).
+  2% of net current revenue, half to health in both cases (EC 86/2015,
+  EC 126/2022; `research/ideas/0028-pix-label.md`). Before 2015 the
+  executive chose which amendments to pay, and favoured coalition members
+  and ministers' co-partisans (Baião et al. 2018; Bonfim et al. 2023, as
+  cited in `research/papers/deputies-and-their-bases.md`).
 - **Bench amendments, mandatory since EC 100/2019.** Each state's
   delegation directs a shared quota.
 - **Pix transfers (transferências especiais), EC 105/2019, paid from
@@ -214,9 +218,11 @@ matter here.
   sign; at least 70% must go to capital spending
   (`research/papers/budget-power-incumbency.md`, section 1). Until 2024
   towns did not have to file a plan of what they would buy. The Supreme
-  Court then required work plans in Transferegov (1 August 2024, ADI 7688
-  joined to ADPF 854) and, from 2025, a prior plan and a dedicated bank
-  account; transfers of 2020-2024 got 60 days to file plans
+  Court then required work plans in Transferegov and a dedicated bank
+  account (1 August 2024, ADI 7688, confirmed by the plenary on 16 August
+  2024); from 2025 the plan must be approved before any transfer, and
+  transfers of 2024 and earlier got 60 days to file plans (2 December
+  2024, ADPF 854 with ADIs 7688, 7695 and 7697)
   (`research/ideas/0016-strategic-vagueness.md`, rows 1 and 3). Most plans
   for 2020-2024 were therefore filed after the fact ("Legado ADPF 854"),
   so a plan says what was declared, not what was bought
@@ -224,7 +230,9 @@ matter here.
 - **Rapporteur amendments (RP9), budget years 2020-2022.** Large sums
   allocated through the budget rapporteur, with no public author at the
   time (the "secret budget",
-  `research/ideas/0040-claiming-the-secret-budget.md`). Only 22% of RP9
+  `research/ideas/0040-claiming-the-secret-budget.md`). The Supreme Court
+  struck RP9 down on 19 December 2022 (ADPFs 850, 851, 854 and 1014) and
+  ordered its 2020-2022 data published. Only 22% of RP9
   paid went to town governments; 48-73% of RP9 paid in 2020-2022 went to
   recipients in the Federal District (banks, Caixa, federal bodies) that
   name no town (`research/papers/budget-power-incumbency.md`, section 3,
@@ -347,7 +355,9 @@ frozen in `src/terrain/registered/r0012/`; PR #836, section 3):
 In a close race the narrow loser's party stands for what the narrow
 winner's party would have done had it lost. The bandwidth and kernel are
 Klašnja and Titiunik's (triangular, 13.55 points of margin, MSE-optimal in
-their sample), stated in the idea before any outcome was read
+their sample; 13.55 is the bandwidth of their covariate-adjusted
+incumbent-party estimate, supplementary Table S5), stated in the idea
+before any outcome was read
 (`research/ideas/0012-incumbency-curse.md`, "Bandwidth and kernel";
 decision 0017, point 1). No balance test chose them.
 
@@ -569,7 +579,7 @@ section 3). What the exploration half says:
 | Rival | Evidence on main | Status |
 | --- | --- | --- |
 | Pandemic re-run (2020) | It acts on the 2016 cohort, whose re-run was in 2020; R2a 0.0784 (SE 0.0475; MDE 0.133) (`research/explore-runs/0012/46453391050.md`, exploration half). The 2020 cohort re-ran in 2024 with no pandemic. Ballester Molina and Mazza (2023) find no Covid interaction. | Timing points away; cannot be ruled out as a third |
-| Corporate-donation ban, spending caps, 45-day campaign (2016) | The first cohort to re-run under them, 2012, is the most cursed (-0.123) (`research/explore-runs/0012/45252259366.md`, exploration half); caps kept their real value to 2024 (Avis et al. 2022) | Timing points away |
+| Corporate-donation ban, spending caps, 45-day campaign (2016) | The first cohort to re-run under them, 2012, is the most cursed (-0.123) (`research/explore-runs/0012/45252259366.md`, exploration half); caps kept their real value to 2024 (unverified; Avis et al. 2022 study the 2016 caps only) | Timing points away |
 | End of council coalitions (EC 97/2017) | If it acts at the re-run, 2016 and 2020 cohorts are hit alike; 2020 minus 2016 is 0.162 (SE 0.0532; MDE 0.149) (exploration half). Crowding R4 is weak (SE 0.0901) | Ruled out as the whole story only |
 | RP9 paid to town halls | Section 6.2, campaign 0033 | Ruled out as a third (exploration half), 22% coverage |
 | Public campaign fund (FEFC) | First municipal use 2020, much larger in 2024. Fails R-POWER both ways: MDE 0.344 x SD(Y) against 0.065 log points; dose design needs a CV of 1.23 with about 30 party values (`research/ideas/0012-incumbency-curse.md`, "Power pre-check 2026-12-05, W1"). Campaign 0017's fund steps never ran. | **Open; untestable on this design** |
@@ -835,11 +845,15 @@ declares.
    after seeing exploration results. On the confirmation half they are
    fair tests of fixed specifications, but their selection is part of the
    record and must be reported with them.
-9. **Facts to verify.** Klašnja and Titiunik's -0.15 (95% CI -0.21 to
-   -0.10; bandwidth 13.55 points) and the constitutional amendments'
-   terms come from briefs and secondary sources marked "unverified" in the
-   idea file; re-election rates of 49% (2016), 64% (2020) and 82% (2024)
-   are press figures, unverified (`research/ideas/0012-incumbency-curse.md`).
+9. **Facts checked, and what is still open.** The fact check of
+   2026-12-08 (appendix) confirmed the amendments' terms and Klašnja and
+   Titiunik's effect of about -0.15 (incumbent-party analysis, 2000-2012).
+   The 95% CI -0.21 to -0.10 and the bandwidth 13.55 points in
+   `research/ideas/0012-incumbency-curse.md` belong to their
+   covariate-adjusted estimate, -0.14 (supplementary Table S5); the CI and
+   bandwidth of their main no-covariate estimate were not read. The
+   re-election rates of 49% (2016), 64% (2020) and 82% (2024) are CNM
+   counts as reported by the press.
 
 ---
 
@@ -849,59 +863,68 @@ From the literature scan (`research/papers/budget-power-incumbency-lit-2026-12-0
 and the idea files named; "(abstract)" means only the abstract was read
 there.
 
-- Araújo et al. (2020). "A vantagem do incumbente nas eleições municipais
-  e estaduais brasileiras: um estudo de 2000 a 2018." *Revista do Serviço
-  Público* (abstract).
-- Anderson, M. and Magruder, J. (2017). Split-sample strategies for
-  avoiding false discoveries (cited in decision 0001; no URL on record).
+- Araujo Júnior, A. F. de and Pires, T. S. (2020). "A vantagem do
+  incumbente nas eleições municipais e estaduais brasileiras: um estudo de
+  2000 a 2018." *Revista do Serviço Público* 71(1), 69-91.
+  https://revista.enap.gov.br/index.php/RSP/article/view/3992 (abstract)
+- Anderson, M. and Magruder, J. (2017). "Split-Sample Strategies for
+  Avoiding False Discoveries." NBER WP 23544.
+  https://www.nber.org/papers/w23544
 - Avelino Filho, G., Biderman, C. and Desposato, S. (2022). "Sources of
   the Incumbency (Dis)Advantage." *Brazilian Political Science Review*
-  16(1) (abstract).
+  16(1).
+  https://doi.org/10.1590/1981-3821202200010003 (abstract)
 - Avis, E., Ferraz, C., Finan, F. and Varjão, C. (2022). "Money and
   Politics: The Effects of Campaign Spending Limits on Political Entry and
   Competition." *AEJ: Applied* 14(4), 167-199. NBER WP 23508,
   https://www.nber.org/system/files/working_papers/w23508/w23508.pdf
 - Baião, A. and Couto, C. (2017). "A eficácia do pork barrel." *Opinião
-  Pública* 23(3). https://doi.org/10.1590/1807-01912017233714 (abstract)
-- Ballester Molina and Mazza (2023). "Covid-19 & the 2020 Brazilian
+  Pública* 23(3), 714-753. https://doi.org/10.1590/1807-01912017233714
+  (abstract)
+- Ballester Molina, S. and Mazza, M. (2023). "Covid-19 & the 2020 Brazilian
   Municipal Elections." Undergraduate thesis, Universidad de San Andrés.
   https://dspaceapi.live.udesa.edu.ar/server/api/core/bitstreams/fb70de91-3834-41a4-887b-a2d6d4c2405b/content
 - Brollo, F. and Nannicini, T. (2012). "Tying Your Enemy's Hands in Close
-  Races." *American Political Science Review* 106(4) (abstract).
+  Races: The Politics of Federal Transfers in Brazil." *American Political
+  Science Review* 106(4), 742-761 (abstract).
 - Brollo, F., Nannicini, T., Perotti, R. and Tabellini, G. (2013). "The
   Political Resource Curse." *American Economic Review* 103(5),
   1759-1796. https://doi.org/10.1257/aer.103.5.1759
-- Calonico, S., Cattaneo, M. and Titiunik, R. (2014). *Econometrica*
-  82(6) (the bandwidth behind Klašnja and Titiunik's choice; web,
-  unverified).
-- Casais and Wang (2025). "Emendas reelegem um prefeito?" Insper policy
-  paper.
+- Calonico, S., Cattaneo, M. and Titiunik, R. (2014). "Robust
+  Nonparametric Confidence Intervals for Regression-Discontinuity
+  Designs." *Econometrica* 82(6), 2295-2326.
+  https://doi.org/10.3982/ECTA11757 (the bandwidth and robust intervals
+  behind Klašnja and Titiunik's estimates).
+- Casais, B. and Wang, H. (2025). "Emendas reelegem um prefeito?" Insper
+  policy paper.
   https://www.centraldasemendas.info/central-aprendizagem/post/insper---emendas-reelegem-um-prefeito-licSGpCL1supfjJ
-- Chauvin and Tricaud. "Gender and Electoral Incentives: Evidence from
-  Crisis Response." NBER WP 32410.
+- Chauvin, J. P. and Tricaud, C. (2024). "Gender and Electoral
+  Incentives: Evidence from COVID-19 Response." NBER WP 32410.
   https://www.nber.org/system/files/working_papers/w32410/w32410.pdf
 - de Magalhães, L. (2015). "Incumbency Effects in a Comparative
   Perspective: Evidence from Brazilian Mayoral Elections." *Political
-  Analysis*. Working paper: https://ideas.repec.org/p/bri/cmpowp/12-284.html
-  (abstract)
-- De Magalhães, L., Gemignani and Hirvonen (2025). "Political Careers in
+  Analysis* 23(1), 113-126. Earlier working paper, the source of the
+  cohort results cited here: "Incumbency Effects in Brazilian Mayoral
+  Elections: A Regression Discontinuity Design", Bristol CMPO WP 12/284
+  (2012), https://ideas.repec.org/p/bri/cmpowp/12-284.html (abstract)
+- De Magalhães, L., Gemignani, T. and Hirvonen, S. (2025). "Political Careers in
   Brazil: the effect of winning vs. being the runner-up." Bristol DP
   25/803.
   https://www.bristol.ac.uk/efm/media/workingpapers/working_papers/pdffiles/dp25803.pdf
-- "Contextos competitivos fazem diferença? O efeito do fim das coligações
-  proporcionais sobre a fragmentação partidária (2016-2020)." *E-Legis*
-  16(40). https://doi.org/10.51206/elegis.v16i40.839 (abstract)
-- Fafchamps, M. and Labonne, J. (2017). On split samples and
-  pre-registration (cited in decision 0001; no URL on record).
-- Keefer, P. and Khemani, S. (2009). On MPLADS, India. *American Political
-  Science Review* (cited in the dossier; no URL on record).
+- Fafchamps, M. and Labonne, J. (2017). "Using Split Samples to Improve
+  Inference on Causal Effects." *Political Analysis* 25(4), 465-482.
+  https://doi.org/10.1017/pan.2017.22
+- Keefer, P. and Khemani, S. (2009). "When Do Legislators Pass on Pork?
+  The Role of Political Parties in Determining Legislator Effort."
+  *American Political Science Review* 103(1), 99-112 (MPLADS, India).
 - Klašnja, M. and Titiunik, R. (2017). "The Incumbency Curse: Weak
   Parties, Term Limits, and Unfulfilled Accountability." *American
   Political Science Review* 111(1), 129-148.
   https://doi.org/10.1017/S0003055416000575
-- Leal et al. (2025). "Emendas parlamentares destinadas ao Sistema Único
-  de Saúde e a reeleição de prefeitos municipais do Brasil em 2024."
-  *Cadernos de Saúde Pública*.
+- Leal, J. G. R. P., Lima, L. D. de, Bertholini, F. and Silva, A. S. da
+  (2025). "Emendas parlamentares destinadas ao Sistema Único de Saúde e a
+  reeleição de prefeitos municipais do Brasil em 2024." *Cadernos de
+  Saúde Pública* 41(4).
   https://www.scielo.br/j/csp/a/HQTzyt6zxq4RTcMffZY4GQP/?lang=en
   (abstract)
 - Litschig, S. and Morrison, K. (2013). "The Impact of Intergovernmental
@@ -910,13 +933,20 @@ there.
 - Monteiro, J. and Ferraz, C. (2010 draft). "Does Oil Make Leaders
   Unaccountable?" USP TD-E15/2011.
   https://j4.fearp.usp.br/images/pesquisa/Anexos/Publicacoes/Textos_discussao/REC/2011/TD-E15-2011.pdf
-- Passos (2019). "Maiores transferências federais aumentam a
-  probabilidade de reeleição?" *Revista de Desenvolvimento e Políticas
-  Públicas* (abstract).
+- Passos, N. (2019). "Maiores transferências federais aumentam a
+  probabilidade de reeleição? Evidências a partir de regressões de
+  descontinuidade aplicadas a eleições municipais." *Revista de
+  Desenvolvimento e Políticas Públicas* 3(2), 75-88.
+  https://www.redepp.ufv.br/REDEPP/article/download/79/34 (abstract)
 - Schiumerini, L. (2025). *Incumbency Bias: Why Political Office is a
   Blessing and a Curse in Latin America.* Cambridge University Press.
   https://www.cambridge.org/core/product/identifier/9781009636490/type/book
-- Wachsmann (2026). "Democracy on a Budget." FGV EESP working paper.
+- Schaefer, B., Mancuso, W. P. and Krause, S. (2024). "Contextos
+  competitivos fazem diferença? O efeito do fim das coligações
+  proporcionais sobre a fragmentação partidária (2016-2020)." *E-Legis*
+  16(40), 17-32. https://doi.org/10.51206/elegis.v16i40.839 (abstract)
+- Wachsmann, M. (2026). "Democracy on a Budget." FGV EESP working paper,
+  November 2026.
   https://michel.wachsmann.com.br/samples/Democracy_on_a_Budget.pdf
 
 Supreme Court orders on Pix (ADI 7688, ADPF 854), from
@@ -924,6 +954,74 @@ Supreme Court orders on Pix (ADI 7688, ADPF 854), from
 https://noticias.stf.jus.br/postsnoticias/stf-determina-transparencia-nas-emendas-pix-e-da-90-dias-para-auditoria-e-divulgacao-de-valores-recebidos/
 and
 https://noticias.stf.jus.br/postsnoticias/stf-libera-pagamento-de-emendas-parlamentares-condicionado-a-criterios/
+
+## Appendix: Fact check (2026-12-08)
+
+By the worker w-factcheck of the planner run (decided by the planner
+under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Each
+external fact the draft states was checked against a primary source
+(planalto.gov.br, the STF and Congress notes, the publisher or the
+author's PDF). Only factual text was changed; no hypothesis, threshold or
+exploration number. Status: correct; corrected (old -> new); or not
+verified.
+
+| # | Fact | Status | Source |
+| --- | --- | --- | --- |
+| 1 | EC 86/2015: individual amendments mandatory, 1.2% of net current revenue, half to health | correct (half to health added in 3.2) | https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc86.htm |
+| 2 | EC 126/2022: quota 1.2% -> 2% (1.55% deputies, 0.45% senators) | correct | https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc126.htm |
+| 3 | EC 100/2019: bench amendments mandatory (0.8% in 2020, then 1%) | correct | https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc100.htm |
+| 4 | EC 105/2019: Pix to states, DF and towns, no agreement, at least 70% capital spending, in force 2020 | correct | https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc105.htm |
+| 5 | RP9 in budget years 2020-2022; struck down 19 Dec 2022 (ADPFs 850, 851, 854, 1014) | correct (ruling added in 3.2) | https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=499330&ori=1 |
+| 6 | Pix work plans, 1 Aug 2024 | corrected: "ADI 7688 joined to ADPF 854" -> ADI 7688 (plenary 16 Aug 2024), which also ordered the dedicated bank account | https://www2.camara.leg.br/orcamento-da-uniao/estudos/2024/analise-das-principais-decisoes-do-stf-acerca-de-emendas-parlamentares-atualizacao-26-09-24 |
+| 7 | Pix rules from 2025 | corrected: "from 2025, a prior plan and a dedicated bank account; transfers of 2020-2024 got 60 days" -> from 2025 the plan must be approved before transfer; transfers of 2024 and earlier got 60 days (2 Dec 2024) | https://www12.senado.leg.br/orcamento/documentos/estudos/tipos-de-estudos/notas-tecnicas-e-informativos/nota-informativa-decisoes-stf-versao-final.pdf |
+| 8 | EC 97/2017: no coalitions in proportional races from 2020 | correct | https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc97.htm |
+| 9 | Corporate-donation ban (ADI 4650, 17 Sep 2015), first municipal use 2016 | correct | https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=300015 |
+| 10 | Spending caps and 45-day campaign, 2016 (Lei 13.165/2015) | correct (campaign from 15 August) | https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13165.htm |
+| 11 | FEFC (Lei 13.487/2017), first municipal use 2020 | correct | https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13487.htm |
+| 12 | Party federations (Lei 14.208/2021), 2024 first municipal use | correct | https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14208.htm |
+| 13 | Run-off above 200,000 voters (CF art. 29 II) | correct | https://temasselecionados.tse.jus.br/temas-selecionados/apuracao-de-votos-e-eleicoes-extraordinarias/eleicao-majoritaria |
+| 14 | Two consecutive mayoral terms (EC 16/1997) | correct | https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc16.htm |
+| 15 | US earmarks banned 2011, restored for FY2022 | correct | https://www.everycrsreport.com/reports/R46722.html |
+| 16 | Philippine PDAF struck down 2013 (Belgica v. Ochoa, 19 Nov 2013) | correct | https://www.lawphil.net/judjuris/juri2013/nov2013/gr_208566_so_2013.html |
+| 17 | Mayoral candidacies 18,416 (2020), 15,573 (2024) | correct | https://www.camara.leg.br/noticias/1099005-tse-divulga-numero-de-candidatos-nas-eleicoes-municipais-2024 |
+| 18 | Registered parties 35 (2016), 29 (2024) | correct (29 from TSE; 35 from Senado news) | https://www.tse.jus.br/comunicacao/noticias/2024/Dezembro/confira-na-pagina-do-tse-informacoes-sobre-os-29-partidos-registrados |
+| 19 | Re-election of mayors who ran: 49% (2016), 64% (2020), 81-82% (2024) | correct as CNM counts reported by the press (2,461 of 3,006 in 2024) | https://www.cnnbrasil.com.br/eleicoes/reeleicao-de-prefeitos-em-2024-e-a-maior-da-historia-do-brasil-veja-numeros/ |
+| 20 | Spending caps kept their real value to 2024, cited to Avis et al. (2022) | not verified: the paper studies 2016 only; attribution removed | https://www.nber.org/papers/w23508 |
+| 21 | Klašnja and Titiunik (2017), APSR 111(1), 129-148; term limits plus weak parties; local linear, triangular kernel, MSE-optimal bandwidth | correct | https://doi.org/10.1017/S0003055416000575 |
+| 22 | Their party effect about -0.15, elections 2000-2012 | correct (incumbent-party analysis, cohorts 2000-2008; the whole paper covers 1996-2012); by cohort -0.19, -0.09, -0.16 | supplementary appendix, https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003055416000575/resource/name/S0003055416000575sup001.pdf |
+| 23 | "-0.15 (95% CI -0.21 to -0.10; bandwidth 13.55 points)" | corrected: the CI and h = 13.55 belong to the covariate-adjusted estimate, -0.14 (Table S5); sections 5.1 and 9 now say so | same appendix |
+| 24 | CI and bandwidth of their main no-covariate estimate | not verified (main table not read) | - |
+| 25 | de Magalhães (2015) | corrected: *Political Analysis* 23(1), 113-126; the cohort finding is from the 2012 working paper (CMPO 12/284), not the 2015 abstract | https://ideas.repec.org/p/bri/cmpowp/12-284.html |
+| 26 | Araújo et al. (2020) | corrected: Araujo Júnior and Pires (2020), RSP 71(1), 69-91; finding correct | https://revista.enap.gov.br/index.php/RSP/article/view/3992 |
+| 27 | De Magalhães, Gemignani and Hirvonen (2025): no advantage for mayors | correct | https://www.bristol.ac.uk/efm/media/workingpapers/working_papers/pdffiles/dp25803.pdf |
+| 28 | Ballester Molina and Mazza (2023): slight, non-significant disadvantage | corrected: not significant at the optimal bandwidth without covariates; significant at a 5% bandwidth and with covariates | https://dspaceapi.live.udesa.edu.ar/server/api/core/bitstreams/fb70de91-3834-41a4-887b-a2d6d4c2405b/content |
+| 29 | Avelino Filho, Biderman and Desposato (2022), BPSR 16(1) | correct | https://doi.org/10.1590/1981-3821202200010003 |
+| 30 | Schiumerini (2025), CUP book on incumbency bias | correct | https://www.cambridge.org/core/product/identifier/9781009636490/type/book |
+| 31 | Schiumerini: Brazilian mayors had an advantage only in the commodity boom (the basis of "a revenue surge should lift the curse") | not verified: from an interview; the book was not read | https://democracyparadox.com/2025/12/10/luis-schiumerini-on-incumbency-bias/ |
+| 32 | Passos (2019), RDPP 3(2), 75-88 | correct | https://www.redepp.ufv.br/REDEPP/article/download/79/34 |
+| 33 | Calonico, Cattaneo and Titiunik (2014), *Econometrica* 82(6), 2295-2326 | correct | https://doi.org/10.3982/ECTA11757 |
+| 34 | Chauvin and Tricaud, NBER WP 32410 | corrected: title "...Evidence from Crisis Response" -> "...Evidence from COVID-19 Response" (2024) | https://www.nber.org/papers/w32410 |
+| 35 | Brollo, Nannicini, Perotti and Tabellini (2013), AER 103(5), 1759-1796; transfers raise re-election | correct (+4 points for 10% more transfers) | https://doi.org/10.1257/aer.103.5.1759 |
+| 36 | Litschig and Morrison (2013), AEJ: Applied 5(4), 206-240 | correct | https://doi.org/10.1257/app.5.4.206 |
+| 37 | Monteiro and Ferraz, oil royalties and re-election | correct (+16 points in 2000; no advantage from 2004) | https://j4.fearp.usp.br/images/pesquisa/Anexos/Publicacoes/Textos_discussao/REC/2011/TD-E15-2011.pdf |
+| 38 | Avis, Ferraz, Finan and Varjão (2022), AEJ: Applied 14(4), 167-199 | correct | https://www.nber.org/papers/w23508 |
+| 39 | Baião and Couto (2017): allied towns get more amendment money | correct ("allied" = co-partisan mayor; pages 714-753) | https://doi.org/10.1590/1807-01912017233714 |
+| 40 | Brollo and Nannicini (2012), APSR 106(4) | correct (pages 742-761) | https://ideas.repec.org/a/cup/apsrev/v106y2012i04p742-761_00.html |
+| 41 | Leal et al. (2025), CSP: health amendments, positive association with 2024 re-election | correct (CSP 41(4)) | https://www.scielo.br/j/csp/a/HQTzyt6zxq4RTcMffZY4GQP/?lang=en |
+| 42 | Casais and Wang (2025): no direct effect, fewer candidates | correct; "preliminary" not verified (PDF not read) | https://www.centraldasemendas.info/central-aprendizagem/post/insper---emendas-reelegem-um-prefeito-licSGpCL1supfjJ |
+| 43 | Keefer and Khemani (2009), APSR, MPLADS | correct (103(1), 99-112) | https://ideas.repec.org/a/cup/apsrev/v103y2009i01p99-112_09.html |
+| 44 | Anderson and Magruder (2017); Fafchamps and Labonne (2017) | correct (NBER WP 23544; *Political Analysis* 25(4), 465-482) | https://www.nber.org/papers/w23544 |
+| 45 | E-Legis 16(40) on the coalition ban | correct (Schaefer, Mancuso and Krause 2024) | https://e-legis.camara.leg.br/cefor/index.php/e-legis/article/view/839 |
+| 46 | Wachsmann (2026), FGV EESP | correct | https://michel.wachsmann.com.br/samples/Democracy_on_a_Budget.pdf |
+| 47 | Before 2015 the executive "used payment to reward loyalty" (Baião et al. 2018; Bonfim et al. 2023) | corrected -> "favoured coalition members and ministers' co-partisans"; Bonfim et al. question the roll-call bargaining view | https://doi.org/10.1590/0103-335220182502 ; https://doi.org/10.1590/1981-3821202300020001 |
+
+Counts: 36 correct (one with a detail not verified, row 42), 8
+corrected, 3 not verified. The correction that
+matters most for the design: the 13.55-point bandwidth that idea 0012
+copies (h = 0.135) is the bandwidth of Klašnja and Titiunik's
+covariate-adjusted estimate (-0.14), not a verified bandwidth of their
+headline -0.15. The choice of h stays as registered; only its description
+changed.
 
 ## Records this draft rests on
 
