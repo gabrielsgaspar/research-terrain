@@ -2,18 +2,18 @@
   "dataset": "religious_org_panel",
   "stage": "build",
   "status": "created",
-  "gcs_prefix": "data/derived/religious_org_panel/bff7e1e31e0b6931/",
-  "created_at": "2026-12-03T23:57:07.047719+00:00",
-  "code_commit": "0e1aac4cd65001b9fbe58f6c404f12d7f0702a13",
+  "gcs_prefix": "data/derived/religious_org_panel/6b3fae0ce63bd47c/",
+  "created_at": "2026-12-08T13:20:14.645735+00:00",
+  "code_commit": "bacdf6683e5b8e9afb3c1380c6b058329a90469f",
   "sources": [],
   "files": [
     {
-      "path": "data/derived/religious_org_panel/bff7e1e31e0b6931/town_year.parquet",
-      "sha256": "9baa23ced860b9f0b0912774b1a435284306248b3fa07d25beae718924fb0139",
-      "bytes": 406957
+      "path": "data/derived/religious_org_panel/6b3fae0ce63bd47c/town_year.parquet",
+      "sha256": "1dd30b758c39bd07ffa76940a1d5dd31029dd03b4c78ef81594893198e296aba",
+      "bytes": 421132
     },
     {
-      "path": "data/derived/religious_org_panel/bff7e1e31e0b6931/town.parquet",
+      "path": "data/derived/religious_org_panel/6b3fae0ce63bd47c/town.parquet",
       "sha256": "42a7b2033d33591233655176b4dfd4b0d2de4fb573a373af1c95d4126a0d53b0",
       "bytes": 91521
     }
@@ -27,12 +27,12 @@
   ],
   "sealed_files": [
     {
-      "path": "sealed/outcomes/religious_org_panel/bff7e1e31e0b6931/town_year.parquet",
-      "sha256": "d08eef2196c5533eb8c7e634abef8249c29f5f8f4ba606c8855c4ff24c1bd1c0",
-      "bytes": 404144
+      "path": "sealed/outcomes/religious_org_panel/6b3fae0ce63bd47c/town_year.parquet",
+      "sha256": "4bc652694f2ef5993f35409216f18eeb7f5e6b94e9934d4242b0823403872c61",
+      "bytes": 418069
     },
     {
-      "path": "sealed/outcomes/religious_org_panel/bff7e1e31e0b6931/town.parquet",
+      "path": "sealed/outcomes/religious_org_panel/6b3fae0ce63bd47c/town.parquet",
       "sha256": "ce5f47ae66b4ea0282bd0170bc468a1d0d3a05c514928c6ef5d7387b8f96d75b",
       "bytes": 91415
     }
