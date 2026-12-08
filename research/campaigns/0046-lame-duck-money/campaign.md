@@ -211,6 +211,19 @@ the next legislature as substitutes without being elected. So at most
 about 47 of the 273 can be winners read as lost; such errors pull b
 toward zero. The gate writes these counts; no rule reads them.
 
+No data on main gives national t1 elected status by Câmara deputy id
+(checked 2026-12-08 at the planner's request on PR #1016):
+`camara_deputies` (`deputados.csv`) has the first and last legislature but
+no election result, and its `cpf` is empty for legislatures 55-57;
+`camara_speeches` lists who sat in each legislature, substitutes included,
+not who was elected; `tse_general` has `CD_SIT_TOT_TURNO` for every
+candidacy, but only in the raw zips, and the link from a t0 candidacy to
+its t1 candidacy is by CPF inside the `deputy_base_panel` build, which
+writes `elected_t0` for exploration-half pairs only; `tse_candidates` is
+municipal elections only. A national won/lost flag needs a build change
+(a `won_t1` column of `pairs`), outside this campaign (no build). So the
+idea's rule stays and the bound above is reported.
+
 ## Kill rules and why
 
 Power pre-check (idea 0047): smallest effect worth knowing **25% of the
