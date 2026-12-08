@@ -1,9 +1,9 @@
 ---
 id: "0039"
 title: "Credit claiming on the floor: do federal deputies name the base towns their amendment money reaches?"
-status: proposed
+status: exploring
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 datasets:
   - camara_speech_towns
   - camara_speeches
@@ -164,6 +164,8 @@ secondary describes whether the move to direct transfers changed claiming.
 - 2026-12-07: proposed. Power pre-check passes from national treatment-side
   counts (MDE 0.170 of the base rate against 0.25). Needs the shared owner
   build before a campaign.
+- 2026-12-08: exploring. Campaign 0038 (`research/campaigns/0038-credit-claiming/`)
+  starts when the planner activates it.
 
 ## Log
 
