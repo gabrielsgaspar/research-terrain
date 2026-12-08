@@ -16,6 +16,21 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Disasters in the base: deputies do not name base towns more after extreme rain, a precise null on the exploration half (idea 0035, issue #909)
+- Tried: campaign 0036 ran a gate (`research/explore-runs/0035/47956958485.md`)
+  and a main run (`research/explore-runs/0035/47986457836.md`) on the
+  exploration half: whether a federal deputy's speeches name a base town more
+  in a year with extreme rain there, against the same deputy's unshocked base
+  towns, with money and votes as secondary outcomes; 82128 pair-years.
+- Result: the gate survived (MDE share 0.1689 against 0.25). The main run was
+  killed by its precise-null rule: the effect on attention was -0.04668 of the
+  base rate (95% interval -0.1974 to 0.104), p 0.5438, MDE share 0.2153.
+  Money (b 0.006404, SE 0.005288) and votes (0.1158 pp, SE 0.1952 pp) were
+  not significant.
+- Why: a shock year does not change how often a deputy names the town; the
+  design was powered to see a quarter of the base rate.
+- Implication: the idea is recommended `dead`. Nothing here is a finding.
+
 ## 2026-12-08: Credit claiming on the floor: a small positive payment term, killed on power (idea 0039, issue #924)
 - Tried: campaign 0038 ran a gate (`research/explore-runs/0039/47962844695.md`)
   and a main run (`research/explore-runs/0039/47971748030.md`) on the
