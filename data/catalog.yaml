@@ -1181,6 +1181,24 @@ datasets:
       pinned in tests/test_split.py). Built by
       src/terrain/builds/amendments_monthly.py.
 
+  - name: amendments_monthly_2024
+    source: built from tse_general, cgu_amendments, tse_results, tse_candidates, municipalities, camara_deputies and the two exploration lists; exploration half only
+    licence: public (TSE, CGU), as its sources
+    derived: data/derived/amendments_monthly_2024/
+    status: planned
+    contract: data/contracts/amendments_monthly_2024.md
+    notes: >
+      Idea 0043. Cycle B of amendments_monthly (the same panel rows, author
+      link and payment rules) from January 2019 to October 2024, past
+      amendments_monthly's October 2022, with the amendment's budget year
+      (Ano da Emenda) as a column: one row per deputy, municipality, month
+      and budget year paid, and one row with a null budget year for a month
+      without payments. Exploration half only (both exploration lists): rows
+      of other towns are never written anywhere, so there is no sealed line;
+      an owner build adds the confirmation half later. Writes no name, CPF
+      or author code. Does not change amendments_monthly. Built by
+      src/terrain/builds/amendments_monthly_2024.py.
+
   - name: rp9_panel
     source: built from cgu_amendments, municipalities and ibge_population_annual, split by half
     licence: public (CGU, IBGE), as its sources
