@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked (not promising: underpowered as stated); no build 2, no campaign 0029. A pooled all-classes contrast (MDE 0.10) could come back only as a new idea that says its estimand was chosen after seeing these MDEs. Decided by the planner under Gabriel's delegation of 2026-12-07.",
+    "source_date": "2026-12-07",
+    "source_path": "research/ideas/0028-pix-label.md",
+    "target": "01M9AWE6BHBE1ZR32BH9FHME9Y",
+    "to": "parked"
+  },
+  "body_sha256": "fdd90cfc668856094e2796550fed3b9b6a0201a643c9776a64b224d678bff455",
+  "created_at": "2026-12-08T13:10:41.408937Z",
+  "id": "01M9AWE6G0TC5NT1QWJE5H6YN1",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE6BHBE1ZR32BH9FHME9Y"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

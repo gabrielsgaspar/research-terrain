@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0039 (`research/campaigns/0039-claiming-the-secret-budget/`) starts when this pull request merges.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0040-claiming-the-secret-budget.md",
+    "target": "01M9AWE9GRZJ721STJ258F9NYZ",
+    "to": "exploring"
+  },
+  "body_sha256": "1a75a71c5035a14f725b97bb1d2d0c636dfaa4543c00dc66d66c1a63c886357d",
+  "created_at": "2026-12-08T13:10:44.648037Z",
+  "id": "01M9AWE9N8QHMNZNHZ3CEC95E4",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE9GRZJ721STJ258F9NYZ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

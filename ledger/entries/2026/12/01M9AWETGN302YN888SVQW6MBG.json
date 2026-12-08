@@ -1,0 +1,460 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0041-pix-buys-visible-works",
+        "source_path": "research/campaigns/0041-pix-buys-visible-works/ledger.md",
+        "step": "s4",
+        "verdict": "killed"
+      }
+    ],
+    "estimates": {
+      "by_class": {
+        "eventos": {
+          "b0": 0.5316026484383233,
+          "b0_p": 0.005211512484944012,
+          "b0_se": 0.19028890834114773,
+          "b1": 0.8320098819293615,
+          "b1_p": 0.00013840429397296323,
+          "b1_se": 0.21831784506182203,
+          "ci_high": 2.133575251807544,
+          "ci_low": 0.5936498089278252,
+          "n": 13878,
+          "n_fit": 13876,
+          "n_treated": 2453,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 1.3636125303676847,
+          "sum_p": 0.0005182961675478934,
+          "sum_se": 0.3928453387102312,
+          "towns": 2781
+        },
+        "maquinas": {
+          "b0": 0.3101031355198499,
+          "b0_p": 8.32986932957165e-05,
+          "b0_se": 0.07881228157522648,
+          "b1": 0.47547311742521814,
+          "b1_p": 4.8311950840638605e-05,
+          "b1_se": 0.11700651205809749,
+          "ci_high": 1.0454437110892394,
+          "ci_low": 0.5257087948008967,
+          "n": 13878,
+          "n_fit": 13876,
+          "n_treated": 2131,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 0.785576252945068,
+          "sum_p": 3.1239623726292387e-09,
+          "sum_se": 0.13258787311612424,
+          "towns": 2781
+        },
+        "obras": {
+          "b0": 0.6856105089616293,
+          "b0_p": 1.9280905973058283e-13,
+          "b0_se": 0.09323353826499699,
+          "b1": 0.8042058302446287,
+          "b1_p": 7.116929083491735e-10,
+          "b1_se": 0.13047946099510416,
+          "ci_high": 1.842580139538352,
+          "ci_low": 1.137052538874164,
+          "n": 13878,
+          "n_fit": 13876,
+          "n_treated": 6366,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 1.489816339206258,
+          "sum_p": 1.2583593609622587e-16,
+          "sum_se": 0.17998483662561868,
+          "towns": 2781
+        }
+      },
+      "by_period": {
+        "2020_2022": {
+          "b0": 0.6906257234532778,
+          "b0_p": 1.29235645687937e-05,
+          "b0_se": 0.15834972037524137,
+          "b1": 0.7989106830038182,
+          "b1_p": 0.0022908009183459635,
+          "b1_se": 0.2619648260446001,
+          "ci_high": 2.1577974724792894,
+          "ci_low": 0.8212753404349024,
+          "n": 24987,
+          "n_fit": 24984,
+          "n_treated": 4671,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 1.489536406457096,
+          "sum_p": 1.2498351472826983e-05,
+          "sum_se": 0.34095578593392206,
+          "towns": 2779
+        },
+        "2023_2024": {
+          "b0": 0.4999517902381839,
+          "b0_p": 6.55172915867969e-05,
+          "b0_se": 0.12523830166521566,
+          "b1": 0.5947176320490842,
+          "b1_p": 0.0001061791166416188,
+          "b1_se": 0.15343514403354366,
+          "ci_high": 1.5819820341135489,
+          "ci_low": 0.6073568104609873,
+          "n": 16647,
+          "n_fit": 16626,
+          "n_treated": 6279,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 1.0946694222872682,
+          "sum_p": 1.0689028577256749e-05,
+          "sum_se": 0.2486334503216798,
+          "towns": 2778
+        }
+      },
+      "by_year": {
+        "educ_social": {
+          "2020": {
+            "rows": 2776,
+            "treated": 95
+          },
+          "2021": {
+            "rows": 2778,
+            "treated": 194
+          },
+          "2022": {
+            "rows": 2775,
+            "treated": 425
+          },
+          "2023": {
+            "rows": 2776,
+            "treated": 593
+          },
+          "2024": {
+            "rows": 2773,
+            "treated": 670
+          }
+        },
+        "eventos": {
+          "2020": {
+            "rows": 2776,
+            "treated": 112
+          },
+          "2021": {
+            "rows": 2778,
+            "treated": 286
+          },
+          "2022": {
+            "rows": 2775,
+            "treated": 502
+          },
+          "2023": {
+            "rows": 2776,
+            "treated": 715
+          },
+          "2024": {
+            "rows": 2773,
+            "treated": 838
+          }
+        },
+        "maquinas": {
+          "2020": {
+            "rows": 2776,
+            "treated": 90
+          },
+          "2021": {
+            "rows": 2778,
+            "treated": 265
+          },
+          "2022": {
+            "rows": 2775,
+            "treated": 439
+          },
+          "2023": {
+            "rows": 2776,
+            "treated": 593
+          },
+          "2024": {
+            "rows": 2773,
+            "treated": 744
+          }
+        },
+        "obras": {
+          "2020": {
+            "rows": 2776,
+            "treated": 463
+          },
+          "2021": {
+            "rows": 2778,
+            "treated": 1062
+          },
+          "2022": {
+            "rows": 2775,
+            "treated": 1452
+          },
+          "2023": {
+            "rows": 2776,
+            "treated": 1656
+          },
+          "2024": {
+            "rows": 2773,
+            "treated": 1733
+          }
+        },
+        "saude": {
+          "2020": {
+            "rows": 2776,
+            "treated": 84
+          },
+          "2021": {
+            "rows": 2778,
+            "treated": 216
+          },
+          "2022": {
+            "rows": 2775,
+            "treated": 363
+          },
+          "2023": {
+            "rows": 2776,
+            "treated": 564
+          },
+          "2024": {
+            "rows": 2773,
+            "treated": 694
+          }
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "first_term": {
+        "eligible": {
+          "b0": 0.618157349948942,
+          "b0_p": 7.50276820262148e-12,
+          "b0_se": 0.09027178032063365,
+          "b1": 0.7273717513755209,
+          "b1_p": 4.098376199562305e-08,
+          "b1_se": 0.13257338461384624,
+          "ci_high": 1.6914486448730122,
+          "ci_low": 0.9996095577759139,
+          "n": 25566,
+          "n_fit": 25563,
+          "n_treated": 6800,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 1.345529101324463,
+          "sum_p": 2.464960841512275e-14,
+          "sum_se": 0.17649280473955087,
+          "towns": 1707
+        },
+        "not_eligible": {
+          "b0": 0.49999944068635427,
+          "b0_p": 7.061482238900252e-05,
+          "b0_se": 0.1258111955643869,
+          "b1": 0.7514804081455816,
+          "b1_p": 7.897942994552667e-06,
+          "b1_se": 0.16819423864156854,
+          "ci_high": 1.7323113757025514,
+          "ci_low": 0.7706483219613202,
+          "n": 14613,
+          "n_fit": 14610,
+          "n_treated": 3773,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 1.2514798488319359,
+          "sum_p": 3.3736698936485017e-07,
+          "sum_se": 0.24532671358791064,
+          "towns": 977
+        },
+        "towns_unknown": 97
+      },
+      "flypaper": {
+        "b0": 1.5294282617041974,
+        "b0_p": 3.099026877623972e-21,
+        "b0_se": 0.16168451401677925,
+        "b1": 2.114233712375328,
+        "b1_p": 5.6937696732056254e-36,
+        "b1_se": 0.16884807273249905,
+        "bar": 0.5,
+        "ci_high": 4.166783627882563,
+        "ci_low": 3.1205403202764876,
+        "n": 13878,
+        "n_fit": 13876,
+        "n_treated": 8567,
+        "rows_null_lag": 0,
+        "rows_null_y": 0,
+        "sum": 3.6436619740795253,
+        "sum_p": 1.975007642696465e-42,
+        "sum_se": 0.26690370527368756,
+        "towns": 2781
+      },
+      "lead": {
+        "b": 0.20035006053328516,
+        "fail": 0,
+        "n": 33315,
+        "n_fit": 33315,
+        "n_treated": 7635,
+        "p": 0.0019299649525082287,
+        "rows_null_lag": 0,
+        "rows_null_lead": 0,
+        "rows_null_y": 0,
+        "se": 0.06461231035446513,
+        "sum": 1.2886590057089395,
+        "sum_se": 0.18377676113982794,
+        "towns": 2779
+      },
+      "main": {
+        "above_benchmark": 1.1779661008104787,
+        "b0": 0.5906548039283033,
+        "b0_p": 3.3715239451913014e-16,
+        "b0_se": 0.07239095151016993,
+        "b1": 0.7573112968821752,
+        "b1_p": 1.2680175623271903e-13,
+        "b1_se": 0.10220851605368902,
+        "benchmark": 0.17,
+        "ci_high": 1.6233360780460906,
+        "ci_low": 1.0725961235748667,
+        "n": 41634,
+        "n_fit": 41628,
+        "n_treated": 10950,
+        "rows_null_lag": 0,
+        "rows_null_y": 0,
+        "sum": 1.3479661008104786,
+        "sum_p": 8.453965600077115e-22,
+        "sum_se": 0.14049746691041876,
+        "towns": 2781
+      },
+      "power": {
+        "idea_mde": 0.165,
+        "margin": 1.5744625059141801,
+        "mde": 0.39361562647854503,
+        "ratio_to_idea": 2.3855492513851213
+      },
+      "same_year": {
+        "b": 0.6025718527043485,
+        "n": 41634,
+        "n_fit": 41628,
+        "n_treated": 10950,
+        "p": 1.9824479859455226e-16,
+        "rows_null_y": 0,
+        "se": 0.0732775951540056,
+        "towns": 2781
+      },
+      "services": {
+        "educ_social": {
+          "b0": 1.0945935312816322,
+          "b0_p": 0.0029336104002242688,
+          "b0_se": 0.3679788101699111,
+          "b1": 1.1030484437231327,
+          "b1_p": 0.008435642422470592,
+          "b1_se": 0.41875454303508886,
+          "ci_high": 3.0791069041994046,
+          "ci_low": 1.316177045810125,
+          "n": 13878,
+          "n_fit": 13876,
+          "n_treated": 1977,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 2.197641975004765,
+          "sum_p": 1.0263204388120999e-06,
+          "sum_se": 0.4497352651347881,
+          "towns": 2781
+        },
+        "saude": {
+          "b0": 0.850404983339557,
+          "b0_p": 2.7762809523666737e-06,
+          "b0_se": 0.1814502007696464,
+          "b1": 1.5336351453982005,
+          "b1_p": 1.6463228659928783e-06,
+          "b1_se": 0.320000544276218,
+          "ci_high": 3.1955833780044247,
+          "ci_low": 1.5724968794710903,
+          "n": 13878,
+          "n_fit": 13876,
+          "n_treated": 1921,
+          "rows_null_lag": 0,
+          "rows_null_y": 0,
+          "sum": 2.3840401287377575,
+          "sum_p": 8.526133219497023e-09,
+          "sum_se": 0.41406028338615763,
+          "towns": 2781
+        }
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "power.mde",
+        "id": "k1",
+        "met": true,
+        "observed": 0.39361562647854503,
+        "op": ">",
+        "says": "Power at the main run (idea 0041 k3): the realised MDE of beta_0 + beta_1, 2.8 x its town-clustered SE on the real outcome, is above 0.25 reais per real; the run is inconclusive and cannot count as a test",
+        "value": 0.25
+      },
+      {
+        "field": "lead.fail",
+        "id": "k2",
+        "met": false,
+        "observed": 0,
+        "op": "==",
+        "says": "Anticipation (idea 0041 k4): the lead term (Pix of plan year t+1 on spending of year t) is above 0.25 with p below 0.05 (two-sided, town-clustered); spending rises before the money",
+        "value": 1
+      },
+      {
+        "field": "main.ci_high",
+        "id": "k3",
+        "met": false,
+        "observed": 1.6233360780460906,
+        "op": "<",
+        "says": "Against the idea (idea 0041 k5): the 95% upper bound of beta_0 + beta_1 is below 0.42 (the fungibility benchmark 0.17 plus 0.25)",
+        "value": 0.42
+      },
+      {
+        "field": "estimates.finite",
+        "id": "k4",
+        "met": false,
+        "observed": true,
+        "op": "!=",
+        "says": "Some primary estimate, standard error, p-value or bound is not a finite number",
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0041/48014369348.json",
+        "sha256": "dc834a9a2e3fb9e3ca9a9906f9a49a126ac24a5255595fd3bee7f530a777bb7e"
+      },
+      {
+        "path": "research/explore-runs/0041/48014369348.md",
+        "sha256": "16ade72eaeaebf723432b5aebade4c77cbebc6adecea9f534a2d4f2fc6d7eebe"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/48014369348",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0041_pixworks_main.py",
+      "sha256": "d039f40ea0720c8fcaf3a443c8c29520138c6f0dcecac17653f9b4bc38a4b40e"
+    },
+    "script_commit": "c77b02d29f8ef15337fb86fe2cf3dad2e3145bd8",
+    "script_name": "0041_pixworks_main",
+    "source_date": "2026-12-08T07:52:44Z",
+    "source_path": "research/explore-runs/0041/48014369348.json",
+    "status": "killed",
+    "terrain_run_id": "48014369348"
+  },
+  "body_sha256": "869fd30e959d68d96bdd91734f17012ac859c57f3f35f6e698cbdfd257c54281",
+  "created_at": "2026-12-08T13:11:01.909277Z",
+  "id": "01M9AWETGN302YN888SVQW6MBG",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE9SWQ00YHFQBJR6844CK"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

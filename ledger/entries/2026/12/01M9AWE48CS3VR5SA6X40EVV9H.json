@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Campaign 0020 (`research/campaigns/0020-show-timing/`) starts when this pull request merges.",
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0019-show-timing.md",
+    "target": "01M9AWE469EXV9E90QVGKCT2X4",
+    "to": "exploring"
+  },
+  "body_sha256": "73bb66cc4457740af59c631b7b2a17fe21a31c1a4a7da9c6db2b7e17f24d082d",
+  "created_at": "2026-12-08T13:10:39.116311Z",
+  "id": "01M9AWE48CS3VR5SA6X40EVV9H",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE469EXV9E90QVGKCT2X4"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

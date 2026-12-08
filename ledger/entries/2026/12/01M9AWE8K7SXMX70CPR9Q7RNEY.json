@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0035 (`research/campaigns/0035-munic-adaptation/`) activated by the planner in campaign 0032's slot.",
+    "source_date": "2026-12-06",
+    "source_path": "research/ideas/0036-munic-adaptation-after-rain.md",
+    "target": "01M9AWE8CY8AW45Z8YMTVS48VJ",
+    "to": "exploring"
+  },
+  "body_sha256": "f73917ac609c1c9630cff7d76463c78c560cca2f69da79054dd6ca29cc7a2890",
+  "created_at": "2026-12-08T13:10:43.559111Z",
+  "id": "01M9AWE8K7SXMX70CPR9Q7RNEY",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE8CY8AW45Z8YMTVS48VJ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

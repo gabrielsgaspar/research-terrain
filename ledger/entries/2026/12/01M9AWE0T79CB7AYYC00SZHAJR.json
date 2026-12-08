@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. Campaign 0008 drafted (`research/campaigns/0008-gold-ballot-yes-no/`).",
+    "source_date": "2026-11-13",
+    "source_path": "research/ideas/0008-gold-ballot-yes-no.md",
+    "target": "01M9AWE0QRDDMG368X17ATGF69",
+    "to": "proposed"
+  },
+  "body_sha256": "d7d84c042832ce9905432df39fde753de8e5d4f9ad41e89528ee466bb84d4f6e",
+  "created_at": "2026-12-08T13:10:35.591381Z",
+  "id": "01M9AWE0T79CB7AYYC00SZHAJR",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE0QRDDMG368X17ATGF69"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

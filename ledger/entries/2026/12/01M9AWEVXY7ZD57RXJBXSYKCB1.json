@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "session E1's #514",
+      "hours_lost": "-",
+      "terrain_category": "plumbing",
+      "where": "0015 (#482)"
+    },
+    "role": "unrecorded",
+    "source_date": "2026-11-24",
+    "source_path": "harness/failure-log.md",
+    "what": "A closed pull request blocked a newer plan."
+  },
+  "body_sha256": "4cac7df384250f2aac639ae67b638ee447383d94a5dae39f85aeaa37899cca2d",
+  "created_at": "2026-12-08T13:11:03.358989Z",
+  "id": "01M9AWEVXY7ZD57RXJBXSYKCB1",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "agent_failure",
+  "visibility": "process"
+}

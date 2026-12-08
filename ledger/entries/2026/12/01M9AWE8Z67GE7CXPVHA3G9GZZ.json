@@ -1,0 +1,43 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "When a federal deputy's party narrowly wins a town's mayoralty, the deputy\nsends that town a larger part of the money as **Pix** (transferências\nespeciais, EC 105/2019: cash to the town treasury, no agreed object, no\nagreement to sign, easy for the mayor and the deputy to claim credit for)\nand a smaller part as **tied transfers** (agreements for a stated object,\noutside the health function). The instrument, not only the amount, is what\nan ally gets.\n\nThis is the redesign of idea 0013 that the idea screen of 2026-12-07 asked\nfor (`research/papers/idea-screen-2026-12-07.md`, section \"0013:\nREDESIGN\"): drop the declared-use split, which cannot be powered (idea\n0032's pre-check: MDE 3.17 log points against 0.17), and test the\ninstrument contrast in the linear scale.",
+    "datasets": [
+      "amendments_panel",
+      "amendments_objects"
+    ],
+    "kill_criteria_text": [
+      "Coverage (gate): less than 95% of the post-window Pix plus tied reais on the cycle B and C rows inside h lie on rows with a population above 0 (proposed by the worker w-pixallies, confirmed by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05)). Set after seeing (R-RULES): run records show 0 rows inside h without a population.",
+      "Validity (gate, decision 0017): the omnibus randomisation p of the design's own estimator fitted to the predetermined covariates (finalist female, age, higher education, party held the mayoralty, ln population, the deputy's vote share at t0), cycles B and C pooled at h, is below 0.05 (same source). Set after seeing (R-RULES): decision 0008's balance table on these rows was seen in campaign 0011's gate.",
+      "Lagged outcome (gate, decision 0017): the jump in the pre-window contrast ln(1 + Pix per inhabitant) - ln(1 + tied per inhabitant), cycles B and C pooled at h, is larger than 0.1115 in absolute value (half the smallest effect worth knowing) and its randomisation p is below 0.05 (same source). Set after seeing (R-RULES): the cycle C pre-window Pix jump alone is in record 45058610219.",
+      "Power (gate, R-POWER): the realised minimum detectable effect, 2.8016 x the municipality-clustered SE of the post-window contrast jump (cycles B and C pooled, at h), is above 0.223 (the planner's brief w-pixallies, 2026-12-07, under the same delegation).",
+      "Precise null (main run): the 95% upper bound of the post-window contrast jump, cycles B and C pooled at h, is below 0.223: allied towns' tilt towards Pix, if any, is smaller than the smallest effect worth knowing (proposed by the worker w-pixallies, confirmed by the planner under the same delegation). Set after seeing (R-RULES): both linear terms of the contrast are in record 45061701322.",
+      "Any gate or main-run estimate, standard error or p-value is not a finite number (the library rule `finite`)."
+    ],
+    "prediction": "Declared before the contrast is computed (it has not been: only its two\nterms have, separately):\n\n- **Pix tilt:** the jump in `d_post` is above 0. Allies get more of the\n  money as Pix than as tied transfers.\n- **Readings of the main run.**\n  - *Consistent with the tilt* (for the confirmation list only): b > 0\n    with randomisation p < 0.05.\n  - *Against it:* the 95% upper bound is below 0.223 (the main run's kill\n    rule).\n  - *Anything else:* undecided, and the report says so.\n- Nothing here can be a finding (R-POSTHOC).",
+    "question": "Do allied towns get their deputy's money as Pix rather than as tied transfers? The close-race jump in Pix minus tied, cycles B and C (post hoc)",
+    "related": [
+      "0013",
+      "0010",
+      "0032"
+    ],
+    "source_date": "2026-12-07",
+    "source_path": "research/ideas/0038-pix-allies-instrument.md",
+    "terrain_id": "0038"
+  },
+  "body_sha256": "4c02777062d387e8d09f00f60326e3335b13686556b46767c398c4d9dddca7e9",
+  "created_at": "2026-12-08T13:10:43.942475Z",
+  "id": "01M9AWE8Z67GE7CXPVHA3G9GZZ",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "parked 2026-12-03 at the counts check: exploration half has 113 flooded polling places in 5 towns with both kinds (rules 150 and 10); most flooded towns are on the confirmation half.",
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0018-flood-blame.md",
+    "target": "01M9AWE41Q2VWQ8V6SFZG4WGVD",
+    "to": "parked"
+  },
+  "body_sha256": "a06b41a7881b560d295265db1d43000ee2e8ee6b761ab85288dfd612ffdf3afc",
+  "created_at": "2026-12-08T13:10:38.972250Z",
+  "id": "01M9AWE43WTMVSNWAJNXJTYZZP",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE41Q2VWQ8V6SFZG4WGVD"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

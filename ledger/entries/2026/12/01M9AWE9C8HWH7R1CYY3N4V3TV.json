@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0038 (`research/campaigns/0038-credit-claiming/`) starts when this pull request merges.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0039-credit-claiming-floor.md",
+    "target": "01M9AWE95Z8J9E6M69EJRWSHTZ",
+    "to": "exploring"
+  },
+  "body_sha256": "3e85cb2d52f879d4dcbb57d8d78fc83f9645efadb6dab80060c14a5bf0501417",
+  "created_at": "2026-12-08T13:10:44.361491Z",
+  "id": "01M9AWE9C8HWH7R1CYY3N4V3TV",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE95Z8J9E6M69EJRWSHTZ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

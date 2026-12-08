@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "promising",
+    "reason": "exploring. Campaign 0017 (`research/campaigns/0017-curse-rivals/`) starts when this pull request merges.",
+    "source_date": "2026-11-30",
+    "source_path": "research/ideas/0012-incumbency-curse.md",
+    "target": "01M9AWE29SJDHW5853MGJEWGCJ",
+    "to": "exploring"
+  },
+  "body_sha256": "ab8cc9ca6b7b1f2b00ceb8553e2f2d7562fe6d9d9f6ebbf6a057bf0233c2600c",
+  "created_at": "2026-12-08T13:10:37.390128Z",
+  "id": "01M9AWE2JE34NRMKW21KB93GHF",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE29SJDHW5853MGJEWGCJ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

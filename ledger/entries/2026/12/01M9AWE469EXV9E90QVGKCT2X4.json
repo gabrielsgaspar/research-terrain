@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Electoral law bars publicly paid shows at inaugurations in the three\nmonths before the vote (Lei 9.504/1997, art. 75), and limits other visible\nacts of office in the same months (art. 73). If mayors use shows to win\nvotes, Paraná town halls commit more show payments just before that cutoff\nin a municipal election year. The question is whether the yearly total of\nshow payments is also higher in election years, or whether the rule only\nmoves the same spending earlier in the year.",
+    "datasets": [
+      "tcepr_shows_panel"
+    ],
+    "kill_criteria_text": [
+      "Scale (k1): fewer than 100 exploration-half towns with show payments in both 2016 and 2024 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Power (k2): the minimum detectable pre-cutoff (January-June) election-year excess in show payments is above 25% of the non-election-year January-June mean, computed from non-election years only (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Measure (k3): among non-election-year show payments that name a show date, less than 70% of their reais have the show in the commitment month or the month either side (decided by the planner under Gabriel's delegation of 2026-12-03; it replaces the brief's first k3, see Provenance)."
+    ],
+    "prediction": "Declared before any outcome of this idea was read.\n\n- **Bunching.** In 2016 and 2024, more show payments are committed in the\n  two months before the cutoff (May-June) than the same months of the\n  neighbouring non-election years predict.\n- **Displacement.** Fewer are committed from the cutoff to the vote\n  (July-September) than predicted.\n- **Total.** If the rule only moves spending, the year's total is about\n  as predicted. If shows are a campaign tool, the total is higher.\n- **Re-election incentive** (Ferraz and Finan 2011): bunching and any\n  excess are larger where the mayor may run again (`eligible`) than where\n  the mayor is term-limited.\n- Against the idea: no pre-cutoff excess, or one that is as large under\n  term-limited mayors.\n\nThe parameter of interest is the share of the election-year pre-cutoff\nexcess that is offset by fewer payments later in the year (moved), against\nthe share that is added.",
+    "question": "Shows before the three-month cutoff: does an electoral timing rule move spending or cut it?",
+    "related": [
+      "0015"
+    ],
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0019-show-timing.md",
+    "terrain_id": "0019"
+  },
+  "body_sha256": "533834e0592f4c6799452efdd787fcc8cbdb63b06211bfc4fca9d5c3c61967e1",
+  "created_at": "2026-12-08T13:10:39.049362Z",
+  "id": "01M9AWE469EXV9E90QVGKCT2X4",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

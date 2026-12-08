@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "date": "2026-11-22",
+      "number": "0019",
+      "source_path": "research/decisions/0019-build-fix-round.md",
+      "status": "accepted",
+      "title": "Task builds get one automatic fix round"
+    },
+    "kind": "terrain-decision",
+    "source_date": "2026-11-22",
+    "source_path": "research/decisions/0019-build-fix-round.md",
+    "what": "Task builds get one automatic fix round"
+  },
+  "body_sha256": "2010fba370110c6bdd37964b589a5342f6e7f71b2c96cfa3cd6b7956fbfe65d5",
+  "created_at": "2026-12-08T13:10:48.235767Z",
+  "id": "01M9AWED5B11PSDENH00Z05GJK",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "decision",
+  "visibility": "process"
+}

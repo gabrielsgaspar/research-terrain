@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "agent",
+    "details": {
+      "fixed_by": "decision 0016 (#434: the repair sees the failure; bounded data rules)",
+      "hours_lost": "-",
+      "terrain_category": "agent",
+      "where": "0009 s5"
+    },
+    "role": "unrecorded",
+    "source_date": "2026-11-24",
+    "source_path": "harness/failure-log.md",
+    "what": "Data edge cases broke the build twice."
+  },
+  "body_sha256": "d2264b4e025e7d4ed48661703d20a44a50924cbcf7d3dfa620b5bf62678ffb7d",
+  "created_at": "2026-12-08T13:11:03.562411Z",
+  "id": "01M9AWEW4AXM633STH2VZ79W6D",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "agent_failure",
+  "visibility": "process"
+}

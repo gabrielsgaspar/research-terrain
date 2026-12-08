@@ -1,0 +1,277 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0022-brokers-on-the-ballot",
+        "source_path": "research/campaigns/0022-brokers-on-the-ballot/ledger.md",
+        "step": "s8 (f2)",
+        "verdict": "survived (fork)"
+      }
+    ],
+    "diagnostics": {
+      "sample": {
+        "cohort_2016": 646,
+        "cohort_2020": 122,
+        "cohort_2024": 175,
+        "controls_never": 1604,
+        "early_left_out": 236,
+        "n_clusters": 2546
+      }
+    },
+    "estimates": {
+      "cells": {
+        "2016": {
+          "e_0": {
+            "control": 1778,
+            "treated": 645
+          },
+          "e_4": {
+            "control": 1778,
+            "treated": 644
+          },
+          "e_m12": {
+            "control": 1774,
+            "treated": 645
+          },
+          "e_m4": {
+            "control": 1778,
+            "treated": 645
+          },
+          "e_m8": {
+            "control": 1773,
+            "treated": 644
+          }
+        },
+        "2020": {
+          "e_0": {
+            "control": 1603,
+            "treated": 122
+          },
+          "e_4": {
+            "control": 1604,
+            "treated": 122
+          },
+          "e_m12": {
+            "control": 1598,
+            "treated": 122
+          },
+          "e_m4": {
+            "control": 1603,
+            "treated": 122
+          },
+          "e_m8": {
+            "control": 1603,
+            "treated": 122
+          }
+        },
+        "2024": {
+          "e_0": {
+            "control": 1604,
+            "treated": 175
+          },
+          "e_4": {
+            "control": 0,
+            "treated": 0
+          },
+          "e_m12": {
+            "control": 1603,
+            "treated": 175
+          },
+          "e_m4": {
+            "control": 1603,
+            "treated": 175
+          },
+          "e_m8": {
+            "control": 1603,
+            "treated": 175
+          }
+        }
+      },
+      "estimates": {
+        "att": {
+          "diff": {
+            "coef": -0.0006704752748264067,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.4754652074235426,
+            "se": 0.0009394081198220204
+          },
+          "share_health": {
+            "coef": -0.00024395266680270192,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.7777212373593647,
+            "se": 0.00086410032058681
+          },
+          "share_other": {
+            "coef": 0.00042652260802370553,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.2454462096593537,
+            "se": 0.00036713818475324524
+          },
+          "vote_diff": {
+            "coef": 0.0022486962502984956,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.10842466759361069,
+            "se": 0.0014002901998649974
+          },
+          "vote_health": {
+            "coef": 0.0022532980034264075,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.08475670554395132,
+            "se": 0.00130671243696523
+          },
+          "vote_other": {
+            "coef": 4.601753127937079e-06,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.9928528773974445,
+            "se": 0.0005136693537488322
+          }
+        },
+        "att_no2012": {
+          "coef": -0.001085500912551445,
+          "n_obs": 26324,
+          "n_towns": 2243,
+          "p": 0.3280429123797064,
+          "se": 0.0011096048075275532
+        },
+        "event": {
+          "diff": {
+            "e_0": {
+              "coef": -0.0004073384398135024,
+              "p": 0.5700283959932577,
+              "se": 0.0007170397128222414
+            },
+            "e_4": {
+              "coef": 0.0004311475052312103,
+              "p": 0.6502240913316961,
+              "se": 0.0009507014444002975
+            },
+            "e_m12": {
+              "coef": -0.0009412076364913236,
+              "p": 0.22443012849260557,
+              "se": 0.0007745750432585007
+            },
+            "e_m8": {
+              "coef": -0.001093803490052792,
+              "p": 0.1298892680884125,
+              "se": 0.000721968639823718
+            }
+          },
+          "share_health": {
+            "e_0": {
+              "coef": 0.0002363932601861967,
+              "p": 0.7276043968107819,
+              "se": 0.000678603865116882
+            },
+            "e_4": {
+              "coef": 0.0007933316124108153,
+              "p": 0.3753095936483921,
+              "se": 0.0008946737978277288
+            },
+            "e_m12": {
+              "coef": -0.001435040900724819,
+              "p": 0.0394450530855841,
+              "se": 0.0006964273763226772
+            },
+            "e_m8": {
+              "coef": -0.0014298529755849066,
+              "p": 0.031103820034140917,
+              "se": 0.0006629084157340519
+            }
+          }
+        },
+        "finite": true,
+        "trend": {
+          "diff": {
+            "coef": 0.0005354574121547349,
+            "p": 0.12268216826719236,
+            "se": 0.0003467705252470895
+          },
+          "share_health": {
+            "coef": 0.0006892413100824958,
+            "p": 0.028826923369910995,
+            "se": 0.00031514122201101933
+          },
+          "share_other": {
+            "coef": 0.00015378389792776125,
+            "p": 0.25262749513909877,
+            "se": 0.00013439707854162283
+          },
+          "vote_diff": {
+            "coef": -0.00037160444538440784,
+            "p": 0.4739498631921941,
+            "se": 0.0005188747789642148
+          },
+          "vote_health": {
+            "coef": -8.390221339428333e-05,
+            "p": 0.8612240437651957,
+            "se": 0.0004798966436789231
+          },
+          "vote_other": {
+            "coef": 0.00028770223199011535,
+            "p": 0.1342106307022657,
+            "se": 0.00019203452688407242
+          }
+        }
+      },
+      "means": {
+        "pre": {
+          "share_health": 0.015520731388205209,
+          "share_other": 0.0031841512388535863
+        }
+      },
+      "power": {
+        "baseline_share_health": 0.015520731388205209,
+        "mde_level": 0.002630342735501657,
+        "mde_share": 0.1694728598615239,
+        "se_diff": 0.0009394081198220204
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0021/47265270333.json",
+        "sha256": "419f7fee90898d1132da7880a0e3049c7ca7f1f1f513e3efecde64807d9534ba"
+      },
+      {
+        "path": "research/explore-runs/0021/47265270333.md",
+        "sha256": "1df8314f30e7315f935c250ce5c47c8fdc217b75dbd64aed66ed226807383163"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47265270333",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0021_brokers_main_trend_f2.py",
+      "sha256": "6be12fa783d034a9f32207eb65eb92dae71f6bba737140cf02748b186b07d896"
+    },
+    "script_commit": "4a4fbc7713b27d2b947d2c7df73d8b5ae063b7db",
+    "script_name": "0021_brokers_main_trend_f2",
+    "source_date": "2026-12-04T04:16:41Z",
+    "source_path": "research/explore-runs/0021/47265270333.json",
+    "status": "ok",
+    "terrain_run_id": "47265270333"
+  },
+  "body_sha256": "2f4daa2f9bea618e01be11018aa7e3356ccc7f66856ff8c854a7cfb2b5cbcbf7",
+  "created_at": "2026-12-08T13:10:58.157331Z",
+  "id": "01M9AWEPVDTY5RFFEHY9HEFVF4",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE4PNKZM2YAQMM2TKX6V9"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

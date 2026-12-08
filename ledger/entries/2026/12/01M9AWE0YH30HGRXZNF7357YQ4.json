@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked, the recommendation of campaign 0008's close-out report (`research/campaigns/0008-gold-ballot-yes-no/report.md`); Gabriel accepts it by approving this pull request. The yes/no first stage passed (clustered F 12.28, lead ratio 0.2337) on a measure chosen after campaign 0007's results, and the eight politics reduced forms had no q below 0.17.",
+    "source_date": "2026-11-14",
+    "source_path": "research/ideas/0008-gold-ballot-yes-no.md",
+    "target": "01M9AWE0QRDDMG368X17ATGF69",
+    "to": "parked"
+  },
+  "body_sha256": "a8e07eacbc29318e157e11c43bbf05bbb4a801f6bc04c775db30071db128a514",
+  "created_at": "2026-12-08T13:10:35.729877Z",
+  "id": "01M9AWE0YH30HGRXZNF7357YQ4",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE0QRDDMG368X17ATGF69"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

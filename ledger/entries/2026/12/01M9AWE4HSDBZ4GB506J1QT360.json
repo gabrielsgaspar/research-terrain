@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Data pull requests first; campaign 0021 once the data is built.",
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0020-disasters-adaptation-ballot.md",
+    "target": "01M9AWE4FKFS4S3WPZSQ96TVWQ",
+    "to": "exploring"
+  },
+  "body_sha256": "69aac945b6efb0680c4e5dfddefc9b088bd53fd12ec76616790fff51faf71517",
+  "created_at": "2026-12-08T13:10:39.417988Z",
+  "id": "01M9AWE4HSDBZ4GB506J1QT360",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE4FKFS4S3WPZSQ96TVWQ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

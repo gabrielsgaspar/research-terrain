@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked 2026-12-04: measure killed by k2 as pre-stated: cross-validated macro-F1 0.689 on four groups (floor 0.80; SPECIFIC 0.687, OTHER_RISK 0.281 on 46 labels, ENVIRONMENT 0.806, NONE 0.982); two-pass kappa 0.987 (same model: consistency only). Model-only measure. - Source: the first `platform_adaptation` build (run 47255679515, manifest PR #706), its `quality.json` as given in the manifest notes. Macro-F1 on the five classes 0.594 (ADAPT_GENERIC 0.296, RELIEF 0.200). - Campaign 0021 was designed but not opened: its gate would die on k2, a number already known (planner, under Gabriel's delegation of 2026-12-03). No vote and no outcome by exposure was read. - **Finding.** Under 1% of 2020 and 2024 mayoral platform segments carry specific adaptation promises (ADAPT_SPECIFIC 143 of the 15,000 labelled segments, 0.95%, in a sample stratified by exposure). Relief and generic risk promises (37 and 9 labels, 46 together) are too rare to measure with 15,000 labels. - **Reopen conditions.** A measure fork chosen by Gabriel knowing these F1s (for example SPECIFIC against the rest), or more labels targeted at the rare classes.",
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0020-disasters-adaptation-ballot.md",
+    "target": "01M9AWE4FKFS4S3WPZSQ96TVWQ",
+    "to": "parked"
+  },
+  "body_sha256": "551ecb56f95542d8aeb49f7730a2a0cbb5325990f9f992eab28d059199061fff",
+  "created_at": "2026-12-08T13:10:39.485736Z",
+  "id": "01M9AWE4KX8BA2Y8GXCXVKWM25",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE4FKFS4S3WPZSQ96TVWQ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

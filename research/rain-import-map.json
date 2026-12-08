@@ -1,0 +1,1182 @@
+{
+ "confirm/pap/0018-flood-blame.md@3dc4bdd236d3f19886df01725fd5176f1cd9f2910b93ab942c32f59abf505dac": {
+  "id": "01M9AWEWWD9PE6VDE2BMHJZSXS",
+  "type": "decision"
+ },
+ "confirm/specs/0018-flood-blame.yaml@99f807b337c4c0b7f864bd03ff075eb011090679e3cca99142d6a542167c60bf": {
+  "id": "01M9AWEX1PHKG9B11YSSCN5HEE",
+  "type": "decision"
+ },
+ "harness/failure-log.md#row/098fccc3b04f5ce3": {
+  "id": "01M9AWEWQ1596YFR2JJEXQ5J3X",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/111f439de95df3fe": {
+  "id": "01M9AWEVEWS63TP7K7T55G4ME2",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/151584f1dc3ffd17": {
+  "id": "01M9AWEWN09WVAFR9NQFEPYSQ1",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/2432d4cc1a956f9f": {
+  "id": "01M9AWEV6J52FGXNDPV90G2SC0",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/2714190b24076217": {
+  "id": "01M9AWEVZVMMJT02Z56VBW9J62",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/3d3c98c1b618dc34": {
+  "id": "01M9AWEVXY7ZD57RXJBXSYKCB1",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/4468b90e88ac84be": {
+  "id": "01M9AWEW6EDE96GG0D93PT3ZEA",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/562786e16527e903": {
+  "id": "01M9AWEV8KENWMTTHEKR18BTDX",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/5fdf5d776a00f3ba": {
+  "id": "01M9AWEW26TGQCF60ATRB5CGM6",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/6157ca9f373d577e": {
+  "id": "01M9AWEWESAA52CAHWY612XBVM",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/655d2449e6c8a2c0": {
+  "id": "01M9AWEVSA641DP39FNV7QNEVF",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/70b9cdcfec6b8478": {
+  "id": "01M9AWEWAFKCH0Y45FSJSYXBFA",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/7668e25953e5916f": {
+  "id": "01M9AWEVK4KRBNVVRKX6AVARRS",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/a805920de7093d3e": {
+  "id": "01M9AWEVANPD7W1NP3HY3R2NA8",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/a8c2479613bff9ec": {
+  "id": "01M9AWEVN9XY9G9E4Q39AT4GBW",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/b031d8b220e30e95": {
+  "id": "01M9AWEWS3ZM7Q6HDX4C31F3JW",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/c25cb83a3f3330b0": {
+  "id": "01M9AWEVCT5586ZG0FN6Y1P3ZB",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/c7b673463664161e": {
+  "id": "01M9AWEWJZ560BNKT64FQ9WDS4",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/cbb46506de772340": {
+  "id": "01M9AWEVQA8AH46Y8X4J01WGXP",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/d00a9dc0d87666ff": {
+  "id": "01M9AWEWCJM7XKDD2GE5EFJS1K",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/d3b310fec984dd21": {
+  "id": "01M9AWEWGVCFA1BHKNXT86QJ5T",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/df290da63c95ac5f": {
+  "id": "01M9AWEVVTS90ZKP9ZVKK556EQ",
+  "type": "agent_failure"
+ },
+ "harness/failure-log.md#row/fae5e7b9b8d62785": {
+  "id": "01M9AWEW4AXM633STH2VZ79W6D",
+  "type": "agent_failure"
+ },
+ "research/campaigns/0009-amendments-ballot-box/ledger.md": {
+  "id": "01M9AWEV3EBP4H66EWBCC2HK91",
+  "type": "decision"
+ },
+ "research/decisions/0001-split-sample.md": {
+  "id": "01M9AWEBB7ZY2YSW7F81MBDQJJ",
+  "type": "decision"
+ },
+ "research/decisions/0002-repo-and-storage.md": {
+  "id": "01M9AWEBE25MYX3PN0AHM8PYW1",
+  "type": "decision"
+ },
+ "research/decisions/0003-confirmation-rows.md": {
+  "id": "01M9AWEBGREP1WSE24ENMB1FQ5",
+  "type": "decision"
+ },
+ "research/decisions/0004-exposure.md": {
+  "id": "01M9AWEBKFCDBN4K47CV066QJH",
+  "type": "decision"
+ },
+ "research/decisions/0005-displacement-exposure.md": {
+  "id": "01M9AWEBP33J3HW28WZ3CGZN1X",
+  "type": "decision"
+ },
+ "research/decisions/0006-outcome-deforestation.md": {
+  "id": "01M9AWEBSBCASDP3TSDMF1DX8R",
+  "type": "decision"
+ },
+ "research/decisions/0007-effect-size.md": {
+  "id": "01M9AWEBZ6MJMTXXV275BA69KD",
+  "type": "decision"
+ },
+ "research/decisions/0008-close-race-window.md": {
+  "id": "01M9AWEC20D8Y883MH3AQTVWTW",
+  "type": "decision"
+ },
+ "research/decisions/0009-pap-kill-criteria.md": {
+  "id": "01M9AWEC51MTSBVN201W2GQNPW",
+  "type": "decision"
+ },
+ "research/decisions/0010-campaigns.md": {
+  "id": "01M9AWEC7T2Y3W28MPH8AFGXMJ",
+  "type": "decision"
+ },
+ "research/decisions/0011-national-scope.md": {
+  "id": "01M9AWECAQAF22SF62GMDS74EG",
+  "type": "decision"
+ },
+ "research/decisions/0012-closeout-approval.md": {
+  "id": "01M9AWECDYS47EEW64N6R3NWAZ",
+  "type": "decision"
+ },
+ "research/decisions/0013-agent-notes.md": {
+  "id": "01M9AWECGYX9QDESE86FMTN36J",
+  "type": "decision"
+ },
+ "research/decisions/0014-self-repair.md": {
+  "id": "01M9AWECKWDZ59TS5RAVHNVJMV",
+  "type": "decision"
+ },
+ "research/decisions/0015-forks.md": {
+  "id": "01M9AWECPSZHGPJFH235YRD9HW",
+  "type": "decision"
+ },
+ "research/decisions/0016-repairs-see-the-failure.md": {
+  "id": "01M9AWECSM6Q0S0P67Q1J6Z54J",
+  "type": "decision"
+ },
+ "research/decisions/0017-rd-validity.md": {
+  "id": "01M9AWECWJBKWFJNHVV1XAJK0S",
+  "type": "decision"
+ },
+ "research/decisions/0018-model-labelled-measures.md": {
+  "id": "01M9AWED2MKSSZVKTECDFZGZXK",
+  "type": "decision"
+ },
+ "research/decisions/0019-build-fix-round.md": {
+  "id": "01M9AWED5B11PSDENH00Z05GJK",
+  "type": "decision"
+ },
+ "research/decisions/0020-plumbing-lane.md": {
+  "id": "01M9AWED879ARHQY11DKEEY7RT",
+  "type": "decision"
+ },
+ "research/decisions/0021-contradictions.md": {
+  "id": "01M9AWEDBGYN28N9N5KBC1KJ16",
+  "type": "decision"
+ },
+ "research/decisions/0022-validation-without-hand-labels.md": {
+  "id": "01M9AWEDEY0AE0TDGAJADSNCBM",
+  "type": "decision"
+ },
+ "research/explore-runs/0000/41524034429.json": {
+  "id": "01M9AWEDX6S6NK2TYANE244M9N",
+  "type": "run"
+ },
+ "research/explore-runs/0001/41719271978.json": {
+  "id": "01M9AWEE1PFABSTW55K2WKJCXD",
+  "type": "run"
+ },
+ "research/explore-runs/0001/41839642406.json": {
+  "id": "01M9AWEE5V4KF92FDSQ3E92J41",
+  "type": "run"
+ },
+ "research/explore-runs/0001/41913964880.json": {
+  "id": "01M9AWEEC5H4B6VGHVKYD8X75B",
+  "type": "run"
+ },
+ "research/explore-runs/0001/41949908031.json": {
+  "id": "01M9AWEEGEAJJNKX6SPC25TEAM",
+  "type": "run"
+ },
+ "research/explore-runs/0001/42193625417.json": {
+  "id": "01M9AWEEMW7NRQWVT86BYHXCQV",
+  "type": "run"
+ },
+ "research/explore-runs/0001/42265146230.json": {
+  "id": "01M9AWEET1KP9B7BM226TPWMK0",
+  "type": "run"
+ },
+ "research/explore-runs/0001/42298466207.json": {
+  "id": "01M9AWEEZ0M5EEX9AKN5G91ZM6",
+  "type": "run"
+ },
+ "research/explore-runs/0001/42366460941.json": {
+  "id": "01M9AWEF3HBBWKPF6MAD9GQ7RM",
+  "type": "run"
+ },
+ "research/explore-runs/0001/42384056410.json": {
+  "id": "01M9AWEFAAQKACYRH1VM2A216A",
+  "type": "run"
+ },
+ "research/explore-runs/0001/42476480500.json": {
+  "id": "01M9AWEFEKVTF3VQ6BJZ9KAGJ2",
+  "type": "run"
+ },
+ "research/explore-runs/0001/42514591508.json": {
+  "id": "01M9AWEFK1MG5JM69W8VB3PZ6W",
+  "type": "run"
+ },
+ "research/explore-runs/0001/42681937536.json": {
+  "id": "01M9AWEFQCWWV09KSMEAHD0D2D",
+  "type": "run"
+ },
+ "research/explore-runs/0003/42367009833.json": {
+  "id": "01M9AWEFVRP0VCSTNYEG46AEAY",
+  "type": "run"
+ },
+ "research/explore-runs/0003/42494552921.json": {
+  "id": "01M9AWEG01ATWJF0W5PA30X8PT",
+  "type": "run"
+ },
+ "research/explore-runs/0004/42384829937.json": {
+  "id": "01M9AWEG74MKEZATEHK4GB7TMN",
+  "type": "run"
+ },
+ "research/explore-runs/0005/42796832006.json": {
+  "id": "01M9AWEGBG6P3Z6WV56KY5MAER",
+  "type": "run"
+ },
+ "research/explore-runs/0006/42935501189.json": {
+  "id": "01M9AWEGFZH4B07KN93E4EBX3C",
+  "type": "run"
+ },
+ "research/explore-runs/0006/42939196149.json": {
+  "id": "01M9AWEGMP94TYG36KR086ZWFZ",
+  "type": "run"
+ },
+ "research/explore-runs/0007/43181711849.json": {
+  "id": "01M9AWEGS81CQ18GN3PX74AT8W",
+  "type": "run"
+ },
+ "research/explore-runs/0007/43438404852.json": {
+  "id": "01M9AWEGXXQJFA0W97G0WPK5TG",
+  "type": "run"
+ },
+ "research/explore-runs/0008/43493015138.json": {
+  "id": "01M9AWEH2E78QP4DPEYZAEA2KP",
+  "type": "run"
+ },
+ "research/explore-runs/0008/43605456014.json": {
+  "id": "01M9AWEH92YFF4G8WTK3S0Y8GE",
+  "type": "run"
+ },
+ "research/explore-runs/0009/44394848609.json": {
+  "id": "01M9AWEHD81S5785QFTM37D18Q",
+  "type": "run"
+ },
+ "research/explore-runs/0010/44484340952.json": {
+  "id": "01M9AWEHHYPJX22C9HQKRHZHYG",
+  "type": "run"
+ },
+ "research/explore-runs/0010/44538371996.json": {
+  "id": "01M9AWEHQ0JXZTAF7HMTNMF6D5",
+  "type": "run"
+ },
+ "research/explore-runs/0010/45034178304.json": {
+  "id": "01M9AWEHVREH61DJH3KHQAQH31",
+  "type": "run"
+ },
+ "research/explore-runs/0010/45036043356.json": {
+  "id": "01M9AWEJ0SWJY9GB4EDGKCCPHX",
+  "type": "run"
+ },
+ "research/explore-runs/0010/45038011532.json": {
+  "id": "01M9AWEJ7ND1A5B4E15F079RJ4",
+  "type": "run"
+ },
+ "research/explore-runs/0010/45040009981.json": {
+  "id": "01M9AWEJC0N1JVF8FT91VE4P87",
+  "type": "run"
+ },
+ "research/explore-runs/0010/45248303745.json": {
+  "id": "01M9AWEJGF8N36BB8RNW2XANGZ",
+  "type": "run"
+ },
+ "research/explore-runs/0010/45255609706.json": {
+  "id": "01M9AWEJN8HS1W0BQEH1Y022VV",
+  "type": "run"
+ },
+ "research/explore-runs/0011/44768996266.json": {
+  "id": "01M9AWEJSSY6V78NV9E4J79NXH",
+  "type": "run"
+ },
+ "research/explore-runs/0012/45246860634.json": {
+  "id": "01M9AWEJYE9R2YVHR1BBPV5VD8",
+  "type": "run"
+ },
+ "research/explore-runs/0012/45252259366.json": {
+  "id": "01M9AWEK6DAFHQMBM0NJDC41C5",
+  "type": "run"
+ },
+ "research/explore-runs/0012/45261184634.json": {
+  "id": "01M9AWEKAV1CCEKS6R51WEKVA3",
+  "type": "run"
+ },
+ "research/explore-runs/0012/46453391050.json": {
+  "id": "01M9AWEKFFTP2B8H3E9ZDCAPM9",
+  "type": "run"
+ },
+ "research/explore-runs/0012/46475091439.json": {
+  "id": "01M9AWEKMEPZ812RG0DNV34YF7",
+  "type": "run"
+ },
+ "research/explore-runs/0013/45058610219.json": {
+  "id": "01M9AWEKRSXC7892KKFKX0SGAR",
+  "type": "run"
+ },
+ "research/explore-runs/0013/45061701322.json": {
+  "id": "01M9AWEKWVD3Y9ZTJP3BGQSTAR",
+  "type": "run"
+ },
+ "research/explore-runs/0013/46428349852.json": {
+  "id": "01M9AWEM19QXZCEB8Z9S3K1W3N",
+  "type": "run"
+ },
+ "research/explore-runs/0014/46432676397.json": {
+  "id": "01M9AWEM7TEW17BKWY8BAA1A4K",
+  "type": "run"
+ },
+ "research/explore-runs/0014/46438679466.json": {
+  "id": "01M9AWEMC1PYNW4E1Y6T5SKMCG",
+  "type": "run"
+ },
+ "research/explore-runs/0014/46442455893.json": {
+  "id": "01M9AWEMG126R5TDXTHZVZ3FZF",
+  "type": "run"
+ },
+ "research/explore-runs/0015/47175180511.json": {
+  "id": "01M9AWEMMQNWQ4W7YQ35MP601B",
+  "type": "run"
+ },
+ "research/explore-runs/0017/47309255719.json": {
+  "id": "01M9AWEMSD4D5WXCFMWEQ2N6JN",
+  "type": "run"
+ },
+ "research/explore-runs/0017/47314039292.json": {
+  "id": "01M9AWEMXRZ1T64NW9RXW2SM0A",
+  "type": "run"
+ },
+ "research/explore-runs/0017/47318793209.json": {
+  "id": "01M9AWEN4PQD38Z4QCK5X3J78Y",
+  "type": "run"
+ },
+ "research/explore-runs/0017/47325630668.json": {
+  "id": "01M9AWEN9GXK1N6HXDY0ZD08QE",
+  "type": "run"
+ },
+ "research/explore-runs/0017/47336808265.json": {
+  "id": "01M9AWENGJ2K90NK85S8PN40YD",
+  "type": "run"
+ },
+ "research/explore-runs/0019/47188786522.json": {
+  "id": "01M9AWENMZT761EM9D2G58MVWM",
+  "type": "run"
+ },
+ "research/explore-runs/0019/47194444515.json": {
+  "id": "01M9AWENSF8R62FVECQNAJT6FF",
+  "type": "run"
+ },
+ "research/explore-runs/0019/47199828914.json": {
+  "id": "01M9AWENYGWF38A3CKGWR17X9Z",
+  "type": "run"
+ },
+ "research/explore-runs/0019/47204268555.json": {
+  "id": "01M9AWEP35FNVN7XKP254P38W1",
+  "type": "run"
+ },
+ "research/explore-runs/0019/47263869145.json": {
+  "id": "01M9AWEP7GKFAYKRGAFPWN1SNG",
+  "type": "run"
+ },
+ "research/explore-runs/0021/47213147293.json": {
+  "id": "01M9AWEPE5B2GHWXEPSFZFQFWB",
+  "type": "run"
+ },
+ "research/explore-runs/0021/47222098152.json": {
+  "id": "01M9AWEPJN3ZYCBE0K99AFX259",
+  "type": "run"
+ },
+ "research/explore-runs/0021/47230836851.json": {
+  "id": "01M9AWEPQAN333P4AFB8MFP8ZJ",
+  "type": "run"
+ },
+ "research/explore-runs/0021/47265270333.json": {
+  "id": "01M9AWEPVDTY5RFFEHY9HEFVF4",
+  "type": "run"
+ },
+ "research/explore-runs/0022/47310231147.json": {
+  "id": "01M9AWEPZRGSMYNEGJRBD4A3Y6",
+  "type": "run"
+ },
+ "research/explore-runs/0022/47317401432.json": {
+  "id": "01M9AWEQ3VKH846R6K5JY5MF47",
+  "type": "run"
+ },
+ "research/explore-runs/0023/47383172440.json": {
+  "id": "01M9AWEQ8HM7D3KWM4EHZ16NV3",
+  "type": "run"
+ },
+ "research/explore-runs/0025/47315732714.json": {
+  "id": "01M9AWEQFKYA30E1SJ76KDVWAF",
+  "type": "run"
+ },
+ "research/explore-runs/0025/47323875245.json": {
+  "id": "01M9AWEQM34TGX4A6SSGJ80NCV",
+  "type": "run"
+ },
+ "research/explore-runs/0026/47395777638.json": {
+  "id": "01M9AWEQRY2BS7P7AW0504TB5J",
+  "type": "run"
+ },
+ "research/explore-runs/0026/47404692973.json": {
+  "id": "01M9AWEQXC7Z4CFCSNWHGYMDQB",
+  "type": "run"
+ },
+ "research/explore-runs/0026/47411876177.json": {
+  "id": "01M9AWER1TW49D5TSJT1ABEZ80",
+  "type": "run"
+ },
+ "research/explore-runs/0026/47545792756.json": {
+  "id": "01M9AWER6F7SA54XZWX7D7R5A7",
+  "type": "run"
+ },
+ "research/explore-runs/0027/47401418880.json": {
+  "id": "01M9AWERAJVGGDP13KP02BFZBH",
+  "type": "run"
+ },
+ "research/explore-runs/0027/47410230417.json": {
+  "id": "01M9AWERG1WGD7PSMP1826RCGB",
+  "type": "run"
+ },
+ "research/explore-runs/0027/47418374413.json": {
+  "id": "01M9AWERKTM322FN5WTG18TZ2D",
+  "type": "run"
+ },
+ "research/explore-runs/0031/47649816528.json": {
+  "id": "01M9AWERQAA89E8HAG3ZN729XY",
+  "type": "run"
+ },
+ "research/explore-runs/0033/47677963031.json": {
+  "id": "01M9AWERTWMPEJRJ7XD5QWVPGA",
+  "type": "run"
+ },
+ "research/explore-runs/0033/47683730229.json": {
+  "id": "01M9AWERYBC74WNX2M380PGYNJ",
+  "type": "run"
+ },
+ "research/explore-runs/0034/47910587974.json": {
+  "id": "01M9AWES1TAPD8J3KH7TCZDY8M",
+  "type": "run"
+ },
+ "research/explore-runs/0035/47956958485.json": {
+  "id": "01M9AWES7MFF4Z0RZJ0DRPVRKR",
+  "type": "run"
+ },
+ "research/explore-runs/0035/47986457836.json": {
+  "id": "01M9AWESB5NH4RCGB10PFT6BJC",
+  "type": "run"
+ },
+ "research/explore-runs/0036/47772199383.json": {
+  "id": "01M9AWESE9G4FVY411EPT9PTB5",
+  "type": "run"
+ },
+ "research/explore-runs/0036/47779462578.json": {
+  "id": "01M9AWESHZXTXQHS8A28AG1W9V",
+  "type": "run"
+ },
+ "research/explore-runs/0038/47944482031.json": {
+  "id": "01M9AWESNJYJW6M0E1K8B71HCE",
+  "type": "run"
+ },
+ "research/explore-runs/0038/47959494013.json": {
+  "id": "01M9AWESS9B5834WGMC4E666Z4",
+  "type": "run"
+ },
+ "research/explore-runs/0039/47962844695.json": {
+  "id": "01M9AWESWM18RP5C9T58660D87",
+  "type": "run"
+ },
+ "research/explore-runs/0039/47971748030.json": {
+  "id": "01M9AWET22JNPWBBC353MYM381",
+  "type": "run"
+ },
+ "research/explore-runs/0040/47981207586.json": {
+  "id": "01M9AWET5SDE1004G5JHX54WRN",
+  "type": "run"
+ },
+ "research/explore-runs/0040/47989412184.json": {
+  "id": "01M9AWET986YJJ8VBAYGV56B06",
+  "type": "run"
+ },
+ "research/explore-runs/0041/48002623822.json": {
+  "id": "01M9AWETD0J7Q6P6SCKY7N621A",
+  "type": "run"
+ },
+ "research/explore-runs/0041/48014369348.json": {
+  "id": "01M9AWETGN302YN888SVQW6MBG",
+  "type": "run"
+ },
+ "research/explore-runs/0042/47992443349.json": {
+  "id": "01M9AWETMCWTV3HFQYMS1VSC1R",
+  "type": "run"
+ },
+ "research/explore-runs/0042/48011014992.json": {
+  "id": "01M9AWETQQVWNJ967X2886K9A4",
+  "type": "run"
+ },
+ "research/explore-runs/0044/48036879711.json": {
+  "id": "01M9AWETX5EQTHAQBF7T2BM642",
+  "type": "run"
+ },
+ "research/explore-runs/0045/48045835354.json": {
+  "id": "01M9AWEV0GM9RTPP26J5WFZ4RK",
+  "type": "run"
+ },
+ "research/ideas/0001-electoral-strongholds.md": {
+  "id": "01M9AWDZ1JENVTVQ5ESCNHRNDD",
+  "type": "idea"
+ },
+ "research/ideas/0001-electoral-strongholds.md#status/2026-11-01/proposed": {
+  "id": "01M9AWDZ4ES8RWP6FZ9FP80J0M",
+  "type": "status_change"
+ },
+ "research/ideas/0001-electoral-strongholds.md#status/2026-11-03/exploring": {
+  "id": "01M9AWDZ6H49NMVWGTYKHB8QQ8",
+  "type": "status_change"
+ },
+ "research/ideas/0001-electoral-strongholds.md#status/2026-11-23/parked": {
+  "id": "01M9AWDZAYE87A8WYRQWVVCP42",
+  "type": "status_change"
+ },
+ "research/ideas/0002-indigenous-councilors.md": {
+  "id": "01M9AWDZD8HE0NSSDDWZR5FC03",
+  "type": "idea"
+ },
+ "research/ideas/0002-indigenous-councilors.md#status/2026-11-01/dead": {
+  "id": "01M9AWDZFE83GJW96ED9XVFVJX",
+  "type": "status_change"
+ },
+ "research/ideas/0003-mayoral-close-races.md": {
+  "id": "01M9AWDZHVS7A6GK1CTGPQFP1A",
+  "type": "idea"
+ },
+ "research/ideas/0003-mayoral-close-races.md#status/2026-11-07/dead": {
+  "id": "01M9AWDZREB48J17KG1RN0H4P0",
+  "type": "status_change"
+ },
+ "research/ideas/0003-mayoral-close-races.md#status/2026-11-07/proposed": {
+  "id": "01M9AWDZM6AJXQHA4Q8BDKQ1GE",
+  "type": "status_change"
+ },
+ "research/ideas/0004-mayor-alignment.md": {
+  "id": "01M9AWDZTPDPXAQ7877CJVPZ6N",
+  "type": "idea"
+ },
+ "research/ideas/0004-mayor-alignment.md#status/2026-11-07/dead": {
+  "id": "01M9AWDZYXGG917CR8M6NTF6TW",
+  "type": "status_change"
+ },
+ "research/ideas/0004-mayor-alignment.md#status/2026-11-07/proposed": {
+  "id": "01M9AWDZWPHRQ07Q4N1Q3C0EWP",
+  "type": "status_change"
+ },
+ "research/ideas/0005-enforcement-shielding.md": {
+  "id": "01M9AWE01BDET82SX2QPTT7HZY",
+  "type": "idea"
+ },
+ "research/ideas/0005-enforcement-shielding.md#status/2026-11-09/proposed": {
+  "id": "01M9AWE03K1E5VSHSE54EZRYBP",
+  "type": "status_change"
+ },
+ "research/ideas/0005-enforcement-shielding.md#status/2026-11-10/parked": {
+  "id": "01M9AWE05R640ZQ8KCMXWE7YVS",
+  "type": "status_change"
+ },
+ "research/ideas/0006-geography-of-representation.md": {
+  "id": "01M9AWE0A7FP7VKSEB58DDBNNC",
+  "type": "idea"
+ },
+ "research/ideas/0006-geography-of-representation.md#status/2026-11-10/proposed": {
+  "id": "01M9AWE0CHVB1W1ENK75ZS4BMM",
+  "type": "status_change"
+ },
+ "research/ideas/0006-geography-of-representation.md#status/2026-11-11/parked": {
+  "id": "01M9AWE0EP66VAH2NYH76DJKE3",
+  "type": "status_change"
+ },
+ "research/ideas/0007-gold-and-the-ballot.md": {
+  "id": "01M9AWE0H6ZC3N03YDHMNZ6DXE",
+  "type": "idea"
+ },
+ "research/ideas/0007-gold-and-the-ballot.md#status/2026-11-11/proposed": {
+  "id": "01M9AWE0KE33X32KQFF7AJ7KJ8",
+  "type": "status_change"
+ },
+ "research/ideas/0007-gold-and-the-ballot.md#status/2026-11-13/dead": {
+  "id": "01M9AWE0NHAGD1JRZ8AP3286SE",
+  "type": "status_change"
+ },
+ "research/ideas/0008-gold-ballot-yes-no.md": {
+  "id": "01M9AWE0QRDDMG368X17ATGF69",
+  "type": "idea"
+ },
+ "research/ideas/0008-gold-ballot-yes-no.md#status/2026-11-13/exploring": {
+  "id": "01M9AWE0WEYPHRD2QHE9AB5NBS",
+  "type": "status_change"
+ },
+ "research/ideas/0008-gold-ballot-yes-no.md#status/2026-11-13/proposed": {
+  "id": "01M9AWE0T79CB7AYYC00SZHAJR",
+  "type": "status_change"
+ },
+ "research/ideas/0008-gold-ballot-yes-no.md#status/2026-11-14/parked": {
+  "id": "01M9AWE0YH30HGRXZNF7357YQ4",
+  "type": "status_change"
+ },
+ "research/ideas/0009-amendments-ballot-box.md": {
+  "id": "01M9AWE115TWVXW5JEBWXCEYKN",
+  "type": "idea"
+ },
+ "research/ideas/0009-amendments-ballot-box.md#status/2026-11-15/exploring": {
+  "id": "01M9AWE1831J9P9P5F0W6GDV2E",
+  "type": "status_change"
+ },
+ "research/ideas/0009-amendments-ballot-box.md#status/2026-11-15/proposed": {
+  "id": "01M9AWE15XVKS6W4Y26K00GH73",
+  "type": "status_change"
+ },
+ "research/ideas/0009-amendments-ballot-box.md#status/2026-11-18/dead": {
+  "id": "01M9AWE1ERXEAJXAJ8TRD2ZW0J",
+  "type": "status_change"
+ },
+ "research/ideas/0009-amendments-ballot-box.md#status/2026-11-18/exploring": {
+  "id": "01M9AWE1CHP35HZ45WMR9TP9TZ",
+  "type": "status_change"
+ },
+ "research/ideas/0009-amendments-ballot-box.md#status/2026-11-18/parked": {
+  "id": "01M9AWE1AC1T3CN08P59NG464G",
+  "type": "status_change"
+ },
+ "research/ideas/0010-amendments-share-of-quota.md": {
+  "id": "01M9AWE1HFYBBA0C92KQ5NYKBB",
+  "type": "idea"
+ },
+ "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-19/exploring": {
+  "id": "01M9AWE1NTE0WRAXW468VKJNWR",
+  "type": "status_change"
+ },
+ "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-19/promising": {
+  "id": "01M9AWE1QW84V56ETPNGWTT95J",
+  "type": "status_change"
+ },
+ "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-19/proposed": {
+  "id": "01M9AWE1KMRMMZK2ER57SZVJBX",
+  "type": "status_change"
+ },
+ "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-22/exploring": {
+  "id": "01M9AWE1T1K4SEPM6WGCBMS0RK",
+  "type": "status_change"
+ },
+ "research/ideas/0010-amendments-share-of-quota.md#status/2026-11-23/promising": {
+  "id": "01M9AWE1Y6NBD2P5BXC9ZHRZ97",
+  "type": "status_change"
+ },
+ "research/ideas/0011-who-gains-from-pix.md": {
+  "id": "01M9AWE20YNKWJARFG6NN96RJW",
+  "type": "idea"
+ },
+ "research/ideas/0011-who-gains-from-pix.md#status/2026-11-20/dead": {
+  "id": "01M9AWE27PERGMDEPWBBF1FSNC",
+  "type": "status_change"
+ },
+ "research/ideas/0011-who-gains-from-pix.md#status/2026-11-20/exploring": {
+  "id": "01M9AWE25JRKPQ79BB1HXVJ318",
+  "type": "status_change"
+ },
+ "research/ideas/0011-who-gains-from-pix.md#status/2026-11-20/proposed": {
+  "id": "01M9AWE23CKT39Q4C4HEETCZNK",
+  "type": "status_change"
+ },
+ "research/ideas/0012-incumbency-curse.md": {
+  "id": "01M9AWE29SJDHW5853MGJEWGCJ",
+  "type": "idea"
+ },
+ "research/ideas/0012-incumbency-curse.md#status/2026-11-22/exploring": {
+  "id": "01M9AWE2E1RWTE4TEZN3V464ZH",
+  "type": "status_change"
+ },
+ "research/ideas/0012-incumbency-curse.md#status/2026-11-22/proposed": {
+  "id": "01M9AWE2BYB0SBSAVCDSR2T6W4",
+  "type": "status_change"
+ },
+ "research/ideas/0012-incumbency-curse.md#status/2026-11-23/promising": {
+  "id": "01M9AWE2G6HDSRKNZKDCXB0166",
+  "type": "status_change"
+ },
+ "research/ideas/0012-incumbency-curse.md#status/2026-11-30/exploring": {
+  "id": "01M9AWE2JE34NRMKW21KB93GHF",
+  "type": "status_change"
+ },
+ "research/ideas/0012-incumbency-curse.md#status/2026-11-30/promising": {
+  "id": "01M9AWE2MADFEDV591JD672X06",
+  "type": "status_change"
+ },
+ "research/ideas/0013-what-allies-get.md": {
+  "id": "01M9AWE2RXXXENMY3YYMC0FB7F",
+  "type": "idea"
+ },
+ "research/ideas/0013-what-allies-get.md#status/2026-11-22/exploring": {
+  "id": "01M9AWE2X0VJCTMCMM55FQZ8RE",
+  "type": "status_change"
+ },
+ "research/ideas/0013-what-allies-get.md#status/2026-11-22/proposed": {
+  "id": "01M9AWE2TY0V16J4F2W122SFSY",
+  "type": "status_change"
+ },
+ "research/ideas/0013-what-allies-get.md#status/2026-11-30/promising": {
+  "id": "01M9AWE2Z64FTTEK5V227VFBD4",
+  "type": "status_change"
+ },
+ "research/ideas/0014-seat-holders-and-incumbency.md": {
+  "id": "01M9AWE31NZ4T2C1M2WQNJRHV0",
+  "type": "idea"
+ },
+ "research/ideas/0014-seat-holders-and-incumbency.md#status/2026-11-30/exploring": {
+  "id": "01M9AWE366F9RWVN5MH82Q0XXN",
+  "type": "status_change"
+ },
+ "research/ideas/0014-seat-holders-and-incumbency.md#status/2026-11-30/parked": {
+  "id": "01M9AWE386WZ4KP07J09PYEPQG",
+  "type": "status_change"
+ },
+ "research/ideas/0014-seat-holders-and-incumbency.md#status/2026-11-30/proposed": {
+  "id": "01M9AWE33V954HM7JCZ2B1FV4T",
+  "type": "status_change"
+ },
+ "research/ideas/0015-same-show-different-price.md": {
+  "id": "01M9AWE3AW82ZETWHWYT8QPJ6F",
+  "type": "idea"
+ },
+ "research/ideas/0015-same-show-different-price.md#status/2026-12-03/dead": {
+  "id": "01M9AWE3KDZM8EK57M57EX1SYR",
+  "type": "status_change"
+ },
+ "research/ideas/0015-same-show-different-price.md#status/2026-12-03/exploring": {
+  "id": "01M9AWE3H612XZMCZ32R2QARWS",
+  "type": "status_change"
+ },
+ "research/ideas/0015-same-show-different-price.md#status/2026-12-03/proposed": {
+  "id": "01M9AWE3CX921WKXBXBP1B94S4",
+  "type": "status_change"
+ },
+ "research/ideas/0016-strategic-vagueness.md": {
+  "id": "01M9AWE3P1ZJYKQ33B0C8RGXZ6",
+  "type": "idea"
+ },
+ "research/ideas/0016-strategic-vagueness.md#status/2026-12-03/parked": {
+  "id": "01M9AWE3R528QAWEM2V91GEDQB",
+  "type": "status_change"
+ },
+ "research/ideas/0017-landowner-mayors.md": {
+  "id": "01M9AWE3TPR2QY5XDPSZGZ0R99",
+  "type": "idea"
+ },
+ "research/ideas/0017-landowner-mayors.md#status/2026-12-03/exploring": {
+  "id": "01M9AWE3WVZVPH04WGK7HMQXJ1",
+  "type": "status_change"
+ },
+ "research/ideas/0017-landowner-mayors.md#status/2026-12-04/promising": {
+  "id": "01M9AWE3Z48YZNRYS2YWS5W77P",
+  "type": "status_change"
+ },
+ "research/ideas/0018-flood-blame.md": {
+  "id": "01M9AWE41Q2VWQ8V6SFZG4WGVD",
+  "type": "idea"
+ },
+ "research/ideas/0018-flood-blame.md#status/2026-12-03/parked": {
+  "id": "01M9AWE43WTMVSNWAJNXJTYZZP",
+  "type": "status_change"
+ },
+ "research/ideas/0019-show-timing.md": {
+  "id": "01M9AWE469EXV9E90QVGKCT2X4",
+  "type": "idea"
+ },
+ "research/ideas/0019-show-timing.md#status/2026-12-03/exploring": {
+  "id": "01M9AWE48CS3VR5SA6X40EVV9H",
+  "type": "status_change"
+ },
+ "research/ideas/0019-show-timing.md#status/2026-12-04/promising": {
+  "id": "01M9AWE4D2H68HK2EYFS32RA1M",
+  "type": "status_change"
+ },
+ "research/ideas/0020-disasters-adaptation-ballot.md": {
+  "id": "01M9AWE4FKFS4S3WPZSQ96TVWQ",
+  "type": "idea"
+ },
+ "research/ideas/0020-disasters-adaptation-ballot.md#status/2026-12-03/exploring": {
+  "id": "01M9AWE4HSDBZ4GB506J1QT360",
+  "type": "status_change"
+ },
+ "research/ideas/0020-disasters-adaptation-ballot.md#status/2026-12-04/parked": {
+  "id": "01M9AWE4KX8BA2Y8GXCXVKWM25",
+  "type": "status_change"
+ },
+ "research/ideas/0021-brokers-on-the-ballot.md": {
+  "id": "01M9AWE4PNKZM2YAQMM2TKX6V9",
+  "type": "idea"
+ },
+ "research/ideas/0021-brokers-on-the-ballot.md#status/2026-12-03/exploring": {
+  "id": "01M9AWE4RXF4KCTTN5N1RRFEXQ",
+  "type": "status_change"
+ },
+ "research/ideas/0021-brokers-on-the-ballot.md#status/2026-12-04/promising": {
+  "id": "01M9AWE4V03J45GP32AJK882A7",
+  "type": "status_change"
+ },
+ "research/ideas/0022-churches.md": {
+  "id": "01M9AWE4XKW01R564SGBXDBJFG",
+  "type": "idea"
+ },
+ "research/ideas/0022-churches.md#status/2026-12-03/exploring": {
+  "id": "01M9AWE4ZQ1K2AG1GJ8BK3FMX6",
+  "type": "status_change"
+ },
+ "research/ideas/0022-churches.md#status/2026-12-04/parked": {
+  "id": "01M9AWE51J0DTV0MZRAW95VFDH",
+  "type": "status_change"
+ },
+ "research/ideas/0023-smoke-green-platforms.md": {
+  "id": "01M9AWE567KTTTFD03E9EP1K1C",
+  "type": "idea"
+ },
+ "research/ideas/0023-smoke-green-platforms.md#status/2026-12-04/dead": {
+  "id": "01M9AWE5ADTPJGYBDC38KR7SQW",
+  "type": "status_change"
+ },
+ "research/ideas/0023-smoke-green-platforms.md#status/2026-12-04/exploring": {
+  "id": "01M9AWE58ATWK9HWVV2P2DM9G8",
+  "type": "status_change"
+ },
+ "research/ideas/0024-culture-war-normalisation.md": {
+  "id": "01M9AWE5CS6QK3B4PNXT30WB82",
+  "type": "idea"
+ },
+ "research/ideas/0024-culture-war-normalisation.md#status/2026-12-04/exploring": {
+  "id": "01M9AWE5EW3KNQS62VEFXR16DJ",
+  "type": "status_change"
+ },
+ "research/ideas/0024-culture-war-normalisation.md#status/2026-12-04/parked": {
+  "id": "01M9AWE5H6NRWSTDST9NV6W682",
+  "type": "status_change"
+ },
+ "research/ideas/0025-pentecostal-mayors-culture.md": {
+  "id": "01M9AWE5KHK3KTPM5WQP0PX2QX",
+  "type": "idea"
+ },
+ "research/ideas/0025-pentecostal-mayors-culture.md#status/2026-12-04/dead": {
+  "id": "01M9AWE5QX4VE4Q10588F7FYXK",
+  "type": "status_change"
+ },
+ "research/ideas/0025-pentecostal-mayors-culture.md#status/2026-12-04/exploring": {
+  "id": "01M9AWE5NS0XA9XVWJPK9NBEXJ",
+  "type": "status_change"
+ },
+ "research/ideas/0026-brokers-neighbours.md": {
+  "id": "01M9AWE5TQKDXPEYMV13BBXZRV",
+  "type": "idea"
+ },
+ "research/ideas/0026-brokers-neighbours.md#status/2026-12-04/exploring": {
+  "id": "01M9AWE5X2EFEYQ31GN9X31JRE",
+  "type": "status_change"
+ },
+ "research/ideas/0026-brokers-neighbours.md#status/2026-12-06/parked": {
+  "id": "01M9AWE61HZZKZKA81YGG417B3",
+  "type": "status_change"
+ },
+ "research/ideas/0027-show-early-rise.md": {
+  "id": "01M9AWE649MX21YR46EJ5WS0TZ",
+  "type": "idea"
+ },
+ "research/ideas/0027-show-early-rise.md#status/2026-12-04/exploring": {
+  "id": "01M9AWE66JXN10ESGR7BMK4KPS",
+  "type": "status_change"
+ },
+ "research/ideas/0027-show-early-rise.md#status/2026-12-05/parked": {
+  "id": "01M9AWE68SPF8G9E50J9H4GNN6",
+  "type": "status_change"
+ },
+ "research/ideas/0028-pix-label.md": {
+  "id": "01M9AWE6BHBE1ZR32BH9FHME9Y",
+  "type": "idea"
+ },
+ "research/ideas/0028-pix-label.md#status/2026-12-04/exploring": {
+  "id": "01M9AWE6DVPQE9VSN2TRKZWVGM",
+  "type": "status_change"
+ },
+ "research/ideas/0028-pix-label.md#status/2026-12-07/parked": {
+  "id": "01M9AWE6G0TC5NT1QWJE5H6YN1",
+  "type": "status_change"
+ },
+ "research/ideas/0029-landowner-sorting.md": {
+  "id": "01M9AWE6JSM9AWV0Q4WCZ5Q9JH",
+  "type": "idea"
+ },
+ "research/ideas/0029-landowner-sorting.md#status/2026-12-04/exploring": {
+  "id": "01M9AWE6MEXY253EHFC0PVB2XZ",
+  "type": "status_change"
+ },
+ "research/ideas/0029-landowner-sorting.md#status/2026-12-05/parked": {
+  "id": "01M9AWE6Q97KZ750MB9C6SRZTZ",
+  "type": "status_change"
+ },
+ "research/ideas/0030-flood-learning.md": {
+  "id": "01M9AWE6W65ZFHEFG9ASC4DYFX",
+  "type": "idea"
+ },
+ "research/ideas/0030-flood-learning.md#status/2026-12-04/exploring": {
+  "id": "01M9AWE6YF58Z2TAJA33DDQ91J",
+  "type": "status_change"
+ },
+ "research/ideas/0031-money-weight-reversal.md": {
+  "id": "01M9AWE70ZWB7DAJ1DH37S9R70",
+  "type": "idea"
+ },
+ "research/ideas/0031-money-weight-reversal.md#status/2026-12-05/exploring": {
+  "id": "01M9AWE75F935QQQ87BW7C3551",
+  "type": "status_change"
+ },
+ "research/ideas/0031-money-weight-reversal.md#status/2026-12-05/proposed": {
+  "id": "01M9AWE736WT4JE3XCRFJ5N31J",
+  "type": "status_change"
+ },
+ "research/ideas/0031-money-weight-reversal.md#status/2026-12-06/dead": {
+  "id": "01M9AWE77PDTB5Z1C2DBTDWRM4",
+  "type": "status_change"
+ },
+ "research/ideas/0032-what-the-money-buys.md": {
+  "id": "01M9AWE7AD60PVQJ0C2YCMCA74",
+  "type": "idea"
+ },
+ "research/ideas/0032-what-the-money-buys.md#status/2026-12-05/parked": {
+  "id": "01M9AWE7CMC1CARS9626C00389",
+  "type": "status_change"
+ },
+ "research/ideas/0033-rp9-reversal.md": {
+  "id": "01M9AWE7EYCHT1XYZ01TT9N76J",
+  "type": "idea"
+ },
+ "research/ideas/0033-rp9-reversal.md#status/2026-12-06/dead": {
+  "id": "01M9AWE7QWKF027CNCFH6PPP5K",
+  "type": "status_change"
+ },
+ "research/ideas/0033-rp9-reversal.md#status/2026-12-06/exploring": {
+  "id": "01M9AWE7K52S040ME346CV8FYB",
+  "type": "status_change"
+ },
+ "research/ideas/0033-rp9-reversal.md#status/2026-12-06/proposed": {
+  "id": "01M9AWE7H4J268Z0FR5MDCEB3M",
+  "type": "status_change"
+ },
+ "research/ideas/0034-show-ban-eight-states.md": {
+  "id": "01M9AWE7TFDB5KJT3B77HV9JGA",
+  "type": "idea"
+ },
+ "research/ideas/0034-show-ban-eight-states.md#status/2026-12-06/exploring": {
+  "id": "01M9AWE7Z63ACWRXA7GVN5XJGA",
+  "type": "status_change"
+ },
+ "research/ideas/0034-show-ban-eight-states.md#status/2026-12-06/proposed": {
+  "id": "01M9AWE7WTC25W6NDKPN6GS7X3",
+  "type": "status_change"
+ },
+ "research/ideas/0034-show-ban-eight-states.md#status/2026-12-07/parked": {
+  "id": "01M9AWE81GEYD0GQ96J7E0S94N",
+  "type": "status_change"
+ },
+ "research/ideas/0035-disasters-in-the-base.md": {
+  "id": "01M9AWE847JN9VEVNK7A2C587A",
+  "type": "idea"
+ },
+ "research/ideas/0035-disasters-in-the-base.md#status/2026-12-06/proposed": {
+  "id": "01M9AWE867KY8TP5V1VF46HZF0",
+  "type": "status_change"
+ },
+ "research/ideas/0035-disasters-in-the-base.md#status/2026-12-07/exploring": {
+  "id": "01M9AWE88F8C48ZBS7FYDPG9TD",
+  "type": "status_change"
+ },
+ "research/ideas/0035-disasters-in-the-base.md#status/2026-12-08/dead": {
+  "id": "01M9AWE8AK3DJHJD8KZQV3Y7V4",
+  "type": "status_change"
+ },
+ "research/ideas/0036-munic-adaptation-after-rain.md": {
+  "id": "01M9AWE8CY8AW45Z8YMTVS48VJ",
+  "type": "idea"
+ },
+ "research/ideas/0036-munic-adaptation-after-rain.md#status/2026-12-06/exploring": {
+  "id": "01M9AWE8K7SXMX70CPR9Q7RNEY",
+  "type": "status_change"
+ },
+ "research/ideas/0036-munic-adaptation-after-rain.md#status/2026-12-06/proposed": {
+  "id": "01M9AWE8H6FAE61MYEFPPM67XE",
+  "type": "status_change"
+ },
+ "research/ideas/0036-munic-adaptation-after-rain.md#status/2026-12-07/dead": {
+  "id": "01M9AWE8N8FQ70GQQS83E7JTBJ",
+  "type": "status_change"
+ },
+ "research/ideas/0037-fiscal-cycle-curse.md": {
+  "id": "01M9AWE8QVBER1HMC7PNKFKWSY",
+  "type": "idea"
+ },
+ "research/ideas/0037-fiscal-cycle-curse.md#status/2026-12-07/parked": {
+  "id": "01M9AWE8WEVY447MRV7KZSJAVQ",
+  "type": "status_change"
+ },
+ "research/ideas/0037-fiscal-cycle-curse.md#status/2026-12-07/proposed": {
+  "id": "01M9AWE8T0HE90QSR4NQWMYMMT",
+  "type": "status_change"
+ },
+ "research/ideas/0038-pix-allies-instrument.md": {
+  "id": "01M9AWE8Z67GE7CXPVHA3G9GZZ",
+  "type": "idea"
+ },
+ "research/ideas/0038-pix-allies-instrument.md#status/2026-12-07/exploring": {
+  "id": "01M9AWE91CSR4WT69QVAMWXEM1",
+  "type": "status_change"
+ },
+ "research/ideas/0038-pix-allies-instrument.md#status/2026-12-08/promising": {
+  "id": "01M9AWE93JXQV1YJFMPQHW3H1E",
+  "type": "status_change"
+ },
+ "research/ideas/0039-credit-claiming-floor.md": {
+  "id": "01M9AWE95Z8J9E6M69EJRWSHTZ",
+  "type": "idea"
+ },
+ "research/ideas/0039-credit-claiming-floor.md#status/2026-12-07/proposed": {
+  "id": "01M9AWE9853ZP61CRRT33FX0JG",
+  "type": "status_change"
+ },
+ "research/ideas/0039-credit-claiming-floor.md#status/2026-12-08/exploring": {
+  "id": "01M9AWE9C8HWH7R1CYY3N4V3TV",
+  "type": "status_change"
+ },
+ "research/ideas/0039-credit-claiming-floor.md#status/2026-12-08/parked": {
+  "id": "01M9AWE9EHC8FX3TPZHYT31Y2V",
+  "type": "status_change"
+ },
+ "research/ideas/0040-claiming-the-secret-budget.md": {
+  "id": "01M9AWE9GRZJ721STJ258F9NYZ",
+  "type": "idea"
+ },
+ "research/ideas/0040-claiming-the-secret-budget.md#status/2026-12-07/proposed": {
+  "id": "01M9AWE9K7FFM375P87B0CHWQS",
+  "type": "status_change"
+ },
+ "research/ideas/0040-claiming-the-secret-budget.md#status/2026-12-08/dead": {
+  "id": "01M9AWE9QDTK90DT8MYNFN66ZM",
+  "type": "status_change"
+ },
+ "research/ideas/0040-claiming-the-secret-budget.md#status/2026-12-08/exploring": {
+  "id": "01M9AWE9N8QHMNZNHZ3CEC95E4",
+  "type": "status_change"
+ },
+ "research/ideas/0041-pix-buys-visible-works.md": {
+  "id": "01M9AWE9SWQ00YHFQBJR6844CK",
+  "type": "idea"
+ },
+ "research/ideas/0041-pix-buys-visible-works.md#status/2026-12-08/exploring": {
+  "id": "01M9AWE9Y6YWYB0H74Y0SBDAVV",
+  "type": "status_change"
+ },
+ "research/ideas/0041-pix-buys-visible-works.md#status/2026-12-08/parked": {
+  "id": "01M9AWEA0TEDZ9B1K1DBBMTZWG",
+  "type": "status_change"
+ },
+ "research/ideas/0041-pix-buys-visible-works.md#status/2026-12-08/proposed": {
+  "id": "01M9AWE9W3DZ125FG0ATD9G5SC",
+  "type": "status_change"
+ },
+ "research/ideas/0042-money-for-mayors-who-can-run.md": {
+  "id": "01M9AWEA5K3C1SA33RBGH11RY5",
+  "type": "idea"
+ },
+ "research/ideas/0042-money-for-mayors-who-can-run.md#status/2026-12-08/dead": {
+  "id": "01M9AWEABRC9M611EYQ32MDR22",
+  "type": "status_change"
+ },
+ "research/ideas/0042-money-for-mayors-who-can-run.md#status/2026-12-08/exploring": {
+  "id": "01M9AWEA9R8GS1Z9BK0D7HRDPE",
+  "type": "status_change"
+ },
+ "research/ideas/0042-money-for-mayors-who-can-run.md#status/2026-12-08/proposed": {
+  "id": "01M9AWEA7JST1KHF56MHWQENA4",
+  "type": "status_change"
+ },
+ "research/ideas/0043-allied-pix-before-the-rerun.md": {
+  "id": "01M9AWEAEHDJNHQTTNB23GRVJ3",
+  "type": "idea"
+ },
+ "research/ideas/0043-allied-pix-before-the-rerun.md#status/2026-12-08/proposed": {
+  "id": "01M9AWEAGJH9CBPJ9NQ810TRDP",
+  "type": "status_change"
+ },
+ "research/ideas/0044-allied-pix-before-the-deputy-runs.md": {
+  "id": "01M9AWEAJXKDQV2W5JB48E1HW1",
+  "type": "idea"
+ },
+ "research/ideas/0044-allied-pix-before-the-deputy-runs.md#status/2026-12-08/exploring": {
+  "id": "01M9AWEAQBR3EYXZ0BN040NSPQ",
+  "type": "status_change"
+ },
+ "research/ideas/0044-allied-pix-before-the-deputy-runs.md#status/2026-12-08/proposed": {
+  "id": "01M9AWEAN2A6HSGD2AFHJ7T3JT",
+  "type": "status_change"
+ },
+ "research/ideas/0045-weather-and-the-mayors-party.md": {
+  "id": "01M9AWEAT3XWE28WJTGD1D88WD",
+  "type": "idea"
+ },
+ "research/ideas/0045-weather-and-the-mayors-party.md#status/2026-12-08/exploring": {
+  "id": "01M9AWEB0B62YSGZ2HZJPQK4AA",
+  "type": "status_change"
+ },
+ "research/ideas/0045-weather-and-the-mayors-party.md#status/2026-12-08/proposed": {
+  "id": "01M9AWEAW7JMHP3T7WX8FXQFQT",
+  "type": "status_change"
+ },
+ "research/ideas/0046-rebuilding-after-rain.md": {
+  "id": "01M9AWEB2X2B231D7DA508ED4X",
+  "type": "idea"
+ },
+ "research/ideas/0046-rebuilding-after-rain.md#status/2026-12-08/exploring": {
+  "id": "01M9AWEB7WS995729FQ51G626T",
+  "type": "status_change"
+ },
+ "research/ideas/0046-rebuilding-after-rain.md#status/2026-12-08/proposed": {
+  "id": "01M9AWEB578H6Y87EF7EH9CG7S",
+  "type": "status_change"
+ }
+}

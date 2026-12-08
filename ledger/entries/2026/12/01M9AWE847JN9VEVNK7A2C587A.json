@@ -1,0 +1,46 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Federal deputies are elected statewide but draw their votes from a few\ntowns, their base. When extreme rain hits a base town, a deputy who\nanswers to it (a) names the town in floor speeches, (b) sends it\namendment money, and (c) gains votes there at the next general election\nrelative to the deputy's other base towns. The parameter is how far\nopen-list deputies are held to account for disasters in the towns that\nelect them, and whether talk or money is what pays.",
+    "datasets": [
+      "rain_exposure",
+      "tse_general",
+      "cgu_amendments",
+      "camara_deputies",
+      "municipalities",
+      "camara_speeches",
+      "camara_speech_towns"
+    ],
+    "kill_criteria_text": [
+      "Power (R-POWER, gate g1): the minimum detectable effect at 80% power, 5% two-sided (2.8 x SE), on the yearly probability that a deputy's speech metadata names a base town, is above 25% of that probability's 2003-2010 base rate, computed as in the section 'Power pre-check' with the treatment-side factor F measured on rain_monthly (set 2026-12-06 before F was computed; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05)).",
+      "Measurement (gate g2): in the acquired 2011-2024 speech metadata, fewer than 90% of the speeches that carry a town name with a state are matched to an IBGE code by exact name and state (same source)."
+    ],
+    "prediction": "- **Attention:** in the year of a shock, the probability that the\n  deputy's speech metadata names the town rises, against the same\n  deputy's unshocked base towns in the same year.\n- **Money:** the deputy's individual amendment reais to the town rise in\n  the next budget year.\n- **Votes:** the deputy's vote share in the town at the next general\n  election rises if the deputy responded (Healy and Malhotra 2009: voters\n  reward relief) and falls or stays flat otherwise (blind retrospection,\n  Achen and Bartels 2016).\n- **Against the idea:** a rise in mentions near zero at a power that\n  detects 25% of the base rate. (Corrected 2026-12-08: an earlier version\n  cited Kaplan, Spenkuch and Yuan (2025) for \"no rise in disaster talk in\n  the US Congress after disasters\". Their paper does not study\n  legislators' speech about disasters; see \"Literature\".)",
+    "question": "Disasters in the base: do federal deputies speak for, send money to and win votes in their base towns after extreme rain?",
+    "related": [
+      "0009",
+      "0010",
+      "0018",
+      "0020",
+      "0030"
+    ],
+    "source_date": "2026-12-06",
+    "source_path": "research/ideas/0035-disasters-in-the-base.md",
+    "terrain_id": "0035"
+  },
+  "body_sha256": "025c60104999c8d408c00beaf16d9cfddf7448a460f753a1f22210a5ad4cef88",
+  "created_at": "2026-12-08T13:10:43.079046Z",
+  "id": "01M9AWE847JN9VEVNK7A2C587A",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

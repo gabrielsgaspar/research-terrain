@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "dead as a standalone design (see `research/lessons.md`), kept as the comparison for 0001 and as the source of the identity-versus-constituency question.",
+    "source_date": "2026-11-01",
+    "source_path": "research/ideas/0002-indigenous-councilors.md",
+    "target": "01M9AWDZD8HE0NSSDDWZR5FC03",
+    "to": "dead"
+  },
+  "body_sha256": "ec0b7afed93125f97da18700b0af3a78b07ec7b604ea9d9eb69c87c4503d4c34",
+  "created_at": "2026-12-08T13:10:34.222896Z",
+  "id": "01M9AWDZFE83GJW96ED9XVFVJX",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWDZD8HE0NSSDDWZR5FC03"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,250 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0022-brokers-on-the-ballot",
+        "source_path": "research/campaigns/0022-brokers-on-the-ballot/ledger.md",
+        "step": "s6 (f1)",
+        "verdict": "survived (fork)"
+      }
+    ],
+    "diagnostics": {
+      "sample": {
+        "cohort_2016": 646,
+        "cohort_2020": 122,
+        "cohort_2024": 175,
+        "controls_never": 1604,
+        "early_left_out": 236,
+        "n_clusters": 2546
+      }
+    },
+    "estimates": {
+      "cells": {
+        "2016": {
+          "e_0": {
+            "control": 1778,
+            "treated": 645
+          },
+          "e_4": {
+            "control": 1778,
+            "treated": 644
+          },
+          "e_m12": {
+            "control": 1774,
+            "treated": 645
+          },
+          "e_m4": {
+            "control": 1778,
+            "treated": 645
+          },
+          "e_m8": {
+            "control": 1773,
+            "treated": 644
+          }
+        },
+        "2020": {
+          "e_0": {
+            "control": 1603,
+            "treated": 122
+          },
+          "e_4": {
+            "control": 1604,
+            "treated": 122
+          },
+          "e_m12": {
+            "control": 1598,
+            "treated": 122
+          },
+          "e_m4": {
+            "control": 1603,
+            "treated": 122
+          },
+          "e_m8": {
+            "control": 1603,
+            "treated": 122
+          }
+        },
+        "2024": {
+          "e_0": {
+            "control": 1604,
+            "treated": 175
+          },
+          "e_4": {
+            "control": 0,
+            "treated": 0
+          },
+          "e_m12": {
+            "control": 1603,
+            "treated": 175
+          },
+          "e_m4": {
+            "control": 1603,
+            "treated": 175
+          },
+          "e_m8": {
+            "control": 1603,
+            "treated": 175
+          }
+        }
+      },
+      "estimates": {
+        "att": {
+          "diff": {
+            "coef": 0.0007712805610032151,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.22786840654692342,
+            "se": 0.0006394518956456027
+          },
+          "share_health": {
+            "coef": 0.0015711158899417974,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.010227694757591,
+            "se": 0.0006113404191410561
+          },
+          "share_other": {
+            "coef": 0.0007998353289385849,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.0019458847863060846,
+            "se": 0.0002578782749507317
+          },
+          "vote_diff": {
+            "coef": 0.0011863530079243778,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.24361640355340897,
+            "se": 0.0010172237130122907
+          },
+          "vote_health": {
+            "coef": 0.0018893562483651473,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.04945671323762224,
+            "se": 0.0009612247243909093
+          },
+          "vote_other": {
+            "coef": 0.0007030032404407686,
+            "n_obs": 27838,
+            "n_towns": 2546,
+            "p": 0.06456141128506121,
+            "se": 0.0003801896938859451
+          }
+        },
+        "att_no2012": {
+          "coef": 0.0005449317182101812,
+          "n_obs": 26324,
+          "n_towns": 2243,
+          "p": 0.4832021869152119,
+          "se": 0.0007770549065894636
+        },
+        "event": {
+          "diff": {
+            "e_0": {
+              "coef": -0.00021698479451104615,
+              "p": 0.7542375317279366,
+              "se": 0.0006930416558498837
+            },
+            "e_4": {
+              "coef": 0.0008349817481935585,
+              "p": 0.3590234250147053,
+              "se": 0.0009101674746250836
+            },
+            "e_m12": {
+              "coef": -0.0006623693849832378,
+              "p": 0.3734142521576176,
+              "se": 0.0007440237924637229
+            },
+            "e_m8": {
+              "coef": -0.0009532961850841127,
+              "p": 0.16717068627636333,
+              "se": 0.0006899208808749796
+            }
+          },
+          "share_health": {
+            "e_0": {
+              "coef": 0.0004267469054886432,
+              "p": 0.5087171527961365,
+              "se": 0.0006456765572132031
+            },
+            "e_4": {
+              "coef": 0.001197165855373155,
+              "p": 0.159158771289039,
+              "se": 0.0008500671367187124
+            },
+            "e_m12": {
+              "coef": -0.0011562026492167418,
+              "p": 0.07908230716427189,
+              "se": 0.0006581521316475419
+            },
+            "e_m8": {
+              "coef": -0.0012893456706162358,
+              "p": 0.03863020199950595,
+              "se": 0.0006231199057237781
+            }
+          }
+        },
+        "finite": true
+      },
+      "means": {
+        "pre": {
+          "share_health": 0.013537166975769873,
+          "share_other": 0.0031841512388535863
+        }
+      },
+      "measure": {
+        "health_words_excluded": [
+          "POSTO"
+        ]
+      },
+      "power": {
+        "baseline_share_health": 0.013537166975769873,
+        "mde_level": 0.0017904653078076873,
+        "mde_share": 0.13226292554508892,
+        "se_diff": 0.0006394518956456027
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0021/47230836851.json",
+        "sha256": "7e007d6a4545bb63e4923997b2dff4a2e7b96676bd801393900c082a8e3cad36"
+      },
+      {
+        "path": "research/explore-runs/0021/47230836851.md",
+        "sha256": "230adc153fc681ddccb7957ef2e2aacac45e28b4dadd72fdf667452953ff8491"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47230836851",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0021_brokers_main_strict_f1.py",
+      "sha256": "d33f6cbe0e3fe36cd93fe2c96414d5478f22dabfacac503354d717f0124bbe6c"
+    },
+    "script_commit": "300743432127e2e9a5d1b2f295541ba75922b19b",
+    "script_name": "0021_brokers_main_strict_f1",
+    "source_date": "2026-12-03T23:50:05Z",
+    "source_path": "research/explore-runs/0021/47230836851.json",
+    "status": "ok",
+    "terrain_run_id": "47230836851"
+  },
+  "body_sha256": "c5805f5ba51206035865307684083aef6764ea6e09cdaa4aebeeb0086ce3dc58",
+  "created_at": "2026-12-08T13:10:58.026816Z",
+  "id": "01M9AWEPQAN333P4AFB8MFP8ZJ",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE4PNKZM2YAQMM2TKX6V9"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

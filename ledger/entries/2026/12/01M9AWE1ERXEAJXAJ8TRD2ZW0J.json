@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0010's close-out report (`research/campaigns/0010-amendments-second-attempt/report.md`); Gabriel accepts it by approving this pull request. The gate run (`research/explore-runs/0009/44394848609.md`) met two kill rules: power (MDE share 0.526, limit 0.25) and the author link (smallest share 0.569, limit 0.9); no fork was declared.",
+    "source_date": "2026-11-18",
+    "source_path": "research/ideas/0009-amendments-ballot-box.md",
+    "target": "01M9AWE115TWVXW5JEBWXCEYKN",
+    "to": "dead"
+  },
+  "body_sha256": "f90ce4dadb47f39fe5615b6272d339001d084beff5843eea88bfc50eab28d17f",
+  "created_at": "2026-12-08T13:10:36.248731Z",
+  "id": "01M9AWE1ERXEAJXAJ8TRD2ZW0J",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE115TWVXW5JEBWXCEYKN"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

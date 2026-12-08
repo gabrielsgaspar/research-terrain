@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "A transparency rule that makes politicians write down what discretionary\nmoney is for can work in two ways:\n\n- **Discipline.** Allied recipients write plans as specific as anyone else's.\n- **Substitution.** Allied recipients comply in form but write vaguer\n  plans, so the discretion moves from whether to disclose to how vaguely.\n\nThis is the \"hydraulic\" view of discretion: squeeze it in one place and it\nmoves elsewhere (Issacharoff and Karlan 1999, \"The Hydraulics of Campaign\nFinance Reform\", Texas Law Review 77, on campaign money; not yet checked in\n`research/references/`). It is also strategic ambiguity: politicians who\ngain from keeping their aims unclear choose vague announcements (Alesina and\nCukierman 1990, QJE 105(4)).",
+    "datasets": [
+      "cgu_amendments",
+      "amendments_panel",
+      "amendments_objects"
+    ],
+    "kill_criteria_text": [
+      "Weak measure: less than 85% of exploration-half Pix reais have a usable vagueness measure, weighted by reais (stated by Gabriel, planner prompt, 2026-12-03).",
+      "Weak first stage: the Pix first-stage F is below 10 (stated by Gabriel, planner prompt, 2026-12-03).",
+      "Too little power (k3): the minimum detectable effect is above half the alliance premium found in campaign 0013 (research/explore-runs/0010/45248303745.md, step s2), computed from design counts only, with no outcome of this idea (stated by Gabriel, planner prompt, 2026-12-03)."
+    ],
+    "prediction": "Written before any data of this idea was read.\n\n- **Substitution:** after the rule, the alliance premium in vague Pix per\n  inhabitant rises relative to before, and the premium in specific Pix does\n  not. Allied money is described more vaguely.\n- **Discipline (counts against the idea):** no change in the vague\n  premium after the rule, with an interval that excludes half the alliance\n  premium.\n- No estimate was run: the design was stopped by rule k3 (below).",
+    "question": "Strategic vagueness: does mandated disclosure discipline political discretion or move it into vague language?",
+    "related": [
+      "0010",
+      "0013"
+    ],
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0016-strategic-vagueness.md",
+    "terrain_id": "0016"
+  },
+  "body_sha256": "21d4ef1b27655a2815f7272660f48abda412bd10a9a5674f3926e723aa649482",
+  "created_at": "2026-12-08T13:10:38.529511Z",
+  "id": "01M9AWE3P1ZJYKQ33B0C8RGXZ6",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

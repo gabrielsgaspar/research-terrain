@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "decision 0019 (#484: one automatic fix round)",
+      "hours_lost": "-",
+      "terrain_category": "plumbing",
+      "where": "all campaigns"
+    },
+    "role": "unrecorded",
+    "source_date": "2026-11-24",
+    "source_path": "harness/failure-log.md",
+    "what": "A failed verify or an unfinished build went straight to `needs-human`."
+  },
+  "body_sha256": "dd734d7eb876ac0f2bc19b34039576f8bacc7e643301094f35f9c0ca4bda74f6",
+  "created_at": "2026-12-08T13:11:02.741740Z",
+  "id": "01M9AWEVANPD7W1NP3HY3R2NA8",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "agent_failure",
+  "visibility": "process"
+}

@@ -1,0 +1,61 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Brazilian mayors are cursed when the office cannot deliver what voters\nexpect; when untied money surges, the curse lifts (Schiumerini 2025). The\nreversal of the mayor's party incumbency effect in the 2020 cohort\n(+0.143, against -0.0726 for 2008-2016) may then reflect the fiscal boom\nof the 2021-2024 term in formula money that no deputy controls (the\nmunicipal revenue-sharing fund FPM and royalties), not the budget power of\nfederal deputies. If so, the incumbency effect should be larger, within\neach cohort, in towns whose formula transfers grew more during the term,\nand the 2020 cohort's larger average growth should carry a real share of\nthe swing.\n\nThis is a rival to Paper 1's mechanism. If it holds, the paper's story is\n\"money in the town hall, whoever sends it\", and the amendment channel has\nno special role; if it fails at power, a main alternative to budget power\nis closed.",
+    "datasets": [
+      "mayor_incumbency_panel",
+      "tesouro_transfers_2007",
+      "tesouro_transfers_2008",
+      "tesouro_transfers_2009",
+      "tesouro_transfers_2010",
+      "tesouro_transfers_2011",
+      "tesouro_transfers_2012",
+      "tesouro_transfers_2013",
+      "tesouro_transfers_2014",
+      "tesouro_transfers_2015",
+      "tesouro_transfers_2016",
+      "tesouro_transfers_2017",
+      "tesouro_transfers_2018",
+      "tesouro_transfers_2019",
+      "tesouro_transfers_2020",
+      "tesouro_transfers_2021",
+      "tesouro_transfers_2022",
+      "tesouro_transfers_2023",
+      "tesouro_transfers_2024",
+      "municipalities",
+      "ibge_population_annual"
+    ],
+    "kill_criteria_text": [
+      "No windfall to explain (profile, no outcome read): the 2020 cohort's mean dose is not above the 2008-2016 cohorts' mean (delta_Zbar <= 0); a positive dose cannot then carry any of the positive swing (set 2026-12-07 before the profile was computed; decided by the planner's worker under Gabriel's delegation of 2026-12-03, extended 2026-12-05).",
+      "Too little power (profile, no outcome read): SD_w / delta_Zbar < 0.739, so a windfall carrying a third of the swing (0.072) is a slope per within-cohort SD below the close-race MDE of 0.0532 (same source; the MDE is recomputed by the gate from its own noise draws and replaces 0.0532 if larger).",
+      "Coverage (gate): fewer than 95% of exploration-half race rows inside h (2008-2020) have a dose (same source).",
+      "Against (main run): the 95% upper bound of b x delta_Zbar is below 0.072: formula money explains less than a third of the swing in this design (same source).",
+      "Any gate or main-run estimate, standard error or p-value not finite (same source)."
+    ],
+    "prediction": "Close mayoral races, exploration half only, cohorts e = 2008, 2012, 2016,\n2020 (outcome `party_wins_next` at e+4), the estimator of\n`explore/0012_incumbency_main.py` (triangular kernel, h = 0.135, errors\nclustered by municipality, randomisation inference re-flipping races,\n2,000 draws), with cohort-specific intercepts, margin slopes, win jumps\nand win x margin slopes, plus `Z_w`, `Z_w x margin`, `win x Z_w` and\n`win x Z_w x margin`, where `Z_w` is the dose standardised within cohort\n(among that cohort's rows inside h).\n\n- **Primary estimate b**: `win x Z_w`, one slope for all four cohorts:\n  the change in the incumbency effect per within-cohort SD of the dose.\n  Predicted sign: positive.\n- **Share of the swing**: b x delta_Zbar / SD_w, where delta_Zbar is the\n  2020 cohort's mean dose minus the 2008-2016 cohorts' mean (rows inside\n  h) and SD_w the pooled within-cohort SD. This assumes the slope learned\n  within cohorts holds across cohorts (stated as an assumption, not\n  tested).\n- **Balance**: the jump of the dose at the cutoff, per cohort and pooled\n  (predicted 0: the dose is set by formulas, not by who won).\n- **Secondary, descriptive**: the five cohort jumps of S1 next to the five\n  cohort means of the dose (a plot, no test); b for each cohort; the\n  same with FPM only.\n\n**Readings, declared before any run:**\n\n- **Supports the fiscal-cycle rival**: b > 0 with RI p < 0.05, and the\n  share's 95% interval excludes 0.072 from below (formula money carries\n  at least a third).\n- **Against it**: the 95% upper bound of b x delta_Zbar / SD_w is below\n  0.072.\n- **Anything else**: undecided, and the report says so.",
+    "question": "Does the incumbency curse follow the town's fiscal cycle? Formula transfers during the term and the mayor's party winning again (post hoc)",
+    "related": [
+      "0012",
+      "0031",
+      "0033"
+    ],
+    "source_date": "2026-12-07",
+    "source_path": "research/ideas/0037-fiscal-cycle-curse.md",
+    "terrain_id": "0037"
+  },
+  "body_sha256": "7583a4165975eaa561464badd34fbca1a9f1e9386498e60687c5200e9fa51285",
+  "created_at": "2026-12-08T13:10:43.707383Z",
+  "id": "01M9AWE8QVBER1HMC7PNKFKWSY",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

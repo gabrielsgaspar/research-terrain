@@ -1,0 +1,42 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Electoral law bars publicly paid artistic shows at inaugurations in the\nthree months before an election (Lei 9.504/1997, art. 75). If town halls\nuse shows to win votes, the ban either cuts show spending in those months\nfor good (a reduction) or only moves it before the cutoff (a displacement).\nCampaign 0020 saw, in Paraná alone, a rise before the cutoff and a fall\nafter it, with a yearly total that was not higher. This idea asks the same\nquestion in seven other states, from one national source (MiDES), with\nabout nine times as many town-windows, and adds general-election years,\nwhere the ban also binds but the mayor is not on the ballot.",
+    "datasets": [
+      "mides_shows",
+      "mides_commitment_counts",
+      "tcepr_shows_panel"
+    ],
+    "kill_criteria_text": [
+      "Coverage (gate, k1): fewer than 1,500 exploration-half municipal-election town-windows in the seven fresh states (MG, SP, RS, CE, PB, PE, RJ) where the town reports commitments in all 36 months of the window (decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05; set before any MiDES count was seen).",
+      "Power (gate, k2): the minimum detectable election-year January-June excess in show payments, from non-election years only, with campaign 0020's gate formula, is above 10% of the non-election-year January-June mean (same source and date).",
+      "Measure (gate, k3): in Paraná's exploration half, MiDES show payments built with this idea's rule number less than 80% or more than 125% of tcepr_shows_panel's in the same town-years 2015-2017 and 2023-2025 (same source and date).",
+      "Dating (gate, k4): among non-election-year show payments in the fresh states that name a show date, less than 70% of their reais have the show in the commitment month or the month either side, as in campaign 0020 (same source and date).",
+      "Main run: the realised minimum detectable effect of the pre-cutoff or the displacement term in municipal-election windows is above 10% of the baseline, or an estimate is not finite (same source and date)."
+    ],
+    "prediction": "Declared before any MiDES number was seen.\n\n- **Municipal-election years** (2004, 2008, 2012, 2016, 2024; 2020 left\n  out): more show payments in January-June than the odd neighbours\n  predict (`pre`), fewer in July-September (`disp`).\n- **Reduction or displacement.** If the ban only moves spending, the\n  year's total (`year`) is as predicted; if it cuts spending, the total is\n  lower; if shows are a campaign tool beyond the ban, higher.\n- **General-election years** (2006, 2010, 2014, 2018, 2022): the ban binds,\n  so `disp` is negative there too. If the pre-cutoff rise is the mayor's\n  own campaign (or LRF art. 42), `pre` is smaller in general years than in\n  municipal years.\n- Against the idea: no `disp` drop in either arm (the ban does not bind on\n  measured spending), or identical patterns in both arms with no\n  pre-cutoff rise (only seasonality).",
+    "question": "The ban on paid shows before elections, in eight states (post hoc, replication in new states): does it cut town show spending or move it earlier?",
+    "related": [
+      "0019",
+      "0027"
+    ],
+    "source_date": "2026-12-06",
+    "source_path": "research/ideas/0034-show-ban-eight-states.md",
+    "terrain_id": "0034"
+  },
+  "body_sha256": "8e04f2e976e5241000babd2fbc4c5cc384ccd70ffaabc4a5c8ac50b1f8b598c5",
+  "created_at": "2026-12-08T13:10:42.767516Z",
+  "id": "01M9AWE7TFDB5KJT3B77HV9JGA",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

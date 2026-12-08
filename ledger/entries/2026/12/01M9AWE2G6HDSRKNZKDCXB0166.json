@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "promising, the recommendation of campaign 0014's close-out report (`research/campaigns/0014-incumbency-curse/report.md`); Gabriel accepts it by approving this pull request. The gate, the main run and fork f1 passed every kill rule on the exploration half; the main run's H1 difference is 0.216 (RI p 0.0005), and nothing here is a finding.",
+    "source_date": "2026-11-23",
+    "source_path": "research/ideas/0012-incumbency-curse.md",
+    "target": "01M9AWE29SJDHW5853MGJEWGCJ",
+    "to": "promising"
+  },
+  "body_sha256": "7799c621242ef909cdd4adff23f1cd0d194c4385f418ec0bbfc501016dca00d4",
+  "created_at": "2026-12-08T13:10:37.318846Z",
+  "id": "01M9AWE2G6HDSRKNZKDCXB0166",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE29SJDHW5853MGJEWGCJ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

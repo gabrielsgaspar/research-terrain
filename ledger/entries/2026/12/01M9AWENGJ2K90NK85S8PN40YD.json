@@ -1,0 +1,165 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0019-landowner-mayors",
+        "source_path": "research/campaigns/0019-landowner-mayors/ledger.md",
+        "step": "s8 (f2)",
+        "verdict": "survived (fork)"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "cms_races_h": 1004,
+        "races_h": 1004,
+        "races_h_e2008": 380,
+        "races_h_e2012": 364,
+        "races_h_e2016": 314,
+        "races_h_e2020": 326,
+        "races_h_e2024": 243,
+        "races_h_northeast": 290,
+        "unjoined_h": 1,
+        "wins_h": 480,
+        "with_itr_pre_h": 1003,
+        "with_stand_in_h": 1003
+      },
+      "design": {
+        "draws": 2000,
+        "h": 0.135,
+        "kernel": "triangular",
+        "seed": 20261203
+      }
+    },
+    "estimates": {
+      "balance": {
+        "covariates": {
+          "fin_age": {
+            "b": 2.1249867400294793,
+            "n_races": 1003,
+            "n_units": 1003,
+            "ri_p": 0.13893053473263367,
+            "se": 1.5052830862645536
+          },
+          "fin_female": {
+            "b": -0.025112850546211634,
+            "n_races": 1003,
+            "n_units": 1003,
+            "ri_p": 0.3548225887056472,
+            "se": 0.02677391029692398
+          },
+          "fin_higher_ed": {
+            "b": 0.021922959362238207,
+            "n_races": 1003,
+            "n_units": 1003,
+            "ri_p": 0.6851574212893553,
+            "se": 0.053469032490121686
+          },
+          "finalist_eligible": {
+            "b": -0.0019487829869905442,
+            "n_races": 1003,
+            "n_units": 1003,
+            "ri_p": 0.95952023988006,
+            "se": 0.04497921392942496
+          },
+          "ln_farm_ha": {
+            "b": 0.029768539198372395,
+            "n_races": 1004,
+            "n_units": 1004,
+            "ri_p": 0.8650674662668666,
+            "se": 0.16534929376123106
+          },
+          "ln_pop": {
+            "b": 0.32069488963955817,
+            "n_races": 1004,
+            "n_units": 1004,
+            "ri_p": 0.011494252873563218,
+            "se": 0.12446596184138625
+          },
+          "party_held_mayor_lag": {
+            "b": 0.011830727217081683,
+            "n_races": 1003,
+            "n_units": 1003,
+            "ri_p": 0.84007996001999,
+            "se": 0.05527580553479873
+          }
+        },
+        "min_p": 0.011494252873563218,
+        "min_p_covariate": "ln_pop",
+        "omnibus_p": 0.07546226886556721
+      },
+      "estimates": {
+        "finite": true
+      },
+      "placebo": {
+        "at_risk": {
+          "b": 0.10384632828503036,
+          "n_races": 1004,
+          "n_units": 1004,
+          "ri_p": 0.1024487756121939,
+          "se": 0.06416189248292102
+        },
+        "b": -0.33774802321389996,
+        "fail": 0,
+        "ln_itr_pc_pre": {
+          "b": -0.6234768064880833,
+          "n_races": 1003,
+          "n_units": 1003,
+          "ri_p": 0.005497251374312844,
+          "se": 0.22224805733137257
+        },
+        "n_races": 1003,
+        "n_units": 1003,
+        "ri_p": 0.05297351324337831,
+        "se": 0.1730105836089638
+      },
+      "power": {
+        "mde": 0.1412780566742707,
+        "mde_no_control": 0.499071076413884,
+        "n_races": 1003,
+        "n_units": 1003,
+        "sd": 0.05045644881223954
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0017/47336808265.json",
+        "sha256": "eaba0adc7d3cfbdd325b8fd77477968118b461beda79314f66e5c54d2cb4b204"
+      },
+      {
+        "path": "research/explore-runs/0017/47336808265.md",
+        "sha256": "f701c33e42ea96ae5452c0d242da50bd3b25031abb78cf49dc3d3b65b3d6f3a4"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47336808265",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0017_landowner_gate_cms_f2.py",
+      "sha256": "5503781910dc87ca80f57b1af0ae5ea0dd839e73a87e2d703b0af942010172b8"
+    },
+    "script_commit": "2c28a2a582c215f588efcc2a6817a0654b5b9b83",
+    "script_name": "0017_landowner_gate_cms_f2",
+    "source_date": "2026-12-04T12:43:31Z",
+    "source_path": "research/explore-runs/0017/47336808265.json",
+    "status": "ok",
+    "terrain_run_id": "47336808265"
+  },
+  "body_sha256": "df89652a7dc08a17e1e592a4ea485dbd120dff5e2ab80552cfbec043234a44a1",
+  "created_at": "2026-12-08T13:10:56.786236Z",
+  "id": "01M9AWENGJ2K90NK85S8PN40YD",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE3TPR2QY5XDPSZGZ0R99"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "parked",
+    "reason": "exploring. Campaign 0010 (`research/campaigns/0010-amendments-second-attempt/`) starts when this pull request merges.",
+    "source_date": "2026-11-18",
+    "source_path": "research/ideas/0009-amendments-ballot-box.md",
+    "target": "01M9AWE115TWVXW5JEBWXCEYKN",
+    "to": "exploring"
+  },
+  "body_sha256": "2752966423a4b3c3823fc228de82f55ef67f6b849938be1e4e567042de77d923",
+  "created_at": "2026-12-08T13:10:36.177374Z",
+  "id": "01M9AWE1CHP35HZ45WMR9TP9TZ",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE115TWVXW5JEBWXCEYKN"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

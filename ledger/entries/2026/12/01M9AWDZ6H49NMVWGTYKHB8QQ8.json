@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. The feasibility census finds 765-1,060 close within-list pairs per election on the exploration half, about half of them with the candidate's stronghold outside the municipal seat.",
+    "source_date": "2026-11-03",
+    "source_path": "research/ideas/0001-electoral-strongholds.md",
+    "target": "01M9AWDZ1JENVTVQ5ESCNHRNDD",
+    "to": "exploring"
+  },
+  "body_sha256": "ccb5ad8a452d7600a142cd039ce3da30b15406e5d0cb5697473dc12f1b5d5dd9",
+  "created_at": "2026-12-08T13:10:33.937657Z",
+  "id": "01M9AWDZ6H49NMVWGTYKHB8QQ8",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWDZ1JENVTVQ5ESCNHRNDD"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

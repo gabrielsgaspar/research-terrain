@@ -1,0 +1,328 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0017-curse-rivals",
+        "source_path": "research/campaigns/0017-curse-rivals/ledger.md",
+        "step": "s8 (f1)",
+        "verdict": "survived (fork)"
+      }
+    ],
+    "diagnostics": {
+      "design": {
+        "draws": 2000,
+        "h": 0.135,
+        "kernel": "triangular",
+        "seed": 20261122
+      }
+    },
+    "estimates": {
+      "checks": {
+        "h1_abs_diff": 6.938893903907228e-16,
+        "h1_b": 0.21589807203707037,
+        "h1_b_record": 0.21589807203706968,
+        "h1_reproduced": true
+      },
+      "estimates": {
+        "finite": true
+      },
+      "figures": {
+        "count": 1
+      },
+      "r1f": {
+        "b": {
+          "post_open": 0.39065554990112517,
+          "post_sitting": 0.3529557327876012,
+          "pre_open": -0.07105682385521044,
+          "pre_sitting": -0.11060656319869827
+        },
+        "by_election": {
+          "e2004": {
+            "open": {
+              "b": 0.07407707029646798,
+              "ci_high": 0.18376091103064784,
+              "ci_low": -0.03560677043771188,
+              "n_units": 1964,
+              "se": 0.05596114323172442
+            },
+            "sitting": {
+              "b": 0.05223426687622835,
+              "ci_high": 0.2120702367729747,
+              "ci_low": -0.10760170302051802,
+              "n_units": 663,
+              "se": 0.08154896423303386
+            }
+          },
+          "e2008": {
+            "open": {
+              "b": -0.07058671370151517,
+              "ci_high": 0.03941707374578844,
+              "ci_low": -0.1805905011488188,
+              "n_units": 1476,
+              "se": 0.05612438135066511
+            },
+            "sitting": {
+              "b": -0.16496351502167605,
+              "ci_high": -0.01961099253446441,
+              "ci_low": -0.3103160375088877,
+              "n_units": 779,
+              "se": 0.07415945024857737
+            }
+          },
+          "e2012": {
+            "open": {
+              "b": -0.18693206042593727,
+              "ci_high": -0.09011595879332272,
+              "ci_low": -0.2837481620585518,
+              "n_units": 1910,
+              "se": 0.04939597022072171
+            },
+            "sitting": {
+              "b": -0.19045588118370024,
+              "ci_high": -0.032309303929249855,
+              "ci_low": -0.34860245843815063,
+              "n_units": 641,
+              "se": 0.08068702921145428
+            }
+          },
+          "e2016": {
+            "open": {
+              "b": 0.06827051025658995,
+              "ci_high": 0.1808395258016784,
+              "ci_low": -0.044298505288498505,
+              "n_units": 1624,
+              "se": 0.057433171196473704
+            },
+            "sitting": {
+              "b": 0.029918471600297838,
+              "ci_high": 0.18846423334229562,
+              "ci_low": -0.12862729014169993,
+              "n_units": 635,
+              "se": 0.08089069476632539
+            }
+          },
+          "e2020": {
+            "open": {
+              "b": 0.39065554990112705,
+              "ci_high": 0.5102880562287928,
+              "ci_low": 0.27102304357346124,
+              "n_units": 1394,
+              "se": 0.061036993024319294
+            },
+            "sitting": {
+              "b": 0.3529557327876012,
+              "ci_high": 0.49980234629554543,
+              "ci_low": 0.20610911927965692,
+              "n_units": 679,
+              "se": 0.07492174158568585
+            }
+          }
+        },
+        "counts": {
+          "races": {
+            "e2004": {
+              "null": 0,
+              "open": 1601,
+              "sitting": 1094
+            },
+            "e2008": {
+              "null": 0,
+              "open": 1200,
+              "sitting": 1425
+            },
+            "e2012": {
+              "null": 6,
+              "open": 1584,
+              "sitting": 1076
+            },
+            "e2016": {
+              "null": 0,
+              "open": 1520,
+              "sitting": 1151
+            },
+            "e2020": {
+              "null": 0,
+              "open": 1261,
+              "sitting": 1424
+            }
+          },
+          "rows": {
+            "e2004": {
+              "null": 0,
+              "open": 3202,
+              "sitting": 1094
+            },
+            "e2008": {
+              "null": 0,
+              "open": 2400,
+              "sitting": 1425
+            },
+            "e2012": {
+              "null": 6,
+              "open": 3168,
+              "sitting": 1076
+            },
+            "e2016": {
+              "null": 0,
+              "open": 3040,
+              "sitting": 1151
+            },
+            "e2020": {
+              "null": 0,
+              "open": 2522,
+              "sitting": 1424
+            }
+          }
+        },
+        "counts_h": {
+          "races": {
+            "e2004": {
+              "null": 0,
+              "open": 982,
+              "sitting": 663
+            },
+            "e2008": {
+              "null": 0,
+              "open": 738,
+              "sitting": 779
+            },
+            "e2012": {
+              "null": 3,
+              "open": 955,
+              "sitting": 641
+            },
+            "e2016": {
+              "null": 0,
+              "open": 812,
+              "sitting": 635
+            },
+            "e2020": {
+              "null": 0,
+              "open": 697,
+              "sitting": 681
+            }
+          },
+          "rows": {
+            "e2004": {
+              "null": 0,
+              "open": 1964,
+              "sitting": 663
+            },
+            "e2008": {
+              "null": 0,
+              "open": 1476,
+              "sitting": 779
+            },
+            "e2012": {
+              "null": 3,
+              "open": 1910,
+              "sitting": 641
+            },
+            "e2016": {
+              "null": 0,
+              "open": 1624,
+              "sitting": 635
+            },
+            "e2020": {
+              "null": 0,
+              "open": 1394,
+              "sitting": 681
+            }
+          }
+        },
+        "diff": {
+          "b": 0.0018499222299638296,
+          "ci_high": 0.2197308027492507,
+          "ci_low": -0.21603095828932303,
+          "n_null_y": 2,
+          "n_races": 5936,
+          "n_units": 9138,
+          "p_cluster": 0.9867226795437267,
+          "ri_p": 0.9885057471264368,
+          "se": 0.11116371455065656
+        },
+        "mix": {
+          "share_of_swing": -0.003681084106077245,
+          "share_post": {
+            "open": 0.5058055152394775,
+            "sitting": 0.4941944847605225
+          },
+          "share_pre": {
+            "open": 0.5493421052631579,
+            "sitting": 0.4506578947368421
+          },
+          "shift": -0.0017218607873408583,
+          "swing_b": 0.467759154021548
+        },
+        "null_races": 9,
+        "open": {
+          "b": 0.4617123737563356,
+          "ci_high": 0.5951312888424882,
+          "ci_low": 0.328293458670183,
+          "n_null_y": 2,
+          "n_races": 5936,
+          "n_units": 9138,
+          "p_cluster": 1.1785386420333393e-11,
+          "ri_p": 0.0004997501249375312,
+          "se": 0.06807087504395543
+        },
+        "sitting": {
+          "b": 0.46356229598629944,
+          "ci_high": 0.6362359262903985,
+          "ci_low": 0.2908886656822004,
+          "n_null_y": 2,
+          "n_races": 5936,
+          "n_units": 9138,
+          "p_cluster": 1.426159786019387e-07,
+          "ri_p": 0.0004997501249375312,
+          "se": 0.08809879097147912
+        }
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0012/46475091439.json",
+        "sha256": "0608c83362c80e17f978c5fc29ee586ef26293272058d75e1fc31169ace7f227"
+      },
+      {
+        "path": "research/explore-runs/0012/46475091439.md",
+        "sha256": "8688c31d5f9eb6832d7c66410f22fa4cae179ae8beb9692ad624f824fac3f541"
+      },
+      {
+        "path": "research/explore-runs/0012/46475091439/figures/finalist_effect_by_election_and_type.png",
+        "sha256": "c381f87c062fca83cbd352d00d60693eca7c29806674be691d0d7f51d5e7d034"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/46475091439",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0012_curse_rivals_finalist_f1.py",
+      "sha256": "0df36d96b8273ebe56a3536e12a46c3fa023a1a4e3020d80bd7d23219a60c253"
+    },
+    "script_commit": "c5a952828092bc374c9c196f978a6981a98c1130",
+    "script_name": "0012_curse_rivals_finalist_f1",
+    "source_date": "2026-11-30T17:36:44Z",
+    "source_path": "research/explore-runs/0012/46475091439.json",
+    "status": "ok",
+    "terrain_run_id": "46475091439"
+  },
+  "body_sha256": "4472feaba439d39227d47b731fed7b50474bc8d03eecf76830d06790d0de1736",
+  "created_at": "2026-12-08T13:10:54.862596Z",
+  "id": "01M9AWEKMEPZ812RG0DNV34YF7",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE29SJDHW5853MGJEWGCJ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,42 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "When a federal deputy's party narrowly wins a mayoralty, the deputy sends\nmore individual budget amendment money (emendas) to that municipality, and\nthat money turns into votes for the deputy at the next general election.\nHow much money and how many votes changed across three rule regimes:\nmandatory individual amendments (from the 2015 budget), special transfers\n(\"Pix\", from 2020) and the end of rapporteur amendments (ruled\nunconstitutional in December 2022).",
+    "datasets": [
+      "amendments_panel",
+      "tse_results",
+      "tse_candidates",
+      "municipalities",
+      "ibge_population_annual"
+    ],
+    "kill_criteria_text": [
+      "Weak first stage: in close mayoral races, the municipality-clustered F statistic of the deputy's party winning on the amendments the deputy pays to the municipality (per 1,000 inhabitants) is below 10 (stated by Gabriel in his brief, 2026-11-15, as the kill-rule library's first_stage_strength).",
+      "Unbalanced design: in the window chosen by decision 0008's balance rule, the placebo slope on amendments paid in the 21 months before the mayoral election, or on the deputy's vote share at the previous general election, is larger in absolute value than 25% of its mean (suggested by Claude, confirmed by Gabriel on 2026-11-15).",
+      "Too little power: the first stage's minimum detectable effect at 80% power is above 25% of the pre-election mean of amendments per 1,000 inhabitants (stated by Gabriel in his brief as the library rule power_mde_share; confirmed 2026-11-15)."
+    ],
+    "prediction": "Written before any outcome is read (Gabriel's brief, 2026-11-15):\n\n- First stage: a close win of the deputy's party raises the amendments the\n  deputy pays to the municipality in the two years after the mayoral\n  election (b > 0), more so from 2020, when Pix transfers go straight to\n  the municipal treasury.\n- Reduced form: the deputy's vote share in the municipality rises from the\n  previous to the next general election where the party narrowly won\n  (b > 0).\n- Placebos: no difference in amendments paid in the two years before the\n  mayoral election, nor in the deputy's vote share at the previous general\n  election.\n\nAgainst the idea: a weak first stage, an unbalanced placebo, or a first\nstage with too little power to detect a quarter of the baseline.",
+    "question": "What do budget amendments buy at the ballot box?",
+    "related": [
+      "0003",
+      "0004"
+    ],
+    "source_date": "2026-11-15",
+    "source_path": "research/ideas/0009-amendments-ballot-box.md",
+    "terrain_id": "0009"
+  },
+  "body_sha256": "4781a7352d8a30cd62583415c13b53c7ac4a8c2ac1805a8975399d159293419c",
+  "created_at": "2026-12-08T13:10:35.813276Z",
+  "id": "01M9AWE115TWVXW5JEBWXCEYKN",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

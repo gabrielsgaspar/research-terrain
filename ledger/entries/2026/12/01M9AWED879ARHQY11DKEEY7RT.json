@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "date": "2026-11-23",
+      "number": "0020",
+      "source_path": "research/decisions/0020-plumbing-lane.md",
+      "status": "accepted",
+      "title": "Two tiers of rules, and a plumbing lane agents may change"
+    },
+    "kind": "terrain-decision",
+    "source_date": "2026-11-23",
+    "source_path": "research/decisions/0020-plumbing-lane.md",
+    "what": "Two tiers of rules, and a plumbing lane agents may change"
+  },
+  "body_sha256": "0a8e46c94f9354179a747144825fb9a16095710a61281ca21b3ed4a28201eec5",
+  "created_at": "2026-12-08T13:10:48.327695Z",
+  "id": "01M9AWED879ARHQY11DKEEY7RT",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "decision",
+  "visibility": "process"
+}

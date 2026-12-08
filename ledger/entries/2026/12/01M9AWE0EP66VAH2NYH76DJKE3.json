@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "parked, which campaign 0006's report recommended (decision 1, option B, `research/campaigns/0006-geography-of-representation/report.md`). Gabriel accepts it by merging this pull request.",
+    "source_date": "2026-11-11",
+    "source_path": "research/ideas/0006-geography-of-representation.md",
+    "target": "01M9AWE0A7FP7VKSEB58DDBNNC",
+    "to": "parked"
+  },
+  "body_sha256": "2f0a5358e9ea08dd121a19c7e0a1abcfefe00122d981c2a06284d485999e49e2",
+  "created_at": "2026-12-08T13:10:35.222545Z",
+  "id": "01M9AWE0EP66VAH2NYH76DJKE3",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE0A7FP7VKSEB58DDBNNC"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

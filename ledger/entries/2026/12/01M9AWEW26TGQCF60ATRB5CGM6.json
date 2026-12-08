@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "spec",
+    "details": {
+      "fixed_by": "no harness change; note N004",
+      "hours_lost": "16.8",
+      "terrain_category": "spec",
+      "where": "0008 s9"
+    },
+    "role": "unrecorded",
+    "source_date": "2026-11-24",
+    "source_path": "harness/failure-log.md",
+    "what": "The planner asked for clarification on a thin draft."
+  },
+  "body_sha256": "98f40a4a9e6ce7b1e38de7f244287cd8623deb961ada4f1993cc7b6efe8b4763",
+  "created_at": "2026-12-08T13:11:03.495639Z",
+  "id": "01M9AWEW26TGQCF60ATRB5CGM6",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "agent_failure",
+  "visibility": "process"
+}

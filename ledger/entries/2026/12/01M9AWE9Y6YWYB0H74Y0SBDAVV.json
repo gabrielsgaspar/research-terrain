@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0041 (`research/campaigns/0041-pix-buys-visible-works/`) starts when this pull request merges.",
+    "source_date": "2026-12-08",
+    "source_path": "research/ideas/0041-pix-buys-visible-works.md",
+    "target": "01M9AWE9SWQ00YHFQBJR6844CK",
+    "to": "exploring"
+  },
+  "body_sha256": "010ac9a297345bfa80cc4d664d06d30d9331f0f59a98871d88f92ecffadd248f",
+  "created_at": "2026-12-08T13:10:44.934207Z",
+  "id": "01M9AWE9Y6YWYB0H74Y0SBDAVV",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE9SWQ00YHFQBJR6844CK"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

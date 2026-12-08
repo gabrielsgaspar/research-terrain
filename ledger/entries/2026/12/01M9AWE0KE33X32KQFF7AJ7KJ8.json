@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. Campaign 0007 drafted (`research/campaigns/0007-gold-and-the-ballot/`).",
+    "source_date": "2026-11-11",
+    "source_path": "research/ideas/0007-gold-and-the-ballot.md",
+    "target": "01M9AWE0H6ZC3N03YDHMNZ6DXE",
+    "to": "proposed"
+  },
+  "body_sha256": "b094503e19aeee6927acad20a7521bcc7d0e37518e3da32ff417c860118ede17",
+  "created_at": "2026-12-08T13:10:35.374490Z",
+  "id": "01M9AWE0KE33X32KQFF7AJ7KJ8",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE0H6ZC3N03YDHMNZ6DXE"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

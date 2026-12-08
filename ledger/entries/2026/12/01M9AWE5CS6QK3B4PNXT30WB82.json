@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "When a mayoral finalist whose filed platform carries national culture-war\ncontent narrowly wins, the town's next platforms, filed by candidates of\nother parties four years later, carry more of it. A local win shows what\nvoters accept and makes the message acceptable to say, so rivals copy it.",
+    "datasets": [
+      "tse_platforms",
+      "tse_candidates",
+      "tse_results",
+      "tse_parties",
+      "municipalities",
+      "mayor_incumbency_panel"
+    ],
+    "kill_criteria_text": [
+      "Scale (k1): fewer than 400 exploration-half close races (decision 0017 bandwidth 0.135) with exactly one culture-war finalist, summed over 2016 and 2020 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Power (k2): the minimum detectable effect on the rivals' culture-war share of platform segments at e+4 is above 0.25 SD of that share, the SD taken from towns where neither finalist carried the content, with no treated outcome read (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Validity (k3): the decision 0017 validity omnibus has p below 0.05 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Coverage (k4): under 85% of exploration-half mayoral platforms have extractable text in any cycle used, 2016, 2020 or 2024 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Measure quality (stage 2, decision 0018, only after the gate survives and the planner says go): the classifier's cross-validated macro-F1 is under 0.80 or two-pass Cohen's kappa is under 0.70 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "prediction": "Written before any platform was read.\n\n- Main: in close races (2016 and 2020) with exactly one culture-war\n  finalist, the culture-war share of the next election's platform segments\n  (2020 and 2024) of candidates of other parties than that finalist's is\n  higher when the culture-war finalist won than when they lost.\n- Secondary: the chance that any rival platform at e+4 carries culture-war\n  content is higher when the culture-war finalist won.\n- A null on both, with the gate passed (enough races, enough power, a\n  valid design, readable text), counts against the idea. A negative jump\n  (backlash: rivals move away after the win) counts against it too and is\n  reported as such.",
+    "question": "Does winning normalise culture-war politics? Close mayoral races and what rivals promise next time",
+    "related": [
+      "0012",
+      "0020"
+    ],
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0024-culture-war-normalisation.md",
+    "terrain_id": "0024"
+  },
+  "body_sha256": "984d8c5470ac1d48f85c40cb11c1390097cba9b377acd1c18cb543d18a5ec499",
+  "created_at": "2026-12-08T13:10:40.281749Z",
+  "id": "01M9AWE5CS6QK3B4PNXT30WB82",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

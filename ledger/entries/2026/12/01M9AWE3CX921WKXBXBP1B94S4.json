@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (Gabriel's planner prompt, 2026-12-03).",
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0015-same-show-different-price.md",
+    "target": "01M9AWE3AW82ZETWHWYT8QPJ6F",
+    "to": "proposed"
+  },
+  "body_sha256": "bb0f969611805e9ba472aee6ed8a9761fd4354b68eab0d69c1d723b2f52fb2b9",
+  "created_at": "2026-12-08T13:10:38.237612Z",
+  "id": "01M9AWE3CX921WKXBXBP1B94S4",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE3AW82ZETWHWYT8QPJ6F"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

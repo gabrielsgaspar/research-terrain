@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "#509",
+      "hours_lost": "-",
+      "terrain_category": "plumbing (records)",
+      "where": "records"
+    },
+    "role": "unrecorded",
+    "source_date": "2026-11-24",
+    "source_path": "harness/failure-log.md",
+    "what": "Decisions were merged but still said `proposed`."
+  },
+  "body_sha256": "677fab67d1166d5c320ed0d7ce252603106b40e633aa7d7b2fbb0ef449d8a6a1",
+  "created_at": "2026-12-08T13:11:03.081204Z",
+  "id": "01M9AWEVN9XY9G9E4Q39AT4GBW",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "agent_failure",
+  "visibility": "process"
+}

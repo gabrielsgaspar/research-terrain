@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Owner data pull requests in preparation (the CNPJ acquire, the Census religion acquire, the panel build, the title rule); campaign 0023 to follow.",
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0022-churches.md",
+    "target": "01M9AWE4XKW01R564SGBXDBJFG",
+    "to": "exploring"
+  },
+  "body_sha256": "7354280039f4d8a6cf8d30aec6a23850252bca9941caef947f455bafb0ca3c03",
+  "created_at": "2026-12-08T13:10:39.864552Z",
+  "id": "01M9AWE4ZQ1K2AG1GJ8BK3FMX6",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE4XKW01R564SGBXDBJFG"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

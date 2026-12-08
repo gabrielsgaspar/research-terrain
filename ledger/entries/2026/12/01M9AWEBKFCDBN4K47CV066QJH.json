@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "date": "2026-11-04",
+      "number": "0004",
+      "source_path": "research/decisions/0004-exposure.md",
+      "status": "accepted",
+      "title": "How a cell's exposure to a close council race is measured"
+    },
+    "kind": "terrain-decision",
+    "source_date": "2026-11-04",
+    "source_path": "research/decisions/0004-exposure.md",
+    "what": "How a cell's exposure to a close council race is measured"
+  },
+  "body_sha256": "b6f7b6ba4983bd11f6aee439f17f4f4cacbbe4e156e04830c79643faf37ed77c",
+  "created_at": "2026-12-08T13:10:46.639915Z",
+  "id": "01M9AWEBKFCDBN4K47CV066QJH",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "decision",
+  "visibility": "process"
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked, the recommendation of campaign 0028's close-out report (`research/campaigns/0028-show-early-rise/report.md`); Gabriel accepts it by approving this pull request. The gate and main run passed (`early` b 0.183, p 0.005), but the excess sits in January and April, not Carnival, and a placebo in general-election years shows a similar excess.",
+    "source_date": "2026-12-05",
+    "source_path": "research/ideas/0027-show-early-rise.md",
+    "target": "01M9AWE649MX21YR46EJ5WS0TZ",
+    "to": "parked"
+  },
+  "body_sha256": "43d8791438a10041b09c5759ebc6b5644a0a3a38000ddd35dac56c8185f152a2",
+  "created_at": "2026-12-08T13:10:41.177000Z",
+  "id": "01M9AWE68SPF8G9E50J9H4GNN6",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE649MX21YR46EJ5WS0TZ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Owner data pull requests merged (#596, #636; manifests #603, #604, #606, #607, #639); name rule `terrain.servicenames` (#640). Campaign 0022 (`research/campaigns/0022-brokers-on-the-ballot/`) designed: gate (k1, k3, k4), then a stacked DiD main run.",
+    "source_date": "2026-12-03",
+    "source_path": "research/ideas/0021-brokers-on-the-ballot.md",
+    "target": "01M9AWE4PNKZM2YAQMM2TKX6V9",
+    "to": "exploring"
+  },
+  "body_sha256": "7a3b5011aa0a9315ee200090fdf3e8bd91d1ff66474219557f0555a9a9eddc61",
+  "created_at": "2026-12-08T13:10:39.645436Z",
+  "id": "01M9AWE4RXF4KCTTN5N1RRFEXQ",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE4PNKZM2YAQMM2TKX6V9"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

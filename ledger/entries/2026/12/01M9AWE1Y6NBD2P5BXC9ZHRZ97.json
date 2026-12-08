@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "promising, the recommendation of campaign 0013's close-out report (`research/campaigns/0013-amendments-mechanisms/report.md`); Gabriel accepts it by approving this pull request. All three plan steps and all three forks survived their kill rules on the exploration half; the weakest result is the quadratic fork's controlled first-stage F of 10.3.",
+    "source_date": "2026-11-23",
+    "source_path": "research/ideas/0010-amendments-share-of-quota.md",
+    "target": "01M9AWE1HFYBBA0C92KQ5NYKBB",
+    "to": "promising"
+  },
+  "body_sha256": "d61a2a93b7acf5289335d5c54e3adccc6bf2e439a59f95e57669727b2eaa63e6",
+  "created_at": "2026-12-08T13:10:36.742490Z",
+  "id": "01M9AWE1Y6NBD2P5BXC9ZHRZ97",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE1HFYBBA0C92KQ5NYKBB"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

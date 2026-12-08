@@ -1,0 +1,150 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0038-credit-claiming",
+        "source_path": "research/campaigns/0038-credit-claiming/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "estimates": {
+      "coverage": {
+        "linked_pair_years": 91538,
+        "paid_reais_by_year": {
+          "2016": 445411928.77,
+          "2017": 446172298.72999996,
+          "2018": 358061814.59000003,
+          "2019": null,
+          "2020": 455061512.65999997,
+          "2021": 617344541.1800001,
+          "2022": 559355873.75,
+          "2023": null,
+          "2024": 1554679173.69
+        },
+        "pair_years": 98352,
+        "pay_share_by_year": {
+          "2016": 0.15590386624869385,
+          "2017": 0.17692477388043237,
+          "2018": 0.1723852342640795,
+          "2019": null,
+          "2020": 0.17708185053380782,
+          "2021": 0.2057933419801124,
+          "2022": 0.18650324867099824,
+          "2023": null,
+          "2024": 0.3116629044394281
+        },
+        "primary_rows": {
+          "2016": 9570,
+          "2017": 9066,
+          "2018": 8452,
+          "2019": 0,
+          "2020": 7025,
+          "2021": 6939,
+          "2022": 6772,
+          "2023": 0,
+          "2024": 6645
+        },
+        "shock_known_share": 0.9996403343451927
+      },
+      "estimates": {
+        "finite": true
+      },
+      "link": {
+        "authors": {
+          "2014": 678,
+          "2018": 655,
+          "2022": 647
+        },
+        "authors_linked": {
+          "2014": 557,
+          "2018": 532,
+          "2022": 556
+        },
+        "deputy_share": {
+          "2014": 0.8983666061705989,
+          "2018": 0.8685714285714285,
+          "2022": 0.8705440900562852
+        },
+        "deputy_share_min": 0.8685714285714285,
+        "money_share": {
+          "2014": 0.9131875830839876,
+          "2018": 0.9114047181652953,
+          "2022": 0.9226398609953111
+        },
+        "money_share_min": 0.9114047181652953
+      },
+      "power": {
+        "f": 1.7228251602244042,
+        "idea_mde_share": 0.17,
+        "mde": 0.008894850867707235,
+        "mde_share": 0.19678873601122204,
+        "n": 54469,
+        "pay_share": 0.19385338449393233,
+        "r2": 0.6630871396545284
+      },
+      "power_all": {
+        "f": 1.6176462932945654,
+        "mde": 0.007407494478660582,
+        "mde_share": 0.16388262120930494,
+        "n": 69484,
+        "pay_share": 0.19296528697254045,
+        "r2": 0.6178508779759969
+      },
+      "power_strict": {
+        "f": 1.8847896817805623,
+        "mde": 0.009731064720605651,
+        "mde_share": 0.21528904249127548,
+        "n": 54469,
+        "pay_share": 0.19385338449393233,
+        "r2": 0.7185027160799812
+      },
+      "thresholds": {
+        "deputy_link_min": 0.8,
+        "mde_max": 0.25,
+        "money_link_min": 0.85
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0039/47962844695.json",
+        "sha256": "ffb2e8b78a83e0ef6cda2bdcce7a11fa6e5d475807113a424bdf8e59be3f31ad"
+      },
+      {
+        "path": "research/explore-runs/0039/47962844695.md",
+        "sha256": "f85bc614ecd36682f2b999bbb077106caf3f464a4dbcc88a719dab2e4059f87e"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47962844695",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0039_claim_gate.py",
+      "sha256": "fa16c757a5308bfb5376698a80377c5884abf41ecd37526c5f9a1688b53bc0b5"
+    },
+    "script_commit": "115e70b2a890e4456b44ed22447c53d81e6f8f2f",
+    "script_name": "0039_claim_gate",
+    "source_date": "2026-12-08T01:28:51Z",
+    "source_path": "research/explore-runs/0039/47962844695.json",
+    "status": "ok",
+    "terrain_run_id": "47962844695"
+  },
+  "body_sha256": "d3729c8888692eb64abe37c8a95a6ae7309150b8014a1e4a36422593a968b92b",
+  "created_at": "2026-12-08T13:11:01.268280Z",
+  "id": "01M9AWESWM18RP5C9T58660D87",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE95Z8J9E6M69EJRWSHTZ"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

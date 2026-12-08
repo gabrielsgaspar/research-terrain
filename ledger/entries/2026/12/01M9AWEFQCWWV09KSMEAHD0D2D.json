@@ -1,0 +1,101 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0003-one-incumbent-pairs",
+        "source_path": "research/campaigns/0003-one-incumbent-pairs/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "e2008": {
+          "minus": 96,
+          "one_incumbent": 184,
+          "pairs": 478,
+          "plus": 88,
+          "zero": 294
+        },
+        "e2012": {
+          "minus": 76,
+          "one_incumbent": 180,
+          "pairs": 578,
+          "plus": 104,
+          "zero": 398
+        },
+        "e2016": {
+          "minus": 91,
+          "one_incumbent": 218,
+          "pairs": 596,
+          "plus": 127,
+          "zero": 378
+        },
+        "e2020": {
+          "minus": 117,
+          "one_incumbent": 231,
+          "pairs": 676,
+          "plus": 114,
+          "zero": 445
+        },
+        "pooled": {
+          "minus": 380,
+          "one_incumbent": 813,
+          "pairs": 2328,
+          "plus": 433,
+          "zero": 1515
+        }
+      },
+      "elections": [
+        2008,
+        2012,
+        2016,
+        2020
+      ]
+    },
+    "estimates": {
+      "window": "0.25%"
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0001/42681937536.json",
+        "sha256": "b9eb4ca575e67319195691ac999d439799282761640411482eb48d170f0ecad5"
+      },
+      {
+        "path": "research/explore-runs/0001/42681937536.md",
+        "sha256": "1eae759e6b811ed588c1fbc8b13264c49792af39558c07e62204552e76576d18"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/42681937536",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0001_one_incumbent_pairs.py",
+      "sha256": "1500096ab440d9e6e9d275cb3baa2a24b06711905444243dd64cc416c7f8b455"
+    },
+    "script_commit": "5922517fe627f8cf796420da989971ef0ab6c252",
+    "script_name": "0001_one_incumbent_pairs",
+    "source_date": "2026-11-09T19:18:12Z",
+    "source_path": "research/explore-runs/0001/42681937536.json",
+    "status": "ok",
+    "terrain_run_id": "42681937536"
+  },
+  "body_sha256": "9ae856d32c0c7f7eb478dbe82169af6bbfec47aa2362332c7eaeb871174ad556",
+  "created_at": "2026-12-08T13:10:50.860923Z",
+  "id": "01M9AWEFQCWWV09KSMEAHD0D2D",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWDZ1JENVTVQ5ESCNHRNDD"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Who runs the town hall changes what culture it pays for. When a finalist of a party tied to\nPentecostal churches (PRB/Republicanos, linked to the Universal Church; PSC, linked to the\nAssembleias de Deus) narrowly wins the mayoralty, the town spends a smaller share of its\nbudget on culture (budget function 13, \"Cultura\"), and on cultural events (subfunction 392,\n\"Difusão Cultural\", which pays for Carnival, São João and other popular festivals), than\nwhere such a finalist narrowly loses.",
+    "datasets": [
+      "mayor_incumbency_panel",
+      "municipalities",
+      "ibge_population_annual",
+      "tesouro_finbra",
+      "tesouro_siconfi_dca",
+      "culture_spending_panel"
+    ],
+    "kill_criteria_text": [
+      "Scale (k1): fewer than 300 exploration-half mayoral close races (decision 0017 bandwidth 0.135, 2008-2020) with exactly one PRB/Republicanos or PSC finalist (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Power (k2): the minimum detectable effect on the culture share of total spending over the term is above 0.25 SD of that share, the SD taken from the pre-period spread only (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Validity (k3): the decision 0017 validity omnibus has p below 0.05 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Lagged-outcome placebo (k4, decision 0017 point 3): the jump in the culture share of the year before the election is larger than 0.25 SD and its p is below 0.05 (decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "prediction": "Declared before any outcome of this idea was read.\n\n- The culture share of total committed spending over the term (years e+1 to e+4) is lower\n  where the Pentecostal-party finalist narrowly won.\n- The same sign for the Difusão Cultural share and for culture spending per inhabitant.\n- Against the idea: no jump at the threshold, or a rise. A rise would fit \"gospel festivals\"\n  replacing secular ones inside the same budget line, which these data cannot tell apart.\n\nThe parameter is how much the religious identity of the executive changes the public\nprovision of culture.",
+    "question": "Pentecostal mayors and culture: do church-linked parties cut public festivals?",
+    "related": [
+      "0012",
+      "0015",
+      "0019",
+      "0022",
+      "0024"
+    ],
+    "source_date": "2026-12-04",
+    "source_path": "research/ideas/0025-pentecostal-mayors-culture.md",
+    "terrain_id": "0025"
+  },
+  "body_sha256": "292759eddbe8571c3e17074615f98e75a000ff45cc353c4b06f54f65e98d9c4f",
+  "created_at": "2026-12-08T13:10:40.497602Z",
+  "id": "01M9AWE5KHK3KTPM5WQP0PX2QX",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

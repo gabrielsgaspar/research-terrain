@@ -1,0 +1,137 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0020-show-timing",
+        "source_path": "research/campaigns/0020-show-timing/ledger.md",
+        "step": "s6 (f1)",
+        "verdict": "killed (fork)"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "rows": 9450,
+        "towns": 199,
+        "years": {
+          "2013": 425,
+          "2014": 494,
+          "2015": 526,
+          "2016": 445,
+          "2017": 482,
+          "2018": 532,
+          "2019": 650,
+          "2020": 142,
+          "2021": 235,
+          "2022": 996,
+          "2023": 1202,
+          "2024": 1439,
+          "2025": 1882
+        }
+      },
+      "design": {
+        "eligible_2016": 140,
+        "eligible_2024": 126,
+        "eligible_unknown_2016": 12,
+        "eligible_unknown_2024": 12,
+        "term_limited_2016": 47,
+        "term_limited_2024": 61,
+        "towns": 199
+      }
+    },
+    "estimates": {
+      "k1": {
+        "towns_2016": 126,
+        "towns_2016_2024": 118,
+        "towns_2020": 58,
+        "towns_2024": 182
+      },
+      "k3": {
+        "dated_share": 0.5750976026677903,
+        "rows_dated": 3556,
+        "share_same_month": 0.3987994866519603,
+        "share_show_earlier": 0.006009298110010874,
+        "share_show_later": 0.27113294210064587,
+        "share_within_1m": 0.7228577597893433
+      },
+      "power": {
+        "baseline_janjun": 5.865129043447977,
+        "baseline_reais_janjun": 109910.68532663316,
+        "mde_level": 0.7402402257167262,
+        "mde_share": 1.0964390725869262,
+        "n_town_windows": 398,
+        "sd_delta": 6.0901158563329565,
+        "se_level": 0.2643715091845451
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "k1.towns_2016_2024",
+        "id": "k1",
+        "met": false,
+        "observed": 118,
+        "op": "<",
+        "says": "Fewer than 100 exploration-half towns have show payments in both 2016 and 2024",
+        "value": 100
+      },
+      {
+        "field": "power.mde_share",
+        "id": "k2",
+        "met": true,
+        "observed": 1.0964390725869262,
+        "op": ">",
+        "says": "The minimum detectable January-June election-year excess, from non-election years only, is above 25% of the non-election-year January-June mean",
+        "value": 0.25
+      },
+      {
+        "field": "k3.share_within_1m",
+        "id": "k3",
+        "met": false,
+        "observed": 0.7228577597893433,
+        "op": "<",
+        "says": "Less than 70% of the reais of dated non-election-year show payments have the show within one month of the commitment month",
+        "value": 0.7
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0019/47199828914.json",
+        "sha256": "bb9e5440265a5c5fb34cd16db20f948b4b3597f8cc3ccc62c0dc499c789da86f"
+      },
+      {
+        "path": "research/explore-runs/0019/47199828914.md",
+        "sha256": "38b4b7158c8f194e1febe5704b7c7f81a502674fb5e603cf181e9c87cdba01fc"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47199828914",
+    "sample": "exploration half only",
+    "script": {
+      "path": "explore/0019_timing_gate_reais_f1.py",
+      "sha256": "0bf20cde0faeb2cde3a7831581702b4d85b09a31cfa40bb42e597340b36113eb"
+    },
+    "script_commit": "9e97e3ecbca07cc5a74e724b937bc6493b0c2512",
+    "script_name": "0019_timing_gate_reais_f1",
+    "source_date": "2026-12-03T20:48:49Z",
+    "source_path": "research/explore-runs/0019/47199828914.json",
+    "status": "killed",
+    "terrain_run_id": "47199828914"
+  },
+  "body_sha256": "bda02471f67a959e7b727d4cc07977d1310d09ea9a347c707149a21bdd60bb58",
+  "created_at": "2026-12-08T13:10:57.232747Z",
+  "id": "01M9AWENYGWF38A3CKGWR17X9Z",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE469EXV9E90QVGKCT2X4"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

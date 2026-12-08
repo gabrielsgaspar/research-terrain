@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed, from Gabriel's brief of the same day.",
+    "source_date": "2026-11-15",
+    "source_path": "research/ideas/0009-amendments-ballot-box.md",
+    "target": "01M9AWE115TWVXW5JEBWXCEYKN",
+    "to": "proposed"
+  },
+  "body_sha256": "e727759ae50310a672583483a6c94011ddc9f2f9fe2e44b958eeb8c432cc4e7e",
+  "created_at": "2026-12-08T13:10:35.965149Z",
+  "id": "01M9AWE15XVKS6W4Y26K00GH73",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9AWE115TWVXW5JEBWXCEYKN"
+  },
+  "parent_id": null,
+  "project_commit": "74864f45d6037a176d07ebcd65448ab2223fe0c0",
+  "project_dirty": false,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}
