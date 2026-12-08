@@ -164,3 +164,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-08: campaign 0041 (Does Pix money buy the works it declares? Town spending on the official functions of visible Pix plans, 2020-2024)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-08: campaign 0042 (Is allied towns' extra Pix paid in the deputy's own election year? The close-race jump in election-year minus prior-year Pix, cycles B and C (post hoc))
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

@@ -1,7 +1,7 @@
 ---
 id: "0044"
 title: "Paying the broker before the deputy runs: is allied towns' extra Pix paid in the deputy's own election year rather than the year before? (post hoc)"
-status: exploring
+status: dead
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -144,6 +144,7 @@ bucket. Nothing new; no personal identifier.
   2026-12-07). Post hoc: needs the post-hoc slot.
 - 2026-12-08: exploring. Campaign 0042 (`research/campaigns/0042-allied-pix-deputy-year/`)
   starts when this pull request merges.
+- 2026-12-08: dead, the recommendation of campaign 0042's close-out report (`research/campaigns/0042-allied-pix-deputy-year/report.md`); Gabriel accepts it by approving this pull request. The pooled jump in election-year minus prior-year Pix was negative (-0.121, 95% interval -0.196 to -0.0457), so its upper bound fell below 0.223 and the against-the-idea rule ended the campaign; post hoc, exploration half, not a finding.
 
 ## Log
 

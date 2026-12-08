@@ -16,6 +16,23 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Allied Pix before the deputy runs: the election-year jump is negative, not positive, on the exploration half (idea 0044, issue #983)
+- Tried: campaign 0042 ran a gate (`research/explore-runs/0044/48036879711.md`)
+  and a main run (`research/explore-runs/0044/48049798562.md`) on the
+  exploration half, cycles B and C, h = 7.5%: whether allied towns' Pix in
+  January-September of the deputy's election year is above their Pix in the
+  year before; 8371 rows in 1429 races. Post hoc.
+- Result: the gate survived (cycle B timing placebo -0.052, p 0.198; MDE
+  0.109 against 0.178; omnibus p 0.956). The main run was killed by the
+  against-the-idea rule: the jump was -0.121 (SE 0.0383, 95% interval -0.196
+  to -0.0457), so the upper bound is below 0.223. The realised MDE was 0.107.
+  Most rows have no Pix in either window (share 0.927 in B, 0.902 in C).
+- Why: the outcome is mostly zeros and the earlier month-by-month records of
+  campaign 0013 already read these rows. A negative jump fits money that is
+  not bunched in the election year; the record does not say why.
+- Implication: the idea is recommended `dead`. Nothing here is a finding; the
+  numbers go to the confirmation list only (post hoc).
+
 ## 2026-12-08: Does Pix money buy the works it declares: a large estimate, but the main run was killed on power and cannot count as a test (idea 0041, issue #964)
 - Tried: campaign 0041 ran a gate (`research/explore-runs/0041/48002623822.md`)
   and a main run (`research/explore-runs/0041/48014369348.md`) on the
