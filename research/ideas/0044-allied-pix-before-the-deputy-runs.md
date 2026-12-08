@@ -1,7 +1,7 @@
 ---
 id: "0044"
 title: "Paying the broker before the deputy runs: is allied towns' extra Pix paid in the deputy's own election year rather than the year before? (post hoc)"
-status: proposed
+status: exploring
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -9,7 +9,7 @@ datasets:
   - amendments_monthly
 kill_criteria:
   - "Power at the gate (R-POWER with margin): 2.8016 x the municipality-clustered SE of the primary model (cycle B rows only, h = 7.5%, uniform kernel, local linear, deputy fixed effects) fitted to the pre-window timing placebo ln(1 + all individual money, January-September 2020 / population_m) - ln(1 + all individual money, 2019 / population_m) is above 0.178 (0.8 x 0.223). Computed 2026-12-08 by the worker: 0.109. Proposed by the worker w-ideas6, decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07)."
-  - "Placebo timing (gate, decision 0017 lagged outcome): the jump of that pre-window timing placebo on cycle B rows at h is larger than 0.1115 in absolute value and its randomisation p is below 0.05: allied money was already back-loaded before the alliance existed. Same date and delegation; no timing split of any window has been computed."
+  - "Placebo timing (gate, decision 0017 lagged outcome): the jump of that pre-window timing placebo on cycle B rows at h is larger than 0.1115 in absolute value and its randomisation p is below 0.05: allied money was already back-loaded before the alliance existed. Same date and delegation; set after seeing (corrected 2026-12-08 by campaign 0042's drafting: campaign 0013 s6 and fork f2 recorded the allied jump by month for all money and for Pix in cycles B and C)."
   - "Validity (gate, decision 0017): the omnibus randomisation p on the six predetermined covariates, cycles B and C pooled at h, is below 0.05. Set after seeing (R-RULES): campaign 0037's gate ran this test on these rows (p 0.956)."
   - "Power at the main run: the realised MDE, 2.8016 x the municipality-clustered SE of the timing jump (cycles B and C pooled), is above 0.223: inconclusive. Same date and delegation."
   - "Against the idea (main run): the 95% upper bound of the timing jump is below 0.223. Same date and delegation."
@@ -39,8 +39,15 @@ programme, it has no reason to bunch there.
 ## This idea is post hoc (R-POSTHOC)
 
 It was formed after campaign 0037's result on the same rows and window
-(the window sums were read; their split by year was not). The campaign
-title ends "(post hoc)"; results go to the confirmation list only.
+(the window sums were read). The campaign title ends "(post hoc)"; results
+go to the confirmation list only.
+
+(corrected 2026-12-08 by campaign 0042's drafting) Campaign 0013 s6 and
+fork f2 recorded the allied jump by month for all money and for Pix in
+cycles B and C (`research/explore-runs/0010/45036043356.md`,
+`research/explore-runs/0010/45040009981.md`); the timing placebo and the
+against rule are therefore set after seeing. Purpose, as campaign 0037:
+validity and a fixed line for a confirmation-half registration.
 
 ## Prediction (declared before any year split is computed)
 
@@ -135,6 +142,8 @@ bucket. Nothing new; no personal identifier.
 - 2026-12-08: proposed (worker w-ideas6, wave 9; decided by the planner
   under Gabriel's delegation of 2026-12-03, extended 2026-12-05 and
   2026-12-07). Post hoc: needs the post-hoc slot.
+- 2026-12-08: exploring. Campaign 0042 (`research/campaigns/0042-allied-pix-deputy-year/`)
+  starts when this pull request merges.
 
 ## Log
 
