@@ -1,7 +1,7 @@
 ---
 id: "0044"
 title: "Paying the broker before the deputy runs: is allied towns' extra Pix paid in the deputy's own election year rather than the year before? (post hoc)"
-status: proposed
+status: exploring
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -135,6 +135,8 @@ bucket. Nothing new; no personal identifier.
 - 2026-12-08: proposed (worker w-ideas6, wave 9; decided by the planner
   under Gabriel's delegation of 2026-12-03, extended 2026-12-05 and
   2026-12-07). Post hoc: needs the post-hoc slot.
+- 2026-12-08: exploring. Campaign 0042 (`research/campaigns/0042-allied-pix-deputy-year/`)
+  starts when this pull request merges.
 
 ## Log
 
