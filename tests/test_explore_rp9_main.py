@@ -10,6 +10,9 @@ import numpy as np
 import polars as pl
 import pytest
 
+from terrain.explore import EXPLORE_LIST, EXPLORE_LIST_NON_AMAZON
+from terrain.storage import MemoryStore
+
 REPO = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("rp9_main", REPO / "explore" / "0033_rp9_main.py")
 main = importlib.util.module_from_spec(SPEC)
@@ -527,3 +530,286 @@ def test_summary_states_what_the_issue_requires(tmp_path):
         assert phrase in text
     path = main.write_figure(results, tmp_path / "figures" / "event_study.png")
     assert path.exists()
+
+
+# ======================================================================================
+# explore/0040_rp9_main.py (idea 0040, campaign 0039, s5). The tests above are for 0033.
+# ======================================================================================
+
+SPEC_M40 = importlib.util.spec_from_file_location(
+    "rp9_main_0040", REPO / "explore" / "0040_rp9_main.py"
+)
+m40 = importlib.util.module_from_spec(SPEC_M40)
+sys.modules["rp9_main_0040"] = m40
+SPEC_M40.loader.exec_module(m40)
+
+N_DEP, N_TOWN, N_PER = 30, 24, 4
+TOWNS40 = [f"{1500000 + i}" for i in range(N_TOWN)]
+OUT40 = "9900001"
+TOP40 = {
+    "main",
+    "power",
+    "count",
+    "per_capita",
+    "all_recipients",
+    "no_own",
+    "no_2023",
+    "linked_only",
+    "secret_public",
+    "by_year",
+    "estimates",
+}
+
+
+def panel40(seed, effect=0.02, lead_effect=0.0, noise=0.05):
+    """Rows (dicts) of a simulated deputy x town x year panel with a known RP9 effect.
+
+    Pair and deputy-year effects, `effect` x `rp9_gov_any` and `lead_effect` x its lead.
+    The RP9 indicators belong to the town-year, so a town's deputies share them.
+    """
+    rng = np.random.default_rng(seed)
+    hit = rng.random((N_TOWN, 7)) < 0.35  # columns: years 2018-2024
+    pc = hit * rng.uniform(500.0, 3000.0, size=(N_TOWN, 7))
+    hit_all = hit | (rng.random((N_TOWN, 7)) < 0.1)
+    dyear_eff = rng.normal(0, 0.03, size=(N_DEP, 5))
+    rows = []
+    for d in range(N_DEP):
+        for k in range(N_PER):
+            t = (d + 7 * k) % N_TOWN
+            pair_eff = rng.uniform(0.05, 0.15)
+            for j, year in enumerate(range(2019, 2024)):
+                c = j + 1  # column of `year`
+                mention = (
+                    pair_eff
+                    + dyear_eff[d, j]
+                    + effect * hit[t, c]
+                    + lead_effect * hit[t, c + 1]
+                    + rng.normal(0, noise)
+                )
+                rows.append(
+                    {
+                        "deputy_id": d,
+                        "cd_ibge": TOWNS40[t],
+                        "year": year,
+                        "rgint": f"R{t % 6}",
+                        "spoke": True,
+                        "mention": float(mention),
+                        "mentions": float(max(mention, 0.0) * 3),
+                        "shock": bool(rng.random() < 0.4),
+                        "author_linked": bool(d % 5 != 0),
+                        "paid_now_any": None if d % 5 == 0 else bool(rng.random() < 0.3),
+                        "rp9_gov_any": bool(hit[t, c]),
+                        "rp9_gov_pc": float(pc[t, c]),
+                        "rp9_gov_next_any": bool(hit[t, c + 1]),
+                        "rp9_gov_next_pc": float(pc[t, c + 1]),
+                        "rp9_gov_prev_any": bool(hit[t, c - 1]),
+                        "rp9_gov_prev_pc": float(pc[t, c - 1]),
+                        "rp9_all_any": bool(hit_all[t, c]),
+                        "rp9_all_pc": float(pc[t, c]),
+                        "rp9_all_next_any": bool(hit_all[t, c + 1]),
+                        "rp9_all_next_pc": float(pc[t, c + 1]),
+                        "rp9_all_prev_any": bool(hit_all[t, c - 1]),
+                        "rp9_all_prev_pc": float(pc[t, c - 1]),
+                    }
+                )
+    return rows
+
+
+SCHEMA40 = {
+    "deputy_id": pl.Int64,
+    "cd_ibge": pl.Utf8,
+    "year": pl.Int64,
+    "rgint": pl.Utf8,
+    "spoke": pl.Boolean,
+    "mention": pl.Float64,
+    "mentions": pl.Float64,
+    "shock": pl.Boolean,
+    "author_linked": pl.Boolean,
+    "paid_now_any": pl.Boolean,
+    **{c: pl.Boolean for c in m40.COLUMNS if c.endswith("_any") and c != "paid_now_any"},
+    **{c: pl.Float64 for c in m40.COLUMNS if c.endswith("_pc")},
+}
+
+
+def frame40(rows):
+    return pl.DataFrame(rows, schema=SCHEMA40)
+
+
+def run_m40(tmp_path, rows):
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    store = MemoryStore()
+    store.create(EXPLORE_LIST, ("code_ibge\n" + "\n".join(TOWNS40[:12]) + "\n").encode())
+    store.create(EXPLORE_LIST_NON_AMAZON, ("code_ibge\n" + "\n".join(TOWNS40[12:]) + "\n").encode())
+    local = tmp_path / "src.parquet"
+    frame40(rows).write_parquet(local)
+    remote = "data/derived/deputy_base_rp9/h/pair_years.parquet"
+    store.create(remote, local)
+    return m40.run(store, remote)
+
+
+def extra_row(rows, **changes):
+    return {**rows[0], **changes}
+
+
+# --- Done when 1: restrict
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_rows_of_a_town_outside_the_lists_are_dropped_0040(tmp_path, seed):
+    rows = panel40(seed)
+    _, base = run_m40(tmp_path / "a", rows)
+    out = [
+        extra_row(rows, cd_ibge=OUT40, year=y, deputy_id=d)
+        for d in range(3)
+        for y in range(2019, 2024)
+    ]
+    _, with_out = run_m40(tmp_path / "b", rows + out)
+    assert with_out == base
+    assert base["main"]["n"] == len(rows)
+    assert base["main"]["n_clusters_town"] == N_TOWN
+
+
+def test_script_rules_0040():
+    source = (REPO / "explore" / "0040_rp9_main.py").read_text(encoding="utf-8")
+    assert "exploration_municipalities(store, national=True)" in source
+    assert 'restrict(frame, half, "cd_ibge")' in source
+    assert "from explore" not in source and "import explore" not in source
+    assert not any("vote" in c for c in m40.COLUMNS)
+    assert "deputy_id" in m40.COLUMNS and len(m40.COLUMNS) == 22
+
+
+# --- Done when 2: a known effect and the formulas
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_known_effect_and_formulas_0040(tmp_path, seed):
+    rows = panel40(seed, effect=0.02)
+    _, res = run_m40(tmp_path, rows)
+    main_, power = res["main"], res["power"]
+    assert abs(main_["b_rp9"] - 0.02) <= 3 * main_["b_rp9_se_used"]
+    assert abs(main_["b_lead"]) <= 3 * main_["b_lead_se_used"]
+    base, se, b = main_["base"], main_["b_rp9_se_used"], main_["b_rp9"]
+    assert power["mde_share"] == pytest.approx(m40.Z * se / base)
+    assert main_["ci_high_share"] == pytest.approx((b + 1.959964 * se) / base)
+    assert main_["ci_low_share"] == pytest.approx((b - 1.959964 * se) / base)
+    assert main_["effect_share"] == pytest.approx(b / base)
+    assert main_["rp9_minus_lead"] == pytest.approx(b - main_["b_lead"])
+    assert main_["lead_share"] == pytest.approx(main_["b_lead"] / base)
+    assert main_["lag_share"] == pytest.approx(main_["b_lag"] / base)
+    assert main_["n_rp9"] == sum(r["rp9_gov_any"] for r in rows)
+
+
+# --- Done when 3: rows
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_row_rules_0040(tmp_path, seed):
+    rows = panel40(seed)
+    noise = [
+        extra_row(rows, spoke=False, year=2021),
+        extra_row(rows, shock=None, year=2022),
+        extra_row(rows, year=2018),
+        extra_row(rows, year=2024),
+    ]
+    _, res = run_m40(tmp_path, rows + noise)
+    assert res["main"]["n"] == len(rows)  # none of the four noise rows enters
+    linked = [r for r in rows if r["author_linked"]]
+    assert len(linked) < len(rows)
+    assert res["linked_only"]["n"] == len(linked)  # exactly the unlinked rows are dropped
+    assert res["secret_public"]["n"] == len(linked)
+    before_2023 = [r for r in rows if r["year"] <= 2022]
+    assert res["no_2023"]["n"] == len(before_2023)
+    assert res["by_year"]["2023"]["n"] == sum(r["year"] == 2023 for r in rows)
+    assert sum(v["n"] for v in res["by_year"].values()) == len(rows)
+    # own_any: null paid_now_any is false
+    prepared = m40.prepare(frame40(rows))
+    for r, own in zip(rows, prepared["own_any"].to_list(), strict=True):
+        assert own == (1.0 if r["paid_now_any"] else 0.0)
+    assert prepared["own_any"].null_count() == 0
+    assert m40.primary_rows(prepared).height == len(rows)
+
+
+def test_per_capita_uses_thousands_and_drops_null_pc_0040(tmp_path):
+    rows = panel40(1)
+    rows[0]["rp9_gov_pc"] = None
+    prepared = m40.prepare(frame40(rows))
+    assert prepared["rp9_gov_pc"][1] == pytest.approx(rows[1]["rp9_gov_pc"] / 1000.0)
+    _, res = run_m40(tmp_path, rows)
+    assert res["per_capita"]["n"] == len(rows) - 1
+    assert res["main"]["n"] == len(rows)
+
+
+# --- Done when 4: se_used and secret_public by hand
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_se_used_and_secret_public_by_hand_0040(tmp_path, seed):
+    import pyfixest as pf
+
+    rows = panel40(seed)
+    _, res = run_m40(tmp_path, rows)
+    for name in ("main", "count", "all_recipients", "no_own", "no_2023", "linked_only"):
+        block = res[name]
+        for term in ("rp9", "lead", "lag", "shock"):
+            region, town = block[f"b_{term}_se_region"], block[f"b_{term}_se_town"]
+            assert block[f"b_{term}_se_used"] == pytest.approx(max(region, town))
+    # a hand fit on the linked rows, clustered by deputy and region-year
+    sub = m40.primary_rows(m40.prepare(frame40(rows))).filter(pl.col("author_linked"))
+    model = pf.feols(
+        "mention ~ rp9_gov_any + rp9_gov_next_any + rp9_gov_prev_any + own_any + shock"
+        " | pair + dyear",
+        data=sub,
+        vcov={"CRV1": "deputy_id+rgint_year"},
+    )
+    names = list(model._coefnames)
+    i, j = names.index("rp9_gov_any"), names.index("own_any")
+    v = np.asarray(model._vcov)
+    diff = float(model.coef()["rp9_gov_any"] - model.coef()["own_any"])
+    se = math.sqrt(v[i, i] + v[j, j] - 2 * v[i, j])
+    sp = res["secret_public"]
+    assert sp["b_rp9"] == pytest.approx(float(model.coef()["rp9_gov_any"]))
+    assert sp["b_own"] == pytest.approx(float(model.coef()["own_any"]))
+    assert sp["b_rp9_minus_own"] == pytest.approx(diff)
+    assert sp["b_rp9_minus_own_se"] == pytest.approx(se)
+    assert res["linked_only"]["rp9_share_change"] == pytest.approx(
+        (res["linked_only"]["b_rp9"] - res["main"]["b_rp9"]) / res["main"]["base"]
+    )
+    assert res["no_2023"]["rp9_share_change"] == pytest.approx(
+        (res["no_2023"]["b_rp9"] - res["main"]["b_rp9"]) / res["main"]["base"]
+    )
+
+
+# --- Done when 5: keys and finiteness
+
+
+def _no_dots(node):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            assert "." not in key
+            _no_dots(value)
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_keys_and_finite_0040(tmp_path, seed):
+    rows = panel40(seed)
+    summary, res = run_m40(tmp_path / "a", rows)
+    assert set(res) == TOP40
+    for dotted in ("main.b_rp9", "main.ci_high_share", "main.rp9_minus_lead", "power.mde_share"):
+        top, key = dotted.split(".")
+        assert res[top][key] is not None
+    assert res["estimates"]["finite"] is True
+    for key in ("n", "n_pairs", "n_deputies", "n_rp9", "n_clusters_region", "n_clusters_town"):
+        assert key in res["main"]
+    _no_dots(res)
+    json.dumps(res)
+    text = summary.lower()
+    assert "not a finding until the confirmation half" in text
+    assert "about three" in text
+    assert "descriptive" in text
+    assert text.index("rp9 year") < text.index("lead and lag") < text.index("reported only")
+    flat = [dict(r, mention=0.0, mentions=0.0) for r in rows]
+    _, res = run_m40(tmp_path / "b", flat)
+    assert res["main"]["base"] == 0.0
+    assert res["main"]["effect_share"] is None
+    assert res["power"]["mde_share"] is None
+    assert res["estimates"]["finite"] is False
