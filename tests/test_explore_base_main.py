@@ -284,3 +284,17 @@ def test_script_restricts_to_the_exploration_half():
     assert "exploration_municipalities(store, national=True)" in text
     assert "restrict(" in text
     assert "0035_base_gate" not in text.replace("explore/0035_base_gate.py", "")
+
+
+def test_paths_reads_the_manifest_and_skips_sealed(tmp_path, monkeypatch):
+    names = ["pair_years", "pairs", "pre_pair_years"]
+    files = [{"path": f"data/derived/deputy_base_panel/abc/{n}.parquet"} for n in names]
+    files += [{"path": f"sealed/deputy_base_panel/abc/{n}.parquet"} for n in names]
+    files.append({"path": "data/derived/deputy_base_panel/abc/_MANIFEST.json"})
+    (tmp_path / "deputy_base_panel.json").write_text(json.dumps({"files": files}), encoding="utf-8")
+    monkeypatch.setattr(bm, "MANIFESTS", tmp_path)
+    for name in names:
+        got = bm._paths("deputy_base_panel", rf"(^|/){name}\.parquet$")
+        assert got == [f"data/derived/deputy_base_panel/abc/{name}.parquet"]
+    with pytest.raises(SystemExit):
+        bm._paths("deputy_base_panel", r"(^|/)missing\.parquet$")
