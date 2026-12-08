@@ -313,6 +313,24 @@ def test_general_election_identifies_g(tmp_path, seed):
 
 
 @pytest.mark.parametrize("seed", SEEDS)
+def test_rows_four_year_cells_counts_rows_exactly(tmp_path, seed):
+    n_dep = 6
+    py, m16, m20 = simulate(seed, n_dep=n_dep)
+    # Deputy 1 in town 0: drop the 2019-2020 rows (t0 2018). Its 2016-term cell keeps two rows
+    # under one t0, so it is a two-year cell and its two rows must not be counted.
+    drop = (
+        (pl.col("deputy_id") == 1)
+        & (pl.col("cd_ibge") == TOWNS[0])
+        & pl.col("year").is_in([2019, 2020])
+    )
+    py = py.filter(~drop)
+    _, r = run_main(tmp_path, py, m16, m20)
+    total = n_dep * len(TOWNS) * 8 - 2
+    assert r["main"]["n_rows_f"] == total
+    assert r["general_election"]["rows_four_year_cells"] == total - 2
+
+
+@pytest.mark.parametrize("seed", SEEDS)
 def test_mayor_outcome_columns_change_nothing(tmp_path, seed):
     inputs = simulate(seed, n_dep=6)
     _, base = run_main(tmp_path, *inputs)

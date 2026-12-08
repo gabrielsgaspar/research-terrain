@@ -292,7 +292,8 @@ def per_capita_block(rows: pl.DataFrame) -> dict[str, Any]:
 def general_election_block(rows: pl.DataFrame) -> dict[str, Any]:
     out = fit_twice(rows, "y", {"d": "D", "p": "P", "g": "G"}, cells="cell")
     if rows.height:
-        spans = rows.group_by("cell").agg(pl.col("t0").n_unique().alias("k"))
+        # Rows of F in a (deputy, town, term) cell that spans two t0 values (a four-year cell).
+        spans = rows.with_columns(pl.col("t0").n_unique().over("cell").alias("k"))
         out["rows_four_year_cells"] = int(spans.filter(pl.col("k") > 1).height)
     else:
         out["rows_four_year_cells"] = 0
