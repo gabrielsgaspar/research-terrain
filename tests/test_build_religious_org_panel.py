@@ -292,3 +292,51 @@ def test_name_variants_are_one_to_one_and_in_their_state():
 )  # fmt: skip
 def test_norm(raw, expected):
     assert rp.norm(raw) == expected
+
+
+def test_opened_all_counts_every_opening_in_a_town_year():
+    """A town that opens 3 establishments in a year has opened_all == 3 (the old pl.lit(True)
+    gave 1: a literal is one value per group). The other opened_* columns are as before."""
+    est = pl.DataFrame(
+        {
+            "cd_ibge": [A, A, A, A, B],
+            "open_year": [2010, 2010, 2010, 2011, 2010],
+            "close_year": [None, None, 2012, None, None],
+            "matriz_filial": ["1", "2", "1", "1", "2"],
+            "natureza": [rp.RELIGIOUS_NATUREZA, "3999", rp.RELIGIOUS_NATUREZA, "3999", "3999"],
+            "cnae_principal": [rp.RELIGIOUS_CNAE, "0000000", "0000000", "0000000", "0000000"],
+            "cnae_9491_secundaria": ["0", "1", "0", "0", "0"],
+        },
+        schema_overrides={"open_year": pl.Int32, "close_year": pl.Int32},
+    )
+    munis = pl.DataFrame({"cd_ibge": [A, B], "uf": ["RO", "SP"]})
+    years = [2010, 2011, 2012]
+    population = pl.DataFrame(
+        {"cd_ibge": [A] * 3 + [B] * 3, "year": years * 2, "population": [100] * 6},
+        schema={"cd_ibge": pl.Utf8, "year": pl.Int64, "population": pl.Int64},
+    )
+    new = rp.town_year(est, munis, {A, B}, population, years)
+    old_kinds = {
+        "matriz": pl.col("matriz_filial") == "1",
+        "natureza_3220": pl.col("natureza") == rp.RELIGIOUS_NATUREZA,
+        "cnae_9491": (pl.col("cnae_principal") == rp.RELIGIOUS_CNAE)
+        | (pl.col("cnae_9491_secundaria") == "1"),
+    }
+    old = (
+        est.filter(pl.col("open_year").is_in(years))
+        .group_by("cd_ibge", pl.col("open_year").cast(pl.Int64).alias("year"))
+        .agg(
+            pl.lit(True).sum().cast(pl.Int64).alias("old_all"),
+            *[e.sum().cast(pl.Int64).alias(f"opened_{k}") for k, e in old_kinds.items()],
+        )
+    )
+    a = {r["year"]: r for r in new.filter(pl.col("cd_ibge") == A).iter_rows(named=True)}
+    assert a[2010]["opened_all"] == 3 and a[2011]["opened_all"] == 1
+    assert a[2012]["opened_all"] == 0 and a[2012]["closed_all"] == 1
+    assert old.filter((pl.col("cd_ibge") == A) & (pl.col("year") == 2010))["old_all"][0] == 1
+    joined = new.join(old, on=["cd_ibge", "year"], how="inner", suffix="_old")
+    assert joined.height == 3
+    for k in old_kinds:
+        assert joined[f"opened_{k}"].to_list() == joined[f"opened_{k}_old"].to_list()
+    assert a[2010]["opened_matriz"] == 2 and a[2010]["opened_natureza_3220"] == 2
+    assert a[2010]["opened_cnae_9491"] == 2

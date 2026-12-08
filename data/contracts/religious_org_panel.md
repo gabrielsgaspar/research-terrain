@@ -69,7 +69,7 @@ year before the snapshot's (2025 for 2026-11), sorted by `cd_ibge` and `year`.
 | `uf` | str | state letters |
 | `year` | int | calendar year |
 | `covered` | bool | a Receita code matched the town; if false every count is null |
-| `opened_all` | int | establishments opened in the year |
+| `opened_all` | int | establishments opened in the year (a count; see "Corrections") |
 | `opened_matriz` | int | of those, head offices (`matriz_filial` 1): new organizations |
 | `opened_natureza_3220` | int | of those, of a natureza-3220 company |
 | `opened_cnae_9491` | int | of those, with CNAE 9491000 (main or secondary) |
@@ -109,3 +109,15 @@ towns with census counts and town-years with a population.
   also for the 2019 branch rule.
 - `stock_all` includes Catholic parishes and Afro-Brazilian houses: the denomination split
   is stage 2 of idea 0022.
+
+## Corrections
+
+- 2026-12-08: `opened_all` was an indicator, not a count, in every build before this date. The
+  build summed `pl.lit(True)` per town and year; polars keeps a literal as one value per group,
+  so the sum was 1 for any town-year with an opening, however many. It now sums a row
+  condition, so it counts openings. The other `opened_*` columns, `closed_all` (`pl.len()`)
+  and `stock_all` were counts already and are unchanged. Campaign 0023's gate placebo and
+  power outcome `pre_open` (10,000 x the sum of `opened_all` over the four years before the
+  election, divided by the mean population) used the indicator, so idea 0022's power verdict (MDE
+  share of the mean) was computed on it. Those records are left as they were. Found in pull
+  request #1014.

@@ -168,3 +168,8 @@ Decided by the planner under Gabriel's delegation of 2026-12-03, except where ma
   17 reviewed municipality-name variants (planner, 2026-12-03).
 - Campaign 0023 (`research/campaigns/0023-churches/`), status draft until a slot is free:
   a gate (both designs: counts, k2a, validity, placebo, power) then the main run.
+- 2026-12-08: `religious_org_panel`'s `opened_all` was an indicator (1 if the town opened
+  anything that year), not a count, until owner pull request "Fix: religious_org_panel
+  opened_all counts openings". Campaign 0023's gate placebo and power outcome `pre_open` sums
+  `opened_all`, so this idea's power verdict was computed on the indicator. Status unchanged
+  (see `data/contracts/religious_org_panel.md`, "Corrections").
