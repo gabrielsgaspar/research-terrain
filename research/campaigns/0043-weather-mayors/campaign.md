@@ -1,7 +1,7 @@
 ---
 id: "0043"
 title: "Does the weather vote? Extreme rain or drought in the year before a municipal election and the mayor's party keeping the town, 2008-2024"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; regular slot
+status: done
 idea: "0045"
 owner: gabrielsgaspar
 created: 2026-12-08
