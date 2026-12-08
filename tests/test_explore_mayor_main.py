@@ -312,8 +312,9 @@ def test_general_election_identifies_g(tmp_path, seed):
     assert abs(g["b_g"] - 0.15) < 3 * g["b_g_se_used"]
 
 
-def test_mayor_outcome_columns_change_nothing(tmp_path):
-    inputs = simulate(1, n_dep=6)
+@pytest.mark.parametrize("seed", SEEDS)
+def test_mayor_outcome_columns_change_nothing(tmp_path, seed):
+    inputs = simulate(seed, n_dep=6)
     _, base = run_main(tmp_path, *inputs)
     other = tmp_path / "extra"
     other.mkdir()
@@ -361,8 +362,9 @@ def test_keys_and_finite_flag(tmp_path, seed):
     assert all("." not in k for k in written)
 
 
-def test_finite_is_false_when_the_base_is_zero(tmp_path):
-    py, m16, m20 = simulate(1, n_dep=6)
+@pytest.mark.parametrize("seed", SEEDS)
+def test_finite_is_false_when_the_base_is_zero(tmp_path, seed):
+    py, m16, m20 = simulate(seed, n_dep=6)
     py = py.with_columns(paid_now_any=pl.lit(False), paid_now=pl.lit(0.0))
     _, r = run_main(tmp_path, py, m16, m20)
     assert r["main"]["base"] == 0.0
