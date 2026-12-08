@@ -3,10 +3,14 @@
 What to read first about Paper 2. Written 2026-12-07 by worker w-paper2 of
 the planner run (decided by the planner under Gabriel's delegation of
 2026-12-03, extended 2026-12-05). Every number is copied from the record
-named next to it. No outcome has been read for any of the three ideas:
-the numbers below are counts, treatment-side shares and power
-calculations. Nothing here is a finding. MDE means the minimum detectable
-effect at 80% power, 5% two-sided: 2.8 x SE (decision 0007).
+named next to it. Sections 1-9 were written before any outcome was read
+for the three ideas: their numbers are counts, treatment-side shares and
+power calculations. Updated 2026-12-08 by worker w-paper2upd (same
+delegation): the three campaigns' exploration-half main runs are now
+recorded, and section 10 copies their outcomes; section 11 (the
+sequence) is rewritten for them. Nothing here is a finding. MDE means
+the minimum detectable effect at 80% power, 5% two-sided: 2.8 x SE
+(decision 0007).
 
 ## 1. The question
 
@@ -16,15 +20,16 @@ do they serve those towns between elections, and how do they make sure
 voters know it? Three ideas ask this on one panel (deputy x base town x
 year, 2015-2024, exploration half):
 
-- **Idea 0035** (campaign 0036, active): when extreme rain hits a base
+- **Idea 0035** (campaign 0036, done 2026-12-08; idea `dead`): when extreme rain hits a base
   town, does the deputy name it on the floor, pay it amendment money the
   next year, and gain votes there at the next election, against the same
   deputy's unhit base towns in the same year?
-- **Idea 0039** (proposed): in a year when the deputy's individual
+- **Idea 0039** (campaign 0038, done 2026-12-08; idea `parked`): in a year when the deputy's individual
   amendment money is paid in a base town, does the deputy name that town
   on the floor (credit claiming), and does the naming come with or after
   the money rather than before it?
-- **Idea 0040** (proposed): in a year when rapporteur (RP9, "secret
+- **Idea 0040** (campaign 0039, main run recorded 2026-12-08, close-out
+  waiting; idea `exploring`): in a year when rapporteur (RP9, "secret
   budget") money of budget years 2020-2022 reaches the town hall, do the
   town's base deputies name it on the floor?
 
@@ -72,6 +77,9 @@ are directly comparable: talk after a disaster, talk after one's own
 money, talk after anonymous money.
 
 ## 4. Evidence so far (design and power numbers only)
+
+As of 2026-12-07, before any main run. The money and vote pre-checks and
+the three main runs are in section 10.
 
 | Item | Number | Record | Status |
 | --- | --- | --- | --- |
@@ -129,7 +137,7 @@ speeches, or links them to the deputies' vote bases, money or shocks.
 
 | # | Source | Data and design | Finding | How ours differs |
 | --- | --- | --- | --- | --- |
-| D1 | Kaplan, Spenkuch and Yuan (2025), "Pandering in the Shadows: How Natural Disasters Affect Special Interest Politics", *AEJ: Economic Policy* 17(3): 441-470, doi 10.1257/pol.20230783; CESifo WP 7408 (2018) as "Natural Disasters, Moral Hazard, and Special Interests in Congress" (abstracts; full text paywalled) | Disaster timing as a shock to news attention; US House roll calls on about 1,500 bills 2005-2017 against donors' positions | After a disaster, news covers politics less and House members vote more often with special-interest donors | **Not a study of disaster talk.** Idea 0035 and campaign 0036 cite it for "no rise in disaster talk in the US Congress after disasters"; neither abstract says this, and the disasters are attention shocks, mostly outside the member's district. The claim is unverified and probably a misreading (section 9). |
+| D1 | Kaplan, Spenkuch and Yuan (2025), "Pandering in the Shadows: How Natural Disasters Affect Special Interest Politics", *AEJ: Economic Policy* 17(3): 441-470, doi 10.1257/pol.20230783; CESifo WP 7408 (2018) as "Natural Disasters, Moral Hazard, and Special Interests in Congress" (abstracts; full text paywalled) | Disaster timing as a shock to news attention; US House roll calls on about 1,500 bills 2005-2017 against donors' positions | After a disaster, news covers politics less and House members vote more often with special-interest donors | **Not a study of disaster talk.** Idea 0035 and campaign 0036 cited it for "no rise in disaster talk in the US Congress after disasters"; neither abstract says this, and the disasters are attention shocks, mostly outside the member's district. Both records were corrected on 2026-12-08 (section 9). |
 | D2 | Gagliarducci, Paserman and Patacchini (2019), "Hurricanes, Climate Change Policies and Electoral Accountability", NBER w25835 / IZA DP 12334 (abstract; the Consensus index lists an *AEJ: Economic Policy* 2026 version, not verified) | US disaster declarations 1989-2014 (2020 in the later version); members from hit districts | Members from hurricane-hit districts sponsor and support more green bills the next year; electoral penalty; only safe seats respond | Bills, not speech; no money to the place; single-member districts |
 | D3 | Nissen (2025), "Policymaker environmental communication in the wake of natural disasters", *Environmental Politics* (abstract) | 88,211 tweets of US Congress members | Disasters in the constituency raise environmental messaging, mostly among Democrats and in safe seats | Closest on talk after a district disaster; topic of talk, not naming the place; no money, no votes |
 | D4 | Wyss et al. (2026), "'Why didn't the sirens wail on the roofs?'", *Environmental Politics* (Consensus abstract; venue not verified) | Bundestag plenary debates after the 2021 floods, mixed methods | Framing varies by party; legislators react differently by their district's flood exposure | One flood, framing; ours: thousands of town-year shocks, naming the town, with money and votes |
@@ -303,12 +311,22 @@ Open:
    85-88% of deputies with a base were linked in the national probe, and
    the value share is not yet counted. Unlinked deputies drop out of the
    treatment rows.
-6. **A literature claim the design leans on is wrong.** See section 9.
+6. **A literature claim the design leaned on was wrong.** Corrected
+   2026-12-08; see section 9.
 
-## 9. Corrections the records need (not made here)
+## 9. Corrections the records needed
+
+Status 2026-12-08: idea 0035 was corrected on 2026-12-08 ("Prediction",
+"Power pre-check", "Literature"), and campaign 0036 ("Already known",
+"Read before this runs", "Kill rules and why", "What would change the
+plan") in the pull request that adds section 10, each fix marked
+"(corrected 2026-12-08)", with no rule, threshold or status changed.
+Idea 0040's redesign check was done on 2026-12-08 and kept the design
+(campaign 0039 file, "Already known"). The text below is the 2026-12-07
+finding that led to the corrections.
 
 - Idea 0035 ("Prediction", "Literature") and campaign 0036 ("Already
-  known", "Read before this runs", "Kill rules and why") say Kaplan,
+  known", "Read before this runs", "Kill rules and why") said Kaplan,
   Spenkuch and Yuan (2025) found no rise in disaster talk in the US
   Congress after disasters. The published abstract (AEJ: Economic Policy
   17(3): 441-470, titled "Pandering in the Shadows") and the 2018 working
@@ -325,57 +343,170 @@ Open:
   section 5d before a campaign is filed.
 - No idea is already done, so none should be parked on novelty.
 
-## 10. Sequence, and what makes or breaks the paper
+## 10. Results so far (2026-12-08)
 
-1. **Campaign 0036 (idea 0035) first.** It is active, its build (PR
-   #914) passed verify, and its gate profile already shows MDE 0.166 of
-   the base rate against 0.25. Steps: merge #914, run s2 (build), s4
-   (gate), s6 (main).
-   - Makes the paper: the attention effect is at least 25% of the base
-     rate with a 95% interval above zero, and the lead placebo is small.
-     That is the exogenous anchor: deputies answer shocks in their bases.
-     Money (any payment in t+1) and votes come next, each a test only if
-     its own pre-check passes.
-   - Breaks this link: a precise null (s6 k2: upper bound below 25% of the
-     base rate), or a lead as large as the effect. The paper can survive
-     as "credit, not crisis" if 0039 holds, but loses its clean causal
-     piece.
-2. **Idea 0039 second.** No new build: an explore script on the same
-   `deputy_base_panel`. Before filing, profile the author-link value
-   share against gate g2 (at least 80% of deputies and 85% of value) on
-   the build's `link.parquet` counts (note N018).
-   - Makes it: the payment-year term is at least 25% of the base rate and
-     larger than the lead. Deputies claim their money on the floor, which
-     answers Samuels (2002) for the post-2015 regime and gives Paper 1 its
-     missing W4 evidence.
-   - Breaks it: a precise null (claiming happens elsewhere, for example
-     social media or local radio, which this panel cannot see), or a lead
-     at least as large as the payment term (the floor is for requests).
-     The second is itself publishable as a description, not as credit
-     claiming.
-3. **Idea 0040 third**, after the sponsor-list check. If the official
-   lists name sponsor and town, redesign the treatment to the deputy's
-   own RP9 and redo R-POWER; otherwise run it as written (thin margin:
-   passes only for F up to 1.70).
-   - Makes it: an RP9 term comparable to 0039's payment term (secret
-     money claimed like public money).
-   - Breaks it: a precise null, which is a result only if powered ("the
-     secret stayed secret on the floor"); an underpowered null is
-     reported as a description.
+Exploration half only, all three links. Every number is copied from the
+record named next to it, except the lines marked "arithmetic", which
+apply b ± 1.96 x SE to the recorded b and "SE used" and are in no
+record. No confirmation-half test has been registered or run. Nothing
+here is a finding.
 
-The paper exists if links 1 and 2 both show a powered response, or if
-either shows one and the other a precise null that contrasts with it
-(talk for disasters but not for money, or the reverse). It does not exist
-as a speech paper if 0035 and 0039 are both precise nulls; then the
-panel's money and vote outcomes would carry a smaller paper on how
-deputies serve their bases after disasters.
+### 10a. Disaster link (idea 0035, campaign 0036): a precise null on attention, money and votes
 
-Votes are the weakest part today: 0035's vote outcome has a smallest
-effect of 1 point but no MDE yet, and only deputies who ran again have a
-vote change. The paper should not promise "votes" until that pre-check
-is computed on the build.
+Records: report `research/campaigns/0036-disasters-in-the-base/report.md`;
+gate `research/explore-runs/0035/47956958485.md` (run 47956958485); main
+run `research/explore-runs/0035/47986457836.md` (run 47986457836).
 
-## 11. Sources
+| Outcome | Number | Bar | Rule |
+| --- | --- | --- | --- |
+| Gate: MDE share of the base rate | 0.1689 | 0.25 | s4 k1 not met: survived |
+| Attention: effect of a shock year on the chance of a mention | -0.001689 (SE 0.002782, p 0.5438), base rate 0.03618; N 82,128 pair-years, 27,051 pairs, 1,001 deputies | - | - |
+| Attention, as a share of the base rate | -0.04668, 95% interval -0.1974 to 0.104 | upper bound below 0.25 | s6 k2 met: killed (precise null) |
+| Attention: realised MDE share | 0.2153 | 0.25 | s6 k1 not met: the design could see the effect worth knowing |
+| Money (any payment in t + 1; secondary, label test) | b 0.006404 (SE used 0.005288), base 0.2195, N 91,506; pre-check MDE share 0.06497 | 0.25 of the base | reported only |
+| Money, arithmetic | 0.029 of the base, interval -0.018 to 0.076 | 0.25 of the base | upper end below the bar |
+| Votes (change in the deputy's town share after a shocked term; deputies who ran again; secondary, label test) | 0.1158 pp (SE used 0.1952 pp), N 22,228; pre-check MDE 0.732 pp | 1 pp | reported only |
+| Votes, arithmetic | interval -0.27 to 0.50 pp | 1 pp | upper end below the bar |
+
+Idea 0035 is `dead` (close-out PR #957, the report's recommendation). The
+report also recommends no confirmation-half registration and no
+follow-up campaign. Its limits: the attention interval is wide on the
+low side (-0.1974); the realised MDE share (0.2153) is above the gate's
+(0.1689), a gap the records do not fully explain.
+
+### 10b. Credit-claiming link (idea 0039, campaign 0038): killed on power; the payment term is not ruled out
+
+Records: report `research/campaigns/0038-credit-claiming/report.md`;
+gate `research/explore-runs/0039/47962844695.md` (run 47962844695); main
+run `research/explore-runs/0039/47971748030.md` (run 47971748030).
+
+| Outcome | Number | Bar | Rule |
+| --- | --- | --- | --- |
+| Gate: MDE share of the base rate (the idea's fallback base rate 0.0452) | 0.1968 | 0.25 | s2 k1 not met: survived |
+| Payment-year term | b 0.00787 (SE 0.00319), n 54,469, base rate 0.0324 | - | - |
+| Payment-year term, as a share of the base rate | 0.243, 95% interval 0.0497 to 0.436 | upper bound below 0.25 | s4 k2 not met |
+| Realised MDE share | 0.276 | 0.25 | s4 k1 met: killed (power) |
+| Lead (money next year) and lag (money last year), shares of the base rate | 0.0769 and 0.0063; payment minus lead 0.00538 | lead at least the payment term | s4 k3 not met |
+
+Idea 0039 is `parked` (its close-out, the report's recommendation). The
+gate's MDE (0.1968) used the 2003-2010 fallback base rate (0.0452); the
+fitted rows' base rate was 0.0324, which is the likely cause of the
+realised MDE (0.276), as the report says without stating that it
+explains the whole gap. A killed step cannot count as passing a test.
+
+### 10c. RP9 link (idea 0040, campaign 0039): gate survived; main run killed on power and on the precise-null rule
+
+Records: gate `research/explore-runs/0040/47981207586.md` (run
+47981207586, PR #947); main run `research/explore-runs/0040/47989412184.md`
+(run 47989412184, PR #956); verdicts in the ledger issue #937. The
+campaign file still says `active`: every step has finished, and the
+close-out waits for campaign 0036's (ledger #937, one close-out at a
+time). No report yet, and idea 0040's status is not yet decided.
+
+| Outcome | Number | Bar | Rule |
+| --- | --- | --- | --- |
+| Gate: MDE share of the base rate (2015-2018 pre-period, tag-scaled) | 0.2004 | 0.25 | s4 k1 not met |
+| Gate: RP9 pair-years; towns | 9,722; 1,967 | 1,000; 300 | s4 k2, k3 not met: survived |
+| RP9 term (RP9 to the town government in t) | b -0.00212 (SE used 0.00238), n 35,357, base rate 0.0257 | - | - |
+| RP9 term, as a share of the base rate | -0.0823, 95% interval -0.264 to 0.0992 | upper bound below 0.25 | s6 k2 met: killed (precise null) |
+| Realised MDE share | 0.259 | 0.25 | s6 k1 met: killed (power) |
+| Lead, lag shares of the base rate | -0.0905, -0.0305; RP9 minus lead 0.00021 | lead at least the RP9 term | s6 k3 not met |
+
+Both the power rule and the precise-null rule were met. The realised MDE
+(0.259) is just above the bar, so the design was slightly less powered
+than the gate showed (0.2004), but the interval's upper end (0.0992) is
+well below 0.25. The record's caveat: RP9 is the town's, shared by about
+three base deputies per town-year, so the term averages sponsors and
+non-sponsors.
+
+### 10d. What this does to the paper
+
+- **The disaster link is a null.** On the exploration half, a rain shock
+  in a base town does not raise how often the deputy names the town, the
+  deputy's payments there the next year, or the deputy's vote share
+  there, and the design could see the sizes worth knowing. If a
+  confirmation-half test confirmed it, it would be a reportable contrast
+  with the US literature, where members from hit districts sponsor more
+  green bills (D2) and post more environmental messages (D3). It is not a
+  contrast with Kaplan, Spenkuch and Yuan (D1), who do not measure talk.
+  The measures differ (naming the town in speech metadata against topics
+  of bills and tweets), so the contrast would be about the response, not
+  a like-for-like replication. Idea 0035 is `dead` and its close-out
+  advises against registration, so as the records stand today there is
+  no path to confirm this null.
+- **The credit-claiming link is underpowered on half the data.** The
+  payment-year term was positive with an interval above zero, but the
+  step was killed on power, so it is not evidence either way. The
+  confirmation half is the other half of the municipalities; assuming
+  about the same N and spread there (arithmetic, not a record), the same
+  design on that half alone would have about the same MDE (about 0.276
+  of the base rate) and miss the 0.25 bar again. It needs a design with
+  more power before any registration.
+- **The RP9 link is pending its close-out.** Its main run is recorded
+  and was killed by both the power rule and the precise-null rule; the
+  close-out has not run, so its idea status and any registration are
+  still to be decided. On the record it is a null on the exploration
+  half, from a slightly underpowered design with a diluted (town-level)
+  treatment.
+- **For the paper as framed in section 1:** no link shows a powered
+  response on the exploration half. By the test of the 2026-12-07
+  sequence ("the paper exists if links 1 and 2 both show a powered
+  response, or if either shows one and the other a precise null"), the
+  paper does not exist yet: link 1 is a precise null and link 2 is
+  underpowered, not a response. What stands is a candidate null (the
+  disaster link) and an open question (credit claiming) that this panel's
+  outcome cannot answer at power on half the data.
+
+## 11. Sequence, and what makes or breaks the paper
+
+Rewritten 2026-12-08 after the three main runs. Each item is for the
+planner to decide; none is decided here.
+
+1. **Close out campaign 0039.** It waits for campaign 0036's close-out
+   (one at a time, ledger #937). The close-out decides idea 0040's status
+   and whether to register; the record has both a power kill and a
+   precise-null kill.
+2. **Decide whether the disaster null goes to the confirmation half.**
+   It is the only candidate result of Paper 2 today. Campaign 0036's
+   close-out recommends not registering, and idea 0035 is `dead`. If the
+   planner wants the null as a paper result, it needs a registered
+   confirmation-half test of the same design, with the precise-null
+   criterion fixed before the confirmation half is read, an owner build
+   of the confirmation half of `deputy_base_panel` (section 7), and
+   Gabriel's merge (registration branches). Without that, the null stays
+   an exploration-half description.
+   - Makes it: on the confirmation half, the attention interval's upper
+     bound is again below 25% of the base rate, with money and votes
+     again below their bars. Then Paper 2 is a null paper: open-list
+     deputies do not answer rain shocks in their base towns by talk,
+     money or votes, unlike US members from hit districts (D2, D3).
+   - Breaks it: a confirmation-half effect of at least 25% of the base
+     rate, or an underpowered confirmation run.
+3. **Credit claiming (idea 0039, `parked`): redesign for power first.**
+   The 0038 report's two suggestions: an outcome with a higher base rate
+   (for example, any mention of the deputy's base region) and pooling the
+   payment term across terms or towns. Any such redesign is formed after
+   seeing campaign 0038's result, so it is post hoc (R-POSTHOC: "(post
+   hoc)" in the campaign title; results become findings only on the
+   confirmation half), and its R-POWER pre-check must show the MDE below
+   the smallest effect worth knowing on one half, the confirmation half's
+   size, before a campaign is filed.
+   - Makes the original paper possible: a powered, positive payment-year
+     term on the confirmation half, larger than the lead. With the
+     disaster null, the paper becomes "credit for money, not for crisis".
+   - Breaks it: no measure reaches power on half the data, or the
+     redesign's own exploration run is a precise null. Then Paper 2 is
+     at most the disaster null.
+4. **RP9 (idea 0040): nothing new until its close-out.** The
+   sponsor-level treatment fails R-POWER (0.265-0.358 of the base rate;
+   idea 0040, "Redesign check (2026-12-08)"), so a sponsor redesign does
+   not rescue power.
+
+Votes are no longer the weakest part: the vote pre-check came to an MDE
+of 0.732 pp against the 1 pp bar (campaign 0036 records), but only for
+deputies who ran again, a selected group (section 8, threat 1).
+
+## 12. Sources
 
 - Alemán, E., et al. (2024). "Speech targeting and constituency representation in open-list electoral systems." *Electoral Studies*. https://consensus.app/papers/details/w:e18c2c12-45ba-4434-8d47-9a0640149374/
 - Ames, B. (1995). "Electoral Strategy under Open-List Proportional Representation." *AJPS*. https://consensus.app/papers/details/w:859c3dc9-96cc-41ea-b235-a09f3874ec09/
