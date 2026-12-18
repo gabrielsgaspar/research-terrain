@@ -1,7 +1,7 @@
 ---
 id: "0046"
 title: "Do towns rebuild after extreme rain? Spending on public safety, urban works, housing, sanitation and transport in the year of the shock, 2019-2024"
-status: exploring
+status: dead
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -181,6 +181,7 @@ it). The shock is computed in the explore script with the p99 rule.
 - 2026-12-08: exploring. Campaign 0044
   (`research/campaigns/0044-rebuilding-after-rain/`) starts when this pull
   request merges.
+- 2026-12-08: dead, the recommendation of campaign 0044's close-out report (`research/campaigns/0044-rebuilding-after-rain/report.md`); Gabriel accepts it by approving this pull request. The gate survived and the main run was killed by the against-the-idea rule: b was -0.0225 with a 95% interval of -0.0546 to 0.00966, inside -0.0953 to 0.0953, at a realised MDE of 0.0459.
 
 ## Log
 

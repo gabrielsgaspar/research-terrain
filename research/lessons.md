@@ -16,6 +16,24 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-08: Do towns rebuild after extreme rain: the shock-year term is about -0.02 log points, inside the 10% band (idea 0046, issue #992)
+- Tried: campaign 0044 ran a gate (`research/explore-runs/0046/48053554656.md`)
+  and a main run (`research/explore-runs/0046/48074363475.md`) on the
+  exploration half: whether a month of extreme rain raises a town's spending
+  on public safety, urban works, housing, sanitation and transport in the
+  same year, 2019-2024; 16649 rows, 2301 with a shock, 2781 towns.
+- Result: the gate survived (placebo b 0.0003, p 0.9871; MDE 0.06684 against
+  the bar 0.0762). The main run was killed by the against-the-idea rule: b
+  was -0.0225 (town SE 0.0164, p 0.171), 95% interval -0.0546 to 0.00966,
+  inside -0.0953 to 0.0953. The realised MDE was 0.0459.
+- Why: the run was well powered for 10%, so the data rule out a response that
+  size. A month above the 99th percentile is not always a disaster, which
+  biases b toward zero.
+- Implication: the idea is recommended `dead`. Nothing here is a finding.
+  The null is for the satellite shock, not for declared disasters. The
+  reported lines (for example ln total spending, p 0.0292) are forking
+  paths, not evidence.
+
 ## 2026-12-08: Does the weather vote: a shock year moves the mayor's party by about -0.6 points, with a tight interval around zero (idea 0045, issue #991)
 - Tried: campaign 0043 ran a gate (`research/explore-runs/0045/48045835354.md`)
   and a main run (`research/explore-runs/0045/48057534355.md`) on the

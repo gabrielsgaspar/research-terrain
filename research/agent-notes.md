@@ -53,6 +53,8 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N031] (builder) When a review sends a task back, fix every item it lists in one commit and rerun ruff and pytest before finishing, so a second fix round is not needed. From: campaign 0036, s1 and s5 had 2 fix rounds each. Added 2026-12-08.
 - [N032] (builder) For a task that adds a main-run script, list every item the issue and the referee rows ask of it before the first commit and test each, because s3 needed 3 fix rounds. From: campaign 0040, s3 had 3 fix rounds. Added 2026-12-08.
 - [N033] (design) Before filing a timing idea, read the sign of the earlier month-by-month jump on the same rows in its record, so a jump that is already negative is found without a run. From: campaign 0042, the campaign end on the against-the-idea rule. Added 2026-12-08.
+- [N034] (builder) Before the first commit of a gate script, test that it reads only the columns the issue allows and writes every key the campaign's rules read, then run ruff and pytest. From: campaign 0044, s1 had 1 fix round. Added 2026-12-08.
+- [N035] (builder) Before the first commit of a main-run script, write one test per reported line the issue lists and one for the printed reading, then run ruff and pytest. From: campaign 0044, s3 had 1 fix round. Added 2026-12-08.
 
 ## Scoreboard
 
@@ -90,3 +92,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0041 | 4 | 0 | 0 | 0 | 2.4 | 0 | 0 | 0 |
 | 0042 | 4 | 0 | 0 | 0 | 2.4 | 1 | 0 | 0 |
 | 0043 | 4 | 0 | 0 | 0 | 2.3 | 0 | 0 | 0 |
+| 0044 | 4 | 0 | 2 | 0 | 3.8 | 2 | 0 | 0 |
