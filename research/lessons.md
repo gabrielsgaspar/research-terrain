@@ -16,6 +16,25 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-18: Do allied towns get more of the deputy's Pix before the mayor's re-run: the late-window jump is 0.386 log points, above the smallest effect worth knowing (idea 0043, issue #1011)
+- Tried: campaign 0045 ran a gate (`research/explore-runs/0043/48078892555.md`)
+  and a main run (`research/explore-runs/0043/48094828505.md`) on the
+  exploration half: whether towns whose mayoralty the deputy's party narrowly
+  won in 2020 got more of that deputy's Pix in January 2023 to September 2024,
+  cycle B; 3971 rows, 806 races, 438 deputies.
+- Result: the gate survived (467 rows with late Pix against the floor of 150;
+  omnibus p 0.856; MDE 0.144 against the bar 0.178). The main run survived: b
+  0.386 (SE 0.0678), 95% interval 0.253 to 0.519, randomisation p 0.0005,
+  realised MDE 0.19 against 0.223. Most of the jump is in 2023 (0.347), not in
+  January-September 2024 (0.0823); the jump of 2021-2022 is 0.226.
+- Why: part of it may be carry-over of the 2021-2022 premium (late minus early
+  0.159, p 0.014). The outcome is mostly zeros (0.882 of rows have no late
+  Pix), so much of the jump is whether a town gets any Pix.
+- Implication: the idea is recommended `promising`, as a line for a
+  confirmation-half registration, with campaigns 0037, 0042 and 0045 listed as
+  tried. The idea is post hoc and five rules were set after seeing, so nothing
+  here is a finding.
+
 ## 2026-12-08: Do towns rebuild after extreme rain: the shock-year term is about -0.02 log points, inside the 10% band (idea 0046, issue #992)
 - Tried: campaign 0044 ran a gate (`research/explore-runs/0046/48053554656.md`)
   and a main run (`research/explore-runs/0046/48074363475.md`) on the

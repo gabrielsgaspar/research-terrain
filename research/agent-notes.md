@@ -43,7 +43,6 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N021] (builder) Before the first commit of a task that adds a fork script, list each rule the issue states for it and test each one, then run ruff and pytest, because a fix round cost one extra review. From: campaign 0022, s3 had 1 fix round. Added 2026-12-04.
 - [N022] (design) Before filing, count the pairs each design gets at the widest window the idea allows, so a count that falls short is found before the run. From: campaign 0023, s3 and s4 did not run after s2 stopped. Added 2026-12-04.
 - [N023] (design) Before declaring a power fork, check that its stand-in can lower the detectable effect at the race count the design has, so the fork is not a repeat of the stop. From: campaign 0026, s3 and s4 not run after s2 stopped. Added 2026-12-04.
-- [N024] (builder) Before the first commit of a task that adds an explore script, list each rule the issue states for it and test each one, then run ruff and pytest, so no fix round is needed. From: campaign 0028, s3 had 1 fix round. Added 2026-12-05.
 - [N025] (design) Before filing, bound the first-stage slope from an earlier record or a no-outcome profile, since the power bar scales with it and a flat slope ends the gate. From: campaign 0032, s3 and s4 did not run after s2 stopped on power. Added 2026-12-06.
 - [N026] (design) When a step estimates nothing, list R4 among the referee rows that may be "Not applicable" in the campaign file before filing. From: campaign 0035, s1 block on referee R4 (12.7 hours). Added 2026-12-07.
 - [N027] (builder) Before the first commit of a task that adds an explore script, list each rule the issue states for it and test each one, then run ruff and pytest, so no fix round is needed. From: campaign 0035, s1 fix round. Added 2026-12-07.
@@ -55,6 +54,7 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N033] (design) Before filing a timing idea, read the sign of the earlier month-by-month jump on the same rows in its record, so a jump that is already negative is found without a run. From: campaign 0042, the campaign end on the against-the-idea rule. Added 2026-12-08.
 - [N034] (builder) Before the first commit of a gate script, test that it reads only the columns the issue allows and writes every key the campaign's rules read, then run ruff and pytest. From: campaign 0044, s1 had 1 fix round. Added 2026-12-08.
 - [N035] (builder) Before the first commit of a main-run script, write one test per reported line the issue lists and one for the printed reading, then run ruff and pytest. From: campaign 0044, s3 had 1 fix round. Added 2026-12-08.
+- [N036] (builder) Before the first commit of a gate script, test each key the campaign's rules read and each reported line the issue lists, then run ruff and pytest, so no fix round is needed. From: campaign 0045, s1 fix round. Added 2026-12-18.
 
 ## Scoreboard
 
@@ -93,3 +93,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0042 | 4 | 0 | 0 | 0 | 2.4 | 1 | 0 | 0 |
 | 0043 | 4 | 0 | 0 | 0 | 2.3 | 0 | 0 | 0 |
 | 0044 | 4 | 0 | 2 | 0 | 3.8 | 2 | 0 | 0 |
+| 0045 | 4 | 0 | 1 | 0 | 2.9 | 1 | 0 | 0 |
