@@ -133,7 +133,7 @@ Every step finished and every kill rule was applied. The only item is the refere
 
 - [N036] (builder) Before the first commit of a gate script, test each key the campaign's rules read and each reported line the issue lists, then run ruff and pytest, so no fix round is needed. From: campaign 0045, s1 fix round. Added 2026-12-18.
 
-To stay within the limit of 30 notes, N024 was removed: its text is word for word the text of N027 (the same advice for an explore script, from a later campaign), so N027 keeps it. The Scoreboard has one new row for 0045.
+To stay within the limit of 30 notes, N001 (the oldest note, from campaign 0007) was removed, as decision 0013 asks. The Scoreboard has one new row for 0045.
 
 ### Checks in code proposed
 
