@@ -1831,6 +1831,35 @@ datasets:
       max_calls: 12000  # every try counts; at the cap the probe stops and writes what it has
       max_minutes: 150  # the same for run time (the workflow stops a job at 180)
 
+  - name: cgu_audits
+    source: "Controladoria-Geral da União (CGU), open data, 'Auditorias' (page https://www.gov.br/cgu/pt-br/acesso-a-informacao/dados-abertos/arquivos/auditorias; file https://dadosabertos-download.cgu.gov.br/Auditorias/Auditorias.csv, one CSV, updated monthly); no login. Nine of its columns are stored"
+    licence: "CGU open data (federal open-data policy); the licence was not read: the planner opened the page on 2026-12-19, and the machine that wrote this could not reach the download host. The same host serves cgu_amendments, accepted by Gabriel on 2026-11-15 for research use."
+    gcs: data/raw/cgu/audits/
+    contract: data/contracts/cgu_audits.md
+    status: planned
+    notes: >
+      Idea "audit memory". Decided by the planner under Gabriel's delegation
+      of 2026-12-03 (extended 2026-12-05). The file lists CGU's published
+      audit reports; its last column says in which edition of the random
+      audit lotteries (Programa de Fiscalização por Sorteios Públicos) or of
+      FEF the town was drawn. It is the source of the list of drawn towns.
+      Acquired by src/terrain/cgu_audits.py. Stored: one gzipped JSON-lines
+      file, one row per row of the CSV, with nine columns (id_tarefa,
+      id_auditoria, data_publicacao, uf, municipio, tipo_servico, linha_acao,
+      grupo_atividade, edicao_sorteio_fef), all as text. The report title and
+      the audited unit's name and acronym are never stored, logged or noted:
+      free text that can name people. The source CSV itself is not kept. Not
+      split by sample half (raw); no outcome data. The file could not be
+      opened before the first run: encoding, separator, exact header names,
+      size, whether Município is a name or a code and which editions are
+      there are unverified, see the contract; the manifest notes of the first
+      run say them.
+    cgu_audits:
+      url: https://dadosabertos-download.cgu.gov.br/Auditorias/Auditorias.csv
+      max_mb: 200   # a larger body stops the acquire (never above 200)
+      tries: 5      # for errors other than HTTP 429, with a doubling pause
+      tries_429: 6  # for HTTP 429
+
   - name: tesouro_transfers_2007
     source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
     licence: "Open Data Commons ODbL (as the CKAN dataset states)"
