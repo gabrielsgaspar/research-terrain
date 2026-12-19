@@ -1,0 +1,115 @@
+{
+  "coverage": {
+    "by_t0": {
+      "2014": {
+        "deputy_terms": 360,
+        "lost_terms": 146,
+        "rows": 21375,
+        "won_terms": 214
+      },
+      "2018": {
+        "deputy_terms": 376,
+        "lost_terms": 127,
+        "rows": 21831,
+        "won_terms": 249
+      }
+    },
+    "cells": {
+      "2": {
+        "rows_in_both": 8203,
+        "town_years": 5328,
+        "town_years_both": 2512
+      },
+      "3": {
+        "rows_in_both": 8203,
+        "town_years": 5328,
+        "town_years_both": 2512
+      },
+      "4": {
+        "rows_in_both": 8203,
+        "town_years": 5328,
+        "town_years_both": 2512
+      }
+    },
+    "deputy_terms": 736,
+    "elected_ids": {
+      "2014": 462,
+      "2018": 448,
+      "2022": 449
+    },
+    "linked_terms": 951,
+    "lost_in_next": 45,
+    "lost_no_t1_base": 47,
+    "lost_terms": 273,
+    "not_ran_terms": 215,
+    "pairs": 14402,
+    "rows": 43206,
+    "towns": 2770,
+    "won_no_t1_base": 11
+  },
+  "design": {
+    "fit_years": "t0 + 2 to t0 + 4",
+    "placebo_years": "t0 + 3 and t0 + 4, separate fits",
+    "terms": [
+      2014,
+      2018
+    ],
+    "thresholds": {
+      "deputy_terms_min": 600,
+      "gate_limit": 0.0339,
+      "lost_terms_min": 150,
+      "p_limit": 0.05,
+      "size_limit": 0.0212,
+      "smallest_effect": 0.0424
+    }
+  },
+  "estimates": {
+    "finite": true
+  },
+  "outcome": {
+    "base_all": 0.1721520159237143,
+    "base_won": 0.1695241764592564
+  },
+  "placebo": {
+    "k3": {
+      "b": 0.012464669437113747,
+      "fail": 0,
+      "mde": 0.026279019119928873,
+      "n_clusters_deputy": 736,
+      "n_clusters_town": 2770,
+      "n_fit": 40581,
+      "n_rows": 43206,
+      "n_treated": 4020,
+      "p_deputy": 0.18389797622717982,
+      "p_town": 0.14534941195489512,
+      "se": 0.009380053460458124,
+      "se_deputy": 0.009380053460458124,
+      "se_town": 0.008559980329803584
+    },
+    "k4": {
+      "b": -0.0013938128763545461,
+      "fail": 0,
+      "mde": 0.031003281052809792,
+      "n_clusters_deputy": 736,
+      "n_clusters_town": 2770,
+      "n_fit": 40581,
+      "n_rows": 43206,
+      "n_treated": 4020,
+      "p_deputy": 0.8997709340674113,
+      "p_town": 0.8755369262222686,
+      "se": 0.011066335177800632,
+      "se_deputy": 0.011066335177800632,
+      "se_town": 0.008898794390688839
+    },
+    "validity_fail": 0
+  },
+  "power": {
+    "limit": 0.0339,
+    "margin": 0.7312094587926837,
+    "mde": 0.031003281052809792,
+    "mde_k3": 0.026279019119928873,
+    "mde_k4": 0.031003281052809792,
+    "powered": 1,
+    "smallest_effect": 0.0424
+  }
+}
