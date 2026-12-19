@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0038 (`research/campaigns/0038-credit-claiming/`) starts when this pull request merges.",
+    "target": "01M9B1W0XTGP5DQS907JB3QWG6",
+    "to": "exploring"
+  },
+  "body_sha256": "f51f37683a53b9a7e16a54a456e6c5148f29184236bd07059d0b21487d13b797",
+  "created_at": "2026-12-08T14:45:37.409463Z",
+  "entry_sha256": "c991e2a9c61e3c4548aa5316d0b33e47b0975d97c53ca6289d96a4b7f4a10837",
+  "id": "01M9B1W13XYXAYXRYPV3NE1VFM",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W0XTGP5DQS907JB3QWG6"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0039-credit-claiming-floor.md",
+    "sha256": "bac2c4646ac02810e9799ef97d97df3de3a4436dc02962100d76a9ab30592cfe"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE9C8HWH7R1CYY3N4V3TV"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

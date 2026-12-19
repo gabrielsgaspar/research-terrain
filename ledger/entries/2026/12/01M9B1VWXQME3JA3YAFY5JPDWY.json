@@ -1,0 +1,50 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Idea 0021 (`research/ideas/0021-brokers-on-the-ballot.md`) asks whether\nthe arrival of SAMU 192, the federal mobile emergency service, shrinks\nthe market for council candidates who claim a health service in their\nballot name (\"Zé da Ambulância\"). Campaign 0022 tested it on the\nexploration half and named two limits of its own design\n(`research/campaigns/0022-brokers-on-the-ballot/report.md`, \"Limits\"\nand decision 3):\n\n1. A SAMU base also serves the towns around it. Towns served from a\n   neighbour's base sat among the controls, and treated towns may have\n   been served from next door before their own base arrived.\n2. The outcome was a share of candidacies. A share can fall because\n   fewer brokers run or because more other candidates run.\n\nThis idea asks the same question with both limits fixed: towns that\nborder a town with an earlier SAMU unit are dropped, and the count of\nhealth-claim candidacies is a second outcome. Since campaign 0022 found\na pre-trend in the treated towns, the main specification keeps the\ntriple difference against other-service claims and adds a linear trend\nfor the treated towns of each stack.",
+    "datasets": [
+      "tse_candidates",
+      "municipalities",
+      "samu_panel",
+      "ibge_boundaries_2024",
+      "municipal_neighbours"
+    ],
+    "kill_criteria_text": [
+      "Treated towns (gate): fewer than 300 exploration-half towns first treated 2012-2023 are left after towns that border a town with an earlier SAMU unit are dropped (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Power (gate): the minimum detectable effect at 80% power is above 25% of the baseline health-claim share (library rule power_mde_share), computed on the pre-period placebo of the main specification (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Pre-trend placebo (gate, decision 0017 point 3 style): the placebo coefficient of the main specification at a false treatment date one cycle before the unit is larger in absolute value than the minimum detectable effect and its p is below 0.05 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Main run: the minimum detectable effect at 80% power is above 25% of the baseline health-claim share (library rule power_mde_share), or an estimate is not finite (library rule finite) (decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "post_hoc": false,
+    "prediction": "Declared before any outcome of this idea was read (campaign 0022's\nresults were read; see Provenance).\n\n- After the first SAMU unit is based in a town that no neighbour served\n  first, the health-claim share falls relative to the other-service\n  share in the same town (the triple difference, with the treated\n  trend), and the count of health-claim candidacies falls relative to\n  the count of other-service claims.\n- Against the idea: no fall, or the same fall in other-service claims.",
+    "question": "Brokers on the ballot, follow-up: health-claim candidacies after a SAMU base, without towns served from next door, in shares and counts",
+    "related": [
+      "0021"
+    ],
+    "terrain_id": "0026"
+  },
+  "body_sha256": "b468ea6556355007d2cf52ccfc40d678b223b1a63383c48be558da97baa70df7",
+  "created_at": "2026-12-08T14:45:33.107580Z",
+  "entry_sha256": "03e2279d3452df48002efa5eb1b758f33dc00872f072b71922e7847ab19f60d9",
+  "id": "01M9B1VWXQME3JA3YAFY5JPDWY",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0026-brokers-neighbours.md",
+    "sha256": "fd82ac0d9b482d2a4660fc362697d09888c26fe22bf137cc91f482679b57caac"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE5TQKDXPEYMV13BBXZRV"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

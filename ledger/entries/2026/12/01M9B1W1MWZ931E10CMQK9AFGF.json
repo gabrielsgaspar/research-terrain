@@ -1,0 +1,53 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Pix transfers (transferências especiais, art. 166-A of the Constitution, EC\n105/2019) are cash a federal deputy sends to a town hall. The town lists the\nbudget functions the money is for in a plan of action, but the money enters\nits general budget. If the money buys what voters can see, a real declared\nfor urbanism, transport, culture and sport, or farm machinery raises the\ntown's committed spending on those functions by much more than the town's\nown marginal budget share for them. If it is fungible, spending on those\nfunctions rises only by that share and the rest goes elsewhere. For Paper 1\n(`research/papers/budget-power-incumbency.md`, link W3) this is the link\n\"the money buys something voters see\", moved from votes, where it cannot be\npowered (idea 0032), to the town's own accounts.",
+    "datasets": [
+      "transferegov_pix_plans",
+      "function_spending_panel",
+      "municipalities"
+    ],
+    "kill_criteria_text": [
+      "Coverage (k1): fewer than 1,500 exploration-half towns with an accepted (CIENTE) Pix plan listing function 13, 15, 20, 26 or 27 in plan years 2020-2024 (counted 2026-12-08: 2,603), or fewer than 95% of the exploration towns with a reported Siconfi year in 2020-2024. Set 2026-12-08 before any 2020-2024 spending was read; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07).",
+      "Power at the gate (k2, R-POWER with margin): the MDE of the primary estimate (2.8 x the town-clustered SE of beta_0 + beta_1), computed on the real 2020-2024 rows and real treatment with each town's 2015-2019 spending x 1.33 in place of its 2020-2024 spending, is above 0.20 (0.8 x 0.25). Computed 2026-12-08: 0.165. Same date and delegation.",
+      "Power at the main run (k3): the realised MDE of the primary estimate, 2.8 x its town-clustered SE on the real outcome, is above 0.25: the run is inconclusive and cannot count as a test. Same date and delegation.",
+      "Anticipation (k4): the lead term (plan value of year t+1 on spending of year t) is above 0.25 with p below 0.05: spending rises before the money, so the design does not separate Pix from the town's own plans. Same date and delegation.",
+      "Against the idea (k5): the 95% upper bound of beta_0 + beta_1 is below 0.42 (the fungibility benchmark 0.17 plus 0.25): visible Pix money does not raise spending on its declared functions by a quarter of a real more than the town's own marginal share. Same date and delegation."
+    ],
+    "post_hoc": false,
+    "prediction": "- **Main (visible works):** the cumulative pass-through beta_0 + beta_1,\n  spending on a visible class's functions in years t and t+1 per real of Pix\n  declared for that class in plan year t, is above the fungibility benchmark\n  0.17 by at least 0.25.\n- **Label sticks fully:** beta_0 + beta_1 near 1.\n- **Against the idea:** a 95% upper bound below 0.42 (k5): the declared\n  function does not bind the town's spending.\n- **Declared secondaries (descriptive, no test):** each visible class alone\n  (obras, eventos, maquinas); the services classes (health; education and\n  social assistance) whose same-year MDEs are 0.565 and 0.972, far above any\n  useful bar; flypaper on total spending (MDE 0.242 against a judgement bar\n  of 0.5); 2020-2022 against 2023-2024 (after EC 126/2022 raised the\n  amendment quota); towns with a first-term mayor in 2024 against the rest.",
+    "question": "Does Pix money buy the works it declares? Town spending on the official functions of visible Pix plans, 2020-2024",
+    "related": [
+      "0028",
+      "0032",
+      "0013",
+      "0012",
+      "0010"
+    ],
+    "terrain_id": "0041"
+  },
+  "body_sha256": "e2cdb98a436bd5ce0c5588f1e5a228a37ecfdd454868181dbb4a29f252cd1144",
+  "created_at": "2026-12-08T14:45:37.943083Z",
+  "entry_sha256": "366d1f72223e877d9dbc5e1484ecedec5f442cc54806496556d504fb6a090b43",
+  "id": "01M9B1W1MWZ931E10CMQK9AFGF",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0041-pix-buys-visible-works.md",
+    "sha256": "f00aaeb8140673dc2f7e81669363bee2eccae8d43f7df13ca7c55fd6cd51efe6"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE9SWQ00YHFQBJR6844CK"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Idea 0019 (`research/ideas/0019-show-timing.md`) asked whether the\nelectoral timing rule for shows (Lei 9.504/1997, art. 75: no paid shows\nat inaugurations in the three months before the vote) moves Paraná towns'\nshow payments into May-June of municipal election years. Campaign 0020\n(`research/campaigns/0020-show-timing/report.md`) found, on the\nexploration half, that the rise before the cutoff sat in January-April,\nnot in May-June, in the main run and in fork f3. Neither declared reading\npredicted that. Its report recommends a new idea (decision 3, option B).\n\nThis idea asks whether the January-April rise is a pattern of its own,\nwith two candidate explanations that make different predictions:\n\n- **Carnival.** Election-year Carnivals are bigger: a mayor up for a vote\n  buys more visible festivities in February-March.\n- **Front-loading ahead of LRF art. 42.** From 1 May of the last year of\n  a term, a mayor may not take on an obligation that cannot be paid\n  within the term (Lei Complementar 101/2000, art. 42). Town halls may\n  commit the year's show payments before May.",
+    "datasets": [
+      "tcepr_shows_panel"
+    ],
+    "kill_criteria_text": [
+      "Power (gate): the minimum detectable January-April election-year excess in show payments, from non-election years only, is above 25% of the non-election-year January-April mean (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Measure (gate): among non-election-year show payments that name a show date, less than 70% of their reais have the show in the commitment month or the month either side, as in campaign 0020 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Main run: the minimum detectable effect at 80% power of the January-April term is above 25% of the baseline (library rule power_mde_share), or an estimate is not finite (library rule finite) (decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "post_hoc": false,
+    "prediction": "Declared before any monthly outcome of this design was read (campaign\n0020's partition estimates were read; see Provenance).\n\n- **Carnival reading.** The election-year excess is in February-March,\n  larger than in January and April, and larger where the mayor may run\n  again (`eligible`) than where the mayor is term-limited.\n- **Front-loading reading.** The excess is spread over January-April\n  (or rises towards April), and is about as large under term-limited\n  mayors: art. 42 binds every outgoing mayor, whether or not he can run.\n- **Against both:** no January-April excess in this design (the 0020\n  result does not hold up in a monthly profile).\n\nThe parameter of interest is the January-April election-year excess,\nand how it splits between the Carnival months and the other early\nmonths, and between eligible and term-limited mayors.",
+    "question": "Shows in January-April of an election year: Carnival, or spending moved ahead of the May fiscal rule?",
+    "related": [
+      "0019"
+    ],
+    "terrain_id": "0027"
+  },
+  "body_sha256": "79a50ff06ec493345bee8f27ff63757091d6ca1899cee1119db2227eef863e98",
+  "created_at": "2026-12-08T14:45:33.451210Z",
+  "entry_sha256": "783bf09f698e9a1064d0ada3b3c54e062e4f4d8fd8822fc45da980449997654f",
+  "id": "01M9B1VX865JSJZMFZMBN150JP",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0027-show-early-rise.md",
+    "sha256": "9c4c28387b7086e1b805302f5772d83ce4f096e6cac90f96b6d6c56a11a9e16b"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE649MX21YR46EJ5WS0TZ"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

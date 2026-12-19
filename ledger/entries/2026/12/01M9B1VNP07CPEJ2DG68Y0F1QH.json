@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "The mayor, not a councillor, controls most of what a municipality does to land\n(licensing, roads, enforcement support, land regularisation). If electoral\ngeography matters, a narrowly elected mayor should change clearing around the\nplaces that voted for them, relative to the places that voted for the\nrunner-up.",
+    "datasets": [
+      "tse_results",
+      "tse_candidates",
+      "municipalities",
+      "section_votes",
+      "polling_places",
+      "polling_place_types",
+      "grid_cells",
+      "cell_outcomes"
+    ],
+    "kill_criteria_text": [
+      "Too little power: at the municipality level, on the exploration half (elections 2008-2020), the close mayoral races at 0.5%, 1% and 2% all give power below 0.50 for decision 0007's effect size (8% of baseline clearing), measured on pre-election clearing. Then no design on these races, municipal or stronghold, is pursued.",
+      "A non-flat placebo: in the four years before the election, the winner's turf and the runner-up's turf differ in clearing (randomisation-inference p below 0.05) on the exploration half, at the window chosen by covariate balance.",
+      "No effect at all: the winner-minus-runner-up turf contrast is indistinguishable from zero, with at least 80% power for the effect size fixed in the pre-analysis plan."
+    ],
+    "post_hoc": false,
+    "prediction": "Working version, to be fixed in a pre-analysis plan before any post-election\noutcome is read:\n\n- Land near the winner's strongholds is cleared at a different rate after a\n  close win than land near the runner-up's strongholds; the sign follows the\n  strongholds' type, as in idea 0001 (less clearing near indigenous lands,\n  more near settlements and the frontier).\n- The same contrast in the four pre-election years: no difference (placebo).\n\nAgainst the idea: a non-flat placebo, or no effect with adequate power.",
+    "question": "Mayoral close races and the geography of deforestation",
+    "related": [
+      "0001"
+    ],
+    "terrain_id": "0003"
+  },
+  "body_sha256": "76f73a859b66d41298930ebe6975ce1decb88064742188414610eed0aa161c7c",
+  "created_at": "2026-12-08T14:45:25.703417Z",
+  "entry_sha256": "74f4e05c72c66c35aa5e86ce88cfdf9a97cfa0efdf52ba8c5d23c00c00f9cf7a",
+  "id": "01M9B1VNP07CPEJ2DG68Y0F1QH",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-07",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0003-mayoral-close-races.md",
+    "sha256": "b20c6559c599631ca9d5253de4154e68538092e1b6e1095833dece946ba4abcc"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWDZHVS7A6GK1CTGPQFP1A"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0035 (`research/campaigns/0035-munic-adaptation/`) activated by the planner in campaign 0032's slot.",
+    "target": "01M9B1W00GEG0HGPV90EHNSXQH",
+    "to": "exploring"
+  },
+  "body_sha256": "fa0c4ddaa8d90709f4bba7e8be6368dd3798287734bd15b444d90efe75be58f9",
+  "created_at": "2026-12-08T14:45:36.469492Z",
+  "entry_sha256": "1f12d7e894ef6c6f71415e3949c734b4b6957241c0e2e20a47232f9aa9d509aa",
+  "id": "01M9B1W04Q4VE78J07MCT7A78B",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W00GEG0HGPV90EHNSXQH"
+  },
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0036-munic-adaptation-after-rain.md",
+    "sha256": "acc801ec825af61e8972a2b91e1a4422ec1ba8625b9e509905c01ab63db5f9fd"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE8K7SXMX70CPR9Q7RNEY"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

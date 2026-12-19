@@ -16,6 +16,61 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-19: Do deputies who lost re-election stop paying their base towns in the year after the vote: b is -0.0303, the interval excludes the band (idea 0047, issue #1032)
+- Tried: campaign 0046 ran a gate (`research/explore-runs/0047/50476263114.md`)
+  and a main run (`research/explore-runs/0047/50509015815.md`) on the
+  exploration half: whether a deputy who lost at t1 was less likely to pay a
+  base town in t0 + 5 than one who won, t0 = 2014 and 2018; 736 deputy-terms
+  (273 lost), 2770 towns.
+- Result: the gate survived (placebo MDE 0.031 against the bar 0.0339; no
+  validity fail). The main run survived: b -0.0303, 95% interval -0.0531 to
+  -0.00748, p 0.00923, MDE 0.0326 against 0.0424; the interval is not inside
+  the band. The 2014-only line is +0.00727 (p 0.619); the Pix line (2018) is
+  -0.0681.
+- Why: the drop comes from the 2018 term. A re-elected deputy with no base
+  town at t1 is read as lost, which pulls b toward zero. Lost pull in the
+  ministries after the vote competes with the towns chosen when writing.
+- Implication: the idea is recommended `promising`, as a line for a
+  confirmation-half registration. Nothing here is a finding: the reported
+  lines are not tested.
+
+## 2026-12-18: Do allied towns get more of the deputy's Pix before the mayor's re-run: the late-window jump is 0.386 log points, above the smallest effect worth knowing (idea 0043, issue #1011)
+- Tried: campaign 0045 ran a gate (`research/explore-runs/0043/48078892555.md`)
+  and a main run (`research/explore-runs/0043/48094828505.md`) on the
+  exploration half: whether towns whose mayoralty the deputy's party narrowly
+  won in 2020 got more of that deputy's Pix in January 2023 to September 2024,
+  cycle B; 3971 rows, 806 races, 438 deputies.
+- Result: the gate survived (467 rows with late Pix against the floor of 150;
+  omnibus p 0.856; MDE 0.144 against the bar 0.178). The main run survived: b
+  0.386 (SE 0.0678), 95% interval 0.253 to 0.519, randomisation p 0.0005,
+  realised MDE 0.19 against 0.223. Most of the jump is in 2023 (0.347), not in
+  January-September 2024 (0.0823); the jump of 2021-2022 is 0.226.
+- Why: part of it may be carry-over of the 2021-2022 premium (late minus early
+  0.159, p 0.014). The outcome is mostly zeros (0.882 of rows have no late
+  Pix), so much of the jump is whether a town gets any Pix.
+- Implication: the idea is recommended `promising`, as a line for a
+  confirmation-half registration, with campaigns 0037, 0042 and 0045 listed as
+  tried. The idea is post hoc and five rules were set after seeing, so nothing
+  here is a finding.
+
+## 2026-12-08: Do towns rebuild after extreme rain: the shock-year term is about -0.02 log points, inside the 10% band (idea 0046, issue #992)
+- Tried: campaign 0044 ran a gate (`research/explore-runs/0046/48053554656.md`)
+  and a main run (`research/explore-runs/0046/48074363475.md`) on the
+  exploration half: whether a month of extreme rain raises a town's spending
+  on public safety, urban works, housing, sanitation and transport in the
+  same year, 2019-2024; 16649 rows, 2301 with a shock, 2781 towns.
+- Result: the gate survived (placebo b 0.0003, p 0.9871; MDE 0.06684 against
+  the bar 0.0762). The main run was killed by the against-the-idea rule: b
+  was -0.0225 (town SE 0.0164, p 0.171), 95% interval -0.0546 to 0.00966,
+  inside -0.0953 to 0.0953. The realised MDE was 0.0459.
+- Why: the run was well powered for 10%, so the data rule out a response that
+  size. A month above the 99th percentile is not always a disaster, which
+  biases b toward zero.
+- Implication: the idea is recommended `dead`. Nothing here is a finding.
+  The null is for the satellite shock, not for declared disasters. The
+  reported lines (for example ln total spending, p 0.0292) are forking
+  paths, not evidence.
+
 ## 2026-12-08: Does the weather vote: a shock year moves the mayor's party by about -0.6 points, with a tight interval around zero (idea 0045, issue #991)
 - Tried: campaign 0043 ran a gate (`research/explore-runs/0045/48045835354.md`)
   and a main run (`research/explore-runs/0045/48057534355.md`) on the

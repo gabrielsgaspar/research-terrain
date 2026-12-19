@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed, from Gabriel's brief of the same day.",
+    "target": "01M9B1VQC9S0Y9AKJW03KQRYJS",
+    "to": "proposed"
+  },
+  "body_sha256": "9c090feb76bb5d6882f12f374c6a2f1822e2015fa2ce3f87169f370a4c5d1435",
+  "created_at": "2026-12-08T14:45:27.564829Z",
+  "entry_sha256": "86e809d4e230fb4da9ce0b056156ef85a5e72085d440e486a6c309b6ac2329c0",
+  "id": "01M9B1VQEEAB61M36HQBMNYXJB",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VQC9S0Y9AKJW03KQRYJS"
+  },
+  "origin": {
+    "date": "2026-11-15",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0009-amendments-ballot-box.md",
+    "sha256": "c40068ac91a5cc3558e3aeb66ed87601fb464475115d1cae3dda8faadc294b5f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE15XVKS6W4Y26K00GH73"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

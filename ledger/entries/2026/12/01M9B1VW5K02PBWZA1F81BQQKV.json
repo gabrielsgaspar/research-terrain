@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Data pull requests first; campaign 0024 once the data is built.",
+    "target": "01M9B1VW3B6N25ZWYB7N4WNRBW",
+    "to": "exploring"
+  },
+  "body_sha256": "4267f74400635b5d8d74ccad8f89a5cb62932b51ba85e24a3b8f6f96ac8ee8e0",
+  "created_at": "2026-12-08T14:45:32.400639Z",
+  "entry_sha256": "03643f400ffe3a4189e7c5fdb761414c333d5833540656cb5ad5158e640611ec",
+  "id": "01M9B1VW5K02PBWZA1F81BQQKV",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VW3B6N25ZWYB7N4WNRBW"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0023-smoke-green-platforms.md",
+    "sha256": "1e77621dfbe28df545263332ceafa615467380e224730d39a253893e999a8768"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE58ATWK9HWVV2P2DM9G8"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

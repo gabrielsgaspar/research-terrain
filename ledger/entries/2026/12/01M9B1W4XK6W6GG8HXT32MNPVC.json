@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0012",
+      "status": "accepted",
+      "title": "The close-out: Gabriel approves it, the tick merges it"
+    },
+    "kind": "terrain-decision",
+    "what": "The close-out: Gabriel approves it, the tick merges it"
+  },
+  "body_sha256": "181fe0d0ff475c15809abc0649ad3528629e7d8e36d60f345f19a0ba5a693b0e",
+  "created_at": "2026-12-08T14:45:41.364740Z",
+  "entry_sha256": "23ec1cf01f59148c1d22eb167cbb0ed45a8701b91b310e3d860458b36e75740b",
+  "id": "01M9B1W4XK6W6GG8HXT32MNPVC",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-11",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0012-closeout-approval.md",
+    "sha256": "ccbb2f7b7a84a1b5cde38f29a189e53f9f51c691b3f817475fe821235d733cec"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWECDYS47EEW64N6R3NWAZ"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

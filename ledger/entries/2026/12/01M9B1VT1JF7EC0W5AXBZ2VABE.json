@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0018 (`research/campaigns/0018-same-show-different-price/`) starts when this pull request merges.",
+    "target": "01M9B1VSXNYGAE97XHQSSNQ8Q2",
+    "to": "exploring"
+  },
+  "body_sha256": "748570ade412f2261d321797fecbf72e5a768135657fffc00ca0aa3407044aab",
+  "created_at": "2026-12-08T14:45:30.239446Z",
+  "entry_sha256": "0a51fc7d4c6850e871e1b7b96f0e9269b8023a3edcaf8a73ca395541df629238",
+  "id": "01M9B1VT1JF7EC0W5AXBZ2VABE",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VSXNYGAE97XHQSSNQ8Q2"
+  },
+  "origin": {
+    "date": "2026-12-03",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0015-same-show-different-price.md",
+    "sha256": "d12a33fa6fcdaf1453b508ca9de7892a44fdcc1b14b04793199ff393a87ef289"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE3H612XZMCZ32R2QARWS"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

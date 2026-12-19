@@ -1,7 +1,7 @@
 ---
 id: "0044"
 title: "Do towns rebuild after extreme rain? Spending on public safety, urban works, housing, sanitation and transport in the shock year, 2019-2024"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; regular slot
+status: done
 idea: "0046"
 owner: gabrielsgaspar
 created: 2026-12-08

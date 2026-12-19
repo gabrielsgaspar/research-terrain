@@ -1,0 +1,50 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Campaign 0011 found that federal deputies send more individual amendment\nmoney to towns where their party narrowly won the mayoralty (idea 0010).\nThis idea asks what that extra money is: which instrument carries it, and,\nfor Pix, what the town hall said it would buy.",
+    "datasets": [
+      "amendments_panel",
+      "amendments_objects"
+    ],
+    "kill_criteria_text": [
+      "The measure is unreliable: Cohen's kappa on groups between the two labelling passes is below 0.70 (stated by Gabriel in his brief, 2026-11-22).",
+      "The classifier does not learn the groups: its cross-validated macro-F1 on groups is below 0.80 (stated by Gabriel in his brief, 2026-11-22).",
+      "Too much Pix money has no plan: less than 85% of exploration-half post-window Pix value has a matched work plan in cycle B or C (stated by Gabriel in his brief, 2026-11-22).",
+      "No Pix first stage: the municipality-clustered F of the Pix jump (ln(1 + reais per inhabitant), post window, cycles B and C pooled, at h) is below 10 (stated by Gabriel in his brief, 2026-11-22).",
+      "Pre-trend: in cycle C the pre-window Pix jump is more than half the post-window one and its randomisation p is below 0.05 (stated by Gabriel in his brief, 2026-11-22).",
+      "No Pix group has a strong jump: none of visible, services and fungible Pix money has a clustered F of at least 10 (stated by Gabriel in his brief, 2026-11-22)."
+    ],
+    "post_hoc": false,
+    "prediction": "Two readings, declared before any estimate:\n\n- **Credit-claiming.** The premium of allied towns is in visible things:\n  works, machines, events. Then within Pix the visible group carries the\n  premium (visible minus fungible above 0), and tied transfers, which name\n  an object, gain at least as much as health.\n- **Broker payment.** The premium is in fungible money: running costs,\n  unspecified uses, no plan. Then within Pix the fungible group carries\n  it (visible minus fungible below 0), and Pix gains more than tied money.\n\n**Declared estimates** (three, Holm-adjusted together; everything else is\ndescriptive):\n\n1. The Poisson premium of Pix minus tied, cycles B and C pooled.\n2. Visible minus fungible within Pix, cycles B and C pooled.\n3. Health, C minus A.\n\nAgainst the idea as a whole: no instrument or Pix group shows a jump\n(the kill criteria above).\n\n**The measure is \"declared use\".** The classes are what town halls wrote\nin their plans, many of them only after the Supreme Court ordered plans to\nbe filed (ADPF 854). A plan says what was declared, not what was bought.",
+    "question": "What do allied towns get? The instrument and the declared use of deputies' amendment money",
+    "related": [
+      "0010",
+      "0011"
+    ],
+    "terrain_id": "0013"
+  },
+  "body_sha256": "ba6e0383918863f981e09241b7bab0d21e72730fc6d8cb6bbfed2ec3266a7cc2",
+  "created_at": "2026-12-08T14:45:29.271969Z",
+  "entry_sha256": "a104d8e8176c7b1da71d6e5e45a450c035413c5c150af0dd4ee07133b9825497",
+  "id": "01M9B1VS80G1DW13QC46HG6G5J",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-22",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0013-what-allies-get.md",
+    "sha256": "cef2a684d0c58d631b39759dd60a77c57213f7d968f8c6337afc3b78283874d3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE2RXXXENMY3YYMC0FB7F"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

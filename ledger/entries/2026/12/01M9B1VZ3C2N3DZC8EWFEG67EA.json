@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0033's close-out report (`research/campaigns/0033-rp9-reversal/report.md`); Gabriel accepts it by approving this pull request. Both designs were powered and both read \"against\": the close-race interaction was 0.0392 with an upper bound of 0.0826 per SD, below the effect worth knowing (0.402), and the national estimate was 0.00117 with an upper bound of 0.0262, below 0.12 (`research/explore-runs/0033/47683730229.md`).",
+    "target": "01M9B1VYX0SBXJKWAF3VB6XJPG",
+    "to": "dead"
+  },
+  "body_sha256": "38e0ec9d1469de0d85cf7e6f6a8b8b4331053db7c7913a91ce8453313a108355",
+  "created_at": "2026-12-08T14:45:35.405294Z",
+  "entry_sha256": "3bd18e3fc193880bc822c9d07102606691e29b04bb40d70865df3977ceac6174",
+  "id": "01M9B1VZ3C2N3DZC8EWFEG67EA",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VYX0SBXJKWAF3VB6XJPG"
+  },
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0033-rp9-reversal.md",
+    "sha256": "6b5645f960efe2e7bf9351b86cfc0f708d14a1aebe506266a93f4ad9f34b41f3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE7QWKF027CNCFH6PPP5K"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

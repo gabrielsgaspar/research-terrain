@@ -1,9 +1,9 @@
 ---
 id: "0043"
 title: "Pix to allies before the mayor's re-run: do towns whose mayoralty the deputy's party narrowly won in 2020 get more of that deputy's Pix in January 2023 to September 2024? (post hoc)"
-status: exploring
+status: promising
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-18
 datasets:
   - amendments_panel
   - amendments_monthly
@@ -187,6 +187,7 @@ campaigns 0011 and 0037.
   2026-12-07). Post hoc: needs the post-hoc slot.
 - 2026-12-08: exploring. Campaign 0045 (`research/campaigns/0045-allied-pix-rerun/`)
   starts when this pull request merges.
+- 2026-12-18: promising, the recommendation of campaign 0045's close-out report (`research/campaigns/0045-allied-pix-rerun/report.md`); Gabriel accepts it by approving this pull request. The gate and the main run survived: the late-window jump was 0.386 (95% interval 0.253 to 0.519, randomisation p 0.0005) with a realised MDE of 0.19, but the idea is post hoc, so nothing here is a finding.
 
 ## Log
 

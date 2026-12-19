@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "A mayor who owns rural land pays the rural land tax (ITR) like any farmer. If policy follows\nthe policymaker's own interest, a landholding mayor makes the town collect less ITR: they do\nnot sign the agreement (convênio, Lei 11.250/2005) under which the town collects the tax itself\nand keeps 100% of it instead of 50%, or they collect less once it is signed.",
+    "datasets": [
+      "tse_assets",
+      "candidate_rural_assets",
+      "tse_candidates",
+      "tse_results",
+      "mayor_incumbency_panel",
+      "municipalities",
+      "ibge_population_annual"
+    ],
+    "kill_criteria_text": [
+      "Too few races (k1): fewer than 600 exploration-half close mayoral races (h = 0.135) of 2012, 2016 and 2020 pooled where exactly one of the two finalists holds rural land or cattle under the main rule (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Too little power (k2): the minimum detectable effect on log ITR per hectare of farmland, years 1-4 of the term, is above 0.15 (against the IPEA decentralisation effect of about 9% and Caldeira, Moreira and Silva's -13.6% in the Northeast; decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Invalid design (k3): the validity omnibus randomisation p of decision 0017 is below 0.05 (decided by the planner under Gabriel's delegation of 2026-12-03).",
+      "Weak measure (k4, only at the model-label step): classifier macro-F1 below 0.80 or two-pass kappa below 0.70 (decision 0018; decided by the planner under Gabriel's delegation of 2026-12-03)."
+    ],
+    "post_hoc": false,
+    "prediction": "Written before any outcome of this idea was read.\n\n- **H1 (main):** in close mayoral races where exactly one of the two finalists holds rural\n  land or cattle, the town where the landholder narrowly won collects **less** ITR per hectare\n  of farmland in years 1-4 of the term than the town where the landholder narrowly lost\n  (negative jump at the cutoff). Outcome: log of the mean yearly ITR transfer to the town over\n  years e+1 to e+4, per hectare of farm area (Censo Agropecuário 2017), with the log ITR per\n  hectare of year e-1 as a control. Check: the same per inhabitant.\n- **H2:** the landholder's narrow win lowers the chance that the town moves from the 50% share\n  to the 100% share (signs the agreement) during the term, as inferred from the transfer series\n  by a jump rule fixed in code.\n- **One heterogeneity cut, declared now:** the Northeast against the rest (Caldeira, Moreira\n  and Silva 2023 find their effect only there, -13.6%). No other cut is tested.\n- Against the idea: a jump near zero at a power that detects 0.15, or a positive jump.",
+    "question": "Landowners in office: do mayors who own rural land tax land less?",
+    "related": [
+      "0012"
+    ],
+    "terrain_id": "0017"
+  },
+  "body_sha256": "3abf10f01a6df89a1e80ac37a64928e68c7ebdac74259368a0e37c2da381d269",
+  "created_at": "2026-12-08T14:45:30.604886Z",
+  "entry_sha256": "a06a6fd37dc22a904177bb32bc976fb53ed6236ed6151e91d5b101c18c4717da",
+  "id": "01M9B1VTH1XJTZ7C2JTBZYAPHZ",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-03",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0017-landowner-mayors.md",
+    "sha256": "f90f502774e39655d39e958088fa2afeba6f2fe2810227456767cfba081f5d0b"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE3TPR2QY5XDPSZGZ0R99"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

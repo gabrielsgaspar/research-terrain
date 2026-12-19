@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0010",
+      "status": "accepted",
+      "title": "Campaigns: agent work approved in advance, merged by a gate"
+    },
+    "kind": "terrain-decision",
+    "what": "Campaigns: agent work approved in advance, merged by a gate"
+  },
+  "body_sha256": "dc7c85a78cf67f47f9c7872349cab337ebbb984d6d8caafaf88b544fa787598b",
+  "created_at": "2026-12-08T14:45:41.141518Z",
+  "entry_sha256": "3864f37ebeb6e5d0ea52055819ae98086572222ffcd476f061ab493d1acba4ce",
+  "id": "01M9B1W4PMZHY1A1CWFXFRZ1PV",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-07",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0010-campaigns.md",
+    "sha256": "b910df67e4907228f9133a39fb7a2ec6b6d7f8013041474d9a660471651acac0"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEC7T2Y3W28MPH8AFGXMJ"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

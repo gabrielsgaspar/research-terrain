@@ -1,0 +1,193 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0043-weather-mayors",
+        "ledger_path": "research/campaigns/0043-weather-mayors/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "diagnostics": {
+      "coverage": {
+        "by_election": {
+          "2008": {
+            "dr_rows": 125,
+            "ext_rows": 339,
+            "rows": 2695,
+            "shock_rows": 463
+          },
+          "2012": {
+            "dr_rows": 217,
+            "ext_rows": 126,
+            "rows": 2624,
+            "shock_rows": 343
+          },
+          "2016": {
+            "dr_rows": 306,
+            "ext_rows": 495,
+            "rows": 2667,
+            "shock_rows": 763
+          },
+          "2020": {
+            "dr_rows": 409,
+            "ext_rows": 292,
+            "rows": 2669,
+            "shock_rows": 697
+          },
+          "2024": {
+            "dr_rows": 568,
+            "ext_rows": 508,
+            "rows": 2681,
+            "shock_rows": 1061
+          }
+        },
+        "cells": 130,
+        "cells_no_variation": 24,
+        "dr_rows": 1625,
+        "ext_rows": 1760,
+        "min_cell_rows": 7,
+        "n_ext_counts": {
+          "0": 11576,
+          "1": 1439,
+          "2": 221,
+          "3": 100
+        },
+        "rows": 13336,
+        "rows_next_null": 5,
+        "rows_no_shock": 0,
+        "rows_placebo_null": 0,
+        "shock_rows": 3327,
+        "single_row_towns": 0,
+        "towns": 2780,
+        "towns_no_rain": 1,
+        "winner_rows": 13341
+      }
+    },
+    "estimates": {
+      "estimates": {
+        "finite": true
+      },
+      "placebo": {
+        "b": -0.006201115787156492,
+        "base": 0.3024145170965807,
+        "error": null,
+        "n_fit": 13336,
+        "p": 0.5892146165179146,
+        "se_state": 0.007729625248661439,
+        "se_town": 0.011482755692953345
+      },
+      "power": {
+        "margin": 0.6433983722516123,
+        "mde": 0.03216991861258062,
+        "mde_state": 0.02165520383820266,
+        "se": 0.011482755692953345
+      },
+      "thresholds": {
+        "mde_max": 0.04,
+        "rows_min": 12000,
+        "shock_rows_min": 2500,
+        "smallest_effect": 0.05,
+        "validity_abs": 0.025,
+        "validity_p": 0.05
+      },
+      "validity": {
+        "fail": 0
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "coverage.rows",
+        "id": "k1",
+        "met": false,
+        "observed": 13336,
+        "op": "<",
+        "says": "Coverage (idea 0045 k1, rows): fewer than 12,000 exploration-half winner rows of the 2004-2020 cohorts have the shock and a non-null party_wins_next (counted, no value read)",
+        "value": 12000
+      },
+      {
+        "field": "coverage.shock_rows",
+        "id": "k2",
+        "met": false,
+        "observed": 3327,
+        "op": "<",
+        "says": "Coverage (idea 0045 k1, shocked rows): fewer than 2,500 of those rows have anyshock = 1",
+        "value": 2500
+      },
+      {
+        "field": "power.mde",
+        "id": "k3",
+        "met": false,
+        "observed": 0.03216991861258062,
+        "op": ">",
+        "says": "Power at the gate (idea 0045 k2, R-POWER with margin): 2.8016 x the town-clustered SE of anyshock in the planned model fitted to the placebo outcome party_held_mayor_lag, on the same rows, is above 0.04 (0.8 x 0.05)",
+        "value": 0.04
+      },
+      {
+        "field": "validity.fail",
+        "id": "k4",
+        "met": false,
+        "observed": 0,
+        "op": "==",
+        "says": "Validity (idea 0045 k3): in that placebo fit, the anyshock coefficient has p below 0.05 (town clusters) and an absolute value of at least 0.025 (half the smallest effect worth knowing)",
+        "value": 1
+      },
+      {
+        "field": "estimates.finite",
+        "id": "k5",
+        "met": false,
+        "observed": true,
+        "op": "!=",
+        "says": "Some gate count, estimate, standard error or p-value is not a finite number",
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0045/48045835354.json",
+        "sha256": "6a64334a0b3f8d747e8b4edfad5b1b394589c6c679879d722dc8f5d5064bb994"
+      },
+      {
+        "path": "research/explore-runs/0045/48045835354.md",
+        "sha256": "e08806714ada6a10ff445cd0308855619b02093e57df4b888817b2e807b65b41"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/48045835354",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "4ccac71ce1242b378f209dfb397ec7761d718dc7",
+      "path": "explore/0045_weathervote_gate.py"
+    },
+    "script_name": "0045_weathervote_gate",
+    "status": "ok",
+    "terrain_run_id": "48045835354"
+  },
+  "body_sha256": "b7c27a7f00d91273ad768af4a61eea27eefcec66da272386a29ff68533d5c5b3",
+  "created_at": "2026-12-08T14:46:06.030856Z",
+  "entry_sha256": "91f2693370271f50b8d088ba894be6c78120b364cfe883e6ca199aedf4bd523e",
+  "id": "01M9B1WX0AXRPJXPQH5PA9JGGM",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W31D7ZS3B9HARB79TZCW"
+  },
+  "origin": {
+    "date": "2026-12-08T11:03:29Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0045/48045835354.json",
+    "sha256": "6a64334a0b3f8d747e8b4edfad5b1b394589c6c679879d722dc8f5d5064bb994"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEV0GM9RTPP26J5WFZ4RK"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

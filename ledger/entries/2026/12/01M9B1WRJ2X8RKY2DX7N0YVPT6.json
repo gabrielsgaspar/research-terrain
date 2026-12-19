@@ -1,0 +1,347 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0034-show-ban-eight-states",
+        "ledger_path": "research/campaigns/0034-show-ban-eight-states/ledger.md",
+        "step": "s4",
+        "verdict": "killed"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "payments_by_state": {
+          "CE": 1852,
+          "MG": 32777,
+          "PB": 5443,
+          "PR": 9735,
+          "RJ": 11438,
+          "RS": 6335,
+          "SP": 21883
+        },
+        "towns_by_state": {
+          "CE": 91,
+          "MG": 427,
+          "PB": 112,
+          "PR": 199,
+          "RJ": 46,
+          "RS": 248,
+          "SP": 322
+        }
+      },
+      "coverage": {
+        "by_state_arm": {
+          "CE_general": 252,
+          "CE_municipal": 168,
+          "MG_general": 854,
+          "MG_municipal": 854,
+          "PB_general": 448,
+          "PB_municipal": 448,
+          "RJ_general": 183,
+          "RJ_municipal": 184,
+          "RS_general": 990,
+          "RS_municipal": 828,
+          "SP_general": 967,
+          "SP_municipal": 645
+        },
+        "by_state_window": {
+          "CE_2004": 0,
+          "CE_2006": 0,
+          "CE_2008": 0,
+          "CE_2010": 80,
+          "CE_2012": 83,
+          "CE_2014": 87,
+          "CE_2016": 85,
+          "CE_2018": 85,
+          "CE_2022": 0,
+          "CE_2024": 0,
+          "MG_2004": 0,
+          "MG_2006": 0,
+          "MG_2008": 0,
+          "MG_2010": 0,
+          "MG_2012": 0,
+          "MG_2014": 0,
+          "MG_2016": 427,
+          "MG_2018": 427,
+          "MG_2022": 427,
+          "MG_2024": 427,
+          "PB_2004": 112,
+          "PB_2006": 112,
+          "PB_2008": 112,
+          "PB_2010": 112,
+          "PB_2012": 112,
+          "PB_2014": 112,
+          "PB_2016": 112,
+          "PB_2018": 112,
+          "PB_2022": 0,
+          "PB_2024": 0,
+          "RJ_2004": 46,
+          "RJ_2006": 46,
+          "RJ_2008": 46,
+          "RJ_2010": 45,
+          "RJ_2012": 46,
+          "RJ_2014": 46,
+          "RJ_2016": 46,
+          "RJ_2018": 46,
+          "RJ_2022": 0,
+          "RJ_2024": 0,
+          "RS_2004": 86,
+          "RS_2006": 247,
+          "RS_2008": 247,
+          "RS_2010": 247,
+          "RS_2012": 247,
+          "RS_2014": 248,
+          "RS_2016": 248,
+          "RS_2018": 248,
+          "RS_2022": 0,
+          "RS_2024": 0,
+          "SP_2004": 0,
+          "SP_2006": 1,
+          "SP_2008": 1,
+          "SP_2010": 322,
+          "SP_2012": 322,
+          "SP_2014": 322,
+          "SP_2016": 322,
+          "SP_2018": 322,
+          "SP_2022": 0,
+          "SP_2024": 0
+        },
+        "by_window": {
+          "general_2006": 406,
+          "general_2010": 806,
+          "general_2014": 815,
+          "general_2018": 1240,
+          "general_2022": 427,
+          "municipal_2004": 244,
+          "municipal_2008": 406,
+          "municipal_2012": 810,
+          "municipal_2016": 1240,
+          "municipal_2024": 427
+        },
+        "cells_dropped": [],
+        "measured": [
+          "MG",
+          "SP",
+          "RS",
+          "CE",
+          "PB",
+          "RJ"
+        ],
+        "town_windows_general": 3694,
+        "town_windows_general_kept": 3694,
+        "town_windows_municipal": 3127,
+        "town_windows_municipal_kept": 3127,
+        "unmeasured": [
+          "PE",
+          "SC"
+        ]
+      }
+    },
+    "estimates": {
+      "dating": {
+        "dated_share": 0.39465864818183827,
+        "rows_dated": 15434,
+        "share_same_month": 0.479006735575354,
+        "share_show_earlier": 0.013003654463796949,
+        "share_show_later": 0.19536568822744035,
+        "share_within_1m": 0.7916306573087628
+      },
+      "estimates": {
+        "finite": true
+      },
+      "measure": {
+        "by_state": {
+          "CE": {
+            "element_rule": 2021,
+            "from_code": 1994,
+            "from_name": 0,
+            "from_none": 27,
+            "payments": 1852,
+            "rows": 2021
+          },
+          "MG": {
+            "element_rule": 33865,
+            "from_code": 33338,
+            "from_name": 0,
+            "from_none": 527,
+            "payments": 32777,
+            "rows": 33865
+          },
+          "PB": {
+            "element_rule": 5757,
+            "from_code": 5707,
+            "from_name": 0,
+            "from_none": 50,
+            "payments": 5443,
+            "rows": 5757
+          },
+          "PR": {
+            "element_rule": 12299,
+            "from_code": 10436,
+            "from_name": 0,
+            "from_none": 1863,
+            "payments": 9735,
+            "rows": 12299
+          },
+          "RJ": {
+            "element_rule": 12443,
+            "from_code": 12096,
+            "from_name": 0,
+            "from_none": 347,
+            "payments": 11438,
+            "rows": 12443
+          },
+          "RS": {
+            "element_rule": 7457,
+            "from_code": 6790,
+            "from_name": 0,
+            "from_none": 667,
+            "payments": 6335,
+            "rows": 7457
+          },
+          "SP": {
+            "element_rule": 24049,
+            "from_code": 22805,
+            "from_name": 0,
+            "from_none": 1244,
+            "payments": 21883,
+            "rows": 24049
+          }
+        },
+        "pr_mides": 6136,
+        "pr_outside": 0,
+        "pr_ratio": 1.0267737617135209,
+        "pr_ratio_by_year": {
+          "2015": 1.026615969581749,
+          "2016": 1.0089887640449438,
+          "2017": 1.016597510373444,
+          "2023": 1.0307820299500832,
+          "2024": 1.0340514246004169,
+          "2025": 1.0255047821466525
+        },
+        "pr_tcepr": 5976,
+        "pr_town_years": 1192
+      },
+      "power": {
+        "baseline_janjun": 2.560921010553246,
+        "mde_level": 0.3364979019785518,
+        "mde_share": 0.13139722021565078,
+        "n_town_windows": 3127,
+        "sd_delta": 7.759927047250586,
+        "se_level": 0.12017782213519708
+      },
+      "power_difference": {
+        "mde_share": 0.16130788917860753
+      },
+      "power_general": {
+        "baseline_janjun": 2.1337303735787763,
+        "mde_level": 0.199649282743878,
+        "mde_share": 0.0935681870662123,
+        "n_town_windows": 3694,
+        "sd_delta": 5.004117939528415,
+        "se_level": 0.07130331526567071
+      },
+      "thresholds": {
+        "k1_min": 1500,
+        "mde_max": 0.1,
+        "ratio_high": 1.25,
+        "ratio_low": 0.8,
+        "within_1m_min": 0.7
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "coverage.town_windows_municipal",
+        "id": "k1",
+        "met": false,
+        "observed": 3127,
+        "op": "<",
+        "says": "Fewer than 1,500 exploration-half municipal-election town-windows in the seven fresh states where the town reports commitments in all 36 months of its own window",
+        "value": 1500
+      },
+      {
+        "field": "power.mde_share",
+        "id": "k2",
+        "met": true,
+        "observed": 0.13139722021565078,
+        "op": ">",
+        "says": "The minimum detectable municipal-election-year January-June excess in show payments, from non-election years only (campaign 0020's gate formula), is above 10% of the non-election-year January-June mean",
+        "value": 0.1
+      },
+      {
+        "field": "measure.pr_outside",
+        "id": "k3",
+        "met": false,
+        "observed": 0,
+        "op": "==",
+        "says": "In Paraná's exploration half, MiDES show payments built with idea 0034's rule number less than 80% or more than 125% of tcepr_shows_panel's in the same town-years of 2015-2017 and 2023-2025",
+        "value": 1
+      },
+      {
+        "field": "dating.share_within_1m",
+        "id": "k4",
+        "met": false,
+        "observed": 0.7916306573087628,
+        "op": "<",
+        "says": "Among dated non-election-year show payments in the fresh states, less than 70% of their reais have the show in the commitment month or the month either side",
+        "value": 0.7
+      },
+      {
+        "field": "estimates.finite",
+        "id": "k5",
+        "met": false,
+        "observed": true,
+        "op": "!=",
+        "says": "Some gate number (power, measure or dating) is not a finite number",
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0034/47910587974.json",
+        "sha256": "e4293c46c2e6e6e772920a3312d97a357625f3a2b4d5b052c3b68faecf5b3b4f"
+      },
+      {
+        "path": "research/explore-runs/0034/47910587974.md",
+        "sha256": "abc9d22e506a555d090306507f024ef5ca0585ebdacfe21a472e127f03b28a26"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47910587974",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "0a2def480d1ecfae268b9fee5a850235253bd3db",
+      "path": "explore/0034_showban_gate.py"
+    },
+    "script_name": "0034_showban_gate",
+    "status": "killed",
+    "terrain_run_id": "47910587974"
+  },
+  "body_sha256": "f83bef3e8f1e28861bef55c5e1a07681715993565dce7677a07a8fb2c212c4cf",
+  "created_at": "2026-12-08T14:46:01.471906Z",
+  "entry_sha256": "06201a4e9754c9c52ff0bfd540e7e5aeef6216248359491a77a9aa968af4535a",
+  "id": "01M9B1WRJ2X8RKY2DX7N0YVPT6",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VZ80PAEKMK6B5VK7BHSF"
+  },
+  "origin": {
+    "date": "2026-12-07T20:22:44Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0034/47910587974.json",
+    "sha256": "e4293c46c2e6e6e772920a3312d97a357625f3a2b4d5b052c3b68faecf5b3b4f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWES1TAPD8J3KH7TCZDY8M"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

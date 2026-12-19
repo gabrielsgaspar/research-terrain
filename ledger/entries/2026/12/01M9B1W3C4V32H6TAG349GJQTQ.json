@@ -1,0 +1,55 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "When a town has a month of extreme rain, its government spends more, in\nthe same calendar year, on what floods and landslides break: public safety\n(function 06, which holds civil defence, subfunction 182), urban works (15),\nhousing (16), sanitation (17) and transport (26). If it does, the money\neither comes from outside (federal and state disaster aid: total spending\nrises) or from other functions (the five functions' share rises, total\nspending does not). If it does not, Brazilian towns absorb rain shocks\nwithout a budget response, which fits the null of idea 0036 (no new\ndisaster instruments after rain) and tells us where the cost of climate\nshocks falls.",
+    "datasets": [
+      "function_spending_panel",
+      "rain_exposure",
+      "chirps_monthly",
+      "municipalities"
+    ],
+    "kill_criteria_text": [
+      "Coverage (gate): fewer than 14,000 exploration-half town-years of 2019-2024 are declared (reported) and have the shock, or fewer than 1,500 of them have ext_t = 1. Counts only. Set 2026-12-08 by the worker w-ideas7 before any 2019-2024 spending was contrasted with a shock; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).",
+      "Power at the gate (R-POWER with margin): 2.8016 x the SE of the ext_t-position term of the planned model fitted to the pre-period placebo (2013-2018 rows, the shocks of t+3 and t+2 in place of t and t-1), the larger of the town-clustered and state-clustered SEs, is above 0.0762 (0.8 x 0.0953). Computed 2026-12-08 by the worker: 0.0679 (state clusters; 0.0554 with town clusters). Same date and delegation.",
+      "Validity (gate): in that placebo fit, the t+3 shock's coefficient has p below 0.05 (town clusters) and an absolute value of at least 0.0477 (half the smallest effect worth knowing): future rain cannot move spending, so towns that get shocks differ from others. The worker's script computed this fit but printed only its SEs. Same date and delegation.",
+      "Power at the main run: the realised MDE of b (the ext_t term), 2.8016 x the larger of its town-clustered and state-clustered SEs, is above 0.0953: the run is inconclusive and cannot count as a test. Same date and delegation.",
+      "Against the idea (main run): the 95% interval of b (town clusters) lies inside (-0.0953, 0.0953): extreme rain moves the town's spending on these functions in the shock year by less than 10% either way. Same date and delegation.",
+      "Any gate or main-run estimate, standard error or p-value is not a finite number (the library rule `finite`)."
+    ],
+    "post_hoc": false,
+    "prediction": "- **Primary.** b > 0: the ext_t term of the planned model.\n- Readings of the main run: *consistent* if b > 0 with p < 0.05; *against*\n  (kill rule) if the 95% interval lies inside (-0.0953, 0.0953); anything\n  else *undecided*. A significant b < 0 is reported as *opposite*.\n- Reported, not tested: b + b_lag (the cumulative response, t and t+1);\n  the five functions' share of total spending and ln total spending per\n  inhabitant (where the money comes from); each function apart; drought\n  (minimum 12-month standardised precipitation at or below -2.0) as its own\n  term; the interaction of ext_t with a municipal election year (2020,\n  2024; candidate C7, not powered); SE clustered by state.",
+    "question": "Do towns rebuild after extreme rain? Spending on public safety, urban works, housing, sanitation and transport in the year of the shock, 2019-2024",
+    "related": [
+      "0030",
+      "0035",
+      "0036",
+      "0041",
+      "0045"
+    ],
+    "terrain_id": "0046"
+  },
+  "body_sha256": "dddc06b0bdd9f1f25db9100ebf842a9013a30d0cb5ce11d65b9a3087813b6591",
+  "created_at": "2026-12-08T14:45:39.711010Z",
+  "entry_sha256": "ea26865dded3ebcf45614c77bb5876fb63298303096d1f59e398fa923fa8001a",
+  "id": "01M9B1W3C4V32H6TAG349GJQTQ",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0046-rebuilding-after-rain.md",
+    "sha256": "729e2af7b387dfd2558b5cbd25c0a606123d7a0af5b745935ecad1113d687e71"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEB2X2B231D7DA508ED4X"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

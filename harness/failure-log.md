@@ -172,3 +172,15 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-08: campaign 0043 (Does the weather vote? Extreme rain or drought in the year before a municipal election and the mayor's party keeping the town, 2008-2024)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-08: campaign 0044 (Do towns rebuild after extreme rain? Spending on public safety, urban works, housing, sanitation and transport in the shock year, 2019-2024)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-18: campaign 0045 (Do allied towns get more of the deputy's Pix before the mayor's re-run? The close-race jump in January 2023 to September 2024 Pix, cycle B (post hoc))
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-19: campaign 0046 (Lame-duck money: do federal deputies who lost re-election stop paying their base towns in the year after the vote, 2014 and 2018 terms?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.

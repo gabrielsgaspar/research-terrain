@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0003",
+      "status": "accepted",
+      "title": "Where confirmation-half rows live"
+    },
+    "kind": "terrain-decision",
+    "what": "Where confirmation-half rows live"
+  },
+  "body_sha256": "6094e6cca3f0121e5fb2913799a53a584b1fbd01973dc07b2b622e2a5a9999b0",
+  "created_at": "2026-12-08T14:45:40.624761Z",
+  "entry_sha256": "4a3bef565e1cc350048372825158377f681b569dda3de3d9a207dda243e0c26a",
+  "id": "01M9B1W465RGP7TJSGMC9B4VNF",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-02",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0003-confirmation-rows.md",
+    "sha256": "a1d088382c97098aaadcf20b94c5fd65e042bbc7c55db1f08d07c5468f5fab1f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEBGREP1WSE24ENMB1FQ5"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

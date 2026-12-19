@@ -1,0 +1,39 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0009",
+      "status": "accepted",
+      "supersedes": "0007",
+      "title": "How the pre-analysis plan reads idea 0001's kill criteria on the confirmation half"
+    },
+    "kind": "terrain-decision",
+    "what": "How the pre-analysis plan reads idea 0001's kill criteria on the confirmation half"
+  },
+  "body_sha256": "6b8b02a42a407a13511f5d5d3a97b077ddf1b9122b2d63552e2ebd08eb15b09b",
+  "created_at": "2026-12-08T14:45:41.070906Z",
+  "entry_sha256": "723e6e35355ac6edc41084f5fed25f6a92f8e2249833c74da3d7f63db2dee933",
+  "id": "01M9B1W4MBYYV688MBA59NR17V",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-07",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0009-pap-kill-criteria.md",
+    "sha256": "dd9a32326b2d5eadc4a12f324676d8c05581066d9997aa6d4364fc51958fd4cf"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEC51MTSBVN201W2GQNPW",
+    "01M9B1W4FJR0HEMM44DAJ27P31"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

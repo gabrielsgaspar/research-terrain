@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. Campaign 0007 drafted (`research/campaigns/0007-gold-and-the-ballot/`).",
+    "target": "01M9B1VPPS045HW8ZNG7ZBBP9B",
+    "to": "proposed"
+  },
+  "body_sha256": "e28a7c032ead91665e32365c4780cd20f138b7808ba2a358fc608a7c795cd3f3",
+  "created_at": "2026-12-08T14:45:26.886871Z",
+  "entry_sha256": "a5b9f00154366ecc589b1b2d742e2414b044981b5aeb4f758cf4d57f85a1bca5",
+  "id": "01M9B1VPV1ZG0ZQW44TABW4QSB",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VPPS045HW8ZNG7ZBBP9B"
+  },
+  "origin": {
+    "date": "2026-11-11",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0007-gold-and-the-ballot.md",
+    "sha256": "9cace4f8f9541b411d8cdf0e28c2289f2e3bd7ddbd9e1fea172d658d5a6dd229"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE0KE33X32KQFF7AJ7KJ8"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

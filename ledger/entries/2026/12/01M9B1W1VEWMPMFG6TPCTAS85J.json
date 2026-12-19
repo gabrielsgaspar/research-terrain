@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked, the recommendation of campaign 0041's close-out report (`research/campaigns/0041-pix-buys-visible-works/report.md`); Gabriel accepts it by approving this pull request. The gate survived, but the main run was killed on power (realised MDE 0.3936 against 0.25), so its estimate of 1.348 (95% interval 1.073 to 1.623) cannot count as a test.",
+    "target": "01M9B1W1MWZ931E10CMQK9AFGF",
+    "to": "parked"
+  },
+  "body_sha256": "703d3440dddc9333280794e2ad9236f0ec388604d97234e50afc8bd9c4aa9c2e",
+  "created_at": "2026-12-08T14:45:38.221094Z",
+  "entry_sha256": "4aa3bb961d1ef0f7c6050e2fc3e5dc6e58337d3a7e3489cd40e16fb5f83aa6ec",
+  "id": "01M9B1W1VEWMPMFG6TPCTAS85J",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W1MWZ931E10CMQK9AFGF"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0041-pix-buys-visible-works.md",
+    "sha256": "f00aaeb8140673dc2f7e81669363bee2eccae8d43f7df13ca7c55fd6cd51efe6"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEA0TEDZ9B1K1DBBMTZWG"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

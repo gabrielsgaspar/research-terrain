@@ -1,0 +1,71 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "estimates": {
+      "computed_not_reported": [
+        "direct_pre",
+        "direct_adj",
+        "ring2_adj",
+        "ring5_adj",
+        "direct_pre_adj",
+        "align",
+        "balance"
+      ],
+      "first_mismatches": [],
+      "max_relative_difference": 1.4430860839795497e-14,
+      "mismatches": 0,
+      "numbers_compared": {
+        "effects": 821,
+        "kill_criterion_1": 54
+      },
+      "reproduced": true,
+      "window": 0.005
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0001/42476480500.json",
+        "sha256": "eb84d603839c9f09059efcb2e257ed94da379e28d7217cde08b2180b9202ec1e"
+      },
+      {
+        "path": "research/explore-runs/0001/42476480500.md",
+        "sha256": "27c2d5db12abe2c14e4e70fa7d8df2f7a5bc526028620cdf18f14d9a6b013617"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/42476480500",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "7156972c00871cf48452932515b0fc9aa3813468",
+      "path": "explore/0001_registered_check.py"
+    },
+    "script_name": "0001_registered_check",
+    "status": "ok",
+    "terrain_run_id": "42476480500"
+  },
+  "body_sha256": "896c2c3e4e22e20a682e8bfb572406440f6d6a95c489e27818f24b0b95835ee1",
+  "created_at": "2026-12-08T14:45:45.143693Z",
+  "entry_sha256": "dead451c0564c1a8481fe1f4c2374848049a278629584a8c3c41d4d82548f191",
+  "id": "01M9B1W8KJBX3M5XM4S3PNJWYG",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VN3HMS67HD8Q80Z9X8D8"
+  },
+  "origin": {
+    "date": "2026-11-08T12:20:25Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0001/42476480500.json",
+    "sha256": "eb84d603839c9f09059efcb2e257ed94da379e28d7217cde08b2180b9202ec1e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEFEKVTF3VQ6BJZ9KAGJ2"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

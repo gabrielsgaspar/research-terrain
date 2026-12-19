@@ -1,0 +1,57 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "Voters judge mayors on things mayors do not control. If a town has a month\nof extreme rain, or a severe drought, in the twelve months before a\nmunicipal election, the chance that the mayor's party keeps the town\nchanges: down if voters blame the incumbent for the damage (\"blind\nretrospection\", Achen and Bartels), up if the incumbent gets credit for\nrelief (Healy and Malhotra 2009; Cooperman 2022 for drought relief in the\nBrazilian Northeast). The weather is the only exogenous shock here: it is\nmeasured from satellites, not from a declaration a mayor can ask for.",
+    "datasets": [
+      "mayor_incumbency_panel",
+      "rain_exposure",
+      "chirps_monthly",
+      "municipalities",
+      "politics_panel"
+    ],
+    "kill_criteria_text": [
+      "Coverage (gate): fewer than 12,000 exploration-half winner rows of the 2004-2020 cohorts have the shock and a non-null party_wins_next (counted, no value read), or fewer than 2,500 of them have shock = 1. Counts only. Set 2026-12-08 by the worker w-ideas7 before any outcome was contrasted with a shock; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).",
+      "Power at the gate (R-POWER with margin): 2.8016 x the town-clustered SE of the planned model fitted to the placebo outcome (the incumbent party kept the mayoralty at the cohort's own election, party_held_mayor_lag, decided before the shock) is above 0.04 (0.8 x 0.05). Computed 2026-12-08 by the worker: 0.0322. Same date and delegation.",
+      "Validity (gate): in that placebo fit, the shock's coefficient has p below 0.05 and an absolute value of at least 0.025 (half the smallest effect worth knowing): rain after a vote cannot change it, so towns that get shocks differ from others. The worker's script computed this fit but printed only its SE. Same date and delegation.",
+      "Power at the main run: the realised MDE, 2.8016 x the town-clustered SE of the shock term on the real outcome, is above 0.05: the run is inconclusive and cannot count as a test. Same date and delegation.",
+      "Against the idea (main run): the 95% interval of the shock term lies inside (-0.05, 0.05): weather in the year before the vote moves the incumbent party's chance of keeping the town by less than 5 percentage points either way. Same date and delegation.",
+      "Any gate or main-run estimate, standard error or p-value is not a finite number (the library rule `finite`)."
+    ],
+    "post_hoc": false,
+    "prediction": "- **Primary.** In the planned model, the shock term b differs from zero.\n  The sign is not predicted: punishment (b < 0) and reward for relief\n  (b > 0) are both live, and the literature finds both (below).\n- Readings of the main run: *effect* if p < 0.05 (sign reported, two-sided);\n  *against* (kill rule) if the 95% interval lies inside (-0.05, 0.05);\n  anything else *undecided*.\n- Reported, not tested: extreme rain and drought as separate terms; the\n  Northeast (the drought-relief region of Cooperman 2022) against the rest;\n  rows where the winner of e-4 was eligible to run again\n  (`finalist_eligible`) apart; each election apart (2024 includes the\n  May 2024 Rio Grande do Sul floods); the count of extreme months (0-3);\n  competition at the election (effective number of mayoral candidates,\n  candidate C6); SE clustered by state.",
+    "question": "Does the weather vote? Extreme rain or drought in the year before a municipal election and the mayor's party keeping the town, 2008-2024",
+    "related": [
+      "0012",
+      "0018",
+      "0020",
+      "0030",
+      "0035",
+      "0036"
+    ],
+    "terrain_id": "0045"
+  },
+  "body_sha256": "92f886f254bcbac4701e7a313acfb32aa2724bf07ce22c2b920c9e1f0abc6966",
+  "created_at": "2026-12-08T14:45:39.355535Z",
+  "entry_sha256": "711804773423cb71ab9bac612a003e18aba8a43d4e54233bb71c493fdbd29888",
+  "id": "01M9B1W31D7ZS3B9HARB79TZCW",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0045-weather-and-the-mayors-party.md",
+    "sha256": "eeb734a4ea3ff4929878b8f0b539e82b7f097e838674a823c9221f3d4094a53e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEAT3XWE28WJTGD1D88WD"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

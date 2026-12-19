@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Build 1 (`function_spending_panel`) in an owner pull request; build 2 and campaign 0029 in a later session.",
+    "target": "01M9B1VXHQ4CHAM3PJN5ZP7H6W",
+    "to": "exploring"
+  },
+  "body_sha256": "ce7a34b7ebd09ded5431d7f961c17c6781eb0590851b5c96dc2d400d30f049fe",
+  "created_at": "2026-12-08T14:45:33.879224Z",
+  "entry_sha256": "ffb84a590b1da351280f3348b010cb0be2d7df58f542e3b7e1362a0b786573e6",
+  "id": "01M9B1VXKSYW2HVJZFGGTNRP49",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VXHQ4CHAM3PJN5ZP7H6W"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0028-pix-label.md",
+    "sha256": "4ba189a3a28c3b3d42952edc86d9e798ff48464c4fecdb8a26abd12ed206ce82"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE6DVPQE9VSN2TRKZWVGM"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0032's close-out report (`research/campaigns/0032-money-weight-post-hoc/report.md`); Gabriel accepts it by approving this pull request. The gate passed on coverage (0.997) and first stage (b 0.208, F 60.5) but was killed on power: the national minimum detectable effect, 0.0297, is above the effect worth knowing, 0.015.",
+    "target": "01M9B1VY9H5T9ABSXKC1R244E8",
+    "to": "dead"
+  },
+  "body_sha256": "b03dcd3c30c988be7a68c3e9f15c76f3db02b37640bc7a8735e0493d37144488",
+  "created_at": "2026-12-08T14:45:34.841489Z",
+  "entry_sha256": "0f1de305866a2d61ba2cd56138be60e4b5fa6d02c0e6574e537038f9f19028d7",
+  "id": "01M9B1VYHWZ369A72PYGBBNE7D",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VY9H5T9ABSXKC1R244E8"
+  },
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0031-money-weight-reversal.md",
+    "sha256": "8c2d33af41ac6db5390683b5abdc6d20f01e8d47bd72403a9f63e38ad6e15f6e"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE77PDTB5Z1C2DBTDWRM4"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

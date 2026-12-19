@@ -1,0 +1,265 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0042-allied-pix-deputy-year",
+        "ledger_path": "research/campaigns/0042-allied-pix-deputy-year/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "estimates": {
+      "counts": {
+        "B": {
+          "deputies": 438,
+          "races": 806,
+          "rows": 3971,
+          "rows_all_above_0": 303,
+          "rows_lose": 1913,
+          "rows_pix_both_above_0": 59,
+          "rows_pix_either_above_0": 291,
+          "rows_pix_prev_above_0": 193,
+          "rows_pix_t1_above_0": 157,
+          "rows_win": 2058,
+          "towns": 806
+        },
+        "C": {
+          "deputies": 447,
+          "races": 623,
+          "rows": 4400,
+          "rows_lose": 2278,
+          "rows_pix_both_above_0": 139,
+          "rows_pix_either_above_0": 433,
+          "rows_pix_prev_above_0": 331,
+          "rows_pix_t1_above_0": 241,
+          "rows_win": 2122,
+          "towns": 623
+        },
+        "pooled": {
+          "races": 1429,
+          "rows": 8371
+        }
+      },
+      "coverage": {
+        "last_month": {
+          "B": 202209,
+          "C": 202609
+        },
+        "no_population": 0,
+        "reais_share": 1.0,
+        "rows_share": 1.0
+      },
+      "decision_0008": {
+        "w0_5pct": {
+          "min_p": 0.1629185407296352,
+          "min_p_covariate": "fin_age",
+          "omnibus_p": 0.5847076461769115,
+          "races": 112,
+          "units": 609
+        },
+        "w10pct": {
+          "min_p": 0.08545727136431784,
+          "min_p_covariate": "fin_female",
+          "omnibus_p": 0.35782108945527236,
+          "races": 1872,
+          "units": 10919
+        },
+        "w1pct": {
+          "min_p": 0.12993503248375812,
+          "min_p_covariate": "party_held_mayor",
+          "omnibus_p": 0.49725137431284355,
+          "races": 209,
+          "units": 1080
+        },
+        "w2pct": {
+          "min_p": 0.21539230384807595,
+          "min_p_covariate": "party_held_mayor",
+          "omnibus_p": 0.7026486756621689,
+          "races": 403,
+          "units": 2231
+        },
+        "w3pct": {
+          "min_p": 0.30134932533733133,
+          "min_p_covariate": "fin_female",
+          "omnibus_p": 0.8380809595202399,
+          "races": 614,
+          "units": 3494
+        },
+        "w4pct": {
+          "min_p": 0.4492753623188406,
+          "min_p_covariate": "fin_female",
+          "omnibus_p": 0.9485257371314343,
+          "races": 789,
+          "units": 4552
+        },
+        "w5pct": {
+          "min_p": 0.35932033983008493,
+          "min_p_covariate": "party_held_mayor",
+          "omnibus_p": 0.896551724137931,
+          "races": 979,
+          "units": 5720
+        },
+        "w7_5pct": {
+          "min_p": 0.25087456271864067,
+          "min_p_covariate": "fin_age",
+          "omnibus_p": 0.7526236881559221,
+          "races": 1429,
+          "units": 8371
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "months": {
+        "B": [
+          201901,
+          202209
+        ],
+        "C": [
+          202501,
+          202609
+        ]
+      },
+      "placebo": {
+        "bandwidths": {
+          "10": {
+            "b": -0.03577522510363326,
+            "mean": 0.04468189858477938,
+            "n_races": 1062,
+            "n_units": 5263,
+            "ri_p": 0.3173413293353323,
+            "se": 0.03464094858984509
+          },
+          "5": {
+            "b": -0.08801617546791154,
+            "mean": 0.04273551872907879,
+            "n_races": 552,
+            "n_units": 2725,
+            "ri_p": 0.08745627186406797,
+            "se": 0.04554519943107732
+          }
+        },
+        "pre": {
+          "b": -0.052041812884575656,
+          "mean": 0.039626465934221,
+          "n_races": 806,
+          "n_units": 3971,
+          "ri_p": 0.1984007996001999,
+          "se": 0.038909823954233945
+        },
+        "pre_fail": 0,
+        "size_limit": 0.1115
+      },
+      "power": {
+        "limit": 0.178,
+        "margin": 0.4888304378007161,
+        "mde": 0.10900918762955969,
+        "mde_10pct": 0.09704956951072126,
+        "mde_5pct": 0.12759875748211338,
+        "powered": 1,
+        "se": 0.038909823954233945,
+        "se_10pct": 0.03464094858984509,
+        "se_5pct": 0.04554519943107732,
+        "smallest_effect": 0.223
+      },
+      "validity": {
+        "covariates": {
+          "fin_age": {
+            "b": -0.7666328684872767,
+            "n_units": 8371,
+            "ri_p": 0.5287356321839081,
+            "se": 1.2140245388390525
+          },
+          "fin_female": {
+            "b": -0.00838941864358287,
+            "n_units": 8371,
+            "ri_p": 0.8335832083958021,
+            "se": 0.03984606406574398
+          },
+          "fin_higher_ed": {
+            "b": -0.010417609751684554,
+            "n_units": 8371,
+            "ri_p": 0.8305847076461769,
+            "se": 0.04846535548282553
+          },
+          "ln_population": {
+            "b": -0.05514180115190354,
+            "n_units": 8371,
+            "ri_p": 0.5772113943028486,
+            "se": 0.09732755010492324
+          },
+          "party_held_mayor": {
+            "b": 0.04146953246227648,
+            "n_units": 8371,
+            "ri_p": 0.39580209895052476,
+            "se": 0.04902180341018648
+          },
+          "share_t0": {
+            "b": -0.00019922555072362228,
+            "n_units": 8371,
+            "ri_p": 0.9505247376311844,
+            "se": 0.002819594449248284
+          }
+        },
+        "min_p": 0.39580209895052476,
+        "min_p_covariate": "party_held_mayor",
+        "omnibus_p": 0.9555222388805598
+      },
+      "window": {
+        "check_pcts": [
+          5.0,
+          10.0
+        ],
+        "h_pct": 7.5,
+        "source": "research/explore-runs/0010/44484340952.json"
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0044/48036879711.json",
+        "sha256": "c304182c8c251a224b989ea832a4066ee41c53058c373d0749089f58304bce7f"
+      },
+      {
+        "path": "research/explore-runs/0044/48036879711.md",
+        "sha256": "91f97d6c32c5260ce30a8e03ead11ae6085cd85483e693e17b20c78248fbf0a5"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/48036879711",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "7fea759b436e849a07f2d9bc514f217674107955",
+      "path": "explore/0044_brokertime_gate.py"
+    },
+    "script_name": "0044_brokertime_gate",
+    "status": "ok",
+    "terrain_run_id": "48036879711"
+  },
+  "body_sha256": "a3c7797dbd939bc793e630ea4caa30ca03ca93aced400a0729d041aa4c18da95",
+  "created_at": "2026-12-08T14:46:05.498767Z",
+  "entry_sha256": "0cf4349d035496a9d44cf730bbfbc94772160cbfec5fb3dc77d7bce0e32731c1",
+  "id": "01M9B1WWFRC0FHRNZYKW3Z79JR",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W2P7QFZR8G8XW8XC07W2"
+  },
+  "origin": {
+    "date": "2026-12-08T10:10:46Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0044/48036879711.json",
+    "sha256": "c304182c8c251a224b989ea832a4066ee41c53058c373d0749089f58304bce7f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWETX5EQTHAQBF7T2BM642"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

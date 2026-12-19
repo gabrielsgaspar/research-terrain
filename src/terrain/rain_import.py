@@ -3,13 +3,19 @@
 Rain is not a dependency of this project, so this module never imports it: the script
 passes `rain.log` in as `log`. Every entry is keyed by its source in a map file, so a
 second run writes nothing. A field that cannot be read is left out and counted, never
-guessed.
+guessed. Where the source is in the envelope's `origin` (path, date, what the date is, the
+file's SHA-256), never in the body.
+
+The first import (research-terrain PR #1017) was merged before Rain had `origin`. Its
+entries cannot be edited, so each one this import writes again supersedes it: a map value
+with `"import": 2` is final, any other is a first-import entry still to supersede.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import posixpath
 import re
 import subprocess
 from collections import Counter
@@ -71,10 +77,12 @@ def run_git(root: Path) -> Git:
 @dataclass
 class Report:
     written: Counter = field(default_factory=Counter)
+    superseded: Counter = field(default_factory=Counter)
     files_read: list[str] = field(default_factory=list)
     skipped: list[tuple[str, str]] = field(default_factory=list)
     left_out: Counter = field(default_factory=Counter)
     routed: Counter = field(default_factory=Counter)
+    outputs: Counter = field(default_factory=Counter)  # "hashed" or why only the path is kept
 
 
 # ---------- parsing (pure) ----------
@@ -175,7 +183,7 @@ def run_header(md: str) -> dict[str, str]:
     found = {}
     patterns = {
         "name": r"^# (.+), run \d+$",
-        "script": r"^- Script: `([^`]+)` at `([0-9a-f]{40})`$",
+        "script": r"^- Script: `([^`]+)`(?: at `([0-9a-f]{40})`)?$",
         "url": r"^- Run: (https?:\S+)$",  # src/ may hold no literal URL (tests/test_acquire.py)
         "date": r"^- Date \(UTC\): (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)$",
         "sample": r"^- Sample: (.+)$",
@@ -183,7 +191,9 @@ def run_header(md: str) -> dict[str, str]:
     for key, pattern in patterns.items():
         match = re.search(pattern, md, re.M)
         if match and key == "script":
-            found["script_path"], found["script_commit"] = match.group(1), match.group(2)
+            found["script_path"] = match.group(1)
+            if match.group(2):
+                found["script_commit"] = match.group(2)
         elif match:
             found[key] = match.group(1)
     return found
@@ -265,10 +275,11 @@ class Importer:
         self.root, self.log = root, log
         self.git = git or run_git(root)
         self.map_file = root / MAP_PATH
-        self.map: dict[str, dict[str, str]] = (
+        self.map: dict[str, dict[str, Any]] = (
             json.loads(self.map_file.read_text(encoding="utf-8")) if self.map_file.exists() else {}
         )
         self.report = Report()
+        self.shas: dict[str, str] = {}
 
     def read(self, rel: str) -> str:
         self.report.files_read.append(rel)
@@ -280,23 +291,60 @@ class Importer:
     def missing(self, what: str, n: int = 1) -> None:
         self.report.left_out[what] += n
 
-    def put(self, key: str, entry_type: str, body: dict[str, Any], **kwargs: Any) -> str:
-        """Write one entry unless its key is already in the map. Returns its id."""
-        if key in self.map:
-            return self.map[key]["id"]
-        entry_id = self.log(entry_type, body, **kwargs)
-        self.map[key] = {"id": entry_id, "type": entry_type}
+    def sha(self, rel: str) -> str:
+        if rel not in self.shas:
+            self.shas[rel] = hashlib.sha256((self.root / rel).read_bytes()).hexdigest()
+        return self.shas[rel]
+
+    def origin(self, rel: str, date: Any, date_kind: str, what: str) -> dict[str, str]:
+        """The envelope's origin: the source file, its SHA-256 and, if known, its date."""
+        found = {"path": rel, "sha256": self.sha(rel)}
+        if date:
+            found["date"], found["date_kind"] = str(date), date_kind
+        else:
+            self.missing(f"{what}: origin.date")
+        return found
+
+    def put(
+        self,
+        key: str,
+        entry_type: str,
+        body: dict[str, Any],
+        origin: dict[str, str],
+        supersedes: list[str] | None = None,
+        **kwargs: Any,
+    ) -> str:
+        """Write one entry unless this import already wrote it. Returns its id.
+
+        A first-import entry under the same key is superseded by the new one.
+        """
+        old = self.map.get(key)
+        if old and old.get("import") == 2:
+            return old["id"]
+        replaces = [old["id"]] if old else []
+        entry_id = self.log(
+            entry_type, body, origin=origin, supersedes=replaces + (supersedes or []), **kwargs
+        )
+        self.map[key] = {"id": entry_id, "type": entry_type, "import": 2}
+        if old:
+            self.map[key]["supersedes"] = old["id"]
+            self.report.superseded[entry_type] += 1
         self.report.written[entry_type] += 1
         # Saved after every entry, so a crash mid-run never leads to a second write.
         self.map_file.parent.mkdir(parents=True, exist_ok=True)
         self.map_file.write_text(
-            json.dumps(self.map, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(self.map, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         return entry_id
 
-    def first_commit_date(self, rel: str) -> str | None:
-        out = self.git(["log", "--diff-filter=A", "--format=%cI", "--", rel])
-        return out.split()[-1] if out and out.split() else None
+    def git_lines(self, args: list[str]) -> list[str] | None:
+        out = self.git(args)
+        return None if out is None else [line for line in out.splitlines() if line.strip()]
+
+    def added_in(self, rel: str, fmt: str) -> str | None:
+        """`fmt` of the commit that first added the file (the oldest), or None."""
+        lines = self.git_lines(["log", "--diff-filter=A", f"--format={fmt}", "--", rel])
+        return lines[-1] if lines else None
 
     def rels(self, pattern: str) -> list[str]:
         return sorted(p.relative_to(self.root).as_posix() for p in self.root.glob(pattern))
@@ -317,13 +365,12 @@ class Importer:
             if not meta.get("title"):
                 self.skip(rel, "no title in front matter")
                 continue
-            entry: dict[str, Any] = {"question": str(meta["title"]), "source_path": rel}
+            entry: dict[str, Any] = {"question": str(meta["title"])}
             optional = {
                 "claim": section(body, "Claim"),
                 "prediction": section(body, "Prediction"),
                 "kill_criteria_text": meta.get("kill_criteria") or None,
                 "datasets": meta.get("datasets") or None,
-                "source_date": str(meta["created"]) if meta.get("created") else None,
                 "terrain_id": str(meta["id"]) if meta.get("id") else None,
                 "related": meta.get("related") or None,
             }
@@ -332,9 +379,9 @@ class Importer:
                     self.missing(f"idea.{name}")
                 else:
                     entry[name] = value
-            idea_id = self.put(rel, "idea", entry)
-            number = Path(rel).name[:4]
-            by_number[number] = idea_id
+            origin = self.origin(rel, meta.get("created"), "front matter 'created'", "idea")
+            idea_id = self.put(rel, "idea", entry, origin)
+            by_number[Path(rel).name[:4]] = idea_id
             self.statuses(rel, idea_id, meta, section(body, "Status") or "")
         return by_number
 
@@ -348,17 +395,18 @@ class Importer:
                 continue
             if to == last:
                 continue
-            body = {
-                "target": idea_id,
-                "to": to,
-                "reason": line,
-                "source_path": rel,
-                "source_date": date,
-            }
+            body = {"target": idea_id, "to": to, "reason": line}
             if last:
                 body["from"] = last
             self.missing("status_change.triggered_by")
-            self.put(f"{rel}#status/{date}/{to}", "status_change", body, links={"idea": idea_id})
+            origin = self.origin(rel, date, "dated line of the idea's Status section", "")
+            self.put(
+                f"{rel}#status/{date}/{to}",
+                "status_change",
+                body,
+                origin,
+                links={"idea": idea_id},
+            )
             last = to
         current = str(meta.get("status", "")).strip()
         if current not in STATUSES:
@@ -370,17 +418,23 @@ class Importer:
             "target": idea_id,
             "to": current,
             "reason": "Status in the idea's front matter at import.",
-            "source_path": rel,
         }
         if last:
             body["from"] = last
-        if meta.get("updated"):
-            body["source_date"] = str(meta["updated"])
-            body["source_date_kind"] = "front matter 'updated': the status held on this date"
-        else:
-            self.missing("status_change.source_date")
         self.missing("status_change.triggered_by")
-        self.put(f"{rel}#status/current/{current}", "status_change", body, links={"idea": idea_id})
+        origin = self.origin(
+            rel,
+            meta.get("updated"),
+            "front matter 'updated': the status held on this date",
+            "status_change (current status)",
+        )
+        self.put(
+            f"{rel}#status/current/{current}",
+            "status_change",
+            body,
+            origin,
+            links={"idea": idea_id},
+        )
 
     # decisions
 
@@ -395,8 +449,8 @@ class Importer:
             except (ValueError, yaml.YAMLError) as error:
                 self.skip(rel, f"front matter not readable: {error}")
                 continue
-            details = {"source_path": rel}
-            for name in ("id", "title", "status", "date", "supersedes"):
+            details = {}
+            for name in ("id", "title", "status", "supersedes"):
                 if name not in meta:
                     self.missing(f"decision.details.{name}")
                 elif meta[name] is not None:
@@ -407,12 +461,12 @@ class Importer:
                 "by": UNRECORDED,
                 "kind": "terrain-decision",
                 "details": details,
-                "source_path": rel,
             }
             self.missing("decision.by (terrain-decision)")
-            if "date" in details:
-                body["source_date"] = details["date"]
-            by_number[Path(rel).name[:4]] = self.put(rel, "decision", body, supersedes=supersedes)
+            origin = self.origin(rel, meta.get("date"), "front matter 'date'", "decision")
+            by_number[Path(rel).name[:4]] = self.put(
+                rel, "decision", body, origin, supersedes=supersedes
+            )
 
     # campaigns, then runs (a run's kill rules come from its campaign's ledger)
 
@@ -438,13 +492,60 @@ class Importer:
                         "step": step["label"],
                         "verdict": step["verdict"],
                         "rules": rules.get(step["step"], []),
-                        "source_path": rel,
+                        "ledger_path": rel,
                     }
                     by_run.setdefault(step["run"], []).append(record)
                     matched = True
             if not matched:
                 unmatched.append((rel, {"campaign": campaign}, steps))
         return by_run, unmatched
+
+    def outputs(self, rel: str, md_rel: str, md: str) -> tuple[list[dict], list[dict]]:
+        """(hashed, path only). A file is hashed only if the run record names it and Git
+        shows it unchanged since the commit that recorded the run."""
+        folder = rel[: -len(".json")]
+        base = posixpath.dirname(md_rel)
+        linked = {
+            posixpath.normpath(posixpath.join(base, link))
+            for link in re.findall(r"\]\(([^)\s]+)\)", md)
+            if "://" not in link
+        }
+        named = {rel, md_rel} | {p for p in linked if p.startswith(folder + "/")}
+        on_disk = {rel, md_rel, *self.rels(f"{folder}/**/*.*")}
+        paths = sorted(named | on_disk)
+        commit = self.added_in(rel, "%H")
+        present = changed = set()
+        if commit:
+            present = set(
+                self.git_lines(["ls-tree", "-r", "--name-only", commit, "--", *paths]) or []
+            )
+            changed = set(
+                self.git_lines(["log", "--format=", "--name-only", f"{commit}..HEAD", "--", *paths])
+                or []
+            )
+            changed |= {
+                line[3:] for line in self.git_lines(["status", "--porcelain", "--", *paths]) or []
+            }
+        hashed, path_only = [], []
+        for path in paths:
+            if path not in named:
+                why = "not named in the run record"
+            elif path not in on_disk:
+                why = "named in the run summary, not on disk"
+            elif not commit:
+                why = "no Git history for the run record"
+            elif path not in present:
+                why = "not in the commit that recorded the run"
+            elif path in changed:
+                why = "changed since the commit that recorded the run"
+            else:
+                why = None
+            self.report.outputs[why or "hashed"] += 1
+            if why:
+                path_only.append({"path": path, "why": why})
+            else:
+                hashed.append({"path": path, "sha256": self.sha(path)})
+        return hashed, path_only
 
     def runs(self, ideas: dict[str, str], campaigns: dict[str, list[dict]]) -> set[str]:
         imported: set[str] = set()
@@ -461,49 +562,45 @@ class Importer:
             if not isinstance(results, dict):
                 self.skip(rel, "results are not a JSON object")
                 continue
-            header = run_header(self.read(md_rel))
+            md = self.read(md_rel)
+            header = run_header(md)
             run_id = Path(rel).stem
             diagnostics, estimates = split_results(results)
             for key in diagnostics:
                 self.report.routed[("diagnostics", key)] += 1
             for key in estimates:
                 self.report.routed[("estimates", key)] += 1
+            # The body rain.log_run writes for a past run: the script pinned by the commit it
+            # ran at, never hashed from today's file, and no ended_at stamped at import time.
             body: dict[str, Any] = {
                 "status": "ok",
                 "kernel_mediated": False,
                 "terrain_run_id": run_id,
-                "source_path": rel,
             }
             if diagnostics:
                 body["diagnostics"] = diagnostics
             if estimates:
                 body["estimates"] = estimates
-            for key, name in (
-                ("name", "script_name"),
-                ("url", "run_url"),
-                ("date", "source_date"),
-                ("sample", "sample"),
-            ):
+            for key, name in (("name", "script_name"), ("url", "run_url"), ("sample", "sample")):
                 if key in header:
                     body[name] = header[key]
                 else:
                     self.missing(f"run.{name}")
-            if "script_path" in header:
-                body["script_commit"] = header["script_commit"]
-                blob = self.git(["show", f"{header['script_commit']}:{header['script_path']}"])
-                if blob is None:
-                    body["script_path"] = header["script_path"]
-                    self.missing("run.script.sha256 (script not found at its recorded commit)")
-                else:
-                    sha = hashlib.sha256(blob.encode("utf-8")).hexdigest()
-                    body["script"] = {"path": header["script_path"], "sha256": sha}
+            script, commit = header.get("script_path"), header.get("script_commit")
+            if script and commit:
+                body["script"] = {"path": script, "commit": commit}
+                if self.git(["cat-file", "-e", f"{commit}:{script}"]) is None:
+                    self.missing("run.script: not found at its recorded commit (kept as recorded)")
+            elif script:
+                body["script_path"] = script
+                self.missing("run.script: record names no commit, so no hash")
             else:
                 self.missing("run.script")
-            outputs = [rel, md_rel, *self.rels(f"{rel[:-5]}/**/*.*")]
-            body["outputs"] = [
-                {"path": p, "sha256": hashlib.sha256((self.root / p).read_bytes()).hexdigest()}
-                for p in outputs
-            ]
+            hashed, path_only = self.outputs(rel, md_rel, md)
+            if hashed:
+                body["outputs"] = hashed
+            if path_only:
+                body["outputs_unhashed"] = path_only
             matches = campaigns.get(run_id, [])
             if matches:
                 body["campaigns"] = [{k: v for k, v in m.items() if k != "rules"} for m in matches]
@@ -519,7 +616,8 @@ class Importer:
             idea = ideas.get(Path(rel).parent.name)
             if idea is None:
                 self.missing("run.links.idea (no idea file for the run's folder)")
-            self.put(rel, "run", body, links={"idea": idea} if idea else None)
+            origin = self.origin(rel, header.get("date"), "run summary 'Date (UTC)'", "run")
+            self.put(rel, "run", body, origin, links={"idea": idea} if idea else None)
             imported.add(run_id)
         return imported
 
@@ -533,18 +631,15 @@ class Importer:
                 "what": what,
                 "by": "terrain campaign tick (ledger.md)",
                 "kind": "terrain-campaign-outcome",
-                "details": {**details, "steps": steps, "source_path": rel},
-                "source_path": rel,
+                "details": {**details, "steps": steps},
             }
-            date = self.first_commit_date(rel)
-            if date:
-                body["source_date"], body["source_date_kind"] = (
-                    date,
-                    "git: first commit of the file",
-                )
-            else:
-                self.missing("decision.source_date (campaign ledger)")
-            self.put(rel, "decision", body)
+            origin = self.origin(
+                rel,
+                self.added_in(rel, "%cI"),
+                "git: first commit of the file",
+                "decision (campaign ledger)",
+            )
+            self.put(rel, "decision", body, origin)
 
     def failures(self) -> None:
         rel = "harness/failure-log.md"
@@ -563,13 +658,12 @@ class Importer:
                 "cause": cause,
                 "what": entry["what"],
                 "details": entry["details"],
-                "source_path": rel,
-                "source_date": row["date"],
             }
             self.missing("agent_failure.role")
             self.missing("agent_failure.how_caught")
             key = hashlib.sha256(row["line"].encode("utf-8")).hexdigest()[:16]
-            self.put(f"{rel}#row/{key}", "agent_failure", body)
+            origin = self.origin(rel, row["date"], "date of the failure log's section", "")
+            self.put(f"{rel}#row/{key}", "agent_failure", body, origin)
 
     def registrations(self) -> None:
         # Only numbered files; nothing else under confirm/ is opened (hard limit).
@@ -579,24 +673,19 @@ class Importer:
                     self.skip(rel, "not a registration (readme or template); not opened")
                     continue
                 self.report.files_read.append(rel)
-                sha = hashlib.sha256((self.root / rel).read_bytes()).hexdigest()
                 body = {
                     "what": f"Registration file {rel}",
                     "by": UNRECORDED,
                     "kind": "registration",
-                    "details": {"path": rel, "sha256": sha},
-                    "source_path": rel,
                 }
                 self.missing("decision.by (registration)")
-                date = self.first_commit_date(rel)
-                if date:
-                    body["source_date"], body["source_date_kind"] = (
-                        date,
-                        "git: first commit of the file",
-                    )
-                else:
-                    self.missing("decision.source_date (registration)")
-                self.put(f"{rel}@{sha}", "decision", body)
+                origin = self.origin(
+                    rel,
+                    self.added_in(rel, "%cI"),
+                    "git: first commit of the file",
+                    "decision (registration)",
+                )
+                self.put(f"{rel}@{origin['sha256']}", "decision", body, origin)
 
     def run(self) -> Report:
         ideas = self.ideas()
@@ -608,7 +697,7 @@ class Importer:
                 for record in records:
                     self.missing("kill rules: campaign step names a run with no record")
                     unmatched.append(
-                        (record["source_path"], {"campaign": record["campaign"], "run": run_id}, [])
+                        (record["ledger_path"], {"campaign": record["campaign"], "run": run_id}, [])
                     )
         self.campaign_summaries(unmatched)
         self.failures()
@@ -616,26 +705,53 @@ class Importer:
         return self.report
 
 
-def render_report(report: Report, map_: dict[str, dict[str, str]]) -> str:
+def render_report(report: Report, map_: dict[str, dict[str, Any]]) -> str:
     in_ledger = Counter(v["type"] for v in map_.values())
+    left = sorted(k for k, v in map_.items() if v.get("import") != 2)
     lines = [
         "# Rain import of research-terrain's records",
         "",
         "Written by `scripts/rain_import.py`. Every entry's actor is"
-        " `{kind: kernel, name: terrain-import}`; its body holds `source_path` and, where"
-        " the record has one, `source_date`. The map from source to entry id is"
+        " `{kind: kernel, name: terrain-import}`. Its envelope's `origin` holds the source"
+        " file's path and SHA-256 and, where the record has one, the record's own date and"
+        " what that date is. The map from source to entry id is"
         f" `{MAP_PATH}`.",
+        "",
+        "The first import (PR #1017) kept the source in the body. Each entry written again"
+        " here supersedes the first import's entry for the same source (`supersedes` in the"
+        " envelope, and in the map).",
         "",
         "## Entries by type",
         "",
-        "| Type | Written this run | From this import, in total |",
-        "| --- | --- | --- |",
+        "| Type | Written this run | Of these, superseding a first-import entry"
+        " | From this import, in total |",
+        "| --- | --- | --- | --- |",
     ]
     for kind in sorted(in_ledger | report.written):
-        lines.append(f"| {kind} | {report.written[kind]} | {in_ledger[kind]} |")
+        lines.append(
+            f"| {kind} | {report.written[kind]} | {report.superseded[kind]} | {in_ledger[kind]} |"
+        )
+    lines += ["", f"## First-import entries not superseded ({len(left)})", ""]
+    lines += [
+        "Their source no longer gives the same key (a file changed or was removed). They"
+        " stay in the ledger as they were written.",
+        "",
+    ]
+    lines += [f"- `{k}`: {map_[k]['id']}" for k in left]
     lines += ["", f"## Fields left out ({sum(report.left_out.values())} in all)", ""]
     lines += ["| Field | Times |", "| --- | --- |"]
     lines += [f"| {k} | {n} |" for k, n in sorted(report.left_out.items())]
+    lines += ["", "## Run outputs", ""]
+    lines += [
+        "A file is hashed only if the run record names it (the results JSON, the summary,"
+        " or a file the summary links to under the run's folder) and Git shows it unchanged"
+        " since the commit that recorded the run. Any other file is kept by path only, under"
+        " `outputs_unhashed`, with the reason.",
+        "",
+        "| Output | Files |",
+        "| --- | --- |",
+    ]
+    lines += [f"| {k} | {n} |" for k, n in sorted(report.outputs.items())]
     lines += ["", "## Run results: where each top-level key went", ""]
     lines += [
         "Diagnostics hold only keys from a fixed list (counts, sample, coverage, design,"
@@ -656,5 +772,7 @@ def render_report(report: Report, map_: dict[str, dict[str, str]]) -> str:
 def import_terrain(root: Path, log: Log, git: Git | None = None) -> Report:
     importer = Importer(root, log, git)
     report = importer.run()
-    (root / REPORT_PATH).write_text(render_report(report, importer.map), encoding="utf-8")
+    (root / REPORT_PATH).write_text(
+        render_report(report, importer.map), encoding="utf-8", newline="\n"
+    )
     return report

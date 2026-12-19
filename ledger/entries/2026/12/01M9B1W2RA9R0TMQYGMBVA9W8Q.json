@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas6, wave 9; decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05 and 2026-12-07). Post hoc: needs the post-hoc slot.",
+    "target": "01M9B1W2P7QFZR8G8XW8XC07W2",
+    "to": "proposed"
+  },
+  "body_sha256": "13436f6a9033fd01b07123aee186949b087764187d2f80f910c69745731c3cf5",
+  "created_at": "2026-12-08T14:45:39.147005Z",
+  "entry_sha256": "5f6beb6c75c4e3144c3f988238f0b1348be838bc85e992124a553ce403a56752",
+  "id": "01M9B1W2RA9R0TMQYGMBVA9W8Q",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W2P7QFZR8G8XW8XC07W2"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0044-allied-pix-before-the-deputy-runs.md",
+    "sha256": "fb7f94b0c808576363da8bb8f404588ab50cac5f126a5ccaf3a18e0098fc9fa9"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEAN2A6HSGD2AFHJ7T3JT"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

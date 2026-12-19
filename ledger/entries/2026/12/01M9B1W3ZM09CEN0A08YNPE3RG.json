@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas8). Passes R-POWER with margin (0.0325 against the 0.0390 bar). Not post hoc. No campaign file written.",
+    "target": "01M9B1W3XJXF6SSKC5S5KTA0T7",
+    "to": "proposed"
+  },
+  "body_sha256": "2aa361ce79833fa67fd8c5ee0ae1896981c37b912e0f79e4267ba8f12049d477",
+  "created_at": "2026-12-08T14:45:40.408314Z",
+  "entry_sha256": "c77a706ec2d7c940dc345fbea69196acf89065f23b784f2d4dec89af1c88eaa6",
+  "id": "01M9B1W3ZM09CEN0A08YNPE3RG",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W3XJXF6SSKC5S5KTA0T7"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0048-churches-after-weather-shocks.md",
+    "sha256": "f64b042625e10c24aab7f9819f673f4f464e7f4b48d1e615824047a62e7788fa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

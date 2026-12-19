@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "People turn to religion after disasters (religious coping: Bentzen 2019, on\nearthquakes and stated religiosity across the world), and in Brazil\nchurches, Pentecostal ones above all, are the organizations that grow where\npeople are under stress (Costa et al. 2022: economic\ndownturns raised Pentecostal affiliation and the vote of church-linked\ncandidates). If weather disasters work the same way, more religious\norganizations are founded in a town in the year of an extreme-rain month or\na severe drought and the year after. The supply side, founding, has never\nbeen measured against a physical shock: the US evidence on stated\nreligiosity after disasters is near zero (Frijters et al. 2023).\n\nFor the weather paper (ideas 0045, 0046; 0036 and 0035 recorded nulls) this\nis the civil-society side: the town government does not adopt new tools\n(0036) and voters do not punish or reward the mayor's party (0045); do\nchurches step in? For idea 0022 (churches and political power, parked) it\ngives a shock to church supply that is not political, which a later\npolitical-entry design could use.",
+    "datasets": [
+      "religious_org_panel",
+      "rain_exposure",
+      "chirps_monthly",
+      "municipalities"
+    ],
+    "kill_criteria_text": [
+      "Coverage (gate, k1): fewer than 35,000 exploration-half covered town-years of 2010-2024 with a known shock, or fewer than 5,000 of them with shock_t = 1 (counted 2026-12-08: 41,670 covered town-years in 2,778 towns; shock share 0.239). Counts only. Set 2026-12-08 by the worker w-ideas8 before any opening of 2010-2024 was contrasted with a shock; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).",
+      "Power at the gate (k2, R-POWER with margin): 2.8016 x the SE of the sum of the two shock terms of the planned model fitted to the pre-period placebo (1996-2009 rows, the shocks of t+3 and t+2 in place of t and t-1), the larger of the town-clustered and state-clustered SEs, is above 0.0390 (0.8 x 0.0488). Computed 2026-12-08: 0.0325 (state clusters; 0.0223 with town clusters). Same date and delegation.",
+      "Validity (gate, k3): in that placebo fit, the t+3 shock's coefficient has p below 0.05 (town clusters) and an absolute value of at least 0.0244 (half the smallest effect worth knowing): future weather cannot found churches, so shocked towns differ from others. The worker's script fitted it but printed only its SE. Same date and delegation.",
+      "Power at the main run (k4): the realised MDE of b (b_t + b_{t-1}), 2.8016 x the larger of its town-clustered and state-clustered SEs, is above 0.0488: the run is inconclusive and cannot count as a test. Same date and delegation.",
+      "Against the idea (k5): the 95% interval of b (town clusters) lies inside (-0.0488, 0.0488): a weather shock changes religious head offices opened in that year and the next by less than 5% either way. Same date and delegation.",
+      "Any gate or main-run estimate, standard error or p-value is not a finite number (the library rule `finite`)."
+    ],
+    "post_hoc": false,
+    "prediction": "- **Primary.** b = b_t + b_{t-1} > 0.\n- Readings of the main run: *consistent* if b > 0 with p < 0.05 (town\n  clusters); *against* (k5) if the 95% interval lies inside (-0.0488,\n  0.0488); anything else *undecided*. A significant b < 0 is reported as\n  *opposite* (disasters cut founding, for example by destroying the money\n  or places to found them).\n- Reported, not tested: ext and dr separately; b_t alone; any head office\n  opened (linear probability); natureza 3220 (religious organization) and\n  CNAE 9491 openings; openings per 10,000 inhabitants; towns above and\n  below the median 2022 evangelical share (the share is measured after the\n  window, so this split is descriptive only); closures (`closed_all`).",
+    "question": "Acts of God in Brazil: are more religious organizations founded in a town after extreme rain or drought? Religious head offices opened, 2010-2024",
+    "related": [
+      "0022",
+      "0036",
+      "0045",
+      "0046"
+    ],
+    "terrain_id": "0048"
+  },
+  "body_sha256": "4b3eed22d31b15e43ec305efe01bf6faa2280cd3e29fea1184cd60602dd9428f",
+  "created_at": "2026-12-08T14:45:40.265057Z",
+  "entry_sha256": "ff567a82d7610221ba95165b2af4e65e15fc08e25590a154949db67d8c3f878d",
+  "id": "01M9B1W3XJXF6SSKC5S5KTA0T7",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0048-churches-after-weather-shocks.md",
+    "sha256": "f64b042625e10c24aab7f9819f673f4f464e7f4b48d1e615824047a62e7788fa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

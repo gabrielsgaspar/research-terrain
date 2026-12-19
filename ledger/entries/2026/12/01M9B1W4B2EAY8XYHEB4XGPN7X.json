@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0005",
+      "status": "accepted",
+      "title": "How unrepresented land's exposure to a close council race is measured (displacement)"
+    },
+    "kind": "terrain-decision",
+    "what": "How unrepresented land's exposure to a close council race is measured (displacement)"
+  },
+  "body_sha256": "309f6762f3ffe539b43e12a1ef1d3ee39690488333149b87f59b748311cab025",
+  "created_at": "2026-12-08T14:45:40.772015Z",
+  "entry_sha256": "2de135a946bd7a4866d1ce9a620478c9526951ffec9ee1bc7750e68b684a171b",
+  "id": "01M9B1W4B2EAY8XYHEB4XGPN7X",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-05",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0005-displacement-exposure.md",
+    "sha256": "f3b53a2ebd61eac215967e0eb67dc288a0f11b39e6673ec6496231c687c44aab"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEBP33J3HW28WZ3CGZN1X"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

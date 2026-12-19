@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "parked: fails R-POWER, kill criterion 2; decided by the planner under Gabriel's delegation of 2026-12-07.",
+    "target": "01M9B1W0BRC8K0BZ6F8WRJA3R3",
+    "to": "parked"
+  },
+  "body_sha256": "ed3df38786c8b4c8e6f9deef1c9cf124d6c82438555abd113a2edcb51341fb87",
+  "created_at": "2026-12-08T14:45:36.830720Z",
+  "entry_sha256": "000309fe57a533da8bc70ec008c6bfb480301c046e280473c1f32f22ffa8f38a",
+  "id": "01M9B1W0FVWAGT0RMQ8RPDASAF",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W0BRC8K0BZ6F8WRJA3R3"
+  },
+  "origin": {
+    "date": "2026-12-07",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0037-fiscal-cycle-curse.md",
+    "sha256": "6b0e0f1e47ecab0bc27374c19ddad4a373d411384800be8f28515e96dcaff0a9"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE8WEVY447MRV7KZSJAVQ"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

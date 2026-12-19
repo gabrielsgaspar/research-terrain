@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (brief w-rp9 of the planner, 2026-12-05; decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05). The campaign waits for the `rp9_panel` run.",
+    "target": "01M9B1VYX0SBXJKWAF3VB6XJPG",
+    "to": "proposed"
+  },
+  "body_sha256": "d1d14e2be44fda8f6b8194b82d7ebecae1d6833645ecd0fd606a641b061a2286",
+  "created_at": "2026-12-08T14:45:35.269513Z",
+  "entry_sha256": "fdfbda4b0020bb645b0feba75ba239b8fffbdb66228900e80f93e236c3277cc4",
+  "id": "01M9B1VYZ85MQ1RV9ER04WJXBB",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VYX0SBXJKWAF3VB6XJPG"
+  },
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0033-rp9-reversal.md",
+    "sha256": "6b5645f960efe2e7bf9351b86cfc0f708d14a1aebe506266a93f4ad9f34b41f3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE7H4J268Z0FR5MDCEB3M"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

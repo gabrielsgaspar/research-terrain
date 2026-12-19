@@ -1,0 +1,330 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0043-weather-mayors",
+        "ledger_path": "research/campaigns/0043-weather-mayors/ledger.md",
+        "step": "s4",
+        "verdict": "killed"
+      }
+    ],
+    "diagnostics": {
+      "coverage": {
+        "by_election": {
+          "2008": {
+            "rows": 2695,
+            "shock_rows": 463
+          },
+          "2012": {
+            "rows": 2624,
+            "shock_rows": 343
+          },
+          "2016": {
+            "rows": 2667,
+            "shock_rows": 763
+          },
+          "2020": {
+            "rows": 2669,
+            "shock_rows": 697
+          },
+          "2024": {
+            "rows": 2681,
+            "shock_rows": 1061
+          }
+        },
+        "rows": 13336,
+        "shock_rows": 3327,
+        "towns": 2780
+      }
+    },
+    "estimates": {
+      "by_election": {
+        "error": null,
+        "n": 13336,
+        "n_cells": 130,
+        "n_clusters_town": 2780,
+        "n_fit": 13336,
+        "n_towns": 2780,
+        "n_treated": {
+          "shock_2008": 463,
+          "shock_2012": 343,
+          "shock_2016": 763,
+          "shock_2020": 697,
+          "shock_2024": 1061
+        },
+        "terms": {
+          "shock_2008": {
+            "b": -0.021355573529001307,
+            "p": 0.4777061935775011,
+            "se": 0.030074343297490896
+          },
+          "shock_2012": {
+            "b": 0.015583685874880923,
+            "p": 0.6232127739166846,
+            "se": 0.03171560772175225
+          },
+          "shock_2016": {
+            "b": -0.009089430816524966,
+            "p": 0.6934576704690758,
+            "se": 0.023057444437660127
+          },
+          "shock_2020": {
+            "b": -0.005029317876331305,
+            "p": 0.8403882892592303,
+            "se": 0.024969841690994955
+          },
+          "shock_2024": {
+            "b": -0.00558744937769933,
+            "p": 0.8252530105042333,
+            "se": 0.02530380322398762
+          }
+        }
+      },
+      "by_eligible": {
+        "diff": {
+          "b": 0.2268245632487912,
+          "p": 1.7881452878851145e-35,
+          "se": 0.018247617921781284
+        },
+        "error": null,
+        "n": 13333,
+        "n_cells": 130,
+        "n_clusters_town": 2780,
+        "n_fit": 13333,
+        "n_towns": 2780,
+        "n_treated": {
+          "shock_elig": 2349,
+          "shock_not": 977
+        },
+        "rows_left_out": 3,
+        "terms": {
+          "shock_elig": {
+            "b": 0.05867565507693556,
+            "p": 6.770123124333338e-06,
+            "se": 0.01301182025484135
+          },
+          "shock_not": {
+            "b": -0.16814890817185563,
+            "p": 0.0,
+            "se": 0.016617645294552397
+          }
+        }
+      },
+      "by_region": {
+        "diff": {
+          "b": 0.02654595970525303,
+          "p": 0.30828358684293017,
+          "se": 0.026055332645686848
+        },
+        "error": null,
+        "n": 13336,
+        "n_cells": 130,
+        "n_clusters_town": 2780,
+        "n_fit": 13336,
+        "n_towns": 2780,
+        "n_treated": {
+          "shock_ne": 763,
+          "shock_rest": 2564
+        },
+        "terms": {
+          "shock_ne": {
+            "b": 0.01316072429917406,
+            "p": 0.5513797388519641,
+            "se": 0.02209040653398373
+          },
+          "shock_rest": {
+            "b": -0.013385235406078973,
+            "p": 0.3327344076902199,
+            "se": 0.013816450283655484
+          }
+        }
+      },
+      "competition": {
+        "enc_mayor": {
+          "error": null,
+          "mean_y": 2.135915556424659,
+          "n": 13335,
+          "n_cells": 130,
+          "n_clusters_town": 2780,
+          "n_fit": 13335,
+          "n_towns": 2780,
+          "n_treated": {
+            "anyshock": 3327
+          },
+          "terms": {
+            "anyshock": {
+              "b": -0.001787233989784593,
+              "p": 0.8953759229501315,
+              "se": 0.01358938448885037
+            }
+          }
+        },
+        "n_mayor_cands": {
+          "error": null,
+          "mean_y": 2.8156868626274747,
+          "n": 13336,
+          "n_cells": 130,
+          "n_clusters_town": 2780,
+          "n_fit": 13336,
+          "n_towns": 2780,
+          "n_treated": {
+            "anyshock": 3327
+          },
+          "terms": {
+            "anyshock": {
+              "b": -0.0180640923045016,
+              "p": 0.4902292129832211,
+              "se": 0.02617848079485694
+            }
+          }
+        },
+        "rows_without_politics": 0
+      },
+      "count": {
+        "error": null,
+        "n": 13336,
+        "n_cells": 130,
+        "n_clusters_town": 2780,
+        "n_fit": 13336,
+        "n_towns": 2780,
+        "n_treated": {
+          "n_ext3": 1760
+        },
+        "terms": {
+          "n_ext3": {
+            "b": -0.004939248604649933,
+            "p": 0.7167181120105823,
+            "se": 0.013611043560130525
+          }
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "main": {
+        "b": -0.005833695105060382,
+        "base": 0.3244601079784043,
+        "ci_abs_max": 0.02880139036079718,
+        "ci_high": 0.017134000150676412,
+        "ci_low": -0.02880139036079718,
+        "error": null,
+        "n": 13336,
+        "n_cells": 130,
+        "n_clusters_town": 2780,
+        "n_fit": 13336,
+        "n_towns": 2780,
+        "n_treated": {
+          "anyshock": 3327
+        },
+        "p": 0.6186486397532955,
+        "p_state": 0.5329823855072227,
+        "reading": "against",
+        "se_state": 0.009227304910264553,
+        "se_town": 0.011718427101587986
+      },
+      "power": {
+        "margin": 0.6566034429468659,
+        "mde": 0.032830172147343295,
+        "mde_state": 0.02585108103961838
+      },
+      "split_types": {
+        "error": null,
+        "n": 13336,
+        "n_cells": 130,
+        "n_clusters_town": 2780,
+        "n_fit": 13336,
+        "n_towns": 2780,
+        "n_treated": {
+          "dr": 1625,
+          "ext": 1760
+        },
+        "terms": {
+          "dr": {
+            "b": -0.010152106330228838,
+            "p": 0.5244832706560465,
+            "se": 0.01594913318889497
+          },
+          "ext": {
+            "b": -0.0016743071925940903,
+            "p": 0.9160622842905355,
+            "se": 0.01588455734013482
+          }
+        }
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "power.mde",
+        "id": "k1",
+        "met": false,
+        "observed": 0.032830172147343295,
+        "op": ">",
+        "says": "Power at the main run (idea 0045 k4): the realised MDE, 2.8016 x the town-clustered SE of anyshock on party_wins_next, is above 0.05; the run is inconclusive and cannot count as a test",
+        "value": 0.05
+      },
+      {
+        "field": "main.ci_abs_max",
+        "id": "k2",
+        "met": true,
+        "observed": 0.02880139036079718,
+        "op": "<",
+        "says": "Against the idea (idea 0045 k5): the 95% interval of the anyshock term (town clusters) lies inside (-0.05, 0.05), that is, the larger of its two ends in absolute value is below 0.05",
+        "value": 0.05
+      },
+      {
+        "field": "estimates.finite",
+        "id": "k3",
+        "met": false,
+        "observed": true,
+        "op": "!=",
+        "says": "Some primary estimate, standard error, p-value or interval end is not a finite number",
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0045/48057534355.json",
+        "sha256": "1c82f0bde76c25a3a5dde19302711275989d05808d02352b04ae121496c55004"
+      },
+      {
+        "path": "research/explore-runs/0045/48057534355.md",
+        "sha256": "331e84b08cfd46d4ce7231b7f10bb38d08fe894f65572ec59beff4de0062c8dc"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/48057534355",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "fd8d1eb35c4b6f26c3e90919589ad5a54d3a7126",
+      "path": "explore/0045_weathervote_main.py"
+    },
+    "script_name": "0045_weathervote_main",
+    "status": "killed",
+    "terrain_run_id": "48057534355"
+  },
+  "body_sha256": "2b511b68c2f7186abc495f4c6112a78c563341c82bd33074b93e2894186dc497",
+  "created_at": "2026-12-08T14:46:06.241019Z",
+  "entry_sha256": "1ee9c7ab89dfc0c71b48add1cf3fb920164b8a273bba8fa6d43d86cc6a5f77dd",
+  "id": "01M9B1WX74Y22WT1NPZAS6QVB9",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W31D7ZS3B9HARB79TZCW"
+  },
+  "origin": {
+    "date": "2026-12-08T12:14:53Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0045/48057534355.json",
+    "sha256": "1c82f0bde76c25a3a5dde19302711275989d05808d02352b04ae121496c55004"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "run",
+  "visibility": "outcome"
+}

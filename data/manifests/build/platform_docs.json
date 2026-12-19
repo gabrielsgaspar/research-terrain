@@ -1,0 +1,48 @@
+{
+  "dataset": "platform_docs",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/platform_docs/063e69e755e11878/",
+  "created_at": "2026-12-19T17:00:16.217467+00:00",
+  "code_commit": "234baabb186d774a15246d2b2ad688e81e01449d",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/platform_docs/063e69e755e11878/docs_2016.parquet",
+      "sha256": "5bf1a470be4d2151f2710cbf0854dc352263c34400e230f0ac20db1b6b501b7d",
+      "bytes": 35023961
+    },
+    {
+      "path": "data/derived/platform_docs/063e69e755e11878/docs_2020.parquet",
+      "sha256": "61df44d43fb81b20f285438b08f1037c96ec0929dfa8673cbd58c9f38139e8ed",
+      "bytes": 54268076
+    },
+    {
+      "path": "data/derived/platform_docs/063e69e755e11878/docs_2024.parquet",
+      "sha256": "579b20eaa1afb9a2036010bf2c6667ad8597ed479783872250cb6da5037947ae",
+      "bytes": 54089905
+    },
+    {
+      "path": "data/derived/platform_docs/063e69e755e11878/coverage.parquet",
+      "sha256": "3fd3049a80749adf5d17dbad64fd526d36788dcd2bff0c64f4dd4e9cfc5ce120",
+      "bytes": 3489
+    }
+  ],
+  "notes": "2016: pdfs_both_halves=17262, pdfs_matched_both_halves=15778, duplicate_candidacies=114, candidacies_no_town=0, explore_text=6712, explore_no_text=1173, explore_unreadable=14, explore_no_pdf=372, explore_segments=958859, explore_words=17372443; 2020: pdfs_both_halves=17432, pdfs_matched_both_halves=16837, duplicate_candidacies=116, candidacies_no_town=0, explore_text=7685, explore_no_text=731, explore_unreadable=3, explore_no_pdf=1283, explore_segments=1397073, explore_words=26735641; 2024: pdfs_both_halves=15890, pdfs_matched_both_halves=15587, duplicate_candidacies=102, candidacies_no_town=0, explore_text=7163, explore_no_text=530, explore_unreadable=1, explore_no_pdf=127, explore_segments=1463842, explore_words=27741946",
+  "inputs": [
+    "data/raw/tse/platforms/2016/a/2026-12-04/_MANIFEST.json",
+    "data/raw/tse/platforms/2016/b/2026-12-04/_MANIFEST.json",
+    "data/raw/tse/platforms/2016/c/2026-12-04/_MANIFEST.json",
+    "data/raw/tse/platforms/2016/d/2026-12-04/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/a/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/b/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/c/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2020/d/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/a/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/b/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/c/2026-12-03/_MANIFEST.json",
+    "data/raw/tse/platforms/2024/d/2026-12-03/_MANIFEST.json",
+    "data/derived/tse_candidates/73af2aca241094a0/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ]
+}

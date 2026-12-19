@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed, from Gabriel's brief of 2026-11-18, after idea 0009 died in campaign 0010.",
+    "target": "01M9B1VQVTFT8HE90C5JE0VDVP",
+    "to": "proposed"
+  },
+  "body_sha256": "1fd0d119dcce8b9db7b828b12b75e0ea4f427983baf34c6b77e42dcaaaf745ba",
+  "created_at": "2026-12-08T14:45:28.061809Z",
+  "entry_sha256": "027e644a95f6092172c63ef0ef0eec868cc9e0008f55024d1af70456f56b2e75",
+  "id": "01M9B1VQXWXFHCFGMBRJQYGB7N",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VQVTFT8HE90C5JE0VDVP"
+  },
+  "origin": {
+    "date": "2026-11-19",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0010-amendments-share-of-quota.md",
+    "sha256": "8d53314575d7f365cbb9e4d6d09f3de73c9bc300dbcda4e25578603529d12825"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE1KMRMMZK2ER57SZVJBX"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

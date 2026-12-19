@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked, the recommendation of campaign 0038's close-out report (`research/campaigns/0038-credit-claiming/report.md`); Gabriel accepts it by approving this pull request. The gate survived, but the main step was killed by its power rule: the realised minimum detectable effect was 0.276 of the base rate against 0.25, while the payment term was 0.243 of the base rate (95% interval 0.0497 to 0.436), exploration half only.",
+    "target": "01M9B1W0XTGP5DQS907JB3QWG6",
+    "to": "parked"
+  },
+  "body_sha256": "14c5f54b572db32d56e93f239264caabc027c5b65b77677b409a1dbeaf714394",
+  "created_at": "2026-12-08T14:45:37.537433Z",
+  "entry_sha256": "6d79f8d3f446070f1988c67ee89821212c99d33ce4e7bcbb331db42929fac0a0",
+  "id": "01M9B1W15V9562XYVK94W7D366",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W0XTGP5DQS907JB3QWG6"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0039-credit-claiming-floor.md",
+    "sha256": "bac2c4646ac02810e9799ef97d97df3de3a4436dc02962100d76a9ab30592cfe"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE9EHC8FX3TPZHYT31Y2V"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

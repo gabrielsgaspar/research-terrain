@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "exploring. Owner data pull requests in preparation (acquires, the reader dependency, the panel build); campaign 0026 to follow.",
+    "target": "01M9B1VWMYXWPY53EBB6ZQFM9S",
+    "to": "exploring"
+  },
+  "body_sha256": "b454f5e16adf3229ecc81036c480eae5dd35bf0b753ebdd8a9a1b468bb67eff0",
+  "created_at": "2026-12-08T14:45:32.963482Z",
+  "entry_sha256": "891b901e0bfbb7c7d48b4ad8b8a80ea4a40c5aba3f28d57f133651b7b466eaf9",
+  "id": "01M9B1VWQ1XB91XF1XEM929C9P",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VWMYXWPY53EBB6ZQFM9S"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0025-pentecostal-mayors-culture.md",
+    "sha256": "7bd35809d26c8ef2a2286fcb1d5d6df2641b88ba0fa98411d3ca487721c9cb7b"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE5NS0XA9XVWJPK9NBEXJ"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

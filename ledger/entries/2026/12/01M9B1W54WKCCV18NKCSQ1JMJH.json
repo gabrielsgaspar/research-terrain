@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0015",
+      "status": "accepted",
+      "title": "Forks: agent-proposed variants inside an approved envelope"
+    },
+    "kind": "terrain-decision",
+    "what": "Forks: agent-proposed variants inside an approved envelope"
+  },
+  "body_sha256": "286e327d0cc7b84aa9ed9aee4caf88b709c6761d431e0ccbd640cdadd14923a3",
+  "created_at": "2026-12-08T14:45:41.595075Z",
+  "entry_sha256": "0b2f0243c0c3333b528ad5d6b9dd2768f4898b948ecbc4537bf61ca313d2dc60",
+  "id": "01M9B1W54WKCCV18NKCSQ1JMJH",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-13",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0015-forks.md",
+    "sha256": "41d75f13a537631d5fe0723b79e35f84e18881ae3b79f903f3b4fa41c7093337"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWECPSZHGPJFH235YRD9HW"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

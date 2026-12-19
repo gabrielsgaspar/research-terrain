@@ -1,0 +1,175 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0032-money-weight-post-hoc",
+        "ledger_path": "research/campaigns/0032-money-weight-post-hoc/ledger.md",
+        "step": "s2",
+        "verdict": "killed"
+      }
+    ],
+    "diagnostics": {
+      "counts": {
+        "close": {
+          "2008": {
+            "races": 1514,
+            "rows": 3028
+          },
+          "2012": {
+            "races": 1595,
+            "rows": 3190
+          },
+          "2016": {
+            "races": 1444,
+            "rows": 2888
+          },
+          "2020": {
+            "races": 1376,
+            "rows": 2752
+          }
+        },
+        "first_stage_rows": {
+          "2016": 2662,
+          "2020": 2676
+        },
+        "race_rows": {
+          "2008": {
+            "all": 2624,
+            "ties": 1,
+            "with_e": 2620
+          },
+          "2012": {
+            "all": 2668,
+            "ties": 1,
+            "with_e": 2661
+          },
+          "2016": {
+            "all": 2670,
+            "ties": 1,
+            "with_e": 2662
+          },
+          "2020": {
+            "all": 2684,
+            "ties": 1,
+            "with_e": 2676
+          }
+        }
+      }
+    },
+    "estimates": {
+      "coverage": {
+        "by_election": {
+          "2008": 0.9984756097560976,
+          "2012": 0.9973763118440779,
+          "2016": 0.997003745318352,
+          "2020": 0.9970193740685543
+        },
+        "e_row_share": 0.9974638361826038,
+        "towns": 2783,
+        "towns_with_e": 2773,
+        "years_used": {
+          "1": 5,
+          "2": 171,
+          "3": 2597
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "exposure": {
+        "mean_e": -16.33164926685574,
+        "n_towns": 2773,
+        "sd_e": 0.9946321026273427
+      },
+      "first_stage": {
+        "b_fs": 0.20849226693802578,
+        "by_election": {
+          "2016": {
+            "b": 0.21468795918364197,
+            "se": 0.027339191507764017
+          },
+          "2020": {
+            "b": 0.20552273083996594,
+            "se": 0.028582530729980328
+          }
+        },
+        "f_cluster": 60.53750826626384,
+        "n_dropped_null": 16,
+        "n_rows": 5338,
+        "path": "pyfixest",
+        "per_head": {
+          "b": 0.219024567204862,
+          "se": 0.033163977089458806
+        },
+        "pix_2020": {
+          "b": 0.3434188233779964,
+          "se": 0.04259069375720346
+        },
+        "se": 0.026796475813834413
+      },
+      "power": {
+        "bar": 0.072,
+        "effect_worth_knowing": 0.015011443219537854,
+        "mde_close": 0.08589145195220703,
+        "mde_national": 0.029728820751005493,
+        "mde_triple": 0.0868302994183054,
+        "noise_draws": 200,
+        "noise_seed": 20261205,
+        "se_close": 0.030675518554359654,
+        "se_national": 0.010617435982501963,
+        "se_triple": 0.03101082122082336,
+        "shortfall_close": 0.07088000873266917,
+        "shortfall_national": 0.01471737753146764,
+        "shortfall_triple": 0.07181885619876754,
+        "swing": 0.216
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0031/47649816528.json",
+        "sha256": "4e393b3710a37e6bdefe92752574a66e02bfcd7b345577b62086b321eeb0807d"
+      },
+      {
+        "path": "research/explore-runs/0031/47649816528.md",
+        "sha256": "846f3443fe30400e285810267654730dbb458317819920721a8b40238b621e01"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47649816528",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "6c42f66d3238bb83e8bdeb21ba50d10a19cbe9da",
+      "path": "explore/0031_money_gate.py"
+    },
+    "script_name": "0031_money_gate",
+    "status": "killed",
+    "terrain_run_id": "47649816528"
+  },
+  "body_sha256": "109273c59f0b93ef2e4f4e791334a51da2c03920ff693a3e2c38293f808342f7",
+  "created_at": "2026-12-08T14:46:00.721073Z",
+  "entry_sha256": "f576bc236dd91770b7730f6a9e3514b563330d8455eb5754fb329108e3bce137",
+  "id": "01M9B1WQT6ECAZ4X0X6X8V2T2C",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VY9H5T9ABSXKC1R244E8"
+  },
+  "origin": {
+    "date": "2026-12-06T12:32:43Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0031/47649816528.json",
+    "sha256": "4e393b3710a37e6bdefe92752574a66e02bfcd7b345577b62086b321eeb0807d"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWERQAA89E8HAG3ZN729XY"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "#476 (builder commands may run 15 minutes, tests run in parallel)",
+      "hours_lost": "5.6",
+      "terrain_category": "plumbing",
+      "where": "0014 s1 (#457)"
+    },
+    "role": "unrecorded",
+    "what": "The full test suite took about 123 s and the builder's shell stopped commands at 120 s, so the build could not show the suite passed."
+  },
+  "body_sha256": "bc464c6436a0caac4ee762268fe14b612297884c7a8b03ac4442a61ed4c32273",
+  "created_at": "2026-12-08T14:46:06.874717Z",
+  "entry_sha256": "3418d607b1d40bcf221954708112d5ffb817caa9d6cf2ea8d95d7d35a0685e6d",
+  "id": "01M9B1WXX0Z30Z4C3RAHF0Q2GF",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-24",
+    "date_kind": "date of the failure log's section",
+    "path": "harness/failure-log.md",
+    "sha256": "eec8db2e8fe63401d181ab8d48e63b4a574456a7a23f5ad82903a468c4592aaa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEV6J52FGXNDPV90G2SC0"
+  ],
+  "type": "agent_failure",
+  "visibility": "process"
+}

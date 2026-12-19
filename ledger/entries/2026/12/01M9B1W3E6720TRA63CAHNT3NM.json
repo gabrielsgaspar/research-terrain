@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas7, wave 10; decided by the planner under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Not post hoc.",
+    "target": "01M9B1W3C4V32H6TAG349GJQTQ",
+    "to": "proposed"
+  },
+  "body_sha256": "121a99279b9de4577a6123e526bb99097619b9bc83035af4ca877a190d5715bc",
+  "created_at": "2026-12-08T14:45:39.844020Z",
+  "entry_sha256": "9f51e78ba46dc018faeecb904867ebd1980c22a4811ceaae908721dd9979f9c2",
+  "id": "01M9B1W3E6720TRA63CAHNT3NM",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W3C4V32H6TAG349GJQTQ"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0046-rebuilding-after-rain.md",
+    "sha256": "729e2af7b387dfd2558b5cbd25c0a606123d7a0af5b745935ecad1113d687e71"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEB578H6Y87EF7EH9CG7S"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

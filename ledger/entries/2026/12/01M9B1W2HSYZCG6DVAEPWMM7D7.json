@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0045 (`research/campaigns/0045-allied-pix-rerun/`) starts when this pull request merges.",
+    "target": "01M9B1W2DG808WEK377BF7Y5WQ",
+    "to": "exploring"
+  },
+  "body_sha256": "c23888ea113fa95ebf1d6b2f1e5318316ccbfd01eab0bd7bc3a0b7f970bfc116",
+  "created_at": "2026-12-08T14:45:38.937045Z",
+  "entry_sha256": "552fef0ce046370eff7fcd857945073e8ae05b5eb04c51f0cc2241d00761be68",
+  "id": "01M9B1W2HSYZCG6DVAEPWMM7D7",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W2DG808WEK377BF7Y5WQ"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0043-allied-pix-before-the-rerun.md",
+    "sha256": "e24195fbaa44ec68474577b86825ec563fe410039f99eeaef698a232e24e7e7d"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

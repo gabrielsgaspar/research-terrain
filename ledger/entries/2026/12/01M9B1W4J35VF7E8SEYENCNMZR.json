@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0008",
+      "status": "accepted",
+      "title": "The close-race window, chosen by covariate balance"
+    },
+    "kind": "terrain-decision",
+    "what": "The close-race window, chosen by covariate balance"
+  },
+  "body_sha256": "0a11f7ad6505f3889f94cd9f4afd0c101e4f6527957e9b9c4082a2a08e83c50b",
+  "created_at": "2026-12-08T14:45:40.994191Z",
+  "entry_sha256": "e31350e96318344bc17f1bca92956705a6c3d5b2a9e0cab9020eeda410d48431",
+  "id": "01M9B1W4J35VF7E8SEYENCNMZR",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-07",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0008-close-race-window.md",
+    "sha256": "9fe8873db75e36f445689e962f5cbae1c9c0230d1d71d29c842171f858a7bbc3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEC20D8Y883MH3AQTVWTW"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

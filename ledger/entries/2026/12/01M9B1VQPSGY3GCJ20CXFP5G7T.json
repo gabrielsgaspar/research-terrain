@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0010's close-out report (`research/campaigns/0010-amendments-second-attempt/report.md`); Gabriel accepts it by approving this pull request. The gate run (`research/explore-runs/0009/44394848609.md`) met two kill rules: power (MDE share 0.526, limit 0.25) and the author link (smallest share 0.569, limit 0.9); no fork was declared.",
+    "target": "01M9B1VQC9S0Y9AKJW03KQRYJS",
+    "to": "dead"
+  },
+  "body_sha256": "6c34da74493325632f8445687be0a62046f768aedf76167b497f1aa08a51654d",
+  "created_at": "2026-12-08T14:45:27.833637Z",
+  "entry_sha256": "4166e1ed581779c8879fc4d6a7ac892be6bd551a7905b45af10e059bc6d97c40",
+  "id": "01M9B1VQPSGY3GCJ20CXFP5G7T",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VQC9S0Y9AKJW03KQRYJS"
+  },
+  "origin": {
+    "date": "2026-11-18",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0009-amendments-ballot-box.md",
+    "sha256": "c40068ac91a5cc3558e3aeb66ed87601fb464475115d1cae3dda8faadc294b5f"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE1ERXEAJXAJ8TRD2ZW0J"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

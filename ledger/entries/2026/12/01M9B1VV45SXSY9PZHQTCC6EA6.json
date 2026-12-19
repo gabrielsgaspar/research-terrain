@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "promising, the recommendation of campaign 0020's close-out report (`research/campaigns/0020-show-timing/report.md`); Gabriel accepts it by approving this pull request. The gate and the main run survived their kill rules; the pre-cutoff count rose and the count after the cutoff fell, but the yearly total was not higher. One fork survived and two were killed on power.",
+    "target": "01M9B1VTZXT56RMBH109T2KG7P",
+    "to": "promising"
+  },
+  "body_sha256": "73d6b9eb98f0c8cae342e8ae32af25a59216266504a2db4acc801aec5cf1f2cd",
+  "created_at": "2026-12-08T14:45:31.336317Z",
+  "entry_sha256": "9ef9472d6d253954e6d4ed33be85e9be3511a8c9e37df23c6b2bf00c7c5a50bd",
+  "id": "01M9B1VV45SXSY9PZHQTCC6EA6",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VTZXT56RMBH109T2KG7P"
+  },
+  "origin": {
+    "date": "2026-12-04",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0019-show-timing.md",
+    "sha256": "37ea0a2019b52def83beb47a58f58d6f0a834cc0c02e437e7599638db581de1b"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE4D2H68HK2EYFS32RA1M"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -1,0 +1,151 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "estimates": {
+      "2008": {
+        "candidates": 1530,
+        "indigenous": {
+          "0km": 25,
+          "2km": 55,
+          "5km": 92
+        },
+        "settlement": {
+          "0km": 21,
+          "2km": 199,
+          "5km": 382
+        },
+        "with_coordinates": 1522,
+        "with_stronghold": 1530
+      },
+      "2012": {
+        "candidates": 1838,
+        "indigenous": {
+          "0km": 54,
+          "2km": 88,
+          "5km": 141
+        },
+        "settlement": {
+          "0km": 26,
+          "2km": 324,
+          "5km": 512
+        },
+        "with_coordinates": 1827,
+        "with_stronghold": 1838
+      },
+      "2016": {
+        "candidates": 1880,
+        "indigenous": {
+          "0km": 56,
+          "2km": 100,
+          "5km": 164
+        },
+        "settlement": {
+          "0km": 37,
+          "2km": 334,
+          "5km": 552
+        },
+        "with_coordinates": 1869,
+        "with_stronghold": 1880
+      },
+      "2020": {
+        "candidates": 2120,
+        "indigenous": {
+          "0km": 62,
+          "2km": 106,
+          "5km": 154
+        },
+        "settlement": {
+          "0km": 51,
+          "2km": 366,
+          "5km": 637
+        },
+        "with_coordinates": 2111,
+        "with_stronghold": 2120
+      },
+      "2024": {
+        "candidates": 1782,
+        "indigenous": {
+          "0km": 64,
+          "2km": 106,
+          "5km": 160
+        },
+        "settlement": {
+          "0km": 45,
+          "2km": 311,
+          "5km": 507
+        },
+        "with_coordinates": 1761,
+        "with_stronghold": 1782
+      },
+      "pooled": {
+        "candidates": 9150,
+        "indigenous": {
+          "0km": 261,
+          "2km": 455,
+          "5km": 711
+        },
+        "settlement": {
+          "0km": 180,
+          "2km": 1534,
+          "5km": 2590
+        },
+        "with_coordinates": 9090,
+        "with_stronghold": 9150
+      },
+      "verdict": {
+        "5km": {
+          "indigenous": 711,
+          "settlement": 2590
+        },
+        "kill_criterion_1": "not met",
+        "minimum": 200
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0001/41839642406.json",
+        "sha256": "3c80536a67cd562607b2909cdd6727474ada9b303ce52c9ba0170fc60ecd9b92"
+      },
+      {
+        "path": "research/explore-runs/0001/41839642406.md",
+        "sha256": "6dd2bb4a87194c6827a72bc018193b6ef51d3da653df38d0fa58c57f59347e3a"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/41839642406",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "cd50af7bbd574253c25ba3d2439e4c0fcfe0a346",
+      "path": "explore/0001_kill_criterion_1.py"
+    },
+    "script_name": "0001_kill_criterion_1",
+    "status": "ok",
+    "terrain_run_id": "41839642406"
+  },
+  "body_sha256": "9b81a6cb9d9a1f928034f71d62a0712cc8526c549166252a3f2f9be54b5d1184",
+  "created_at": "2026-12-08T14:45:43.132874Z",
+  "entry_sha256": "a8a968a11f1609678700164579a885ec410ec7f99ad03f735020721122a04542",
+  "id": "01M9B1W6MW0DG9ZPV9VRVABNNG",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VN3HMS67HD8Q80Z9X8D8"
+  },
+  "origin": {
+    "date": "2026-11-04T13:37:03Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0001/41839642406.json",
+    "sha256": "3c80536a67cd562607b2909cdd6727474ada9b303ce52c9ba0170fc60ecd9b92"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEE5V4KF92FDSQ3E92J41"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

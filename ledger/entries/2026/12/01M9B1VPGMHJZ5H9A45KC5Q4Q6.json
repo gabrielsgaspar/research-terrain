@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. Campaign 0005 drafted (`research/campaigns/0005-geography-of-representation/`).",
+    "target": "01M9B1VPEC5ZC6GWMKCGPD2M3Z",
+    "to": "proposed"
+  },
+  "body_sha256": "2660ec8ed7930b195bea0b4e102507759bccf4e060c6c7638fb7fa27eb18b734",
+  "created_at": "2026-12-08T14:45:26.621302Z",
+  "entry_sha256": "8870dee17f87b29bd8ea5b4e8752291943af7daf929ad0ac9218ed75bde36843",
+  "id": "01M9B1VPGMHJZ5H9A45KC5Q4Q6",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VPEC5ZC6GWMKCGPD2M3Z"
+  },
+  "origin": {
+    "date": "2026-11-10",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0006-geography-of-representation.md",
+    "sha256": "3af0b3328a73fb8636f232302b00e90e9aaa1a1df9cc08ad2df729290642baf5"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE0CHVB1W1ENK75ZS4BMM"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

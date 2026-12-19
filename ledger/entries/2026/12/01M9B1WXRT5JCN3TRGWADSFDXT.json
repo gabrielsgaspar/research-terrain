@@ -1,0 +1,109 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "terrain campaign tick (ledger.md)",
+    "details": {
+      "campaign": "0009-amendments-ballot-box",
+      "steps": [
+        {
+          "kind": "task",
+          "label": "s1",
+          "run": null,
+          "status": "done",
+          "step": "s1",
+          "verdict": "merged"
+        },
+        {
+          "kind": "pipeline_run",
+          "label": "s2",
+          "run": "43903226044",
+          "status": "done",
+          "step": "s2",
+          "verdict": "recorded"
+        },
+        {
+          "kind": "pipeline_run",
+          "label": "s3",
+          "run": "43903231088",
+          "status": "done",
+          "step": "s3",
+          "verdict": "recorded"
+        },
+        {
+          "kind": "task",
+          "label": "s4",
+          "run": null,
+          "status": "done",
+          "step": "s4",
+          "verdict": "merged"
+        },
+        {
+          "kind": "pipeline_run",
+          "label": "s5",
+          "run": "44062022559",
+          "status": "blocked",
+          "step": "s5",
+          "verdict": "run 44062022559 ended 'failure'. Retried 2 times."
+        },
+        {
+          "kind": "task",
+          "label": "s6",
+          "run": null,
+          "status": "done",
+          "step": "s6",
+          "verdict": "merged"
+        },
+        {
+          "kind": "explore_run",
+          "label": "s7",
+          "run": null,
+          "status": "waiting",
+          "step": "s7",
+          "verdict": ""
+        },
+        {
+          "kind": "task",
+          "label": "s8",
+          "run": null,
+          "status": "waiting",
+          "step": "s8",
+          "verdict": ""
+        },
+        {
+          "kind": "explore_run",
+          "label": "s9",
+          "run": null,
+          "status": "waiting",
+          "step": "s9",
+          "verdict": ""
+        }
+      ]
+    },
+    "kind": "terrain-campaign-outcome",
+    "what": "Campaign 0009-amendments-ballot-box: 2 x explore_run: waiting; 2 x pipeline_run: recorded; 1 x pipeline_run: run 44062022559 ended 'failure'. Retried 2 times.; 3 x task: merged; 1 x task: waiting"
+  },
+  "body_sha256": "12de90e4119e076e3b85f973e8329b3abe0353060033dbd877caca68b32eaef2",
+  "created_at": "2026-12-08T14:46:06.807986Z",
+  "entry_sha256": "d7d002f64d09618d6992b77c1364c71113f654532f9cd2f2d57d1a25ef57d0cc",
+  "id": "01M9B1WXRT5JCN3TRGWADSFDXT",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-18T14:39:42Z",
+    "date_kind": "git: first commit of the file",
+    "path": "research/campaigns/0009-amendments-ballot-box/ledger.md",
+    "sha256": "7f011bd76ab120c489bc5983b39e22c7cf78d1c9c921cb73e8b4b04efe2d8445"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEV3EBP4H66EWBCC2HK91"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

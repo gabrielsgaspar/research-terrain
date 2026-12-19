@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed. Base rate counted (4.52% of pair-years); the power gate waits for one treatment-side number, F.",
+    "target": "01M9B1VZK75KBYNG0DA17ZC909",
+    "to": "proposed"
+  },
+  "body_sha256": "38dc921bcd2379707bd9fd4b491b93d66086c5d5fb58f438e5b46df4cb537d9e",
+  "created_at": "2026-12-08T14:45:35.975435Z",
+  "entry_sha256": "83e2707743835b3d21095faa84714a40c9275933f3882d92391c4afc411b9446",
+  "id": "01M9B1VZNAF0GMDB96TJR17MB4",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VZK75KBYNG0DA17ZC909"
+  },
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0035-disasters-in-the-base.md",
+    "sha256": "6b7f937def623db814a93619a9853b5b0d20e22020f7b4a7b2ee82fcfdfe9366"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE867KY8TP5V1VF46HZF0"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

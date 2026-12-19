@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "#515 (one close-out at a time, note ids chosen by the tick)",
+      "hours_lost": "-",
+      "terrain_category": "plumbing",
+      "where": "0013, 0014 close-outs (#507, #508)"
+    },
+    "role": "unrecorded",
+    "what": "Two close-outs ran at once: both gave new notes the ids N008 to N010, and they conflicted in `research/agent-notes.md` and `research/lessons.md`."
+  },
+  "body_sha256": "ac4f553f4026f58177ec680737e33032f5ed93146622d90c735aa359dbb39990",
+  "created_at": "2026-12-08T14:46:07.673597Z",
+  "entry_sha256": "1b44b51cdb32c7904985c0203db91d550ddb08231eca188c71edb04e9374fb2b",
+  "id": "01M9B1WYKQCSAC29PM5S9TPYM9",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-24",
+    "date_kind": "date of the failure log's section",
+    "path": "harness/failure-log.md",
+    "sha256": "eec8db2e8fe63401d181ab8d48e63b4a574456a7a23f5ad82903a468c4592aaa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEVZVMMJT02Z56VBW9J62"
+  ],
+  "type": "agent_failure",
+  "visibility": "process"
+}

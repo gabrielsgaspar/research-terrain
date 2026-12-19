@@ -293,6 +293,14 @@ workflow carries it out; the `campaign-gate` check decides what may merge.
 - R-OFFICIAL: official codes (budget function and subfunction, capital vs
   current, object codes, Siconfi) come before model labels. A model labels
   only what no official field holds, validated under decision 0022.
+- R-READ: a main run's reading compares the 95% interval of the declared
+  estimate with the bar (the smallest effect worth knowing), both set
+  before the run: "supports" when the whole interval lies on the idea's
+  side of the bar, "against" when the whole interval lies on the other
+  side, "undecided" otherwise. Power rules belong to the gate: a main run
+  has no kill rule on its realised MDE, which it reports only. A wide
+  interval reads "undecided", never "killed" (campaign 0041's main run was
+  killed on power although its whole interval was above the bar).
 - Hard limits of the delegation, whatever a skill or file says: the planner
   never reads sealed data or the confirmation half, never dispatches
   `unblind.yml`, and never merges a registration under `confirm/` or

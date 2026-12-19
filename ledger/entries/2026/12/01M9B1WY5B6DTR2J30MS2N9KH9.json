@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "cause": "plumbing",
+    "details": {
+      "fixed_by": "#484 (a refused merge with a check in progress waits)",
+      "hours_lost": "-",
+      "terrain_category": "plumbing",
+      "where": "all campaigns"
+    },
+    "role": "unrecorded",
+    "what": "A tick's merge was refused while a required check was still in progress."
+  },
+  "body_sha256": "07218096652def6bfdb919fd1dbbd5e065015111a27025439e3d33169d621598",
+  "created_at": "2026-12-08T14:46:07.208200Z",
+  "entry_sha256": "2139a2c25f8b32e165baebe523d5946dc6b62c625331cf685a7a89af20505900",
+  "id": "01M9B1WY5B6DTR2J30MS2N9KH9",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-24",
+    "date_kind": "date of the failure log's section",
+    "path": "harness/failure-log.md",
+    "sha256": "eec8db2e8fe63401d181ab8d48e63b4a574456a7a23f5ad82903a468c4592aaa"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWEVEWS63TP7K7T55G4ME2"
+  ],
+  "type": "agent_failure",
+  "visibility": "process"
+}

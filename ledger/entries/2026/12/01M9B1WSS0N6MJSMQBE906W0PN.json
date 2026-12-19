@@ -1,0 +1,265 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0037-pix-allies-post-hoc",
+        "ledger_path": "research/campaigns/0037-pix-allies-post-hoc/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "estimates": {
+      "checks": {
+        "sum_gap": 0
+      },
+      "counts": {
+        "B": {
+          "deputies": 438,
+          "races": 806,
+          "rows": 3971,
+          "rows_lose": 1913,
+          "rows_post_pix_above_0": 291,
+          "rows_post_tied_above_0": 236,
+          "rows_pre_pix_above_0": 66,
+          "rows_pre_tied_above_0": 240,
+          "rows_win": 2058,
+          "towns": 806
+        },
+        "C": {
+          "deputies": 447,
+          "races": 623,
+          "rows": 4400,
+          "rows_lose": 2278,
+          "rows_post_pix_above_0": 433,
+          "rows_post_tied_above_0": 286,
+          "rows_pre_pix_above_0": 345,
+          "rows_pre_tied_above_0": 135,
+          "rows_win": 2122,
+          "towns": 623
+        },
+        "pooled": {
+          "races": 1429,
+          "rows": 8371
+        }
+      },
+      "coverage": {
+        "no_population": 0,
+        "reais_share": 1.0,
+        "rows_share": 1.0
+      },
+      "decision_0008": {
+        "w0_5pct": {
+          "min_p": 0.1629185407296352,
+          "min_p_covariate": "fin_age",
+          "omnibus_p": 0.5847076461769115,
+          "races": 112,
+          "units": 609
+        },
+        "w10pct": {
+          "min_p": 0.08545727136431784,
+          "min_p_covariate": "fin_female",
+          "omnibus_p": 0.35782108945527236,
+          "races": 1872,
+          "units": 10919
+        },
+        "w1pct": {
+          "min_p": 0.12993503248375812,
+          "min_p_covariate": "party_held_mayor",
+          "omnibus_p": 0.49725137431284355,
+          "races": 209,
+          "units": 1080
+        },
+        "w2pct": {
+          "min_p": 0.21539230384807595,
+          "min_p_covariate": "party_held_mayor",
+          "omnibus_p": 0.7026486756621689,
+          "races": 403,
+          "units": 2231
+        },
+        "w3pct": {
+          "min_p": 0.30134932533733133,
+          "min_p_covariate": "fin_female",
+          "omnibus_p": 0.8380809595202399,
+          "races": 614,
+          "units": 3494
+        },
+        "w4pct": {
+          "min_p": 0.4492753623188406,
+          "min_p_covariate": "fin_female",
+          "omnibus_p": 0.9485257371314343,
+          "races": 789,
+          "units": 4552
+        },
+        "w5pct": {
+          "min_p": 0.35932033983008493,
+          "min_p_covariate": "party_held_mayor",
+          "omnibus_p": 0.896551724137931,
+          "races": 979,
+          "units": 5720
+        },
+        "w7_5pct": {
+          "min_p": 0.25087456271864067,
+          "min_p_covariate": "fin_age",
+          "omnibus_p": 0.7526236881559221,
+          "races": 1429,
+          "units": 8371
+        }
+      },
+      "estimates": {
+        "finite": true
+      },
+      "placebo": {
+        "by_cycle": {
+          "B": {
+            "b": -0.02502039708202386,
+            "mean": -0.10710761285161594,
+            "n_races": 806,
+            "n_units": 3971,
+            "ri_p": 0.5887056471764118,
+            "se": 0.04461630583355444
+          },
+          "C": {
+            "b": 0.04753103152361104,
+            "mean": 0.2074431531640112,
+            "n_races": 623,
+            "n_units": 4400,
+            "ri_p": 0.41379310344827586,
+            "se": 0.05371152769399827
+          }
+        },
+        "pre": {
+          "b": 0.01249073571584136,
+          "mean": 0.058227875198648,
+          "n_races": 1429,
+          "n_units": 8371,
+          "ri_p": 0.7426286856571714,
+          "se": 0.03492185885974487
+        },
+        "pre_fail": 0,
+        "size_limit": 0.1115
+      },
+      "power": {
+        "bounds": {
+          "independent": 0.133,
+          "worst": 0.183
+        },
+        "by_cycle": {
+          "B": {
+            "mde": 0.174335937675304,
+            "se": 0.06222760476753568
+          },
+          "C": {
+            "mde": 0.19567915293740826,
+            "se": 0.06984586857194001
+          }
+        },
+        "mde": 0.13035799279514423,
+        "mde_10pct": 0.11573714426619003,
+        "mde_5pct": 0.16176785324946527,
+        "powered": 1,
+        "se": 0.04653008302312075,
+        "se_10pct": 0.04131130601272439,
+        "se_5pct": 0.0577415429677436,
+        "smallest_effect": 0.223
+      },
+      "validity": {
+        "covariates": {
+          "fin_age": {
+            "b": -0.7666328684872775,
+            "n_units": 8371,
+            "ri_p": 0.5287356321839081,
+            "se": 1.2140245388390594
+          },
+          "fin_female": {
+            "b": -0.008389418643582959,
+            "n_units": 8371,
+            "ri_p": 0.8335832083958021,
+            "se": 0.03984606406574427
+          },
+          "fin_higher_ed": {
+            "b": -0.0104176097516847,
+            "n_units": 8371,
+            "ri_p": 0.8305847076461769,
+            "se": 0.048465355482825816
+          },
+          "ln_population": {
+            "b": -0.055141801151903584,
+            "n_units": 8371,
+            "ri_p": 0.5772113943028486,
+            "se": 0.09732755010492376
+          },
+          "party_held_mayor": {
+            "b": 0.04146953246227707,
+            "n_units": 8371,
+            "ri_p": 0.39580209895052476,
+            "se": 0.04902180341018682
+          },
+          "share_t0": {
+            "b": -0.000199225550723609,
+            "n_units": 8371,
+            "ri_p": 0.9505247376311844,
+            "se": 0.0028195944492483125
+          }
+        },
+        "min_p": 0.39580209895052476,
+        "min_p_covariate": "party_held_mayor",
+        "omnibus_p": 0.9555222388805598
+      },
+      "window": {
+        "check_pcts": [
+          5.0,
+          10.0
+        ],
+        "h_pct": 7.5,
+        "source": "research/explore-runs/0010/44484340952.json"
+      }
+    },
+    "kernel_mediated": false,
+    "outputs": [
+      {
+        "path": "research/explore-runs/0038/47944482031.json",
+        "sha256": "5c15e06bdf347016e90ae47af53f7431e7e18241064284f9faec6ca5e8f9100d"
+      },
+      {
+        "path": "research/explore-runs/0038/47944482031.md",
+        "sha256": "1ca3f967c2c8244cfe9ad222b43f3a1f6c558d1860bbd04267aa1c16dcd0c611"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47944482031",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "9906874e243bb71cc31577237ba09b79030ebac4",
+      "path": "explore/0038_pixtied_gate.py"
+    },
+    "script_name": "0038_pixtied_gate",
+    "status": "ok",
+    "terrain_run_id": "47944482031"
+  },
+  "body_sha256": "edecb81865e4a7667b681f72ea45e235eef0ca1b64bf7d04fcccd25756396c5f",
+  "created_at": "2026-12-08T14:46:02.716988Z",
+  "entry_sha256": "4aa9cb4c65c18d226deb21c001f41bbf3ea5f9e44e5a4997c4934da53ef9d051",
+  "id": "01M9B1WSS0N6MJSMQBE906W0PN",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W0MHQC9B3K1XQKGRKYXX"
+  },
+  "origin": {
+    "date": "2026-12-07T23:27:42Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0038/47944482031.json",
+    "sha256": "5c15e06bdf347016e90ae47af53f7431e7e18241064284f9faec6ca5e8f9100d"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWESNJYJW6M0E1K8B71HCE"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

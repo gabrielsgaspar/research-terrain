@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "promising, the recommendation of campaign 0015's close-out report (`research/campaigns/0015-amendment-objects/report.md`); Gabriel accepts it by approving this pull request. The gate survived; the main run was killed by a non-finite estimate in one descriptive line; fork f1 dropped that line and survived, with Pix minus tied at b 1.04 (Holm p 0.0458) on the exploration half.",
+    "target": "01M9B1VS80G1DW13QC46HG6G5J",
+    "to": "promising"
+  },
+  "body_sha256": "1a25984f283466545dcc76635b8f1a753690664dc89b479ceab6a9e43e485338",
+  "created_at": "2026-12-08T14:45:29.605387Z",
+  "entry_sha256": "f162742cc0dde6ab80105328468dbd13ffbfd8b0139137d16775070895941e1e",
+  "id": "01M9B1VSER7H4HW5RFZ60HZVZ8",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VS80G1DW13QC46HG6G5J"
+  },
+  "origin": {
+    "date": "2026-11-30",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0013-what-allies-get.md",
+    "sha256": "cef2a684d0c58d631b39759dd60a77c57213f7d968f8c6337afc3b78283874d3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE2Z64FTTEK5V227VFBD4"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

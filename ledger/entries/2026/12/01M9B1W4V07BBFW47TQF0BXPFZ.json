@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0011",
+      "status": "accepted",
+      "title": "The geography of representation: national scope and split"
+    },
+    "kind": "terrain-decision",
+    "what": "The geography of representation: national scope and split"
+  },
+  "body_sha256": "e1c1b605da1ee93d49b5ca0edbe5165b61584e067a3aa002b668fb03ea26d40f",
+  "created_at": "2026-12-08T14:45:41.211446Z",
+  "entry_sha256": "ecc21cb89a5ed83d95f6dab905c779924eb75a41128e9fdd46060f7f4920e7f2",
+  "id": "01M9B1W4V07BBFW47TQF0BXPFZ",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-10",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0011-national-scope.md",
+    "sha256": "03e37cece85b7292ceb4362bfd6e52a961d7fa2363a54cb032b00a0227fb6893"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWECAQAF22SF62GMDS74EG"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}

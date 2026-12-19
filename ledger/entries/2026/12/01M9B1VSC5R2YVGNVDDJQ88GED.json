@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "proposed",
+    "reason": "exploring. Campaign 0015 (`research/campaigns/0015-amendment-objects/`) starts when this pull request merges.",
+    "target": "01M9B1VS80G1DW13QC46HG6G5J",
+    "to": "exploring"
+  },
+  "body_sha256": "e4b4812c253f4df138c54426842193c54a624ff6e6d042c85fc8c071631aa6f5",
+  "created_at": "2026-12-08T14:45:29.539085Z",
+  "entry_sha256": "66d4f15fb33fd2bba19f030261460284f3377e106ebb42058c4907ece7f307eb",
+  "id": "01M9B1VSC5R2YVGNVDDJQ88GED",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VS80G1DW13QC46HG6G5J"
+  },
+  "origin": {
+    "date": "2026-11-22",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0013-what-allies-get.md",
+    "sha256": "cef2a684d0c58d631b39759dd60a77c57213f7d968f8c6337afc3b78283874d3"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE2X0VJCTMCMM55FQZ8RE"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

@@ -75,6 +75,11 @@ RUN_MD = """\
 - Sample: exploration half only
 
 Text.
+
+- [a.png](41000000001/figures/a.png)
+- [late.png](41000000001/figures/late.png)
+- [gone.png](41000000001/figures/gone.png)
+- [idea](../../ideas/0007-gold.md)
 """
 
 RUN_JSON = {
@@ -149,6 +154,8 @@ def make_repo(root: Path) -> None:
     write(root, "research/explore-runs/0007/41000000001.md", RUN_MD.format(commit=COMMIT))
     write(root, "research/explore-runs/0007/41000000001.json", json.dumps(RUN_JSON))
     write(root, "research/explore-runs/0007/41000000001/figures/a.png", "not really a png")
+    write(root, "research/explore-runs/0007/41000000001/figures/b.png", "not linked")
+    write(root, "research/explore-runs/0007/41000000001/figures/late.png", "added later")
     write(root, "research/explore-runs/0099/42000000002.json", "{}")  # no .md
     write(root, "research/campaigns/0007-gold/ledger.md", LEDGER)
     write(root, "research/campaigns/0008-gold-again/ledger.md", LEDGER_NO_RUN)
@@ -176,10 +183,22 @@ def no_git(args):
     return None
 
 
+RUN = "research/explore-runs/0007/41000000001"
+
+
 def fake_git(args):
-    if args[0] == "show":
-        return "print('gold')\n"
-    return "2026-11-20T10:00:00+00:00\n2026-11-15T09:00:00+00:00\n"
+    """A repository where the run was recorded in one commit and its summary edited later."""
+    if args[:2] == ["log", "--diff-filter=A"]:
+        if args[2] == "--format=%H":
+            return "c" * 40 + "\n"
+        return "2026-11-20T10:00:00+00:00\n2026-11-15T09:00:00+00:00\n"
+    if args[0] == "ls-tree":  # ls-tree -r --name-only <commit> -- <paths>
+        return "\n".join(p for p in args[5:] if not p.endswith("late.png")) + "\n"
+    if args[0] == "log":  # files changed after the commit that recorded the run
+        return f"\n{RUN}.md\n"
+    if args[0] in ("status", "cat-file"):
+        return ""
+    raise AssertionError(args)
 
 
 def test_import_maps_every_record_type(tmp_path):
@@ -194,46 +213,57 @@ def test_import_maps_every_record_type(tmp_path):
         "run": 1,
         "agent_failure": 3,
     }
+    assert not report.superseded  # no first import in this repository
+    for _, body, kw in log.entries:
+        assert "source_path" not in body and "source_date" not in body
+        assert len(kw["origin"]["sha256"]) == 64
 
-    [(idea, _)] = log.of("idea")
+    [(idea, idea_kw)] = log.of("idea")
     assert idea["question"] == "Does gold move the ballot?"
     assert idea["kill_criteria_text"] == ["Too few races: fewer than 300."]
     assert idea["datasets"] == ["gold_panel"]
     assert idea["claim"] == "Gold towns vote differently."
     assert idea["prediction"] == "A positive jump."
-    assert idea["source_path"] == "research/ideas/0007-gold.md"
-    assert idea["source_date"] == "2026-11-10"
+    origin = idea_kw["origin"]
+    assert (origin["path"], origin["date"]) == ("research/ideas/0007-gold.md", "2026-11-10")
+    assert origin["date_kind"] == "front matter 'created'"
 
-    changes = [body for body, _ in log.of("status_change")]
-    assert [(c.get("from"), c["to"], c["source_date"]) for c in changes] == [
+    changes = log.of("status_change")
+    assert [(c.get("from"), c["to"], kw["origin"]["date"]) for c, kw in changes] == [
         (None, "proposed", "2026-11-10"),
         ("proposed", "exploring", "2026-11-11"),
         ("exploring", "dead", "2026-11-12"),
     ]  # "still" is no change; the front matter's "dead" is already the last line
-    assert changes[1]["reason"] == "exploring. Campaign 0007 started (two lines)."
-    assert all(kw["links"] == {"idea": "ID" + "1".zfill(24)} for _, kw in log.of("status_change"))
+    assert changes[1][0]["reason"] == "exploring. Campaign 0007 started (two lines)."
+    assert all(kw["links"] == {"idea": "ID" + "1".zfill(24)} for _, kw in changes)
 
-    decisions = {body["source_path"]: (body, kw) for body, kw in log.of("decision")}
+    decisions = {kw["origin"]["path"]: (body, kw) for body, kw in log.of("decision")}
     second, kw = decisions["research/decisions/0002-b.md"]
     assert second["kind"] == "terrain-decision"
     assert second["details"]["supersedes"] == "0001"
     assert kw["supersedes"] == ["ID" + "5".zfill(24)]  # entry 5: decision 0001
-    summary, _ = decisions["research/campaigns/0008-gold-again/ledger.md"]
+    assert kw["origin"]["date"] == "2026-11-02"
+    summary, kw = decisions["research/campaigns/0008-gold-again/ledger.md"]
     assert summary["kind"] == "terrain-campaign-outcome"
-    assert "source_date" not in summary  # no git: the date is left out, not guessed
-    pap, _ = decisions["confirm/pap/0018-x.md"]
-    assert pap["kind"] == "registration" and len(pap["details"]["sha256"]) == 64
+    assert "date" not in kw["origin"]  # no git: the date is left out, not guessed
+    pap, kw = decisions["confirm/pap/0018-x.md"]
+    assert pap["kind"] == "registration" and "details" not in pap
 
     [(run, run_kw)] = log.of("run")
     assert run["kernel_mediated"] is False
     assert run["status"] == "killed"
     assert set(run["diagnostics"]) == {"counts", "design"}
     assert set(run["estimates"]) == {"coverage", "balance", "power", "estimates"}
-    assert run["script_path"] == "explore/0007_gold_gate.py"
-    assert run["script_commit"] == COMMIT and "script" not in run
+    assert run["script"] == {"path": "explore/0007_gold_gate.py", "commit": COMMIT}
+    assert "ended_at" not in run  # never stamped with the import time
     assert run["run_url"].endswith("/41000000001")
-    assert run["source_date"] == "2026-11-11T10:00:00Z"
-    assert [o["path"] for o in run["outputs"]][-1].endswith("figures/a.png")
+    assert run_kw["origin"]["path"] == f"{RUN}.json"
+    assert run_kw["origin"]["date"] == "2026-11-11T10:00:00Z"
+    assert "outputs" not in run  # no git: nothing can be shown unchanged, so nothing hashed
+    assert {o["path"]: o["why"] for o in run["outputs_unhashed"]}[f"{RUN}/figures/b.png"] == (
+        "not named in the run record"
+    )
+    assert run["campaigns"][0]["ledger_path"] == "research/campaigns/0007-gold/ledger.md"
     assert run["kill_rules"] == [
         {
             "id": "k1",
@@ -256,11 +286,11 @@ def test_import_maps_every_record_type(tmp_path):
     ]
     assert run_kw["links"] == {"idea": "ID" + "1".zfill(24)}
 
-    failures = [body for body, _ in log.of("agent_failure")]
-    assert [f["cause"] for f in failures] == ["plumbing", "agent", "plumbing"]
-    assert failures[2]["what"] == "block: the review gave no verdict"
-    assert failures[2]["details"]["where"] == "campaign 0008 s9"
-    assert failures[2]["source_date"] == "2026-11-30"
+    failures = log.of("agent_failure")
+    assert [f["cause"] for f, _ in failures] == ["plumbing", "agent", "plumbing"]
+    assert failures[2][0]["what"] == "block: the review gave no verdict"
+    assert failures[2][0]["details"]["where"] == "campaign 0008 s9"
+    assert failures[2][1]["origin"]["date"] == "2026-11-30"
 
     skipped = dict(report.skipped)
     assert "confirm/pap/README.md" in skipped and "confirm/pap/README.md" not in report.files_read
@@ -281,18 +311,65 @@ def test_second_run_adds_nothing(tmp_path):
     assert second.entries == [] and sum(report.written.values()) == 0
     mapped = json.loads((tmp_path / MAP_PATH).read_text(encoding="utf-8"))
     assert len(mapped) == len(first.entries)
-    assert "| run | 0 | 1 |" in (tmp_path / REPORT_PATH).read_text(encoding="utf-8")
+    assert "| run | 0 | 0 | 1 |" in (tmp_path / REPORT_PATH).read_text(encoding="utf-8")
 
 
-def test_git_fills_script_hash_and_file_dates(tmp_path):
+def test_first_import_entries_are_superseded_once(tmp_path):
+    make_repo(tmp_path)
+    old = {
+        "research/ideas/0007-gold.md": {"id": "OLD-IDEA", "type": "idea"},
+        f"{RUN}.json": {"id": "OLD-RUN", "type": "run"},
+        "research/ideas/0006-gone.md": {"id": "OLD-GONE", "type": "idea"},
+    }
+    write(tmp_path, MAP_PATH, json.dumps(old))
+    log = FakeLog()
+    report = import_terrain(tmp_path, log, git=no_git)
+
+    [(_, idea_kw)] = log.of("idea")
+    [(_, run_kw)] = log.of("run")
+    assert idea_kw["supersedes"] == ["OLD-IDEA"] and run_kw["supersedes"] == ["OLD-RUN"]
+    assert all(kw["supersedes"] == [] for _, kw in log.of("status_change"))
+    assert dict(report.superseded) == {"idea": 1, "run": 1}
+    mapped = json.loads((tmp_path / MAP_PATH).read_text(encoding="utf-8"))
+    assert mapped["research/ideas/0007-gold.md"]["supersedes"] == "OLD-IDEA"
+    assert mapped["research/ideas/0006-gone.md"] == old["research/ideas/0006-gone.md"]
+    text = (tmp_path / REPORT_PATH).read_text(encoding="utf-8")
+    assert "## First-import entries not superseded (1)" in text and "OLD-GONE" in text
+
+    again = FakeLog()
+    assert sum(import_terrain(tmp_path, again, git=no_git).written.values()) == 0
+    assert again.entries == []
+
+
+def test_git_decides_which_outputs_are_hashed_and_dates_files(tmp_path):
     make_repo(tmp_path)
     log = FakeLog()
-    import_terrain(tmp_path, log, git=fake_git)
+    report = import_terrain(tmp_path, log, git=fake_git)
     [(run, _)] = log.of("run")
-    assert run["script"]["path"] == "explore/0007_gold_gate.py"
-    assert len(run["script"]["sha256"]) == 64
-    pap = [b for b, _ in log.of("decision") if b["source_path"] == "confirm/pap/0018-x.md"][0]
-    assert pap["source_date"] == "2026-11-15T09:00:00+00:00"  # the oldest: the file's first commit
+    assert run["script"] == {"path": "explore/0007_gold_gate.py", "commit": COMMIT}
+    assert [o["path"] for o in run["outputs"]] == [f"{RUN}.json", f"{RUN}/figures/a.png"]
+    assert all(len(o["sha256"]) == 64 for o in run["outputs"])
+    assert {o["path"]: o["why"] for o in run["outputs_unhashed"]} == {
+        f"{RUN}.md": "changed since the commit that recorded the run",
+        f"{RUN}/figures/b.png": "not named in the run record",
+        f"{RUN}/figures/gone.png": "named in the run summary, not on disk",
+        f"{RUN}/figures/late.png": "not in the commit that recorded the run",
+    }
+    assert report.outputs["hashed"] == 2
+    pap = [kw for b, kw in log.of("decision") if kw["origin"]["path"] == "confirm/pap/0018-x.md"]
+    assert pap[0]["origin"]["date"] == "2026-11-15T09:00:00+00:00"  # the file's first commit
+    assert pap[0]["origin"]["date_kind"] == "git: first commit of the file"
+
+
+def test_a_run_without_a_commit_has_no_script_hash(tmp_path):
+    make_repo(tmp_path)
+    md = RUN_MD.format(commit=COMMIT).replace(f" at `{COMMIT}`", "")
+    write(tmp_path, f"{RUN}.md", md)
+    log = FakeLog()
+    report = import_terrain(tmp_path, log, git=fake_git)
+    [(run, _)] = log.of("run")
+    assert "script" not in run and run["script_path"] == "explore/0007_gold_gate.py"
+    assert report.left_out["run.script: record names no commit, so no hash"] == 1
 
 
 def test_split_sends_anything_doubtful_to_estimates():
@@ -336,8 +413,8 @@ def test_real_rain_writes_valid_entries_once(tmp_path, monkeypatch):
     def log(kind, body, **kw):
         return rain.log(kind, body, root=tmp_path, **kw)
 
-    first = import_terrain(tmp_path, log, git=no_git)
-    second = import_terrain(tmp_path, log, git=no_git)
+    first = import_terrain(tmp_path, log, git=fake_git)
+    second = import_terrain(tmp_path, log, git=fake_git)
     ledger = Ledger(tmp_path)
     entries = list(ledger.entries())
     assert len(entries) == sum(first.written.values()) == 13
@@ -345,5 +422,19 @@ def test_real_rain_writes_valid_entries_once(tmp_path, monkeypatch):
     assert verify(ledger) == []
     assert {e["actor"]["kind"] for e in entries} == {"kernel"}
     assert {e["actor"]["name"] for e in entries} == {"terrain-import"}
+    assert all(e["origin"]["path"] for e in entries)
     run = next(e for e in entries if e["type"] == "run")
     assert run["visibility"] == "outcome"
+
+    # The run body matches what rain.log_run writes for the same past run.
+    by_log_run = Ledger(tmp_path).get(
+        rain.log_run(
+            script=run["body"]["script"]["path"],
+            script_commit=COMMIT,
+            origin=run["origin"],
+            root=tmp_path,
+        )
+    )["body"]
+    assert by_log_run["script"] == run["body"]["script"]
+    assert "ended_at" not in by_log_run and "ended_at" not in run["body"]
+    assert by_log_run["kernel_mediated"] is run["body"]["kernel_mediated"] is False

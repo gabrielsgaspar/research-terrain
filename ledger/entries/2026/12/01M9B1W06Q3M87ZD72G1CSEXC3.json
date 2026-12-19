@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "dead, the recommendation of campaign 0035's close-out report (`research/campaigns/0035-munic-adaptation/report.md`); Gabriel accepts it by approving this pull request. The gate was powered (MDE 4.257 pp against 5 pp) and the main run was a precise null: 0.6358 pp, 95% interval [-2.02, 3.291] pp, upper bound below 5 pp; every rule was set after seeing, so nothing is a finding.",
+    "target": "01M9B1W00GEG0HGPV90EHNSXQH",
+    "to": "dead"
+  },
+  "body_sha256": "bd26bdbcfda4c9667e7d430d588ed8cbba3fdbb126e5114b874420695f8e4275",
+  "created_at": "2026-12-08T14:45:36.539685Z",
+  "entry_sha256": "5eb36a62be1b50f05d2fe649a704119c6757f77142a7415abd4b93fdf86a13e7",
+  "id": "01M9B1W06Q3M87ZD72G1CSEXC3",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W00GEG0HGPV90EHNSXQH"
+  },
+  "origin": {
+    "date": "2026-12-07",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0036-munic-adaptation-after-rain.md",
+    "sha256": "acc801ec825af61e8972a2b91e1a4422ec1ba8625b9e509905c01ab63db5f9fd"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE8N8FQ70GQQS83E7JTBJ"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

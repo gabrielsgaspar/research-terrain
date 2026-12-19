@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "reason": "proposed (worker w-ideas8). Passes R-POWER with margin (0.0310 against the 0.0339 bar). Not post hoc. No campaign file written.",
+    "target": "01M9B1W3PHNM1GEQ19QZHDDXB8",
+    "to": "proposed"
+  },
+  "body_sha256": "0287e0c7bcfd100f9da8f32c042952e6b3e77553efd3747d1210571b2ae96e9e",
+  "created_at": "2026-12-08T14:45:40.197363Z",
+  "entry_sha256": "c3bb759d4fe307226e7882c52318fddb75fe17a4f8bdcff98003007d9d5761d4",
+  "id": "01M9B1W3RMPRBJVRENVS1EYXWW",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W3PHNM1GEQ19QZHDDXB8"
+  },
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0047-lame-duck-money.md",
+    "sha256": "66cdc6f88a03cc017523ffb6d634c9f6b49ef62d6a8922f4138a6a6e1c32ae12"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "status_change",
+  "visibility": "process"
+}

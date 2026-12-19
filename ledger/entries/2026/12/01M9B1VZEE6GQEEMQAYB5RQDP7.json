@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "from": "exploring",
+    "reason": "parked, the recommendation of campaign 0034's close-out report (`research/campaigns/0034-show-ban-eight-states/report.md`); Gabriel accepts it by approving this pull request. The gate stopped on power (municipal minimum detectable effect 0.1314 of the baseline against 0.1, 3127 town-windows), so the claim was never tested.",
+    "target": "01M9B1VZ80PAEKMK6B5VK7BHSF",
+    "to": "parked"
+  },
+  "body_sha256": "8bb25584e7214a3502077355d34206346a58270657f4624012eed6144a912891",
+  "created_at": "2026-12-08T14:45:35.759369Z",
+  "entry_sha256": "7becb9c32b271027e8bf065cdd0c9df1c2455ddfc99a2a25e5f8f140ee5362ca",
+  "id": "01M9B1VZEE6GQEEMQAYB5RQDP7",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1VZ80PAEKMK6B5VK7BHSF"
+  },
+  "origin": {
+    "date": "2026-12-07",
+    "date_kind": "dated line of the idea's Status section",
+    "path": "research/ideas/0034-show-ban-eight-states.md",
+    "sha256": "6caa1a559a5944db3d275230e7a55263219a281a36f56f17fbdf231473906098"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE81GEYD0GQ96J7E0S94N"
+  ],
+  "type": "status_change",
+  "visibility": "process"
+}

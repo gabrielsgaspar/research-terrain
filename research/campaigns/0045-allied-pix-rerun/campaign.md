@@ -1,7 +1,7 @@
 ---
 id: "0045"
 title: "Do allied towns get more of the deputy's Pix before the mayor's re-run? The close-race jump in January 2023 to September 2024 Pix, cycle B (post hoc)"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; post-hoc slot
+status: done
 idea: "0043"
 owner: gabrielsgaspar
 created: 2026-12-08

@@ -1,0 +1,50 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "The budget calendar gives a clean test of why federal deputies send money\nto towns. Each year's budget amendments are written in October to December\nof the year before. So the amendments for t0 + 5 (2019, 2023) are written\nby the outgoing Câmara, after the October election of t0 + 4 (2018, 2022),\nby deputies who already know whether they won. Since EC 86/2015 individual\namendments must be paid, so a defeated deputy's amendments are still paid\nin t0 + 5. If deputies pay base towns to win votes there (the electoral\nconnection, and the broker logic behind Paper 1's alliance premium), a\ndeputy who has just lost has no reason to keep paying the towns that voted\nfor her: her base towns' chance of a payment in t0 + 5 should fall against\nthe same towns' payments from deputies who won. If it does not fall,\npayments to base towns follow something other than the next election:\nloyalty to mayors, party or career plans (a mayoral run in t0 + 6), or\nrequests the town makes whoever the author is.\n\nFor Paper 2 (deputies and their bases) this is the cleanest test of the\nelectoral motive on main. For Paper 1 it asks whether the money that\nreaches allied mayors is an electoral investment of the deputy: campaign\n0042 found allied Pix is not timed to the deputy's own race (-0.121), and\ncampaign 0040 found no tilt to mayors who can run; a lame-duck drop would\nsay the money is electoral all the same, a precise null would say it is\nnot.",
+    "datasets": [
+      "deputy_base_panel"
+    ],
+    "kill_criteria_text": [
+      "Coverage (gate, k1): fewer than 600 exploration-half deputy-terms (t0 2014 and 2018) with a linked CGU author and a base pair who ran again at t1, or fewer than 150 of them lost at t1 (counted 2026-12-08: 736 and 273). Counts only. Set 2026-12-08 by the worker w-ideas8 before any payment of t0 + 5 was read; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05).",
+      "Power at the gate (k2, R-POWER with margin): 2.8016 x the larger of the deputy-clustered and town-clustered SEs of the placebo term (lost x year t0 + 3, and separately lost x year t0 + 4) of the planned model fitted to rows t0 + 2 to t0 + 4 only, the larger of the two placebo MDEs, is above 0.0339 (0.8 x 0.0424). Computed 2026-12-08: 0.0310 (t0 + 4; t0 + 3: 0.0263). Same date and delegation.",
+      "Validity (gate, k3): in that placebo fit, either placebo term has p below 0.05 (deputy clusters) and an absolute value of at least 0.0212 (half the smallest effect worth knowing): deputies who will lose already paid their bases differently before the vote, so the year after cannot be read as the end of the electoral motive. The worker's script fitted these terms but printed only their SEs. Same date and delegation.",
+      "Power at the main run (k4): the realised MDE of b (the lost x year t0 + 5 term), 2.8016 x the larger of its deputy-clustered and town-clustered SEs, is above 0.0424: the run is inconclusive and cannot count as a test. Same date and delegation.",
+      "Against the idea (k5): the 95% interval of b (deputy clusters) lies inside (-0.0424, 0.0424): losing re-election changes the chance a deputy pays a base town in the year after the vote by less than 25% of the base rate either way. Same date and delegation.",
+      "Any gate or main-run estimate, standard error or p-value is not a finite number (the library rule `finite`)."
+    ],
+    "post_hoc": false,
+    "prediction": "- **Primary.** b < 0: the lost x (year = t0 + 5) term of the planned model.\n- Readings of the main run: *consistent* if b < 0 with p < 0.05 (deputy\n  clusters); *against* (k5) if the 95% interval lies inside (-0.0424,\n  0.0424); anything else *undecided*. A significant b > 0 is reported as\n  *opposite* (defeated deputies pay their bases more, for example to keep a\n  local career).\n- Reported, not tested: deputies who did not run at t1 against those who\n  won (retirement or another office; 215 deputy-terms); ln(1 + reais);\n  t0 = 2018 alone with Pix only (`pix_next`, 2023; Pix names the town when\n  written, so it is the cleanest read of the choice made after losing);\n  t0 = 2014 alone; the deputy's t1 base towns that were not t0 bases.",
+    "question": "Lame-duck money: do federal deputies who lost re-election stop paying their base towns in the year after the vote, on amendments they wrote after losing?",
+    "related": [
+      "0010",
+      "0035",
+      "0039",
+      "0042",
+      "0044"
+    ],
+    "terrain_id": "0047"
+  },
+  "body_sha256": "7e84baff88932db44402186fc439b8a32843c8218772bbfa473d83f6aecf89d5",
+  "created_at": "2026-12-08T14:45:39.993090Z",
+  "entry_sha256": "9a36ad8fb8f2d859b30ce68226b515c2af10e08ce08ef29c170a3da47a49b8dd",
+  "id": "01M9B1W3PHNM1GEQ19QZHDDXB8",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-08",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0047-lame-duck-money.md",
+    "sha256": "66cdc6f88a03cc017523ffb6d634c9f6b49ef62d6a8922f4138a6a6e1c32ae12"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [],
+  "type": "idea",
+  "visibility": "process"
+}

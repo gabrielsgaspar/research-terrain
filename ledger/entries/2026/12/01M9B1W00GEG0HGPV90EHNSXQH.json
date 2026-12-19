@@ -1,0 +1,50 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "claim": "After an extreme-rain shock, Brazilian municipalities adopt disaster-risk\ninstruments they did not have: risk maps, early-warning systems,\ncontingency plans, risk-reduction plans, a civil-defence unit. The\ninstruments are the town's own answers to IBGE's MUNIC survey, so the\noutcome is official (R-OFFICIAL) and needs no label.",
+    "datasets": [
+      "munic_risk",
+      "munic_risk_panel",
+      "municipalities",
+      "chirps_monthly",
+      "rain_exposure",
+      "mayor_incumbency_panel"
+    ],
+    "kill_criteria_text": [
+      "Power (k1): the minimum detectable effect of `exposed` on `any_new`, 2.8 x 0.5 x sqrt(1 + 2 r) / sqrt(sum over the three edition pairs of n x p x (1 - p)), is above 5 percentage points; n is the pair's exploration-half towns with `any_new` and `exposed` both known, p their share exposed, r the within-town correlation of `exposed` across the pairs. Treatment-side counts only (decided by the planner's worker under Gabriel's delegation of 2026-12-03, extended 2026-12-05). Set after seeing (R-RULES): a related outcome, the link between reported disasters and instruments, was seen on the same towns, both halves; this rule cannot count as passing a test.",
+      "Coverage (k2): under 90% of exploration-half towns have `any_new` and `exposed` both known in any one of the three pairs (same delegation and date). Set after seeing (R-RULES), as k1; cannot count as passing a test.",
+      "Main (k3): the pooled effect of `exposed` on `any_new` (linear probability, the earlier edition's count of held instruments as a control, state-by-pair fixed effects, errors clustered by town) has a 95% upper bound below 5 percentage points: a precise null against the smallest effect worth knowing (same delegation and date). Set after seeing (R-RULES), as k1; cannot count as passing a test."
+    ],
+    "post_hoc": false,
+    "prediction": "Written before any answer was read by shock.\n\n- A town with a month above its own 1981-2010 99th percentile between two\n  MUNIC editions is more likely to report at least one instrument it did not\n  report at the earlier edition (`any_new`) than a town without one, in the\n  same state and pair of editions, with the same count of instruments\n  before.\n- A null whose 95% upper bound is below 5 percentage points counts against\n  the idea (k3).\n- Electoral incentive (shock in an election year, a mayor who can run\n  again, a close race) is described, not tested: the interaction has about\n  twice the standard error of the main effect, so its minimum detectable\n  effect is about 8.5 pp (see Power). No claim rests on it.",
+    "question": "Do towns adopt disaster-prevention tools after extreme rain? Official MUNIC answers, 2013-2025",
+    "related": [
+      "0020"
+    ],
+    "terrain_id": "0036"
+  },
+  "body_sha256": "15250889c5f0a40fa79918f92e11741569484047fda9382826ab7599a434ef83",
+  "created_at": "2026-12-08T14:45:36.263640Z",
+  "entry_sha256": "d381ec674be5d1470f4ec36182a069ca19cabefa1e11ba29948df33faf220015",
+  "id": "01M9B1W00GEG0HGPV90EHNSXQH",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-12-06",
+    "date_kind": "front matter 'created'",
+    "path": "research/ideas/0036-munic-adaptation-after-rain.md",
+    "sha256": "acc801ec825af61e8972a2b91e1a4422ec1ba8625b9e509905c01ab63db5f9fd"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWE8CY8AW45Z8YMTVS48VJ"
+  ],
+  "type": "idea",
+  "visibility": "process"
+}

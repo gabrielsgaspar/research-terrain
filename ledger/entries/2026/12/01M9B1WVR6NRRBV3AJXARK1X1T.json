@@ -1,0 +1,186 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "campaigns": [
+      {
+        "campaign": "0040-mayors-who-can-run",
+        "ledger_path": "research/campaigns/0040-mayors-who-can-run/ledger.md",
+        "step": "s2",
+        "verdict": "survived"
+      }
+    ],
+    "estimates": {
+      "coverage": {
+        "cells": 34389,
+        "d_by_year": {
+          "2020": 6513,
+          "2024": 5139
+        },
+        "d_pair_years": 11652,
+        "d_towns": 2686,
+        "d_towns_by_year": {
+          "2020": 2023,
+          "2024": 1661
+        },
+        "deputies": 933,
+        "elig_share_by_year": {
+          "2017": 0.775829680651221,
+          "2018": 0.775829680651221,
+          "2019": 0.7810289003477635,
+          "2020": 0.7810289003477635,
+          "2021": 0.6419650291423813,
+          "2022": 0.6419650291423813,
+          "2023": 0.637513956084853,
+          "2024": 0.637513956084853
+        },
+        "p_pair_years": 12831,
+        "rows_by_year": {
+          "2017": 9582,
+          "2018": 9582,
+          "2019": 8339,
+          "2020": 8339,
+          "2021": 8407,
+          "2022": 8407,
+          "2023": 8061,
+          "2024": 8061
+        },
+        "rows_f": 68778,
+        "rows_no_winner": 2766,
+        "rows_null_elig": 0,
+        "rows_null_payment": 0,
+        "rows_per_town_year": 3.2720266412940058,
+        "rows_per_town_year_weighted": 3.816772805257495,
+        "towns": 2774
+      },
+      "estimates": {
+        "finite": true
+      },
+      "outcome": {
+        "base": 0.19661810462647938,
+        "n": 68778,
+        "resid_sd": 0.2059778225825339
+      },
+      "power": {
+        "d_share": 0.16941463840181453,
+        "margin": 0.5241721294199865,
+        "mde": 0.014723104369226199,
+        "mde_inflated": 0.02576543264614585,
+        "mde_share": 0.13104303235499662,
+        "mde_share_raw": 0.07488173277428378,
+        "n": 68778,
+        "r2": 0.841267787354152,
+        "se": 0.005255276289308477,
+        "v": 0.022335736425514705
+      },
+      "power_idea": {
+        "base": 0.1966,
+        "mde_inflated": 0.0258,
+        "mde_share": 0.13123092573753814,
+        "sd": 0.2063,
+        "v": 0.0224
+      },
+      "power_strict": {
+        "d_share": 0.16941463840181453,
+        "margin": 0.5241721294199865,
+        "mde": 0.014723104369226199,
+        "mde_inflated": 0.02576543264614585,
+        "mde_share": 0.13104303235499662,
+        "mde_share_raw": 0.07488173277428378,
+        "n": 68778,
+        "r2": 0.841267787354152,
+        "se": 0.005255276289308477,
+        "v": 0.022335736425514705
+      },
+      "thresholds": {
+        "d_pair_years_min": 5000,
+        "d_towns_min": 800,
+        "inflation": 1.75,
+        "mde_share_max": 0.2
+      }
+    },
+    "kernel_mediated": false,
+    "kill_rules": [
+      {
+        "field": "coverage.d_pair_years",
+        "id": "k1",
+        "met": false,
+        "observed": 11652,
+        "op": "<",
+        "says": "Coverage (idea 0042 k1, rows): fewer than 5,000 exploration-half linked base pair-years in 2020 or 2024 with an eligible (first-term) mayor, on the fit rows",
+        "value": 5000
+      },
+      {
+        "field": "coverage.d_towns",
+        "id": "k2",
+        "met": false,
+        "observed": 2686,
+        "op": "<",
+        "says": "Coverage (idea 0042 k1, towns): fewer than 800 exploration-half towns among those pair-years",
+        "value": 800
+      },
+      {
+        "field": "power.mde_share",
+        "id": "k3",
+        "met": false,
+        "observed": 0.13104303235499662,
+        "op": ">",
+        "says": "Power at the gate (idea 0042 k2): 2.8 x SD / sqrt(N x V) x 1.75 is above 0.8 x 25% of the base rate, with N the fit rows (linked pair-years 2017-2024 with a known mayor eligibility), V the residual variance of D on pair x mayor-term and deputy-year effects, and the base rate and residual SD of any payment on the same rows and effects with no D",
+        "value": 0.2
+      },
+      {
+        "field": "estimates.finite",
+        "id": "k4",
+        "met": false,
+        "observed": true,
+        "op": "!=",
+        "says": "Some gate number (a count, a moment, an MDE, an R²) is not a finite number",
+        "value": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "research/explore-runs/0042/47992443349.json",
+        "sha256": "e290c58ade258a35cb821e2004abba3fc88d75d3a8b8de71f8e745c133341826"
+      },
+      {
+        "path": "research/explore-runs/0042/47992443349.md",
+        "sha256": "93a0e145db52959d3d150c1b1716926a11d2fba402a38f11b32d5a5a356dcd63"
+      }
+    ],
+    "run_url": "https://github.com/gabrielsgaspar/research-terrain/actions/runs/47992443349",
+    "sample": "exploration half only",
+    "script": {
+      "commit": "f0c2027b935148451560ad397930173b74db7e20",
+      "path": "explore/0042_mayor_gate.py"
+    },
+    "script_name": "0042_mayor_gate",
+    "status": "ok",
+    "terrain_run_id": "47992443349"
+  },
+  "body_sha256": "71beeddb3f28f0f8465f1af89327e0215e6b904333534b2d5f99692ab1b4576b",
+  "created_at": "2026-12-08T14:46:04.740647Z",
+  "entry_sha256": "c9ceab27731e3151c01356e8fff2154ab0714849ac033ddc34113cbe09db007a",
+  "id": "01M9B1WVR6NRRBV3AJXARK1X1T",
+  "kernel_version": "0.1.0a1",
+  "links": {
+    "idea": "01M9B1W20G5AS00J08PJ71K9BZ"
+  },
+  "origin": {
+    "date": "2026-12-08T05:12:58Z",
+    "date_kind": "run summary 'Date (UTC)'",
+    "path": "research/explore-runs/0042/47992443349.json",
+    "sha256": "e290c58ade258a35cb821e2004abba3fc88d75d3a8b8de71f8e745c133341826"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWETMCWTV3HFQYMS1VSC1R"
+  ],
+  "type": "run",
+  "visibility": "outcome"
+}

@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "kind": "kernel",
+    "name": "terrain-import"
+  },
+  "body": {
+    "by": "unrecorded",
+    "details": {
+      "number": "0013",
+      "status": "accepted",
+      "title": "Agent notes: campaigns write what slowed them down, agents read it"
+    },
+    "kind": "terrain-decision",
+    "what": "Agent notes: campaigns write what slowed them down, agents read it"
+  },
+  "body_sha256": "339a643597e1991741d8db5e955c0ac9cd7f86b8bc918849573dadf206fd52d6",
+  "created_at": "2026-12-08T14:45:41.440237Z",
+  "entry_sha256": "a5bee3897ae53668427e2e8fa26654ab9920caf9d20d1f0ed02d495388836191",
+  "id": "01M9B1W5028P57C3XEP80FGXPV",
+  "kernel_version": "0.1.0a1",
+  "links": {},
+  "origin": {
+    "date": "2026-11-11",
+    "date_kind": "front matter 'date'",
+    "path": "research/decisions/0013-agent-notes.md",
+    "sha256": "685ab5a4b03c6ec5288a1a924812e7fad89e9d8454055d81d8eada192c1effb5"
+  },
+  "parent_id": null,
+  "project_commit": "e35dfdad41f19a9eed4ce826e0edf5e3b147dfe3",
+  "project_dirty": true,
+  "schema": "rain.ledger/1",
+  "supersedes": [
+    "01M9AWECGYX9QDESE86FMTN36J"
+  ],
+  "type": "decision",
+  "visibility": "process"
+}
