@@ -3322,3 +3322,21 @@ datasets:
       the round-1 sections of the same years, with their place, registered
       voters and, where the TSE records it, the place they were moved from.
       Built by src/terrain/builds/flood_places.py.
+
+  - name: pix_landing_panel
+    source: built from mides_mode_monthly, cgu_amendments, municipalities, ibge_population_annual and the two exploration lists, exploration half only
+    licence: "as its sources: CGU open data, IBGE, and MiDES (World Bank) via Base dos Dados, which lists no licence; only counts and estimates are published"
+    derived: data/derived/pix_landing_panel/
+    status: planned
+    contract: data/contracts/pix_landing_panel.md
+    notes: >
+      Idea 0049, campaign 0047 (step s3 of the campaign, run as s4).
+      Exploration half only (both exploration lists, the nine states are
+      outside the Legal Amazon): no sealed line; an owner build adds the
+      confirmation half later. Writes no name, CPF, CNPJ, author or recipient
+      code. payments.parquet: per town and month 2015-01 to 2026-06, the
+      individual-amendment reais paid to the town government, Pix and tied
+      apart. commitments.parquet: per reporting town-month 2015-2025, the
+      reais committed by procurement-mode class (waiver, competitive, other).
+      towns.parquet (2015-2019 waiver mix), labels.parquet (counts only) and
+      state_year.parquet. Built by src/terrain/builds/pix_landing_panel.py.
