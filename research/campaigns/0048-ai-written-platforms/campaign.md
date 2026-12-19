@@ -1,7 +1,7 @@
 ---
 id: "0048"
 title: "AI-written platforms: what share of the 2024 mayoral platforms did language models write, and did the gap between candidates narrow?"
-status: active  # set by the scout planner on 2026-12-19; decided under Gabriel's delegation of 2026-12-07; regular slot (third of three)
+status: done  # set by the scout planner on 2026-12-19; decided under Gabriel's delegation of 2026-12-07; regular slot (third of three)
 idea: "0050"
 owner: gabrielsgaspar
 created: 2026-12-19
