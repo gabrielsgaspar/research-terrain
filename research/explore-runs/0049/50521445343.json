@@ -1,0 +1,1188 @@
+{
+  "coverage": {
+    "design_towns": 0,
+    "fit_rows_by_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 0,
+      "2025": 0
+    },
+    "pix_months_by_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 0,
+      "2025": 0
+    },
+    "state_year": [
+      {
+        "n_c": 0,
+        "n_o": 291225,
+        "n_w": 0,
+        "town_months": 1044,
+        "towns": 87,
+        "uf": "CE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2015
+      },
+      {
+        "n_c": 0,
+        "n_o": 278224,
+        "n_w": 0,
+        "town_months": 1032,
+        "towns": 86,
+        "uf": "CE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2016
+      },
+      {
+        "n_c": 0,
+        "n_o": 283660,
+        "n_w": 0,
+        "town_months": 1056,
+        "towns": 88,
+        "uf": "CE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2017
+      },
+      {
+        "n_c": 0,
+        "n_o": 287151,
+        "n_w": 0,
+        "town_months": 1032,
+        "towns": 86,
+        "uf": "CE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2018
+      },
+      {
+        "n_c": 0,
+        "n_o": 306246,
+        "n_w": 0,
+        "town_months": 1032,
+        "towns": 86,
+        "uf": "CE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2019
+      },
+      {
+        "n_c": 0,
+        "n_o": 285585,
+        "n_w": 0,
+        "town_months": 1056,
+        "towns": 88,
+        "uf": "CE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2020
+      },
+      {
+        "n_c": 0,
+        "n_o": 286231,
+        "n_w": 0,
+        "town_months": 1044,
+        "towns": 87,
+        "uf": "CE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2021
+      },
+      {
+        "n_c": 0,
+        "n_o": 2354455,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2015
+      },
+      {
+        "n_c": 0,
+        "n_o": 2333222,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2016
+      },
+      {
+        "n_c": 0,
+        "n_o": 2473971,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2017
+      },
+      {
+        "n_c": 0,
+        "n_o": 2555212,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2018
+      },
+      {
+        "n_c": 0,
+        "n_o": 2652174,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2019
+      },
+      {
+        "n_c": 0,
+        "n_o": 2527543,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2020
+      },
+      {
+        "n_c": 0,
+        "n_o": 2753736,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2021
+      },
+      {
+        "n_c": 0,
+        "n_o": 3194197,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2022
+      },
+      {
+        "n_c": 0,
+        "n_o": 3332078,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2023
+      },
+      {
+        "n_c": 0,
+        "n_o": 3378850,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2024
+      },
+      {
+        "n_c": 0,
+        "n_o": 3454624,
+        "n_w": 0,
+        "town_months": 5124,
+        "towns": 427,
+        "uf": "MG",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2025
+      },
+      {
+        "n_c": 0,
+        "n_o": 641677,
+        "n_w": 0,
+        "town_months": 1344,
+        "towns": 112,
+        "uf": "PB",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2015
+      },
+      {
+        "n_c": 0,
+        "n_o": 651041,
+        "n_w": 0,
+        "town_months": 1344,
+        "towns": 112,
+        "uf": "PB",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2016
+      },
+      {
+        "n_c": 0,
+        "n_o": 642444,
+        "n_w": 0,
+        "town_months": 1344,
+        "towns": 112,
+        "uf": "PB",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2017
+      },
+      {
+        "n_c": 0,
+        "n_o": 729668,
+        "n_w": 0,
+        "town_months": 1344,
+        "towns": 112,
+        "uf": "PB",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2018
+      },
+      {
+        "n_c": 0,
+        "n_o": 807187,
+        "n_w": 0,
+        "town_months": 1344,
+        "towns": 112,
+        "uf": "PB",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2019
+      },
+      {
+        "n_c": 0,
+        "n_o": 436198,
+        "n_w": 0,
+        "town_months": 892,
+        "towns": 112,
+        "uf": "PB",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2020
+      },
+      {
+        "n_c": 0,
+        "n_o": 395837,
+        "n_w": 0,
+        "town_months": 1090,
+        "towns": 91,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2015
+      },
+      {
+        "n_c": 0,
+        "n_o": 392980,
+        "n_w": 0,
+        "town_months": 1090,
+        "towns": 91,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2016
+      },
+      {
+        "n_c": 0,
+        "n_o": 451918,
+        "n_w": 0,
+        "town_months": 1092,
+        "towns": 91,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2017
+      },
+      {
+        "n_c": 0,
+        "n_o": 505368,
+        "n_w": 0,
+        "town_months": 1092,
+        "towns": 91,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2018
+      },
+      {
+        "n_c": 0,
+        "n_o": 551097,
+        "n_w": 0,
+        "town_months": 1092,
+        "towns": 91,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2019
+      },
+      {
+        "n_c": 0,
+        "n_o": 532048,
+        "n_w": 0,
+        "town_months": 1092,
+        "towns": 91,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2020
+      },
+      {
+        "n_c": 0,
+        "n_o": 568533,
+        "n_w": 0,
+        "town_months": 1092,
+        "towns": 91,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2021
+      },
+      {
+        "n_c": 0,
+        "n_o": 370075,
+        "n_w": 0,
+        "town_months": 759,
+        "towns": 66,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2022
+      },
+      {
+        "n_c": 0,
+        "n_o": 374667,
+        "n_w": 0,
+        "town_months": 779,
+        "towns": 67,
+        "uf": "PE",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2023
+      },
+      {
+        "n_c": 0,
+        "n_o": 1810678,
+        "n_w": 0,
+        "town_months": 2364,
+        "towns": 197,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2015
+      },
+      {
+        "n_c": 0,
+        "n_o": 1826301,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2016
+      },
+      {
+        "n_c": 0,
+        "n_o": 1888484,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2017
+      },
+      {
+        "n_c": 0,
+        "n_o": 2021983,
+        "n_w": 0,
+        "town_months": 2376,
+        "towns": 198,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2018
+      },
+      {
+        "n_c": 0,
+        "n_o": 2067821,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2019
+      },
+      {
+        "n_c": 0,
+        "n_o": 1857711,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2020
+      },
+      {
+        "n_c": 0,
+        "n_o": 1978723,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2021
+      },
+      {
+        "n_c": 0,
+        "n_o": 2310384,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2022
+      },
+      {
+        "n_c": 0,
+        "n_o": 2386374,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2023
+      },
+      {
+        "n_c": 0,
+        "n_o": 2474723,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2024
+      },
+      {
+        "n_c": 0,
+        "n_o": 2550137,
+        "n_w": 0,
+        "town_months": 2388,
+        "towns": 199,
+        "uf": "PR",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2025
+      },
+      {
+        "n_c": 0,
+        "n_o": 195218,
+        "n_w": 0,
+        "town_months": 552,
+        "towns": 46,
+        "uf": "RJ",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2015
+      },
+      {
+        "n_c": 0,
+        "n_o": 184539,
+        "n_w": 0,
+        "town_months": 552,
+        "towns": 46,
+        "uf": "RJ",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2016
+      },
+      {
+        "n_c": 0,
+        "n_o": 181581,
+        "n_w": 0,
+        "town_months": 552,
+        "towns": 46,
+        "uf": "RJ",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2017
+      },
+      {
+        "n_c": 0,
+        "n_o": 203927,
+        "n_w": 0,
+        "town_months": 552,
+        "towns": 46,
+        "uf": "RJ",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2018
+      },
+      {
+        "n_c": 0,
+        "n_o": 216235,
+        "n_w": 0,
+        "town_months": 552,
+        "towns": 46,
+        "uf": "RJ",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2019
+      },
+      {
+        "n_c": 0,
+        "n_o": 207737,
+        "n_w": 0,
+        "town_months": 552,
+        "towns": 46,
+        "uf": "RJ",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2020
+      },
+      {
+        "n_c": 0,
+        "n_o": 228623,
+        "n_w": 0,
+        "town_months": 552,
+        "towns": 46,
+        "uf": "RJ",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2021
+      },
+      {
+        "n_c": 0,
+        "n_o": 266279,
+        "n_w": 0,
+        "town_months": 552,
+        "towns": 46,
+        "uf": "RJ",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2022
+      },
+      {
+        "n_c": 0,
+        "n_o": 2314113,
+        "n_w": 0,
+        "town_months": 2976,
+        "towns": 248,
+        "uf": "RS",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2015
+      },
+      {
+        "n_c": 0,
+        "n_o": 2303772,
+        "n_w": 0,
+        "town_months": 2976,
+        "towns": 248,
+        "uf": "RS",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2016
+      },
+      {
+        "n_c": 0,
+        "n_o": 2347320,
+        "n_w": 0,
+        "town_months": 2976,
+        "towns": 248,
+        "uf": "RS",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2017
+      },
+      {
+        "n_c": 0,
+        "n_o": 2390881,
+        "n_w": 0,
+        "town_months": 2976,
+        "towns": 248,
+        "uf": "RS",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2018
+      },
+      {
+        "n_c": 0,
+        "n_o": 2490149,
+        "n_w": 0,
+        "town_months": 2976,
+        "towns": 248,
+        "uf": "RS",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2019
+      },
+      {
+        "n_c": 0,
+        "n_o": 2293614,
+        "n_w": 0,
+        "town_months": 2976,
+        "towns": 248,
+        "uf": "RS",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2020
+      },
+      {
+        "n_c": 0,
+        "n_o": 368008,
+        "n_w": 0,
+        "town_months": 339,
+        "towns": 29,
+        "uf": "RS",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2021
+      },
+      {
+        "n_c": 0,
+        "n_o": 1160730,
+        "n_w": 0,
+        "town_months": 1639,
+        "towns": 139,
+        "uf": "SC",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2021
+      },
+      {
+        "n_c": 0,
+        "n_o": 1184323,
+        "n_w": 0,
+        "town_months": 1476,
+        "towns": 123,
+        "uf": "SC",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2022
+      },
+      {
+        "n_c": 0,
+        "n_o": 1306057,
+        "n_w": 0,
+        "town_months": 1663,
+        "towns": 139,
+        "uf": "SC",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2023
+      },
+      {
+        "n_c": 0,
+        "n_o": 6711,
+        "n_w": 0,
+        "town_months": 33,
+        "towns": 33,
+        "uf": "SC",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2024
+      },
+      {
+        "n_c": 0,
+        "n_o": 3300972,
+        "n_w": 0,
+        "town_months": 3864,
+        "towns": 322,
+        "uf": "SP",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2015
+      },
+      {
+        "n_c": 0,
+        "n_o": 3244116,
+        "n_w": 0,
+        "town_months": 3864,
+        "towns": 322,
+        "uf": "SP",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2016
+      },
+      {
+        "n_c": 0,
+        "n_o": 3306854,
+        "n_w": 0,
+        "town_months": 3864,
+        "towns": 322,
+        "uf": "SP",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2017
+      },
+      {
+        "n_c": 0,
+        "n_o": 3493783,
+        "n_w": 0,
+        "town_months": 3864,
+        "towns": 322,
+        "uf": "SP",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2018
+      },
+      {
+        "n_c": 0,
+        "n_o": 3615850,
+        "n_w": 0,
+        "town_months": 3864,
+        "towns": 322,
+        "uf": "SP",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2019
+      },
+      {
+        "n_c": 0,
+        "n_o": 3238812,
+        "n_w": 0,
+        "town_months": 3864,
+        "towns": 322,
+        "uf": "SP",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2020
+      },
+      {
+        "n_c": 0,
+        "n_o": 3496306,
+        "n_w": 0,
+        "town_months": 3864,
+        "towns": 322,
+        "uf": "SP",
+        "w_share": 0.0,
+        "wc_share": 0.0,
+        "year": 2021
+      }
+    ],
+    "states": {
+      "CE": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 3
+      },
+      "MG": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 7
+      },
+      "PB": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 2
+      },
+      "PE": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 5
+      },
+      "PR": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 7
+      },
+      "RJ": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 4
+      },
+      "RS": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 3
+      },
+      "SC": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 4
+      },
+      "SP": {
+        "kept": false,
+        "min_w_share": 0.0,
+        "min_wc_share": 0.0,
+        "towns_with_omega": 0,
+        "years": 3
+      }
+    },
+    "states_kept": 0,
+    "towns_by_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 0,
+      "2025": 0
+    },
+    "towns_pix": 0
+  },
+  "estimates": {
+    "finite": true
+  },
+  "labels": {
+    "CE": [
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 1255147
+      },
+      {
+        "both_words": false,
+        "label": "98",
+        "mode_class": "O",
+        "n_empenhos": 496688
+      },
+      {
+        "both_words": false,
+        "label": "2",
+        "mode_class": "O",
+        "n_empenhos": 158303
+      },
+      {
+        "both_words": false,
+        "label": "8",
+        "mode_class": "O",
+        "n_empenhos": 80577
+      },
+      {
+        "both_words": false,
+        "label": "10",
+        "mode_class": "O",
+        "n_empenhos": 27607
+      }
+    ],
+    "MG": [
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 31010062
+      }
+    ],
+    "PB": [
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 3908215
+      }
+    ],
+    "PE": [
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 4142523
+      }
+    ],
+    "PR": [
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 23173319
+      }
+    ],
+    "RJ": [
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 1684139
+      }
+    ],
+    "RS": [
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 14507857
+      }
+    ],
+    "SC": [
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 3657821
+      }
+    ],
+    "SP": [
+      {
+        "both_words": false,
+        "label": "99",
+        "mode_class": "O",
+        "n_empenhos": 10029334
+      },
+      {
+        "both_words": false,
+        "label": "8",
+        "mode_class": "O",
+        "n_empenhos": 7943985
+      },
+      {
+        "both_words": false,
+        "label": "4",
+        "mode_class": "O",
+        "n_empenhos": 3684478
+      },
+      {
+        "both_words": false,
+        "label": "",
+        "mode_class": "O",
+        "n_empenhos": 940765
+      },
+      {
+        "both_words": false,
+        "label": "9",
+        "mode_class": "O",
+        "n_empenhos": 385924
+      },
+      {
+        "both_words": false,
+        "label": "10",
+        "mode_class": "O",
+        "n_empenhos": 258938
+      },
+      {
+        "both_words": false,
+        "label": "1",
+        "mode_class": "O",
+        "n_empenhos": 225759
+      },
+      {
+        "both_words": false,
+        "label": "3",
+        "mode_class": "O",
+        "n_empenhos": 119761
+      },
+      {
+        "both_words": false,
+        "label": "2",
+        "mode_class": "O",
+        "n_empenhos": 101558
+      },
+      {
+        "both_words": false,
+        "label": "11",
+        "mode_class": "O",
+        "n_empenhos": 5405
+      },
+      {
+        "both_words": false,
+        "label": "12",
+        "mode_class": "O",
+        "n_empenhos": 784
+      },
+      {
+        "both_words": false,
+        "label": "7",
+        "mode_class": "O",
+        "n_empenhos": 2
+      }
+    ]
+  },
+  "labels_by_class": {
+    "CE": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    },
+    "MG": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    },
+    "PB": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    },
+    "PE": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    },
+    "PR": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    },
+    "RJ": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    },
+    "RS": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    },
+    "SC": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    },
+    "SP": {
+      "C": 0.0,
+      "O": 1.0,
+      "W": 0.0
+    }
+  },
+  "labels_rest": {
+    "CE": {
+      "labels": 0,
+      "n_empenhos": 0
+    },
+    "MG": {
+      "labels": 0,
+      "n_empenhos": 0
+    },
+    "PB": {
+      "labels": 0,
+      "n_empenhos": 0
+    },
+    "PE": {
+      "labels": 0,
+      "n_empenhos": 0
+    },
+    "PR": {
+      "labels": 0,
+      "n_empenhos": 0
+    },
+    "RJ": {
+      "labels": 0,
+      "n_empenhos": 0
+    },
+    "RS": {
+      "labels": 0,
+      "n_empenhos": 0
+    },
+    "SC": {
+      "labels": 0,
+      "n_empenhos": 0
+    },
+    "SP": {
+      "labels": 0,
+      "n_empenhos": 0
+    }
+  },
+  "omega": {
+    "design_towns": 0,
+    "p10": null,
+    "p50": null,
+    "p90": null,
+    "towns_by_omega_from": {
+      "none": 1686
+    }
+  },
+  "plans": {
+    "n": 0,
+    "share_current_30": null,
+    "value_share_by_category": {},
+    "value_share_current": null
+  },
+  "power": {
+    "error": "G is empty",
+    "margin": 990.0,
+    "mde": 99.0,
+    "mde_diff": null,
+    "mde_leads": null,
+    "mde_nominal": 99.0,
+    "n": 0,
+    "n_fit": 0,
+    "rows_by_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 0
+    },
+    "rows_pix": 0,
+    "se": 99.0,
+    "states": 0,
+    "towns": 0,
+    "towns_pix": 0
+  },
+  "thresholds": {
+    "mde_max": 0.08,
+    "states_min": 4,
+    "towns_pix_min": 600,
+    "w_share_min": 0.01,
+    "wc_share_min": 0.1
+  },
+  "timing": {
+    "share_by_calendar_month": {
+      "1": null,
+      "10": null,
+      "11": null,
+      "12": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null
+    },
+    "top_month_share_by_year": {
+      "2020": null,
+      "2021": null,
+      "2022": null,
+      "2023": null,
+      "2024": null,
+      "2025": null
+    }
+  }
+}
