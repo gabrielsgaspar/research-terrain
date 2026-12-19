@@ -160,7 +160,7 @@ deputies and years, and no bar was set. Verdict: a campaign on what plans
 declare is planned; it can only describe.
 
 **(d) Payment timing, town x month (new). The gate decides.** Campaign
-0047 / idea 0049, "When the money lands" (PR #TBD, open in this run; not
+0047 / idea 0049, "When the money lands" (PR #1041, open in this run; not
 on main). Idea: in MiDES, a town's monthly commitments by procurement mode
 in the months after a Pix payment lands; the primary estimate is the
 excess spending under tender waivers per real of Pix, against the town's
@@ -265,7 +265,7 @@ So nothing new ran in this run. Every number above was on main before it.
 | --- | --- | --- |
 | Allies are targeted through the unmonitored channel | Tentative: post hoc, exploration half. Pix minus tied 0.254 (0.163 to 0.345); before the re-run 0.386 (0.253 to 0.519) | `research/campaigns/0037-pix-allies-post-hoc/report.md`; `research/campaigns/0045-allied-pix-rerun/report.md` |
 | Unmonitored money is spent on different things | Missing. Campaign 0041 is not credible (killed on power; lead 0.2004; flypaper 3.644). Ideas 0028 and 0032 parked on power | `research/campaigns/0041-pix-buys-visible-works/report.md`; `research/ideas/0028-pix-label.md`; `research/ideas/0032-what-the-money-buys.md` |
-| It goes through worse procurement | Missing. Campaign 0047 waits for its PR (PR #TBD) to be merged | not on main |
+| It goes through worse procurement | Missing. Campaign 0047 waits for its PR (PR #1041) to be merged | not on main |
 | It buys less for citizens | Missing. No source | section 5 |
 | It helps the local incumbent more | Missing. The money-to-reversal link failed (below) | `research/papers/budget-power-incumbency.md`, sections 2, 3 and 6 |
 
@@ -288,7 +288,7 @@ municipal election year where the mayor can run again (-0.0526 of the base
 rate, interval -0.132 to 0.0265;
 `research/campaigns/0040-mayors-who-can-run/report.md`).
 
-Next steps: the planner fills "PR #TBD"; Gabriel decides on the open PRs
+Next steps: Gabriel decides on the open PRs
 of this run; campaign 0047's gate then says whether design (d) has power.
 
 ## Numbers the planner gave that I could not trace
@@ -324,3 +324,12 @@ Where a record differs from the planner's brief:
   MGI/MF 2 of 24 Jan 2025 and ADI 7697 of 14 Aug 2024. They may be
   different acts; neither was read in the legal text.
 - Idea 0013's status on main is `promising`, not parked.
+
+## Screen of adjacent ideas (2026-12-19)
+
+`research/papers/idea-candidates-2026-12-19.md` (PR #1042) screens eight
+adjacent ideas for power from records on main. None passes R-POWER from
+records alone. Two need a counts gate first: CGU's random audit history as
+variation in past oversight, and crowd-out of the town's own taxes and
+investment (needs two Siconfi annexes). The rest are parked with their
+ratios in that file.
