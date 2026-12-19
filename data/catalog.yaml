@@ -319,6 +319,22 @@ datasets:
       per year); every other row only in sealed (pinned in
       tests/test_split.py). Built by src/terrain/builds/culture_war_races.py.
 
+  - name: platform_docs
+    source: built from tse_platforms (2016, 2020, 2024), tse_candidates and municipalities; exploration half only
+    licence: as its sources (TSE open data, IBGE)
+    derived: data/derived/platform_docs/
+    contract: data/contracts/platform_docs.md
+    status: planned
+    notes: >
+      Idea 0050. One row per exploration-half mayoral candidacy (cd_cargo 11,
+      ordinary election) of 2016, 2020 and 2024 with its platform's status
+      (text, no_text, unreadable, no_pdf) and, for a platform with
+      extractable text, its segments (the platform_segments rules, ID-shaped
+      digits and e-mails masked) joined into one text, with counts of
+      segments, words, headings and bullets. Exploration-half rows only, in
+      derived; the build writes nothing about any other municipality and has
+      no sealed folder. Built by src/terrain/builds/platform_docs.py.
+
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)
     licence: check the repository licence
