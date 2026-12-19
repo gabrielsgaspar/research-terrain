@@ -510,3 +510,26 @@ def test_catalog_entry_contract_and_script():
         ca.normalise(h) and ca.match_headers(HEADERS)[0][c] == HEADERS.index(h)
         for h, c in STORED.items()
     )
+
+
+def test_the_real_headers_of_the_first_run_are_matched():
+    from terrain import cgu_audits
+
+    real = [
+        "IdTarefa", "Titulo", "DataPublicacao", "IdAuditoria", "SiglasUnidadesAuditadas",
+        "UnidadesAuditadas", "SiglasOrgaos", "Orgaos", "UFs", "Municipios", "TipoServico",
+        "LinhaAcao", "GrupoAtividade", "FEF",
+    ]  # fmt: skip
+    where, twice = cgu_audits.match_headers(real)
+    assert twice == {}
+    assert where == {
+        "id_tarefa": 0,
+        "data_publicacao": 2,
+        "id_auditoria": 3,
+        "uf": 8,
+        "municipio": 9,
+        "tipo_servico": 10,
+        "linha_acao": 11,
+        "grupo_atividade": 12,
+        "edicao_sorteio_fef": 13,
+    }
