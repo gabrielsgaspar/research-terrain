@@ -279,6 +279,18 @@ No number of this idea existed when the rules were written: the build
   because the scout session cannot merge and cannot read data: one merge
   by Gabriel starts the build and both runs.
 
+- 2026-12-19: campaign 0048 ran. Gate passed (run 50516518214). Main run
+  50519013484: the 2024 share is 0.006 (0.005 to 0.007), read **against**
+  the bar of 0.10 by the rule set before the run (kill criterion k7 met).
+  The planner's caveat, written after the run: the measure finds text
+  like the reference (Claude models, written from prompts in 2026) and
+  has not been shown to find text by the models candidates used in 2024.
+  The same record's reference-free block shows 100 words rising by more
+  than 0.01 of chunks in 2024, against 30 in the placebo, led by style
+  words ("promovendo", "garantindo", "implementar"). That is post hoc.
+  `explore/0050_aitext_style.py` measures it cleanly; it is not a test.
+  Status left at exploring for Gabriel to decide.
+
 ## Log
 
 - 2026-12-19: scout run issue #1036; dossier

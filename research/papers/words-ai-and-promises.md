@@ -16,15 +16,16 @@ has a mandatory document for every candidate with a clean before.
 
 | Result the paper needs | State | Record |
 | --- | --- | --- |
-| The measure reads zero where the truth is zero (2016 fit, 2020 read) | missing | no record (campaign 0048, s2) |
-| The measure finds model text and recovers known shares | missing | no record (campaign 0048, s2) |
-| The 2024 share, with its interval, against 0.10 | missing | no record (campaign 0048, s3) |
-| Excess vocabulary 2024 against the 2016-2020 trend (no reference) | missing | no record (s3) |
-| Who uses it (schooling, sex, age, party size, town size) | missing | no record (s3) |
-| Levelling: the no-college gap in length narrows in 2024 | missing | no record (s3); power decided at the gate |
-| Sameness across towns, local content | missing | no record (s3) |
-| Votes | untested by design | the paper MDE is 0.10 against 0.02 worth knowing (idea 0050, "Power") |
-| A reference written by other model families, and by rewriting real platforms | missing | owner step (other providers; data access) |
+| The reference-based measure reads zero where the truth is zero | shown (exploration half): share 0.004, flags 0.028 | `research/explore-runs/0050/50516518214.md` |
+| It finds model text and recovers known shares | shown, but only for text like the reference (Claude, written from prompts): recall 1.000, largest mixture error 0.022 | same |
+| It finds text by the models candidates used in 2024 | **missing, and this is the weak point** | needs a reference from other model families |
+| The 2024 share against 0.10 | pre-set reading "against": 0.006 (0.005 to 0.007). Not informative about other models | `research/explore-runs/0050/50519013484.md` |
+| Excess vocabulary, no reference | tentative, post hoc: 100 words rise by more than 0.01 of chunks in 2024 against 30 in the placebo; the leaders are style words ("promovendo", "garantindo", "implementar") | same |
+| The same, measured cleanly (split by towns; style-only markers; gerund rate) | missing | `explore/0050_aitext_style.py`, not yet run |
+| Who uses it | missing (the flags of the main run are mostly drift) | |
+| Levelling | untested: MDE 0.073 against 0.059; term 0.018 (SE 0.026) | both records |
+| Sameness across towns | shown, descriptive: similarity rises every year, no break above trend in 2024 (-0.020, SE 0.002) | main record |
+| Votes | untested by design | idea 0050, "Power" |
 | Confirmation half | missing | needs a build with a sealed half and Gabriel's unblinding |
 
 **Closest work.** Liang et al. (2025) for the measure in other texts;
@@ -54,3 +55,6 @@ only, and rigid budgets make a small effect likely.
 ## Log
 
 - 2026-12-19: both ideas filed; campaign 0048 filed for A.
+- 2026-12-19: campaign 0048 ran (build, gate passed, main). Pre-set reading: against.
+  The planner does not trust the measure for models other than Claude and files a
+  post hoc follow-up script.
