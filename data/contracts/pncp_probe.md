@@ -17,10 +17,21 @@ and nothing more. It is not an analysis file.
 
 ## Source
 
-PNCP's consultation API, `https://pncp.gov.br/api/consulta`, endpoint
+PNCP's consultation API, `https://www.pncp.gov.br/api/consulta`, endpoint
 `GET /v1/contratacoes/publicacao` (procurements by publication date). No key and no login.
 
-**Nobody could call the API while this was written**: `pncp.gov.br` and `gov.br` are not
+**Checked by hand on 2026-12-19 (three calls, after the first run failed):** the host
+`pncp.gov.br` answered with a certificate for `www.pncp.gov.br` only, so the base URL is
+now `https://www.pncp.gov.br/api/consulta`. Under that host the endpoint answered HTTP 200
+with the top-level keys `data`, `totalRegistros`, `totalPaginas`, and items with every
+field path this probe reads (`orgaoEntidade.esferaId`, `unidadeOrgao.codigoIbge`,
+`unidadeOrgao.ufSigla`, `modalidadeId`, `modalidadeNome`, `srp`, `valorTotalEstimado`,
+`valorTotalHomologado`, `numeroControlePNCP`). `tamanhoPagina=10` and `50` were accepted;
+`500` was refused with HTTP 400. Items also carry `emendaParlamentar` and
+`fontesOrcamentarias`, which this probe does not read. The table below is the state before
+that check.
+
+**Nobody could call the API while the code was written**: `pncp.gov.br` and `gov.br` are not
 reachable from the machine that wrote the code. The first run on a GitHub runner is the
 test. What is known, and how:
 

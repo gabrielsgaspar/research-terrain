@@ -342,6 +342,7 @@ class Answer:
     total_pages: int = 0
     http: int = 0
     keys: tuple[str, ...] = ()  # top-level key names seen
+    why: str = ""  # for "gave_up": the last error (an HTTP status or an exception's type)
 
 
 def parse(body: Any) -> Answer:
@@ -389,8 +390,9 @@ class Calls:
 
         try:
             return with_retries(once, what, *self.retry)
-        except GaveUp:
-            return Answer("gave_up")
+        except GaveUp as err:
+            # with_retries ends its message with the last error in brackets
+            return Answer("gave_up", why=str(err).rpartition("(")[2].rstrip(")"))
         except _CapHit:
             return Answer("cap")
 
@@ -529,7 +531,8 @@ def probe_cell(
         cell.status, cell.why = "refused", f"HTTP {first.http}"
         return cell
     if first.status == "gave_up":
-        cell.status, cell.why = "failed", "page 1 still failing after its retries"
+        last = f": {first.why}" if first.why else ""
+        cell.status, cell.why = "failed", f"page 1 still failing after its retries{last}"
         return cell
     if first.status == "odd":
         if not tally.ok_answers:
