@@ -333,3 +333,56 @@ records alone. Two need a counts gate first: CGU's random audit history as
 variation in past oversight, and crowd-out of the town's own taxes and
 investment (needs two Siconfi annexes). The rest are parked with their
 ratios in that file.
+
+## Results of 2026-12-19 (records on main only)
+
+All on the exploration half. Nothing here is a finding.
+
+### Lame-duck deputies (idea 0047, campaign 0046; run 50509015815)
+
+Record: `research/explore-runs/0047/50509015815.md`.
+
+- Declared estimate: a deputy who lost re-election pays her base towns less
+  often in the budget she writes after losing. b = -0.0303 (95% interval
+  -0.0531 to -0.00748; SE by deputy-term 0.0116), -17.9% of the base rate
+  0.17. MDE 0.0326 against a bar of 0.0424.
+- Reading by R-READ: the sign is clear, the size is undecided (the interval
+  crosses -0.0424).
+- Reported, not tested: on Pix alone (t0 = 2018) the drop is -0.0681 on a
+  base rate of 0.0738 (SE 0.0167). The town of a Pix amendment is fixed when
+  the deputy writes it, so this line is the closest read of her own choice.
+- Weak point: the 2014 cohort alone gives 0.00727 (SE 0.0146). The pooled
+  result comes from one cohort, 2018. One cohort is one draw of national
+  politics; this cannot carry a paper alone.
+- What it adds to this dossier: deputies aim the unmonitored kind at towns
+  that pay them back in votes, and stop when the votes no longer matter.
+  It says nothing on what the money does in the town.
+
+### Procurement mode in MiDES is not usable (campaign 0047, steps s2 and s4)
+
+Records: `data/manifests/acquire/mides_mode_monthly.json`,
+`data/manifests/build/pix_landing_panel.json`.
+
+- `modalidade_licitacao` in the MiDES commitments table is filled only in
+  SP (11 labels; 84 null rows of 291,885), CE (4 labels; 14,544 null rows of
+  52,480) and part of RJ (9 labels; 8,834 null rows of 9,527). It is null in
+  every row of MG, PB, PE, PR, RS and SC.
+- Rows per year fall from about 72,000 to 77,000 in 2015 to 2021 to about
+  15,000 to 21,000 from 2022 on. The Pix years with most money (2023, 2024)
+  are the years with no labels.
+- So the design of idea 0049 (does unmonitored money leave through bidding
+  waivers?) has at most two states and three Pix years. Its gate requires
+  four states. The planner expects the gate to kill it on coverage. This was
+  a planner error: the label coverage should have been probed before the
+  campaign was written.
+- Kept from the build: `pix_landing_panel` (1,686 towns in nine states,
+  payment months 2015-01 to 2026-06). Paid by government-side authors in
+  these towns: Pix 2,078 million reais against 274 million of other
+  amendments in 2023; 1,741 against 755 million in 2024. Before 2020, Pix is
+  zero. The money moved to the unmonitored kind almost completely by 2023.
+
+### Next source for procurement
+
+PNCP (the national procurement portal) publishes municipal purchases by mode
+from 2023. A probe that stores only counts per town, week and mode is in
+PR #1054. It is not on main, so nothing is known yet about coverage.
