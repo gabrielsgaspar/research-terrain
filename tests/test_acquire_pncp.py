@@ -564,8 +564,9 @@ def test_an_api_that_never_answers_stops_early_and_uploads_nothing(tmp_path):
     fail = {(w.replace("-", ""), c, 1): 99 for w in WINDOWS for c in CODES}
     store = MemoryStore()
     api = FakeAPI(data, fail=fail)
-    with pytest.raises(AcquireError, match="no usable answer from the API: 3 cells failed"):
+    with pytest.raises(AcquireError, match="no usable answer from the API: 3 cells failed") as err:
         run(api, tmp_path, store=store)
+    assert "still failing after its retries: HTTP 503)" in str(err.value)  # says the last error
     assert len(api.calls) == 9  # 3 cells x 3 tries, not the whole grid
     assert store.list("data/") == []
 
