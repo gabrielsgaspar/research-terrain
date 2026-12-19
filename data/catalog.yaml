@@ -1774,6 +1774,47 @@ datasets:
         sums: [valor_final]
       min_rows: 300000
 
+  - name: pncp_probe
+    source: "Portal Nacional de Contratações Públicas (PNCP), API de consultas (https://pncp.gov.br/api/consulta; Swagger at https://pncp.gov.br/api/consulta/swagger-ui/index.html; 'Manual PNCP API Consultas' v1.0 on gov.br/pncp), GET /v1/contratacoes/publicacao; no login. Counted and summed per sample week, place and modality"
+    licence: "No licence found for PNCP's data (web search of 2026-12-19; gov.br and pncp.gov.br could not be opened from the machine that wrote this). PNCP's questions-and-answers page says the portal adopts the open data format under Lei 12.527/2011 (access to information). Only counts and sums are stored."
+    gcs: data/raw/pncp/probe/
+    contract: data/contracts/pncp_probe.md
+    status: planned
+    notes: >
+      Idea 0049, campaign 0047. A probe, decided by the planner under
+      Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07):
+      MiDES carries the procurement-mode label for no state from 2022 on
+      (manifest of mides_mode_monthly), and PNCP is the only national source of
+      municipal procurement with the mode, from 2023 on. Before any design,
+      counts: how many municipalities publish there, by year and by mode.
+      Acquired by src/terrain/pncp.py. Procurements published in the first 7
+      days of March, June, September and November of 2023 to 2026 (16
+      windows, read in the order listed: one window of every year before the
+      next month), every modality code listed, every page. Stored: one
+      gzipped JSON-lines file, one row per window, esfera, IBGE code of the
+      buying unit, state, modality and price-registration flag, with a count
+      and two sums. No CNPJ, no name of a body or a person, no object text, no
+      control number. Not split by sample half (raw). The API could not be
+      called before the first run: every API fact is unverified, see the
+      contract. Expected: about 9,000 calls, well under 0.1 GB.
+    pncp:
+      base: https://pncp.gov.br/api/consulta
+      endpoint: v1/contratacoes/publicacao
+      # window starts, read in this order; each window is window_days long
+      windows: ["2023-03-01", "2024-03-01", "2025-03-01", "2026-03-01",
+                "2023-06-01", "2024-06-01", "2025-06-01", "2026-06-01",
+                "2023-09-01", "2024-09-01", "2025-09-01", "2026-09-01",
+                "2023-11-01", "2024-11-01", "2025-11-01", "2026-11-01"]
+      window_days: 7
+      modalities: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+      page_size: 50     # believed to be the API's largest page
+      workers: 2        # calls at a time (never more than 2)
+      gap: 0.5          # seconds between the starts of two calls, across threads
+      tries: 5          # per call, for errors other than HTTP 429
+      tries_429: 6      # per call, for HTTP 429 (each holds every thread)
+      max_calls: 12000  # every try counts; at the cap the probe stops and writes what it has
+      max_minutes: 150  # the same for run time (the workflow stops a job at 180)
+
   - name: tesouro_transfers_2007
     source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
     licence: "Open Data Commons ODbL (as the CKAN dataset states)"
