@@ -136,8 +136,10 @@ The logic is in `src/terrain/aitext.py`, with tests.
   (1 - alpha) human + alpha model over the markers; alpha by maximum
   likelihood, with a 95% interval from redrawing towns.
 - **Flags.** A platform is flagged when its mean chunk log-likelihood
-  ratio is above the 99th percentile of the human reference year. The
-  flagged share is corrected for the placebo's false positive rate and
+  ratio is above the 99th percentile of the human reference year's
+  platforms of similar length (five length bins, fixed in the code: a
+  short platform's mean is noisier, and one threshold would flag short
+  platforms more often whoever wrote them). The flagged share is corrected for the placebo's false positive rate and
   the recall (Rogan and Gladen).
 - **Excess vocabulary** (Kobak et al.). Words whose 2024 frequency exceeds
   the counterfactual by more than 0.01 or by a factor above 2; the
@@ -172,7 +174,8 @@ extractable text.
     year` over 2020 and 2024, errors clustered by town. The placebo is the
     same model over 2016 and 2020.
   - D. Sameness and local content: each platform's mean TF-IDF cosine
-    similarity to the platforms of other towns in its year, and mentions
+    similarity to the platforms of other towns in its year (words and
+    weights fitted on 2020 and used for all three years), and mentions
     of its own town's name per 1,000 words; `outcome ~ t + y2024`, so the
     term is 2024 against the 2016-2020 line. Descriptive.
   - E. Votes: see below.
@@ -242,6 +245,9 @@ No number of this idea existed when the rules were written: the build
   needs a model to read platform text, which this cloud session could not
   do: it has no data access. It is an owner step for a later run
   (decision 0018: exploration-half texts only).
+- **The interval of the share** redraws towns of the year read. It does
+  not carry the sampling error of the marker frequencies (240 reference
+  documents), so it is somewhat too narrow.
 - **Light edits are missed** (Liang et al.): the share is of text
   substantially written by a model.
 - **Scanned platforms have no text**: 15% of the 2016 platforms, 9% in

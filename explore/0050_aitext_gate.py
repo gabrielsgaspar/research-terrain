@@ -51,6 +51,13 @@ MANIFESTS = REPO / "data" / "manifests" / "build"
 REFERENCE = REPO / "data" / "reference" / "ai_platform_reference.jsonl"
 
 GATE_YEARS = (2016, 2020)
+LENGTH_EDGES = (
+    6,
+    11,
+    21,
+    41,
+)  # chunk-count bins for the flag threshold: 3-5, 6-10, 11-20, 21-40, 41+
+MIN_BIN_DOCS = 200  # a bin with fewer base-year documents uses the all-lengths threshold
 MIN_CHUNKS = 3  # a platform needs this many chunks (300 tokens) to be scored
 MIN_TOWNS = 50  # a word must appear in this many towns' platforms of the base year
 THRESHOLD_Q = 0.99  # flags: above this quantile of the base year's document scores
@@ -166,7 +173,8 @@ class Corpus:
 
     def __init__(self, texts: list[str], towns: list[str], min_chunks: int) -> None:
         self.n_input = len(texts)
-        self.chunks: list[frozenset[str]] = []
+        # the distinct words of each chunk, as a tuple: far smaller in memory than a set
+        self.chunks: list[tuple[str, ...]] = []
         doc: list[int] = []
         self.towns: list[str] = []
         self.rows: list[int] = []  # the input row of each kept document
@@ -175,7 +183,7 @@ class Corpus:
             if len(sets) < min_chunks:
                 continue
             doc += [len(self.towns)] * len(sets)
-            self.chunks += sets
+            self.chunks += [tuple(c) for c in sets]
             self.towns.append(town)
             self.rows.append(i)
         self.doc = np.array(doc, dtype=np.int64)
@@ -194,7 +202,7 @@ class Corpus:
                 seen.setdefault(w, set()).add(town)
         return frozenset(w for w, t in seen.items() if len(t) >= min_towns)
 
-    def subset(self, keep: np.ndarray) -> tuple[list[frozenset[str]], Counter[str], int]:
+    def subset(self, keep: np.ndarray) -> tuple[list[tuple[str, ...]], Counter[str], int]:
         """Chunks of the documents where `keep` (per document) is true, with their counts."""
         chunks = [c for c, d in zip(self.chunks, self.doc, strict=True) if keep[d]]
         counts, n = aitext.chunk_counts(chunks)
@@ -239,6 +247,12 @@ def fold_a(town: str) -> bool:
 # --- The fitted measure
 
 
+def length_bins(corpus: Corpus) -> np.ndarray:
+    """Each document's length bin (by its number of chunks, edges `LENGTH_EDGES`)."""
+    n = np.bincount(corpus.doc, minlength=corpus.n_docs)
+    return np.searchsorted(np.array(LENGTH_EDGES), n, side="right")
+
+
 class Fit:
     """The scorer fitted with `base` as the human reference and `ref_train` as the model
     reference, and the flag threshold from the base year's documents."""
@@ -256,7 +270,14 @@ class Fit:
         self.scorer = aitext.Scorer(
             self.markers, base.counts, base.n_chunks, ref_train.counts, ref_train.n_chunks
         )
-        self.threshold = float(np.quantile(self.doc_scores(base), THRESHOLD_Q))
+        scores, bins = self.doc_scores(base), length_bins(base)
+        self.threshold = float(np.quantile(scores, THRESHOLD_Q))
+        # The mean of few chunks varies more than the mean of many, so one threshold would
+        # flag short platforms more often whoever wrote them: one threshold per length bin.
+        self.thresholds = np.full(len(LENGTH_EDGES) + 1, self.threshold)
+        for b in range(len(LENGTH_EDGES) + 1):
+            if int((bins == b).sum()) >= MIN_BIN_DOCS:
+                self.thresholds[b] = float(np.quantile(scores[bins == b], THRESHOLD_Q))
 
     def llr(self, corpus: Corpus) -> np.ndarray:
         return self.scorer.chunks(corpus.chunks)
@@ -265,7 +286,7 @@ class Fit:
         return aitext.doc_scores(self.llr(corpus), corpus.doc, corpus.n_docs)
 
     def flags(self, corpus: Corpus) -> np.ndarray:
-        return self.doc_scores(corpus) > self.threshold
+        return self.doc_scores(corpus) > self.thresholds[length_bins(corpus)]
 
     def read(self, corpus: Corpus) -> dict[str, float]:
         """alpha with its town-bootstrap interval, and the flagged share, of a corpus."""

@@ -162,5 +162,6 @@ def _vote(d: dict, turno: int, zone: str, votes: int, destination: str) -> dict:
 
 
 def municipalities_frame() -> pl.DataFrame:
-    rows = [(t, f"Vila {COMMON[i]}") for i, t in enumerate(TOWNS)] + [(OUTSIDE, "Fora")]
-    return pl.DataFrame(rows, schema=["cd_ibge", "name_ibge"], orient="row")
+    rows = [(t, f"Vila {COMMON[i]}", f"{i:05d}") for i, t in enumerate(TOWNS)]
+    rows.append((OUTSIDE, "Fora", f"{len(TOWNS):05d}"))
+    return pl.DataFrame(rows, schema=["cd_ibge", "name_ibge", "cd_tse"], orient="row")

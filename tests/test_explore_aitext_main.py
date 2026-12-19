@@ -146,3 +146,25 @@ def test_readings_and_small_helpers():
 def test_no_identifier_is_named_in_the_source():
     source = (REPO / "explore" / "0050_aitext_main.py").read_text(encoding="utf-8")
     assert "nr_cpf" not in source and "nm_candidato" not in source and "titulo" not in source
+
+
+def test_traits_keep_exploration_half_candidacies_only(tmp_path, monkeypatch):
+    store = stage(tmp_path, monkeypatch, 4)
+    half = main.exploration_municipalities(store, national=True)
+    codes = main.half_tse(store, PATHS["municipalities"], half)
+    assert len(codes) == len(world.TOWNS)
+    assert f"{len(world.TOWNS):05d}" not in codes  # the town in neither list
+
+
+def test_flag_threshold_is_set_by_length_bin():
+    rng = np.random.default_rng(5)
+    texts = [world.human_text(rng, int(n)) for n in rng.choice([350, 900, 2500], 900)]
+    base = main.gate.Corpus(texts, [f"t{i}" for i in range(len(texts))], main.gate.MIN_CHUNKS)
+    ref = main.gate.Corpus([world.model_text(rng, 800) for _ in range(60)], ["r"] * 60, 1)
+    fit = main.gate.Fit(base, ref, frozenset())
+    bins = main.gate.length_bins(base)
+    assert set(bins.tolist()) == {0, 1, 3}
+    flags = fit.flags(base)
+    for b in (0, 1, 3):  # no length bin holds more than its 1% of in-sample flags
+        assert flags[bins == b].mean() <= 0.02
+    assert len(set(fit.thresholds[[0, 1, 3]].tolist())) == 3

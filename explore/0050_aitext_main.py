@@ -118,6 +118,16 @@ def read_votes(store: Store, path: str, half: frozenset[str], year: int) -> pl.D
     ).with_columns((pl.col("votes") / pl.col("town_votes")).alias("vote_share"))
 
 
+def half_tse(store: Store, path: str, half: frozenset[str]) -> frozenset[str]:
+    """The electoral-court codes (five digits, as `sg_ue`) of the exploration-half towns."""
+    with tempfile.TemporaryDirectory() as tmp:
+        local = Path(tmp) / "municipalities.parquet"
+        store.download(path, local)
+        df = restrict(pl.read_parquet(local, columns=["cd_ibge", "cd_tse"]), half)
+    codes = df.filter(pl.col("cd_tse").is_not_null())["cd_tse"].cast(pl.Utf8).str.zfill(5)
+    return frozenset(codes.to_list())
+
+
 def read_names(store: Store, path: str, half: frozenset[str]) -> dict[str, str]:
     """Each exploration town's name as a string of tokens (`terrain.aitext.tokens`)."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -140,20 +150,28 @@ def name_mentions(text_tokens: list[str], name: str) -> int:
     return f" {' '.join(text_tokens)} ".count(f" {name} ")
 
 
-def similarity_to_other_towns(texts: list[str], towns: list[str]) -> np.ndarray:
-    """Each document's mean cosine similarity (TF-IDF of words) to every document of the
-    other towns given: x_i . (S - S_town(i)) / (N - N_town(i)), with rows of unit length."""
-    n = len(texts)
-    if n < 2:
-        return np.full(n, np.nan)
-    min_df = TFIDF_MIN_DF if n >= 10 * TFIDF_MIN_DF else 1
-    matrix = TfidfVectorizer(
+def fit_tfidf(texts: list[str]) -> TfidfVectorizer:
+    """The word list and weights of the similarity measure, fitted on one year's texts (the
+    base year) and used for every year, so the years are compared in one space."""
+    min_df = TFIDF_MIN_DF if len(texts) >= 10 * TFIDF_MIN_DF else 1
+    return TfidfVectorizer(
         tokenizer=aitext.tokens,
         lowercase=False,
         token_pattern=None,
         min_df=min_df,
         max_features=TFIDF_MAX_WORDS,
-    ).fit_transform(texts)
+    ).fit(texts)
+
+
+def similarity_to_other_towns(
+    texts: list[str], towns: list[str], tfidf: TfidfVectorizer | None = None
+) -> np.ndarray:
+    """Each document's mean cosine similarity (TF-IDF of words) to every document of the
+    other towns given: x_i . (S - S_town(i)) / (N - N_town(i)), with rows of unit length."""
+    n = len(texts)
+    if n < 2:
+        return np.full(n, np.nan)
+    matrix = (tfidf or fit_tfidf(texts)).transform(texts)
     codes, inv = np.unique(np.array(towns, dtype=object), return_inverse=True)
     total = np.asarray(matrix.sum(axis=0)).ravel()
     by_town = np.zeros((codes.size, matrix.shape[1]))
@@ -181,6 +199,7 @@ def document_table(
     the platform is too short to score), similarity to other towns' platforms of its year
     and mentions of its own town's name per 1,000 words."""
     frames = []
+    tfidf = fit_tfidf(docs[BASE]["text"].to_list()) if docs[BASE].height >= 2 else None
     for y in YEARS:
         d = docs[y]
         flag: list[bool | None] = [None] * d.height
@@ -195,7 +214,7 @@ def document_table(
             d.select("year", "cd_ibge", "sg_ue", "sq_candidato", "words", "headings", "bullets")
             .with_columns(
                 pl.Series("flag", flag, dtype=pl.Boolean),
-                pl.Series("sim", similarity_to_other_towns(texts, towns)),
+                pl.Series("sim", similarity_to_other_towns(texts, towns, tfidf)),
                 pl.Series("mentions", mentions, dtype=pl.Int64),
             )
             .filter(pl.col("words") > 0)
@@ -396,9 +415,18 @@ def votes_block(table: pl.DataFrame) -> dict[str, Any]:
         return _fit("vote_share ~ low + low_post | race", d, "low_post")
 
     reduced, placebo = rf((BASE, TARGET)), rf((PRE, BASE))
-    scored = table.filter((pl.col("year") == TARGET) & pl.col("flag").is_not_null())
-    first = _fit("f ~ low", scored.filter(pl.col("low").is_not_null()).with_columns(
-        pl.col("flag").cast(pl.Float64).alias("f")), "low")  # fmt: skip
+    # The first stage has the reduced form's shape: the change, 2020 to 2024, in the gap in
+    # flagged platforms between candidates with and without a degree, within the race.
+    first = _fit(
+        "f ~ low + low_post | race",
+        rows.filter(
+            pl.col("year").is_in([BASE, TARGET]) & pl.col("flag").is_not_null()
+        ).with_columns(
+            pl.col("flag").cast(pl.Float64).alias("f"),
+            (pl.col("low") * (pl.col("year") == TARGET).cast(pl.Float64)).alias("low_post"),
+        ),
+        "low_post",
+    )
     fs = first["b"]
     usable = math.isfinite(fs) and abs(fs) >= MIN_FIRST_STAGE
     implied = reduced["b"] / fs if usable else math.nan
@@ -510,7 +538,10 @@ def build_results(
 def run(store: Store, paths: dict[str, str]) -> tuple[str, dict[str, Any]]:
     half = exploration_municipalities(store, national=True)
     docs = {y: gate.read_docs(store, paths[f"docs_{y}"], half, y) for y in YEARS}
-    traits = gate.read_traits(store, paths["candidates"], YEARS, TRAITS)
+    # exploration-half candidacies only, before any count (the party-size rank counts them)
+    traits = gate.read_traits(store, paths["candidates"], YEARS, TRAITS).filter(
+        pl.col("sg_ue").is_in(sorted(half_tse(store, paths["municipalities"], half)))
+    )
     votes = pl.concat([read_votes(store, paths[f"votes_{y}"], half, y) for y in YEARS])
     names = read_names(store, paths["municipalities"], half)
     reference, banned = gate.load_reference()

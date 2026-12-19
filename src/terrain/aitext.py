@@ -22,9 +22,10 @@ from __future__ import annotations
 
 import math
 import re
+import sys
 import unicodedata
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from typing import Any
 
 import numpy as np
@@ -46,7 +47,8 @@ def tokens(text: str) -> list[str]:
     placeholder tokens (`DROP`) left out."""
     plain = unicodedata.normalize("NFKD", text.lower())
     plain = "".join(c for c in plain if not unicodedata.combining(c))
-    return [t for t in _TOKEN.findall(plain) if t not in DROP]
+    # interned: a corpus holds each distinct word once, not once per chunk
+    return [sys.intern(t) for t in _TOKEN.findall(plain) if t not in DROP]
 
 
 def chunk_sets(toks: Sequence[str], size: int = CHUNK) -> list[frozenset[str]]:
@@ -55,7 +57,7 @@ def chunk_sets(toks: Sequence[str], size: int = CHUNK) -> list[frozenset[str]]:
     return [frozenset(toks[i : i + size]) for i in range(0, len(toks) - size + 1, size)]
 
 
-def chunk_counts(chunks: Iterable[frozenset[str]]) -> tuple[Counter[str], int]:
+def chunk_counts(chunks: Iterable[Collection[str]]) -> tuple[Counter[str], int]:
     """Per word, the chunks that contain it; and the number of chunks."""
     counts: Counter[str] = Counter()
     n = 0
@@ -112,10 +114,10 @@ class Scorer:
         )
         self._base = float(np.log((1 - q) / (1 - p)).sum()) if self.vocab else 0.0
 
-    def chunk(self, words: frozenset[str]) -> float:
+    def chunk(self, words: Collection[str]) -> float:
         return self._base + sum(self._present[w] for w in words if w in self._present)
 
-    def chunks(self, chunks: Iterable[frozenset[str]]) -> np.ndarray:
+    def chunks(self, chunks: Iterable[Collection[str]]) -> np.ndarray:
         return np.array([self.chunk(c) for c in chunks], dtype=float)
 
 
@@ -221,7 +223,7 @@ def flat_counterfactual(base: Counter[str], n_base: int, words: Iterable[str]) -
     return {w: (base.get(w, 0) / n_base if n_base else 0.0) for w in words}
 
 
-def any_share(chunks: Iterable[frozenset[str]], words: frozenset[str] | set[str]) -> float:
+def any_share(chunks: Iterable[Collection[str]], words: frozenset[str] | set[str]) -> float:
     """Share of chunks that hold at least one of `words` (NaN with no chunk)."""
     n = hit = 0
     for c in chunks:
