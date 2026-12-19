@@ -1,0 +1,45 @@
+{
+  "dataset": "mides_mode_monthly",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/mides/mode_monthly/2026-12-19/",
+  "created_at": "2026-12-19T16:26:18.132874+00:00",
+  "code_commit": "be51302f60888fa4578d99c728064cae0989d8ce",
+  "sources": [
+    {
+      "fonte": "basedosdados",
+      "url": "https://basedosdados.org/dataset/d3874769-bcbd-4ece-a38a-157ba1021514",
+      "table": "basedosdados.world_wb_mides.empenho",
+      "query": "SELECT ano, mes, sigla_uf, id_municipio, modalidade_licitacao, COUNT(*) AS n_empenhos, SUM(CAST(valor_final AS FLOAT64)) AS sum_valor_final FROM `basedosdados.world_wb_mides.empenho` WHERE sigla_uf IN ('CE', 'MG', 'PB', 'PE', 'PR', 'RJ', 'RS', 'SC', 'SP') AND ano BETWEEN 2015 AND 2025 GROUP BY ano, mes, sigla_uf, id_municipio, modalidade_licitacao ORDER BY ano, mes, sigla_uf, id_municipio, modalidade_licitacao",
+      "location": "US",
+      "rows": 598646,
+      "total_bytes_processed": 8234589526,
+      "job_id": "job_WLy-qNaGXzChaEX7zHW5rPxJdXgy",
+      "rows_per_year": {
+        "2015": 75754,
+        "2016": 75920,
+        "2017": 74991,
+        "2018": 76508,
+        "2019": 76609,
+        "2020": 75974,
+        "2021": 72405,
+        "2022": 20584,
+        "2023": 19794,
+        "2024": 15083,
+        "2025": 15024
+      },
+      "dry_run_bytes": {
+        "main": 8234589526,
+        "count": 6490212126
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/mides/mode_monthly/2026-12-19/mides_mode_monthly.parquet",
+      "sha256": "e945a0b7b2fdfcc356c5e45cbf24f91aab5f30e5fa914e93e81c4a0cf1e95bff",
+      "bytes": 4468107
+    }
+  ],
+  "notes": "rows received: 598646\nrows written: 598513\ndry run main: 8.23 GB, count: 6.49 GB\nrows per ano: 2015=75754, 2016=75920, 2017=74991, 2018=76508, 2019=76609, 2020=75974, 2021=72405, 2022=20584, 2023=19794, 2024=15083, 2025=15024\nCE: rows=52480, labels=4, null_label=14544, blanked=0, null_value=0, bad_key=0\nMG: rows=112596, labels=0, null_label=112596, blanked=0, null_value=0, bad_key=0\nPB: rows=15156, labels=0, null_label=15156, blanked=0, null_value=0, bad_key=0\nPE: rows=18510, labels=0, null_label=18510, blanked=0, null_value=0, bad_key=0\nPR: rows=52632, labels=0, null_label=52632, blanked=0, null_value=0, bad_key=0\nRJ: rows=9527, labels=9, null_label=8834, blanked=0, null_value=0, bad_key=96\nRS: rows=36495, labels=0, null_label=36495, blanked=0, null_value=0, bad_key=0\nSC: rows=9365, labels=0, null_label=9365, blanked=0, null_value=0, bad_key=37\nSP: rows=291885, labels=11, null_label=84, blanked=0, null_value=0, bad_key=0\nbad_key without a state: 0"
+}

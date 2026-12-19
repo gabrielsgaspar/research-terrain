@@ -1,0 +1,456 @@
+{
+  "coverage": {
+    "chunks": {
+      "2016": 117243,
+      "2020": 182656
+    },
+    "docs_min": 6232,
+    "docs_scored": {
+      "2016": 6232,
+      "2020": 7394
+    },
+    "docs_text": {
+      "2016": 6712,
+      "2020": 7685
+    },
+    "towns": {
+      "2016": 2648,
+      "2020": 2712
+    }
+  },
+  "design": {
+    "bar": 0.1,
+    "chunk_tokens": 100,
+    "min_chunks": 3,
+    "min_towns": 50,
+    "mixture_limit": 0.05,
+    "placebo_limit": 0.05,
+    "recall_min": 0.8,
+    "seed": 20261219,
+    "threshold_quantile": 0.99,
+    "years_read": [
+      2016,
+      2020
+    ]
+  },
+  "estimates": {
+    "finite": true
+  },
+  "excess_placebo": {
+    "n_excess": 190,
+    "n_excess_gap": 30,
+    "n_words_tested": 11963,
+    "set_excess": 0.13849143611359238,
+    "set_share_counterfactual": 0.062064843384004004,
+    "set_share_target": 0.20055627949759638,
+    "set_size": 100,
+    "top": [
+      {
+        "gap": 0.0373,
+        "p": 0.71949,
+        "q": 0.6822,
+        "ratio": 1.05467,
+        "word": "que"
+      },
+      {
+        "gap": 0.03015,
+        "p": 0.3414,
+        "q": 0.31125,
+        "ratio": 1.09687,
+        "word": "por"
+      },
+      {
+        "gap": 0.0256,
+        "p": 0.16113,
+        "q": 0.13553,
+        "ratio": 1.18891,
+        "word": "pessoas"
+      },
+      {
+        "gap": 0.02552,
+        "p": 0.02552,
+        "q": 0.0,
+        "ratio": 9324.05105,
+        "word": "pandemia"
+      },
+      {
+        "gap": 0.02144,
+        "p": 0.42953,
+        "q": 0.40809,
+        "ratio": 1.05253,
+        "word": "uma"
+      },
+      {
+        "gap": 0.02085,
+        "p": 0.23359,
+        "q": 0.21274,
+        "ratio": 1.098,
+        "word": "gestao"
+      },
+      {
+        "gap": 0.01935,
+        "p": 0.11578,
+        "q": 0.09642,
+        "ratio": 1.20069,
+        "word": "tambem"
+      },
+      {
+        "gap": 0.01778,
+        "p": 0.27408,
+        "q": 0.25631,
+        "ratio": 1.06936,
+        "word": "mais"
+      },
+      {
+        "gap": 0.01751,
+        "p": 0.46159,
+        "q": 0.44409,
+        "ratio": 1.03943,
+        "word": "como"
+      },
+      {
+        "gap": 0.01637,
+        "p": 0.06374,
+        "q": 0.04737,
+        "ratio": 1.34559,
+        "word": "fomentar"
+      },
+      {
+        "gap": 0.01483,
+        "p": 0.15938,
+        "q": 0.14455,
+        "ratio": 1.1026,
+        "word": "bem"
+      },
+      {
+        "gap": 0.01476,
+        "p": 0.01477,
+        "q": 0.0,
+        "ratio": 5394.02953,
+        "word": "covid"
+      },
+      {
+        "gap": 0.01314,
+        "p": 0.06316,
+        "q": 0.05002,
+        "ratio": 1.26264,
+        "word": "fim"
+      },
+      {
+        "gap": 0.01233,
+        "p": 0.28202,
+        "q": 0.26969,
+        "ratio": 1.04571,
+        "word": "populacao"
+      },
+      {
+        "gap": 0.01209,
+        "p": 0.04287,
+        "q": 0.03077,
+        "ratio": 1.39299,
+        "word": "longo"
+      },
+      {
+        "gap": 0.01137,
+        "p": 0.09657,
+        "q": 0.08521,
+        "ratio": 1.13341,
+        "word": "tem"
+      },
+      {
+        "gap": 0.0113,
+        "p": 0.05304,
+        "q": 0.04174,
+        "ratio": 1.27064,
+        "word": "implementacao"
+      },
+      {
+        "gap": 0.01126,
+        "p": 0.20079,
+        "q": 0.18953,
+        "ratio": 1.05943,
+        "word": "nao"
+      },
+      {
+        "gap": 0.01122,
+        "p": 0.17995,
+        "q": 0.16873,
+        "ratio": 1.06652,
+        "word": "trabalho"
+      },
+      {
+        "gap": 0.01111,
+        "p": 0.0522,
+        "q": 0.04109,
+        "ratio": 1.2703,
+        "word": "atuacao"
+      },
+      {
+        "gap": 0.01095,
+        "p": 0.0987,
+        "q": 0.08776,
+        "ratio": 1.12474,
+        "word": "alem"
+      },
+      {
+        "gap": 0.01092,
+        "p": 0.03513,
+        "q": 0.02421,
+        "ratio": 1.45084,
+        "word": "objetivos"
+      },
+      {
+        "gap": 0.01077,
+        "p": 0.04674,
+        "q": 0.03598,
+        "ratio": 1.29928,
+        "word": "demandas"
+      },
+      {
+        "gap": 0.01075,
+        "p": 0.03912,
+        "q": 0.02838,
+        "ratio": 1.37868,
+        "word": "periodo"
+      },
+      {
+        "gap": 0.01063,
+        "p": 0.08346,
+        "q": 0.07282,
+        "ratio": 1.14603,
+        "word": "infraestrutura"
+      },
+      {
+        "gap": 0.01062,
+        "p": 0.14249,
+        "q": 0.13187,
+        "ratio": 1.0805,
+        "word": "nossa"
+      },
+      {
+        "gap": 0.01019,
+        "p": 0.09457,
+        "q": 0.08437,
+        "ratio": 1.12082,
+        "word": "assim"
+      },
+      {
+        "gap": 0.01017,
+        "p": 0.07609,
+        "q": 0.06592,
+        "ratio": 1.15429,
+        "word": "ainda"
+      },
+      {
+        "gap": 0.0101,
+        "p": 0.20792,
+        "q": 0.19782,
+        "ratio": 1.05103,
+        "word": "promover"
+      },
+      {
+        "gap": 0.01007,
+        "p": 0.13158,
+        "q": 0.12151,
+        "ratio": 1.08285,
+        "word": "nosso"
+      },
+      {
+        "gap": 0.00854,
+        "p": 0.01349,
+        "q": 0.00495,
+        "ratio": 2.72688,
+        "word": "comprometida"
+      },
+      {
+        "gap": 0.00704,
+        "p": 0.00927,
+        "q": 0.00223,
+        "ratio": 4.1636,
+        "word": "aplicativo"
+      },
+      {
+        "gap": 0.00651,
+        "p": 0.0114,
+        "q": 0.0049,
+        "ratio": 2.32933,
+        "word": "conteudo"
+      },
+      {
+        "gap": 0.006,
+        "p": 0.00872,
+        "q": 0.00271,
+        "ratio": 3.21343,
+        "word": "led"
+      },
+      {
+        "gap": 0.00558,
+        "p": 0.00766,
+        "q": 0.00209,
+        "ratio": 3.66788,
+        "word": "descarte"
+      },
+      {
+        "gap": 0.00542,
+        "p": 0.00555,
+        "q": 0.00013,
+        "ratio": 43.34821,
+        "word": "https"
+      },
+      {
+        "gap": 0.00539,
+        "p": 0.0088,
+        "q": 0.00341,
+        "ratio": 2.57875,
+        "word": "trajetoria"
+      },
+      {
+        "gap": 0.00532,
+        "p": 0.01049,
+        "q": 0.00517,
+        "ratio": 2.02944,
+        "word": "vulneraveis"
+      },
+      {
+        "gap": 0.0053,
+        "p": 0.00531,
+        "q": 0.0,
+        "ratio": 1938.01061,
+        "word": "coronavirus"
+      },
+      {
+        "gap": 0.00512,
+        "p": 0.00512,
+        "q": 0.0,
+        "ratio": 1872.01025,
+        "word": "mdb"
+      }
+    ]
+  },
+  "levelling": {
+    "gap_base": 0.2973301054823114,
+    "limit": 0.05946602109646229,
+    "mde": 0.07349760050254808,
+    "n_college_base": 4421,
+    "n_low_base": 3263,
+    "placebo": {
+      "b": -0.05615346540901038,
+      "mde": 0.07349760050254808,
+      "n_fit": 14362,
+      "n_rows": 14394,
+      "n_towns": 2774,
+      "p": 0.03231756102507964,
+      "se": 0.026234290510732002
+    },
+    "powered": 0,
+    "sd_base": 0.8957371452190952,
+    "smallest_effect": 0.07433252637057786
+  },
+  "placebo": {
+    "alpha": 0.004027245011638671,
+    "alpha_hi": 0.004444706631781836,
+    "alpha_lo": 0.0036325454504514,
+    "chunks": 182656,
+    "docs": 7394,
+    "flag_share": 0.02772518258047065,
+    "markers": 389
+  },
+  "reference": {
+    "docs": 240,
+    "docs_usable": 240,
+    "models": {
+      "fable": 60,
+      "haiku": 60,
+      "opus": 60,
+      "sonnet": 60
+    },
+    "prompt_words_banned": 242,
+    "test_chunks": 561,
+    "test_docs": 120,
+    "train_chunks": 643,
+    "train_docs": 120
+  },
+  "validation": {
+    "alpha_reference": 0.9149951256969178,
+    "backward": {
+      "alpha": 0.0017620616752875027,
+      "alpha_hi": 0.002133076658810952,
+      "alpha_lo": 0.0014466049520800775,
+      "chunks": 117243,
+      "docs": 6232,
+      "flag_share": 0.00689987163029525
+    },
+    "in_sample_flag_share": 0.010278604273735462,
+    "markers": 390,
+    "markers_shared_with_forward": 373,
+    "mixture": {
+      "a05": {
+        "error": 0.0007269250939725275,
+        "estimate": 0.05072692509397253,
+        "true": 0.05
+      },
+      "a10": {
+        "error": -0.005762591231467579,
+        "estimate": 0.09423740876853243,
+        "true": 0.1
+      },
+      "a25": {
+        "error": -0.022431082261485602,
+        "estimate": 0.2275689177385144,
+        "true": 0.25
+      }
+    },
+    "mixture_max_error": 0.022431082261485602,
+    "recall": 1.0,
+    "recall_forward": 1.0,
+    "recall_other_model": {
+      "fable": 1.0,
+      "haiku": 0.9833333333333333,
+      "opus": 1.0,
+      "sonnet": 1.0
+    },
+    "threshold": -4.874204882171405,
+    "top_markers": [
+      "abastecida",
+      "peco",
+      "telessaude",
+      "quadrimestre",
+      "nepotismo",
+      "painel",
+      "aprendi",
+      "completas",
+      "completar",
+      "chuvoso",
+      "publicar",
+      "divulgado",
+      "fortalecidos",
+      "pouca",
+      "acredito",
+      "insuficiente",
+      "sucessao",
+      "conectividade",
+      "travessias",
+      "whatsapp",
+      "faltam",
+      "patrolamento",
+      "enfrentam",
+      "cronograma",
+      "demora",
+      "ribeirinhas",
+      "trechos",
+      "estoque",
+      "telefone",
+      "trabalha",
+      "videomonitoramento",
+      "alagamento",
+      "tapa",
+      "poucas",
+      "produz",
+      "controladoria",
+      "transparentes",
+      "fila",
+      "claras",
+      "atualizado"
+    ]
+  }
+}
