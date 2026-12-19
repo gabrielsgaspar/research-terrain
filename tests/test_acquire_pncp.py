@@ -629,7 +629,7 @@ def test_the_catalog_entry_and_the_contract():
     assert "idea 0049" in e["notes"].lower() and "campaign 0047" in e["notes"]
     assert "delegation of 2026-12-03" in " ".join(e["notes"].split())
     cfg = pncp.settings(e)
-    assert cfg.base.startswith("https://pncp.gov.br/")
+    assert cfg.base.startswith("https://www.pncp.gov.br/")
     assert len(cfg.windows) == 16
     assert {w[0].year for w in cfg.windows} == {2023, 2024, 2025, 2026}
     assert {w[0].month for w in cfg.windows} == {3, 6, 9, 11}
@@ -640,7 +640,7 @@ def test_the_catalog_entry_and_the_contract():
     assert (cfg.max_calls, cfg.max_minutes) == (12000, 150.0)
     url = pncp.page_url(cfg, cfg.windows[0], 8, 3)
     assert url == (
-        "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20230301"
+        "https://www.pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20230301"
         "&dataFinal=20230307&codigoModalidadeContratacao=8&pagina=3&tamanhoPagina=50"
     )
     text = (REPO / e["contract"]).read_text(encoding="utf-8")
