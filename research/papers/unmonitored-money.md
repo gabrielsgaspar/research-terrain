@@ -7,7 +7,7 @@ Every number is copied from the record named next to it, a file on main
 that the worker opened. Everything below is from the exploration half:
 nothing is a finding, and nothing is confirmed. MDE means the minimum
 detectable effect at 80% power, 5% two-sided: 2.8 x SE (decision 0007).
-Legal dates and citations were not read in the legal texts; each is marked.
+Legal dates and citations were not read in the legal texts, except EC 105/2019 and LC 210/2024, which were read on Planalto on 2026-12-19 (section 2). Each other one is marked.
 
 Why this dossier exists. Gabriel asked on 2026-12-19: "aren't all these
 results trivial? Why would anyone in academia care?" That politicians send
@@ -37,19 +37,21 @@ measured for the same sender and the same recipient.
 
 ## 2. Institutions (short)
 
-No item here was verified in the legal text. The planner session's
-network blocked planalto.gov.br, stf.jus.br and gov.br; the source is the
-planner's web-search digest of 2026-12-19. Where a record on main states
-the same fact, it is named.
+EC 105/2019 and LC 210/2024 were checked against the Planalto text
+(www.planalto.gov.br, read 2026-12-19). Every other row is not verified in
+the legal text: the planner session's network blocked stf.jus.br, gov.br
+and tcu.gov.br, and the source is the planner's web-search digest of
+2026-12-19. Where a record on main states the same fact, it is named.
 
 | Date | Act | What it does | Check |
 | --- | --- | --- | --- |
-| 12 Dec 2019, in force 1 Jan 2020 | EC 105/2019, art. 166-A | Special transfers belong to the recipient on transfer, with no agreement. Banned uses: personnel and debt service. At least 70% to capital spending | Not verified in the legal text. The 70% rule is also in `research/papers/budget-power-incumbency.md`, section 1 |
+| 12 Dec 2019, in force 1 Jan 2020 | EC 105/2019, art. 166-A | Special transfers belong to the recipient on transfer, with no agreement. Banned uses: personnel and debt service. At least 70% to capital spending | Verified in the text (Planalto, read 2026-12-19). Date: the text is dated 12 Dec 2019 (DOU 13 Dec 2019); art. 3: "entra em vigor em 1º de janeiro do ano subsequente ao de sua publicação", so 1 Jan 2020. No agreement: art. 166-A, §2, I: "independentemente de celebração de convênio ou de instrumento congênere". Belongs to the town: §2, II: "pertencerão ao ente federado no ato da efetiva transferência financeira". Banned uses: §1, I and II: personnel and social charges, and "encargos referentes ao serviço da dívida". 70%: §5: "Pelo menos 70% ... deverão ser aplicadas em despesas de capital". The 70% rule is also in `research/papers/budget-power-incumbency.md`, section 1. Added by the text: §2, III, the money goes to "programações finalísticas" of the town's executive; art. 2, a floor of 60% of the special transfers paid in the first semester of 2020 |
 | 2023 | TCU Acórdão 518/2023 | Local audit courts audit the spending | Not verified in the legal text |
 | 17 Jan 2024 | IN TCU 93 | Management report by 30 June; a specific account | Not verified in the legal text |
 | 1 Aug 2024 | STF, ADI 7688 (injunction) | Prior work plan; exclusive account | Not verified in the legal text. Date and content also in `research/ideas/0016-strategic-vagueness.md`, "The rule", row 1 |
 | 14 Aug 2024 | STF, ADI 7697 | Execution suspended | Not verified in the legal text; not in a record on main |
-| 25 Nov 2024 | LC 210/2024 | Sets the rules in law; treats the 70% capital rule as binding per author | Not verified in the legal text. Date in `research/ideas/0016-strategic-vagueness.md`, row 6; the "per author" reading is the digest's only |
+| 25 Nov 2024 | LC 210/2024 | Sets the rules in law; treats the 70% capital rule as binding per author | Verified in the text (Planalto, read 2026-12-19), with corrections below. Date: "Brasília, 25 de novembro de 2024" (DOU 26 Nov 2024); art. 16: in force "na data de sua publicação". Per author: art. 10, XIX lists as a technical impediment to execution "inobservância da aplicação mínima obrigatória de 70% ... em despesas de capital nas transferências especiais, por autor". So the 70% is read per author, but the text states it as a ground that blocks execution, not as a new rule. Date also in `research/ideas/0016-strategic-vagueness.md`, row 6 |
+| 25 Nov 2024 | LC 210/2024, arts. 7 to 9 (what it asks of special transfers) | The author names the object; the town opens an account and reports; TCU can review | Verified in the text (Planalto, read 2026-12-19). Object: art. 7: the author "deverá informar o objeto e o valor da transferência no momento da indicação do ente beneficiado, com destinação preferencial para obras inacabadas de sua autoria". Corrected: the preference for unfinished works is "preferencial", not a ban on other uses, and it is limited to the author's own works. TCU: art. 7, sole paragraph: federal money sent by special transfer is "também sujeito[s] à apreciação do Tribunal de Contas da União, nos termos de seu regimento interno". Account: art. 8: the town must give in Transferegov.br "a agência bancária e a conta-corrente específica". Report: art. 8, sole paragraph: the town's executive tells its legislature, TCU and the state or municipal audit court, "no prazo de 30 (trinta) dias", the amount, the work plan and the schedule, with "ampla publicidade". Corrected: this is a report after receipt, not a plan approved before payment (the text names no approval). Also in art. 10, XV and XXV: no account, or no object named by the author, is a technical impediment. Priority: art. 9, special transfers to towns in calamity or emergency "terão prioridade para execução" |
 | 2 Dec 2024 | STF, ADPF 854 | Payments resume; a work plan is approved before new Pix; 60 days to fix older plans | Not verified in the legal text. Date and the 60 days in `research/ideas/0016-strategic-vagueness.md`, row 3 |
 | 24 Jan 2025 | Portaria Conjunta MGI/MF 2 | Sequence: plan, approval, then commitment and payment | Citation to verify. Idea 0016 (row 7) names a different act with the same number: Portaria Conjunta MPO/MF/MGI/SRI-PR nº 2 of 23 Apr 2025 |
 | 28 Jul 2025 | Portaria Conjunta MF/MGI 15 | The same sequence, restated | Citation to verify; not in a record on main |
@@ -306,12 +308,16 @@ of the text above, except where marked as the planner's.
 - R-READ and PR #1035: the rule is not on main; section 3 uses the
   planner's description.
 - Every legal date and number in section 2 not matched to idea 0016 or
-  the Paper 1 dossier: EC 105/2019's dates (12 Dec 2019, 1 Jan 2020) and
-  art. 166-A; TCU Acórdão 518/2023; IN TCU 93 of 17 Jan 2024 and its 30
+  the Paper 1 dossier: TCU Acórdão 518/2023; IN TCU 93 of 17 Jan 2024 and its 30
   June deadline; ADI 7697 of 14 Aug 2024; Portaria Conjunta MGI/MF 2 of
-  24 Jan 2025; Portaria Conjunta MF/MGI 15 of 28 Jul 2025; LC 210's "per
-  author" reading of the 70% rule.
+  24 Jan 2025; Portaria Conjunta MF/MGI 15 of 28 Jul 2025.
 - Lei 14.133, art. 176: 20,000 inhabitants and April 2027.
+- What the Planalto text of 2026-12-19 settles, and what it does not. EC
+  105 has no provision on oversight: §3 only lets the town sign technical
+  cooperation contracts "para fins de subsidiar o acompanhamento". LC 210
+  does not set an approval step before payment; the 30-day report is
+  after receipt. The 70% rule is per author only in art. 10, XIX, as a
+  ground of impediment.
 - Every citation in section 6.
 
 Where a record differs from the planner's brief:
