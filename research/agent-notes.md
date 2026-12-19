@@ -25,7 +25,6 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 
 ## Notes
 
-- [N001] (builder) After a failed pipeline run, read the log of that run for the cause before retrying, because four steps each failed several times in a row. From: campaign 0007, runs of s4, s5, s7 and s11 ending in failure. Added 2026-11-13.
 - [N002] (planner) For a repair task, restate the failing run's error and the files it touches so the plan is never "Needs clarification". From: campaign 0007, s5 repair answered 'Needs clarification - no plan yet'. Added 2026-11-13.
 - [N003] (design) Put the build that a long chain needs early, because one pipeline step waited 11.8 hours after both repairs were used. From: campaign 0007, s11 blocked for 11.8 hours. Added 2026-11-13.
 - [N004] (planner) List each open question in the issue and your answer to it in the first plan, so the plan is never "Needs clarification". From: campaign 0008, s9 planner asked for clarification (16.8 hours). Added 2026-11-14.
@@ -55,6 +54,7 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 - [N033] (design) Before filing a timing idea, read the sign of the earlier month-by-month jump on the same rows in its record, so a jump that is already negative is found without a run. From: campaign 0042, the campaign end on the against-the-idea rule. Added 2026-12-08.
 - [N034] (builder) Before the first commit of a gate script, test that it reads only the columns the issue allows and writes every key the campaign's rules read, then run ruff and pytest. From: campaign 0044, s1 had 1 fix round. Added 2026-12-08.
 - [N035] (builder) Before the first commit of a main-run script, write one test per reported line the issue lists and one for the printed reading, then run ruff and pytest. From: campaign 0044, s3 had 1 fix round. Added 2026-12-08.
+- [N036] (builder) Before the first commit of a gate script, test each key the campaign's rules read and each reported line the issue lists, then run ruff and pytest, so no fix round is needed. From: campaign 0045, s1 fix round. Added 2026-12-18.
 
 ## Scoreboard
 
@@ -93,3 +93,4 @@ stops. "n/a" marks a number the campaign's ledger and report cannot show
 | 0042 | 4 | 0 | 0 | 0 | 2.4 | 1 | 0 | 0 |
 | 0043 | 4 | 0 | 0 | 0 | 2.3 | 0 | 0 | 0 |
 | 0044 | 4 | 0 | 2 | 0 | 3.8 | 2 | 0 | 0 |
+| 0045 | 4 | 0 | 1 | 0 | 2.9 | 1 | 0 | 0 |
