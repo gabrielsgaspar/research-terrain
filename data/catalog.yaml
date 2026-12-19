@@ -1748,6 +1748,32 @@ datasets:
       record pull request, then run the acquires.
     dry_run_of: [mides_shows, mides_commitment_counts]
 
+  - name: mides_mode_monthly
+    source: "World Bank, MiDES municipal commitments, via Base dos Dados: basedosdados.world_wb_mides.empenho; counted and summed per municipality, month and procurement-mode label in BigQuery"
+    licence: "Base dos Dados lists no licence for the table; MiDES is published by the World Bank. Only counts and sums are stored."
+    gcs: data/raw/mides/mode_monthly/
+    contract: data/contracts/mides_mode_monthly.md
+    status: planned
+    notes: >
+      Idea 0049, campaign 0047. Acquired by src/terrain/mides_modes.py, which
+      dry-runs both queries first. Commitments of nine states, 2015-2025,
+      counted and summed per year, month, state, municipality and
+      modalidade_licitacao (the procurement-mode label).
+    bigquery:
+      endpoint: https://bigquery.googleapis.com/bigquery/v2/
+      scope: https://www.googleapis.com/auth/bigquery
+      page: https://basedosdados.org/dataset/d3874769-bcbd-4ece-a38a-157ba1021514
+      table: basedosdados.world_wb_mides.empenho
+      location: US
+      maximum_bytes_billed: 60000000000
+      states: [CE, MG, PB, PE, PR, RJ, RS, SC, SP]
+      years: [2015, 2025]
+      aggregate:
+        group_by: [ano, mes, sigla_uf, id_municipio, modalidade_licitacao]
+        count: n_empenhos
+        sums: [valor_final]
+      min_rows: 300000
+
   - name: tesouro_transfers_2007
     source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
     licence: "Open Data Commons ODbL (as the CKAN dataset states)"
