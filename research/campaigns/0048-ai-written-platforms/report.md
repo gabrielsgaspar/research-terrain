@@ -7,7 +7,7 @@ Decisions for you: 2 decisions, each with the agent's recommendation first.
 
 ## Summary
 
-Campaign 0048 ran one build, a gate and a main run on the platforms of 2016, 2020 and 2024, exploration half only (`research/ideas/0050-ai-written-platforms.md`, decision 0010 in `research/decisions/0010-campaigns.md`). The gate (`research/explore-runs/0050/50516518214.md`) passed all seven of its rules: the placebo share alpha was 0.004 and recall on the held-out reference was 1.000. The main run (`research/explore-runs/0050/50519013484.md`) gave a 2024 alpha of 0.006 with upper end 0.006822056805010993, below the bar of 0.1, so the idea's kill rule k1 was met and the step was killed. All 3 steps finished, in 1.2 hours.
+Campaign 0048 ran one build, a gate and a main run on the platforms of 2016, 2020 and 2024, exploration half only (`research/ideas/0050-ai-written-platforms.md`, decision 0010 in `research/decisions/0010-campaigns.md`). The gate (`research/explore-runs/0050/50516518214.md`) passed all seven of its rules: the placebo share alpha was 0.004 and recall on the held-out reference was 1.000. The main run (`research/explore-runs/0050/50519013484.md`) gave a 2024 alpha of 0.006 with upper end 0.006822056805010993, below the bar of 0.1, so step s3's rule k1 (the idea's k7) was met and the step was killed. All 3 steps finished, in 1.2 hours.
 
 ## What ran
 
