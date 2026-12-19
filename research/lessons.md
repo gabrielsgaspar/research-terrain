@@ -16,6 +16,24 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-19: Do deputies who lost re-election stop paying their base towns in the year after the vote: b is -0.0303, the interval excludes the band (idea 0047, issue #1032)
+- Tried: campaign 0046 ran a gate (`research/explore-runs/0047/50476263114.md`)
+  and a main run (`research/explore-runs/0047/50509015815.md`) on the
+  exploration half: whether a deputy who lost at t1 was less likely to pay a
+  base town in t0 + 5 than one who won, t0 = 2014 and 2018; 736 deputy-terms
+  (273 lost), 2770 towns.
+- Result: the gate survived (placebo MDE 0.031 against the bar 0.0339; no
+  validity fail). The main run survived: b -0.0303, 95% interval -0.0531 to
+  -0.00748, p 0.00923, MDE 0.0326 against 0.0424; the interval is not inside
+  the band. The 2014-only line is +0.00727 (p 0.619); the Pix line (2018) is
+  -0.0681.
+- Why: the drop comes from the 2018 term. A re-elected deputy with no base
+  town at t1 is read as lost, which pulls b toward zero. Lost pull in the
+  ministries after the vote competes with the towns chosen when writing.
+- Implication: the idea is recommended `promising`, as a line for a
+  confirmation-half registration. Nothing here is a finding: the reported
+  lines are not tested.
+
 ## 2026-12-18: Do allied towns get more of the deputy's Pix before the mayor's re-run: the late-window jump is 0.386 log points, above the smallest effect worth knowing (idea 0043, issue #1011)
 - Tried: campaign 0045 ran a gate (`research/explore-runs/0043/48078892555.md`)
   and a main run (`research/explore-runs/0043/48094828505.md`) on the

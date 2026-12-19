@@ -1,7 +1,7 @@
 ---
 id: "0046"
 title: "Lame-duck money: do federal deputies who lost re-election stop paying their base towns in the year after the vote, 2014 and 2018 terms?"
-status: active  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; regular slot
+status: done  # set by the planner on 2026-12-08; decided under Gabriel's delegation of 2026-12-07; regular slot
 idea: "0047"
 owner: gabrielsgaspar
 created: 2026-12-08

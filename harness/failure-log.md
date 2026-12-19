@@ -180,3 +180,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-18: campaign 0045 (Do allied towns get more of the deputy's Pix before the mayor's re-run? The close-race jump in January 2023 to September 2024 Pix, cycle B (post hoc))
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-19: campaign 0046 (Lame-duck money: do federal deputies who lost re-election stop paying their base towns in the year after the vote, 2014 and 2018 terms?)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
