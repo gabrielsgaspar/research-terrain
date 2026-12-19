@@ -1,0 +1,140 @@
+{
+  "baseline": {
+    "b_post": 0.14325364730867104,
+    "b_pre": -0.07264442472839946,
+    "by_period": {
+      "post": {
+        "races": 1376,
+        "rows": 2752
+      },
+      "pre": {
+        "races": 4564,
+        "rows": 9128
+      }
+    },
+    "diff": {
+      "b": 0.2158980720370705,
+      "ci_high": 0.2992427590186494,
+      "ci_low": 0.13255338505549163,
+      "p_cluster": 3.8297532673395743e-07,
+      "ri_p": 0.0004997501249375312,
+      "se": 0.042522799480397395
+    },
+    "n_null_y": 4,
+    "n_races": 5940,
+    "n_units": 11880,
+    "reading": "reversal holds"
+  },
+  "counts": {
+    "false_baseline_true_own": 0,
+    "false_both": 967,
+    "federation_races_2020_h": 1024,
+    "federation_rows_2020_h": 1299,
+    "flipped": 51,
+    "no_winner_or_party_2024": 0,
+    "null_y": 3,
+    "share_flipped": 0.03935185185185185,
+    "towns_with_two_winners": 0,
+    "towns_with_winner": 2779,
+    "true_baseline": 329,
+    "true_baseline_false_own": 51,
+    "true_both": 278,
+    "true_own_party": 278,
+    "winners_without_party": 0
+  },
+  "design": {
+    "draws": 2000,
+    "h": 0.135,
+    "kernel": "triangular",
+    "seed": 20261122
+  },
+  "drop_races": {
+    "b_post": 0.16310682476385802,
+    "b_pre": -0.07264442472839946,
+    "by_period": {
+      "post": {
+        "races": 354,
+        "rows": 708
+      },
+      "pre": {
+        "races": 4564,
+        "rows": 9128
+      }
+    },
+    "diff": {
+      "b": 0.23575124949225748,
+      "ci_high": 0.38128800405088437,
+      "ci_low": 0.09021449493363057,
+      "p_cluster": 0.0014986044059814344,
+      "ri_p": 0.001999000499750125,
+      "se": 0.07425344620338108
+    },
+    "n_null_y": 0,
+    "n_races": 4918,
+    "n_units": 9836,
+    "reading": "reversal holds"
+  },
+  "drop_rows": {
+    "b_post": 0.14463784663713286,
+    "b_pre": -0.07264442472839946,
+    "by_period": {
+      "post": {
+        "races": 1102,
+        "rows": 1456
+      },
+      "pre": {
+        "races": 4564,
+        "rows": 9128
+      }
+    },
+    "diff": {
+      "b": 0.21728227136553233,
+      "ci_high": 0.3220009766991065,
+      "ci_low": 0.11256356603195816,
+      "p_cluster": 4.765682696349167e-05,
+      "ri_p": 0.0004997501249375312,
+      "se": 0.05342791088447661
+    },
+    "n_null_y": 1,
+    "n_races": 5666,
+    "n_units": 10584,
+    "reading": "reversal holds"
+  },
+  "estimates": {
+    "finite": true
+  },
+  "own_party": {
+    "b_post": 0.14252542998519752,
+    "b_pre": -0.07264442472839946,
+    "by_period": {
+      "post": {
+        "races": 1376,
+        "rows": 2752
+      },
+      "pre": {
+        "races": 4564,
+        "rows": 9128
+      }
+    },
+    "diff": {
+      "b": 0.21516985471359698,
+      "ci_high": 0.2973348470733266,
+      "ci_low": 0.13300486235386738,
+      "p_cluster": 2.855289024699506e-07,
+      "ri_p": 0.0004997501249375312,
+      "se": 0.041920914469249795
+    },
+    "n_null_y": 4,
+    "n_races": 5940,
+    "n_units": 11880,
+    "reading": "reversal holds",
+    "share_flipped": 0.03935185185185185
+  },
+  "record": {
+    "abs_diff": 8.326672684688674e-16,
+    "b": 0.21589807203706968,
+    "b_post": 0.14325364730867043,
+    "b_pre": -0.07264442472839923,
+    "reproduced": true
+  }
+}
