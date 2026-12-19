@@ -319,6 +319,22 @@ datasets:
       per year); every other row only in sealed (pinned in
       tests/test_split.py). Built by src/terrain/builds/culture_war_races.py.
 
+  - name: platform_docs
+    source: built from tse_platforms (2016, 2020, 2024), tse_candidates and municipalities; exploration half only
+    licence: as its sources (TSE open data, IBGE)
+    derived: data/derived/platform_docs/
+    contract: data/contracts/platform_docs.md
+    status: planned
+    notes: >
+      Idea 0050. One row per exploration-half mayoral candidacy (cd_cargo 11,
+      ordinary election) of 2016, 2020 and 2024 with its platform's status
+      (text, no_text, unreadable, no_pdf) and, for a platform with
+      extractable text, its segments (the platform_segments rules, ID-shaped
+      digits and e-mails masked) joined into one text, with counts of
+      segments, words, headings and bullets. Exploration-half rows only, in
+      derived; the build writes nothing about any other municipality and has
+      no sealed folder. Built by src/terrain/builds/platform_docs.py.
+
   - name: polling_stations_geocoded
     source: https://github.com/fdhidalgo/geocode_br_polling_stations (release v0.16)
     licence: check the repository licence
@@ -1747,6 +1763,73 @@ datasets:
       and a manifest whose notes give the bytes in GB. Run it, read the
       record pull request, then run the acquires.
     dry_run_of: [mides_shows, mides_commitment_counts]
+
+  - name: mides_mode_monthly
+    source: "World Bank, MiDES municipal commitments, via Base dos Dados: basedosdados.world_wb_mides.empenho; counted and summed per municipality, month and procurement-mode label in BigQuery"
+    licence: "Base dos Dados lists no licence for the table; MiDES is published by the World Bank. Only counts and sums are stored."
+    gcs: data/raw/mides/mode_monthly/
+    contract: data/contracts/mides_mode_monthly.md
+    status: planned
+    notes: >
+      Idea 0049, campaign 0047. Acquired by src/terrain/mides_modes.py, which
+      dry-runs both queries first. Commitments of nine states, 2015-2025,
+      counted and summed per year, month, state, municipality and
+      modalidade_licitacao (the procurement-mode label).
+    bigquery:
+      endpoint: https://bigquery.googleapis.com/bigquery/v2/
+      scope: https://www.googleapis.com/auth/bigquery
+      page: https://basedosdados.org/dataset/d3874769-bcbd-4ece-a38a-157ba1021514
+      table: basedosdados.world_wb_mides.empenho
+      location: US
+      maximum_bytes_billed: 60000000000
+      states: [CE, MG, PB, PE, PR, RJ, RS, SC, SP]
+      years: [2015, 2025]
+      aggregate:
+        group_by: [ano, mes, sigla_uf, id_municipio, modalidade_licitacao]
+        count: n_empenhos
+        sums: [valor_final]
+      min_rows: 300000
+
+  - name: pncp_probe
+    source: "Portal Nacional de Contratações Públicas (PNCP), API de consultas (https://pncp.gov.br/api/consulta; Swagger at https://pncp.gov.br/api/consulta/swagger-ui/index.html; 'Manual PNCP API Consultas' v1.0 on gov.br/pncp), GET /v1/contratacoes/publicacao; no login. Counted and summed per sample week, place and modality"
+    licence: "No licence found for PNCP's data (web search of 2026-12-19; gov.br and pncp.gov.br could not be opened from the machine that wrote this). PNCP's questions-and-answers page says the portal adopts the open data format under Lei 12.527/2011 (access to information). Only counts and sums are stored."
+    gcs: data/raw/pncp/probe/
+    contract: data/contracts/pncp_probe.md
+    status: planned
+    notes: >
+      Idea 0049, campaign 0047. A probe, decided by the planner under
+      Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07):
+      MiDES carries the procurement-mode label for no state from 2022 on
+      (manifest of mides_mode_monthly), and PNCP is the only national source of
+      municipal procurement with the mode, from 2023 on. Before any design,
+      counts: how many municipalities publish there, by year and by mode.
+      Acquired by src/terrain/pncp.py. Procurements published in the first 7
+      days of March, June, September and November of 2023 to 2026 (16
+      windows, read in the order listed: one window of every year before the
+      next month), every modality code listed, every page. Stored: one
+      gzipped JSON-lines file, one row per window, esfera, IBGE code of the
+      buying unit, state, modality and price-registration flag, with a count
+      and two sums. No CNPJ, no name of a body or a person, no object text, no
+      control number. Not split by sample half (raw). The API could not be
+      called before the first run: every API fact is unverified, see the
+      contract. Expected: about 9,000 calls, well under 0.1 GB.
+    pncp:
+      base: https://pncp.gov.br/api/consulta
+      endpoint: v1/contratacoes/publicacao
+      # window starts, read in this order; each window is window_days long
+      windows: ["2023-03-01", "2024-03-01", "2025-03-01", "2026-03-01",
+                "2023-06-01", "2024-06-01", "2025-06-01", "2026-06-01",
+                "2023-09-01", "2024-09-01", "2025-09-01", "2026-09-01",
+                "2023-11-01", "2024-11-01", "2025-11-01", "2026-11-01"]
+      window_days: 7
+      modalities: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+      page_size: 50     # believed to be the API's largest page
+      workers: 2        # calls at a time (never more than 2)
+      gap: 0.5          # seconds between the starts of two calls, across threads
+      tries: 5          # per call, for errors other than HTTP 429
+      tries_429: 6      # per call, for HTTP 429 (each holds every thread)
+      max_calls: 12000  # every try counts; at the cap the probe stops and writes what it has
+      max_minutes: 150  # the same for run time (the workflow stops a job at 180)
 
   - name: tesouro_transfers_2007
     source: "Tesouro Transparente (CKAN), Transferências Constitucionais para Municípios (dataset af4e7c47-2132-4d9a-bd7c-34e28a210b03)"
@@ -3280,3 +3363,21 @@ datasets:
       the round-1 sections of the same years, with their place, registered
       voters and, where the TSE records it, the place they were moved from.
       Built by src/terrain/builds/flood_places.py.
+
+  - name: pix_landing_panel
+    source: built from mides_mode_monthly, cgu_amendments, municipalities, ibge_population_annual and the two exploration lists, exploration half only
+    licence: "as its sources: CGU open data, IBGE, and MiDES (World Bank) via Base dos Dados, which lists no licence; only counts and estimates are published"
+    derived: data/derived/pix_landing_panel/
+    status: planned
+    contract: data/contracts/pix_landing_panel.md
+    notes: >
+      Idea 0049, campaign 0047 (step s3 of the campaign, run as s4).
+      Exploration half only (both exploration lists, the nine states are
+      outside the Legal Amazon): no sealed line; an owner build adds the
+      confirmation half later. Writes no name, CPF, CNPJ, author or recipient
+      code. payments.parquet: per town and month 2015-01 to 2026-06, the
+      individual-amendment reais paid to the town government, Pix and tied
+      apart. commitments.parquet: per reporting town-month 2015-2025, the
+      reais committed by procurement-mode class (waiver, competitive, other).
+      towns.parquet (2015-2019 waiver mix), labels.parquet (counts only) and
+      state_year.parquet. Built by src/terrain/builds/pix_landing_panel.py.
