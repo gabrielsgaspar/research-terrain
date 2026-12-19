@@ -2,9 +2,14 @@
 
 Idea 0052 (`research/ideas/0052-audit-memory.md`, "Power (R-POWER)" and "The gate"), candidate C4
 of `research/papers/idea-candidates-2026-12-19.md`. Decisions 0001, 0007 and 0011: the national
-exploration half only, every frame with a `cd_ibge` restricted right after it has one. Data
-contracts: `data/contracts/cgu_amendments.md`, `data/contracts/municipalities.md`; the payment
-rules are those of `data/contracts/pix_landing_panel.md` ("Payments"), imported, not copied.
+exploration half only, every frame with a `cd_ibge` restricted right after it is read. Data
+contracts: `data/contracts/town_individual_amendments.md` (the payment rules, applied by that
+build), `data/contracts/municipalities.md` and, for the 2019 population only,
+`data/contracts/function_spending_panel.md`.
+
+Only files under `data/derived/` are read: no exploration account can read `data/raw/`
+(decision 0011), so the CGU payments come from the build `town_individual_amendments`, which
+writes exploration-half towns only. The frames are restricted here again all the same.
 
 For every exploration-half town it sums the individual-amendment reais paid to the town
 government in 2020-2024, Pix (transferências especiais) and the rest apart, and takes the town's
@@ -29,8 +34,6 @@ from typing import Any
 import numpy as np
 import polars as pl
 
-from terrain.builds import amendments_panel as ap
-from terrain.builds import pix_landing_panel as landing
 from terrain.explore import exploration_municipalities, restrict, write_results
 from terrain.power import se_diff_means, z_multiplier
 from terrain.storage import GCSStore, Store
@@ -40,7 +43,8 @@ MANIFESTS = REPO / "data" / "manifests"
 
 Z = z_multiplier()  # 2.8016 (decision 0007)
 WINDOW = (202001, 202412)  # payment months: Pix exists from January 2020 (EC 105/2019)
-YEARS = range(2020, 2025)
+YEARS = range(2020, 2025)  # the same window, in the payment years of the derived table
+DERIVED = "data/derived/"  # the only root this script may read
 # Assumptions of the screen (candidate C4, "Counts"), not counts: exploration-half towns ever
 # drawn in CGU's draws 1-40 and towns eligible in every draw and never drawn. Part 1 of the
 # gate replaces them once the list of drawn towns is acquired.
@@ -61,31 +65,37 @@ POP_CLASSES = (
 POP_TOP, POP_UNKNOWN = "above_500k", "unknown"
 PERCENTILES = (10, 25, 50, 75, 90)
 
-MUNI_COLUMNS = ["cd_ibge", "uf", "name_ibge"]
-POPULATION_COLUMNS = ["ano", "id_municipio", "populacao"]
+MUNI_COLUMNS = ["cd_ibge", "uf"]
+POPULATION_COLUMNS = ["cd_ibge", "year", "population"]
+KINDS = ("gov_pix", "gov_other", "all_pix", "all_other")
+PANEL_COLUMNS = ["cd_ibge", "year", *KINDS, *(f"n_{k}" for k in KINDS)]
 SCOPES = ("gov", "all")  # recipients: the town government only (primary), or every recipient
 
 
 # --- Town sums and shares
 
 
-def town_sums(located: pl.DataFrame, towns: pl.DataFrame, scope: str) -> pl.DataFrame:
+def in_window(panel: pl.DataFrame) -> pl.DataFrame:
+    return panel.filter(pl.col("year").is_between(YEARS[0], YEARS[-1]))
+
+
+def town_sums(panel: pl.DataFrame, towns: pl.DataFrame, scope: str) -> pl.DataFrame:
     """One row per town of `towns`: `pix`, `other`, `total` (reais, 2020-2024) and `share`.
 
-    `located` holds the individual-amendment payment rows of exploration-half towns
-    (`cd_ibge`, `ym`, `pix`, `value`, `gov`). Scope "gov" keeps the rows paid to the town
-    government; "all" keeps every recipient located in the town. Refunds (negative rows) are
-    summed with the rest; a town sum below 0 is set to 0 (`pix_floored`, `other_floored`).
-    `share` is null where the town has no money (`total` = 0).
+    `panel` holds the town x year rows of `town_individual_amendments` for exploration-half
+    towns (`PANEL_COLUMNS`). Scope "gov" takes the reais paid to the town government; "all"
+    those paid to every recipient located in the town. Refunds are already summed with the
+    rest in the table, unfloored; a town sum below 0 is set to 0 (`pix_floored`,
+    `other_floored`). `share` is null where the town has no money (`total` = 0).
     """
-    rows = located.filter(pl.col("ym").is_between(*WINDOW))
-    if scope == "gov":
-        rows = rows.filter(pl.col("gov"))
-    value, is_pix = pl.col("value"), pl.col("pix")
-    sums = rows.group_by("cd_ibge").agg(
-        value.filter(is_pix).sum().alias("pix_raw"),
-        value.filter(~is_pix).sum().alias("other_raw"),
-        pl.len().alias("n_pay"),
+    sums = (
+        in_window(panel)
+        .group_by("cd_ibge")
+        .agg(
+            pl.col(f"{scope}_pix").sum().alias("pix_raw"),
+            pl.col(f"{scope}_other").sum().alias("other_raw"),
+            (pl.col(f"n_{scope}_pix") + pl.col(f"n_{scope}_other")).sum().alias("n_pay"),
+        )
     )
     table = (
         towns.join(sums, on="cd_ibge", how="left")
@@ -190,18 +200,18 @@ def sd_within(table: pl.DataFrame, cells: list[str]) -> float | None:
     return math.sqrt(float(dev) / (n - k))
 
 
-def by_year_block(located: pl.DataFrame) -> dict[str, Any]:
-    """Reported only, town-government rows: per payment year, the towns paid and the pooled Pix
-    share of the year's reais (rows summed as they are, refunds included)."""
-    rows = located.filter(pl.col("gov") & pl.col("ym").is_between(*WINDOW))
-    rows = rows.with_columns((pl.col("ym") // 100).alias("year"))
+def by_year_block(panel: pl.DataFrame) -> dict[str, Any]:
+    """Reported only, town-government rows: per payment year, the towns paid (with at least
+    one payment row) and the pooled Pix share of the year's reais (sums as they are, refunds
+    included)."""
     out: dict[str, Any] = {}
     for year in YEARS:
-        part = rows.filter(pl.col("year") == year)
-        pix = float(part.filter(pl.col("pix"))["value"].sum())
-        total = float(part["value"].sum())
+        part = panel.filter(pl.col("year") == year)
+        pix = float(part["gov_pix"].sum())
+        total = pix + float(part["gov_other"].sum())
+        paid = part.filter(pl.col("n_gov_pix") + pl.col("n_gov_other") > 0)
         out[str(year)] = {
-            "towns_paid": int(part["cd_ibge"].n_unique()),
+            "towns_paid": int(paid["cd_ibge"].n_unique()),
             "pooled_share": pix / total if total > 0 else None,
         }
     return out
@@ -263,23 +273,25 @@ def _clean(value: Any) -> Any:
 
 
 def build_results(
-    located: pl.DataFrame,
+    panel: pl.DataFrame,
     towns: pl.DataFrame,
     population: pl.DataFrame | None,
     population_error: str | None = None,
 ) -> dict[str, Any]:
     """Everything the gate reports, from frames already restricted to the exploration half.
 
-    `located`: payment rows (`cd_ibge`, `ym`, `pix`, `value`, `gov`). `towns`: `cd_ibge`, `uf`.
-    `population`: `cd_ibge`, `population` of `POP_YEAR`, or None.
+    `panel`: town x year rows (`PANEL_COLUMNS`). `towns`: `cd_ibge`, `uf`. `population`:
+    `cd_ibge`, `population` of `POP_YEAR`, or None.
     """
-    tables = {scope: town_sums(located, towns, scope) for scope in SCOPES}
+    tables = {scope: town_sums(panel, towns, scope) for scope in SCOPES}
     gov = scope_block(tables["gov"])
     classed = with_class(tables["gov"], population)
     power = power_block(gov)
     power["sd_within_state"] = sd_within(classed, ["uf"])
     power["sd_within_state_class"] = sd_within(classed, ["uf", "pop_class"])
-    window = located.filter(pl.col("ym").is_between(*WINDOW))
+    window = in_window(panel)
+    rows_all = int(window.select(pl.sum_horizontal("n_all_pix", "n_all_other").sum()).item() or 0)
+    rows_gov = int(window.select(pl.sum_horizontal("n_gov_pix", "n_gov_other").sum()).item() or 0)
     coverage = {
         "towns": gov["towns"],
         "towns_with_money": gov["towns_with_money"],
@@ -287,7 +299,7 @@ def build_results(
         "towns_pix_any": gov["towns_pix_any"],
         "towns_other_any": gov["towns_other_any"],
         "payment_rows": gov["payment_rows"],
-        "payment_rows_not_gov": int(window.filter(~pl.col("gov")).height),
+        "payment_rows_not_gov": rows_all - rows_gov,
         "pix_floored": gov["pix_floored"],
         "other_floored": gov["other_floored"],
     }
@@ -307,13 +319,15 @@ def build_results(
                 "recipients": "town government",
                 "amendments": "individual, every author",
                 "population_year": POP_YEAR,
+                "payments_from": "town_individual_amendments",
+                "population_from": "function_spending_panel",
                 "counts_are_assumptions": True,
             },
             "coverage": coverage,
             "share": {**{k: gov[k] for k in share_keys}, "pooled_share": gov["pooled_share"]},
             "share_all_recipients": scope_block(tables["all"]),
             "by_population_class": by_class_block(classed),
-            "by_year": by_year_block(located),
+            "by_year": by_year_block(panel),
             "power": power,
             "population_error": population_error,
             "estimates": {"finite": finite(numbers)},
@@ -324,64 +338,69 @@ def build_results(
 # --- Reading
 
 
-def read_towns(path: Path, half: frozenset[str]) -> tuple[pl.DataFrame, pl.DataFrame]:
-    """(every municipality, for matching recipient names; the exploration-half towns)."""
+def read_towns(path: Path, half: frozenset[str]) -> pl.DataFrame:
+    """The exploration-half towns (`cd_ibge`, `uf`)."""
     munis = pl.read_parquet(path, columns=MUNI_COLUMNS).with_columns(
         pl.col("cd_ibge").cast(pl.Utf8), pl.col("uf").cast(pl.Utf8)
     )
-    towns = restrict(munis.select("cd_ibge", "uf"), half).sort("cd_ibge")
-    return munis, towns
+    return restrict(munis, half).sort("cd_ibge")
 
 
-def read_located(zip_path: Path, munis: pl.DataFrame, half: frozenset[str]) -> pl.DataFrame:
-    """Individual-amendment payment rows of exploration-half towns, by the landing panel's rules.
+def read_panel(path: Path, half: frozenset[str]) -> pl.DataFrame:
+    """The town x year rows of `town_individual_amendments`, restricted to the exploration half.
 
-    Reads only type, month, legal nature, state, municipality and value: no author, no
-    recipient name or code. The CGU file names recipients by state and municipality name, so
-    rows get a `cd_ibge` by `ap.match_recipients` inside `landing.payment_rows`, which keeps
-    only the exploration-half codes it is given; the frame is restricted again here. The
-    file-level counts `payment_rows` returns cover both halves and are not kept.
+    The build writes exploration-half towns only; the frame is restricted again here, before
+    anything is counted. The table holds sums and row counts per town and year: no author, no
+    recipient name or code.
     """
-    raw = ap._read_member(zip_path, landing.PAYMENT_MEMBER, landing.PAYMENT_COLUMNS)
-    located, _ = landing.payment_rows(
-        raw, munis, sorted(half), max_unmatched=ap.MAX_UNMATCHED_RECIPIENTS
+    frame = pl.read_parquet(path, columns=PANEL_COLUMNS).with_columns(
+        pl.col("cd_ibge").cast(pl.Utf8), pl.col("year").cast(pl.Int64)
     )
-    return restrict(located.select("cd_ibge", "ym", "pix", "value", "gov"), half)
+    return restrict(frame, half)
 
 
 def read_population(path: Path, half: frozenset[str]) -> pl.DataFrame:
+    """The towns' population of `POP_YEAR`, from the derived `function_spending_panel` (its
+    `population` column is IBGE's estimate for the year). No spending column is read."""
     frame = (
         pl.scan_parquet(path)
         .select(POPULATION_COLUMNS)
-        .filter(pl.col("ano").cast(pl.Int64) == POP_YEAR)
+        .filter(pl.col("year").cast(pl.Int64) == POP_YEAR)
         .collect()
         .select(
-            pl.col("id_municipio").cast(pl.Utf8).str.zfill(7).alias("cd_ibge"),
-            pl.col("populacao").cast(pl.Int64).alias("population"),
+            pl.col("cd_ibge").cast(pl.Utf8).str.zfill(7),
+            pl.col("population").cast(pl.Int64),
         )
     )
     return restrict(frame, half).unique(subset="cd_ibge", keep="first")
 
 
+def check_derived(paths: dict[str, str]) -> None:
+    """Stop before any read if a path is outside `data/derived/` (decision 0011)."""
+    outside = sorted(name for name, path in paths.items() if not path.startswith(DERIVED))
+    if outside:
+        raise SystemExit(f"not under {DERIVED}: {', '.join(outside)}")
+
+
 def run(store: Store, paths: dict[str, str]) -> tuple[str, dict[str, Any]]:
     """Read the files through `store`, restrict, and return (summary.md, results)."""
+    check_derived(paths)
     half = exploration_municipalities(store, national=True)
     with tempfile.TemporaryDirectory() as tmp:
         muni_path = Path(tmp) / "municipalities.parquet"
         store.download(paths["municipalities"], muni_path)
-        munis, towns = read_towns(muni_path, half)
-        zip_path = Path(tmp) / "cgu.zip"
-        store.download(paths["cgu_amendments"], zip_path)
-        located = read_located(zip_path, munis, half)
-        zip_path.unlink()
+        towns = read_towns(muni_path, half)
+        panel_path = Path(tmp) / "town_year.parquet"
+        store.download(paths["town_individual_amendments"], panel_path)
+        panel = read_panel(panel_path, half)
         population, population_error = None, None
         try:  # the population classes are reported only: keep the type, never a value
             pop_path = Path(tmp) / "population.parquet"
-            store.download(paths["ibge_population_annual"], pop_path)
+            store.download(paths["population"], pop_path)
             population = read_population(pop_path, half)
         except Exception as exc:
             population_error = type(exc).__name__
-    results = build_results(located, towns, population, population_error)
+    results = build_results(panel, towns, population, population_error)
     return summarize(results), results
 
 
@@ -398,6 +417,10 @@ def summarize(results: dict[str, Any]) -> str:
     lines = [
         "Gate of idea 0052, part 2 (the spread of the town's Pix share): exploration half only, "
         "all states.",
+        "",
+        "Read from derived files only: the build town_individual_amendments (CGU payments per "
+        "town and year, exploration-half towns only), municipalities and, for the 2019 "
+        "population, function_spending_panel. Nothing under data/raw/ was read.",
         "",
         "No audit list was read: there is none in the repository. No treatment, no contrast. "
         "The SD is pooled over every exploration-half town with individual-amendment money paid "
@@ -463,28 +486,35 @@ def summarize(results: dict[str, Any]) -> str:
 # --- Entry point
 
 
-def _paths(stage: str, manifest: str, pattern: str) -> str:
-    data = json.loads((MANIFESTS / stage / f"{manifest}.json").read_text(encoding="utf-8"))
+def _paths(manifest: str, pattern: str) -> str:
+    """The derived file of a build's newest manifest on main; never a raw or sealed path."""
+    source = MANIFESTS / "build" / f"{manifest}.json"
+    if not source.exists():
+        raise SystemExit(
+            f"{manifest} has no build manifest on main: run the data pipeline "
+            f"(stage=build target={manifest}) first"
+        )
+    data = json.loads(source.read_text(encoding="utf-8"))
     sealed = {f["path"] for f in data.get("sealed_files", [])}
     hits = sorted(
         f["path"]
         for f in data["files"]
         if re.search(pattern, f["path"])
-        and not f["path"].startswith("sealed/")
+        and f["path"].startswith(DERIVED)
         and f["path"] not in sealed
     )
     if not hits:
-        raise SystemExit(f"{manifest}: no file matches {pattern}")
+        raise SystemExit(f"{manifest}: no file under {DERIVED} matches {pattern}")
     return hits[0]
 
 
 def input_paths() -> dict[str, str]:
     return {
-        "cgu_amendments": _paths("acquire", "cgu_amendments", r"EmendasParlamentares\.zip$"),
-        "municipalities": _paths("build", "municipalities", r"(^|/)municipalities\.parquet$"),
-        "ibge_population_annual": _paths(
-            "acquire", "ibge_population_annual", r"ibge_population_annual\.parquet$"
+        "town_individual_amendments": _paths(
+            "town_individual_amendments", r"(^|/)town_year\.parquet$"
         ),
+        "municipalities": _paths("municipalities", r"(^|/)municipalities\.parquet$"),
+        "population": _paths("function_spending_panel", r"(^|/)town_year\.parquet$"),
     }
 
 

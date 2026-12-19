@@ -130,7 +130,8 @@ No contrast is read in either part.
    towns ever drawn in draws 1-40 and of exploration towns eligible in
    every draw and never drawn. Bar: at least 900 and 1,600.
 2. **Spread** (`explore/0052_pixshare_gate.py`; runs from main in the
-   Explore workflow, no new data): the SD of the town's 2020-2024 Pix share
+   Explore workflow, after the build `town_individual_amendments`; no new
+   acquire): the SD of the town's 2020-2024 Pix share
    over all exploration towns, computed before the audit list is joined,
    and its mean. Bar: SD at most 0.287 (`power.margin` at most 0.8). It
    also reports the towns with and without money, the percentiles, the
@@ -214,3 +215,14 @@ none of these is in `research/references/` yet.
 - Candidate table: `research/papers/idea-candidates-2026-12-19.md` (C4).
 - 2026-12-19: idea file, `explore/0052_pixshare_gate.py` and its tests
   (owner branch; no run yet).
+- 2026-12-19: the first Explore run of part 2 stopped before any number:
+  the script opened the CGU zip under `data/raw/`, which no exploration
+  account can read (decision 0011). Fixed by design, not by access: the
+  owner build `town_individual_amendments`
+  (`data/contracts/town_individual_amendments.md`) writes the payments per
+  town and year for exploration-half towns only, and the script now reads
+  only `data/derived/`: that table, `municipalities` and, for the 2019
+  population classes, the `population` column of `function_spending_panel`
+  (the raw IBGE table is no longer read). Same payment rules, same
+  results keys. Next: run the build (stage build, target
+  `town_individual_amendments`), then the Explore run.
