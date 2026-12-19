@@ -1,0 +1,127 @@
+{
+  "checks": {
+    "gate_rows_gap": 0
+  },
+  "contrast": {
+    "b": -0.030270559214012227,
+    "base_won": 0.1695241764592564,
+    "ci_high": -0.007481774623693673,
+    "ci_low": -0.05305934380433078,
+    "effect_share": -0.17856190099992894,
+    "inside_band": 0,
+    "n_deputy_terms": 736,
+    "n_fit": 54108,
+    "n_lost_terms": 273,
+    "n_rows": 57608,
+    "n_towns": 2770,
+    "n_treated": 4020,
+    "p": 0.009229374011176818,
+    "p_town": 0.001174775442212983,
+    "se_deputy": 0.01162714447322428,
+    "se_town": 0.00932855717084373
+  },
+  "counts": {
+    "by_group": {
+      "lost": 16080,
+      "not_ran": 17196,
+      "won": 41528
+    },
+    "by_k": {
+      "2": 18701,
+      "3": 18701,
+      "4": 18701,
+      "5": 18701
+    },
+    "dropped_null": 0,
+    "rows": 74804
+  },
+  "design": {
+    "terms": [
+      2014,
+      2018
+    ],
+    "treatment": "lost x (year = t0 + 5)",
+    "years": "t0 + 2 to t0 + 5"
+  },
+  "estimates": {
+    "finite": true
+  },
+  "not_run": {
+    "new_t1_bases": "The deputy's t1 base towns that were not t0 bases are not run: `deputy_base_panel` holds a deputy's towns only where she had at least 5% at t0, and a deputy who lost at t1 has no pairs of the next term, so a loser's new t1 bases have no rows."
+  },
+  "power": {
+    "margin": 0.7682650020058734,
+    "mde": 0.032574436085049036,
+    "se": 0.01162714447322428,
+    "se_deputy": 0.01162714447322428,
+    "se_town": 0.00932855717084373,
+    "smallest_effect": 0.0424
+  },
+  "reading": "consistent",
+  "reported": {
+    "not_ran": {
+      "b": -0.05239468298647209,
+      "n_clusters_deputy": 678,
+      "n_clusters_town": 2769,
+      "n_deputy_terms": 678,
+      "n_fit": 55188,
+      "n_rows": 58724,
+      "n_towns": 2769,
+      "n_treated": 4299,
+      "p_deputy": 1.6266651572168107e-05,
+      "p_town": 2.9485687861532265e-08,
+      "se": 0.012154288846986097,
+      "se_deputy": 0.012154288846986097,
+      "se_town": 0.009449910393277278
+    },
+    "pix_2018": {
+      "b": -0.068096708365557,
+      "base_won": 0.0737904206175541,
+      "dropped_missing": 0,
+      "dropped_null": 0,
+      "n_clusters_deputy": 376,
+      "n_clusters_town": 2661,
+      "n_deputy_terms": 376,
+      "n_fit": 27432,
+      "n_rows": 29108,
+      "n_towns": 2661,
+      "n_treated": 1793,
+      "p_deputy": 4.477401825210641e-05,
+      "p_town": 2.8528821524226414e-08,
+      "se": 0.016684830897446906,
+      "se_deputy": 0.016684830897446906,
+      "se_town": 0.01226916088305699
+    },
+    "reais": {
+      "b": -0.3698670711444633,
+      "n_clusters_deputy": 736,
+      "n_clusters_town": 2770,
+      "n_deputy_terms": 736,
+      "n_fit": 54108,
+      "n_rows": 57608,
+      "n_towns": 2770,
+      "n_treated": 4020,
+      "p_deputy": 0.009166700771375842,
+      "p_town": 0.001253440244957248,
+      "se": 0.14194136408414867,
+      "se_deputy": 0.14194136408414867,
+      "se_town": 0.1146365627285015
+    },
+    "t0_2014": {
+      "b": 0.007274535329870786,
+      "n_clusters_deputy": 360,
+      "n_clusters_town": 2667,
+      "n_deputy_terms": 360,
+      "n_fit": 26676,
+      "n_rows": 28500,
+      "n_towns": 2667,
+      "n_treated": 2227,
+      "p_deputy": 0.619422289316044,
+      "p_town": 0.5547238394502194,
+      "se": 0.014646638371513853,
+      "se_deputy": 0.014646638371513853,
+      "se_town": 0.012315184150413013
+    }
+  },
+  "smallest_effect": 0.0424
+}
