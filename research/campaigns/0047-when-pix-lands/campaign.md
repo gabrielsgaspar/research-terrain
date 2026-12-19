@@ -88,7 +88,7 @@ steps:
         value: 600
         confirmed: true
       - id: k3
-        says: "Power at the gate (idea 0049, R-POWER): 2.8 x the town-clustered SE of D, from the planned model fitted with each town-month's excess waiver spending of 60 months earlier (2015-2019, nominal) and the real Pix and tied payments of 2020-2024, is above 0.08 reais per real (0.8 x 0.10)"
+        says: "Power at the gate (idea 0049, R-POWER): 2.8 x the town-clustered SE of D, from the planned model fitted with each town-month's excess waiver spending of 60 months earlier (2015-2019) and the real Pix and tied payments of 2020-2024, times 1.33 to bring it to 2020-2024 prices (IPCA), is above 0.08 reais per real (0.8 x 0.10)"
         field: power.mde
         op: ">"
         value: 0.08
@@ -287,11 +287,13 @@ little room in that second case.
   labels or towns (the skill's rule for measurement quality). Nobody has
   seen the labels: this rule is the first look.
 - **s6 k2** `coverage.towns_pix < 600`: the treatment-side count.
-- **s6 k3** `power.mde > 0.08`: the placebo MDE. Nominal 2015-2019 reais,
-  as the planner decided; the gate also reports the MDE times 1.33 (IPCA
-  2020-2024), which no rule reads. At the margin: nominal reais are
-  smaller than 2020-2024 reais, so a gate that passes near 0.08 promises a
-  main-run MDE near or above 0.10.
+- **s6 k3** `power.mde > 0.08`: the placebo MDE at 2020-2024 prices: 2.8016
+  x the SE of D x 1.33, the IPCA factor from 2015-2019 to 2020-2024 prices
+  that ideas 0028 and 0041 used. The planner put the factor into the rule
+  in the review of PR #1041 on 2026-12-19, before any number was seen
+  (R-RULES: the stricter reading wins); without it the rule would be
+  lenient by a third. The gate also reports the unscaled MDE
+  (`power.mde_nominal`), which no rule reads.
 - **s6 k4**, **s8 k2**: the library rule `finite`. At the gate it also
   guards k3, which writes 99 for a fit that cannot be made.
 - **s8 k1** `lead.fail == 1`: the sum of the three lead terms above 0.10
@@ -380,7 +382,8 @@ Decided by the planner under Gabriel's delegation of 2026-12-03 (extended
 
 - the question, the unit, the months, the treatment, the outcome classes
   and their words, omega, y*, the model, D, the bar 0.10 and its anchor,
-  the gate bar 0.08, the placebo (60 months earlier, nominal), the gate's
+  the gate bar 0.08, the placebo (60 months earlier, its MDE scaled by
+  1.33 to 2020-2024 prices: review of PR #1041), the gate's
   kill rules k1-k4 and their thresholds (4 states, 10% and 1%, 600 towns,
   0.08), the main run's kill rules (lead sum above 0.10 with p below
   0.05; finite), the reading by code, the reported lines, the eight steps,
@@ -398,7 +401,7 @@ folder; one build `pix_landing_panel` in place of
 years 2015-2025; the dry run and row cap in a module of the acquire; the
 town-government rule of `rp9_panel`; the 2025 population for 2026 months;
 a kept state needs a town with a mix; the placebo's rows; the reported
-MDE times 1.33; `lead.fail` as an integer field; `referee_not_applicable_ok:
+unscaled MDE; `lead.fail` as an integer field; `referee_not_applicable_ok:
 [R4, R5]` (note N026: the gate estimates nothing on the outcome); the
 budget and `end_by`. The capital-against-current family was not added
 (see "Steps and why").

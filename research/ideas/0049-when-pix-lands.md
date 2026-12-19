@@ -13,7 +13,7 @@ datasets:
 kill_criteria:
   - "Coverage of the mode label (gate, k1): fewer than 4 MiDES states are kept, where a state is kept if, in every year 2019-2025 in which its exploration-half towns report commitments, at least 10% of their commitment value has class waiver or competitive and at least 1% has class waiver. Set 2026-12-19 before any MiDES procurement-mode value was read by anyone; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07)."
   - "Coverage of the treatment (gate, k2): fewer than 600 exploration-half towns of the kept states have a month with a Pix payment among their fit rows of 2020-2025. Same date and delegation."
-  - "Power at the gate (k3, R-POWER with margin): the placebo MDE of D, 2.8016 x the town-clustered SE of the sum of the nine Pix terms k = 0..8 from the planned model fitted with each town-month's excess waiver spending of 60 months earlier (2015-2019, nominal) in place of its own and the real Pix and tied payments of 2020-2024, is above 0.08 reais per real (0.8 x 0.10). Same date and delegation."
+  - "Power at the gate (k3, R-POWER with margin): the placebo MDE of D at 2020-2024 prices, 2.8016 x 1.33 x the town-clustered SE of the sum of the nine Pix terms k = 0..8 from the planned model fitted with each town-month's excess waiver spending of 60 months earlier (2015-2019) in place of its own and the real Pix and tied payments of 2020-2024, is above 0.08 reais per real (0.8 x 0.10). 1.33 is the IPCA factor from 2015-2019 to 2020-2024 prices, the one ideas 0028 and 0041 used. Same delegation; the factor was put into the rule on 2026-12-19 in the planner's review of PR #1041, before any number was seen."
   - "Anticipation (main run, k4): the sum of the three lead terms of Pix (k = -3..-1) is above 0.10 in absolute value with p below 0.05 (two-sided, town clusters): excess waiver spending moves before the money lands, so payment timing is not as good as random within a town. Same date and delegation."
   - "Any gate number or primary main-run estimate, standard error, p-value or bound is not a finite number (the library rule `finite`)."
 related: ["0028", "0041", "0034", "0012", "0038"]
@@ -181,13 +181,18 @@ under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and
 
 **The gate's power check (k3).** The exact planned model, fitted with each
 town-month's y* of 60 months earlier (2015-2019 outcomes placed on
-2020-2024 months, **nominal: nothing is deflated or inflated**) and the
-real P and T of 2020-2024, on the town-months that report in both months.
-MDE = `terrain.power.z_multiplier()` x the SE of D. Only the variance
-matrix of that fit is used; no coefficient is written. The gate also
-reports the same MDE times 1.33 (IPCA 2020-2024, as ideas 0028 and 0041
-state it), since nominal 2015-2019 reais are smaller than 2020-2024 reais;
-no rule reads it.
+2020-2024 months, in the reais of their own month) and the real P and T
+of 2020-2024, on the town-months that report in both months. **MDE =
+`terrain.power.z_multiplier()` x 1.33 x the SE of D.** The factor 1.33 is
+the IPCA from 2015-2019 to 2020-2024 prices (4.52, 10.06, 5.79, 4.62 and
+4.83% in 2020-2024, IBGE, as idea 0028 states it; idea 0041 used the same
+factor): 2015-2019 reais are smaller than 2020-2024 reais, so an unscaled
+placebo would make the rule lenient. Set by the planner in the review of
+PR #1041 on 2026-12-19, before any number was seen (R-RULES: the stricter
+reading wins). Only the variance matrix of that fit is used; no
+coefficient is written. The gate also reports the unscaled MDE; no rule
+reads it. The pre-check range above (0.084 to 0.20) is already at
+2020-2024 prices, since idea 0028's SE used the same factor.
 
 ## What the gate may read
 
