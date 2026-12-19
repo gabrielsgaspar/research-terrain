@@ -1,7 +1,7 @@
 ---
 id: "0047"
 title: "Lame-duck money: do federal deputies who lost re-election stop paying their base towns in the year after the vote, on amendments they wrote after losing?"
-status: proposed
+status: exploring
 created: 2026-12-08
 updated: 2026-12-08
 datasets:
@@ -175,6 +175,9 @@ URLs are in `research/papers/idea-candidates-2026-12-08d.md` ("Sources").
 
 - 2026-12-08: proposed (worker w-ideas8). Passes R-POWER with margin (0.0310
   against the 0.0339 bar). Not post hoc. No campaign file written.
+- 2026-12-08: exploring. Campaign 0046
+  (`research/campaigns/0046-lame-duck-money/`) starts when this pull
+  request merges.
 
 ## Log
 
