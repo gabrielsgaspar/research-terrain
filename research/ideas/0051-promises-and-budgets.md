@@ -3,7 +3,7 @@ id: "0051"
 title: "Do promises become budgets? The winner's platform against the loser's, in close mayoral races"
 status: proposed
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 datasets:
   - platform_docs
   - function_spending_panel
@@ -134,3 +134,13 @@ worth a campaign only after someone reads the Le Pennec and Ferraz draft.
 ## Log
 
 - 2026-12-19: filed by the scout run (#1036).
+- 2026-12-20: Gabriel chose to keep the idea and run the cheap pre-check,
+  with no campaign. Added the official list of budget functions
+  (`data/reference/budget_functions_portaria42.json`) and
+  `explore/0051_promises_power.py`. The script fixes, before any run: the
+  word-list rule, 20 hits per platform, functions with 1% of the budget or
+  more, bandwidth 0.10, and the model with every term multiplied by D. The
+  accounts start in 2013, so the placebo exists for races of 2020 only;
+  the MDE for both years is a projection. The validity check uses every
+  platform, not only the sitting mayor's (re-election is marked only up to
+  2016). No outcome after an election is read.

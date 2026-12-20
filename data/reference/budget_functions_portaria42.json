@@ -1,0 +1,645 @@
+{
+ "source": "Portaria MOG no 42, de 14 de abril de 1999 (atualizada), Anexo: Funcoes e Subfuncoes de Governo",
+ "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamentos-anuais/1999/portariamog42_1999_atualizada_23jul2012.odt/@@download/file",
+ "sha256": "7bed2f2858a87220a6431f0a20c6d0cf928ac5c395f04257417ef05ac7ec58de",
+ "retrieved": "2026-12-20",
+ "footnotes": {
+  "1": "Portaria SOF no 37, de 16 de agosto de 2007",
+  "2": "Portaria SOF no 41, de 18 de agosto de 2008",
+  "3": "Portaria SOF no 54, de 4 de julho de 2011",
+  "4": "Portaria SOF no 67, de 20 de julho de 2012"
+ },
+ "functions": [
+  {
+   "code": "01",
+   "name": "Legislativa",
+   "subfunctions": [
+    {
+     "code": "031",
+     "name": "Ação Legislativa"
+    },
+    {
+     "code": "032",
+     "name": "Controle Externo"
+    }
+   ]
+  },
+  {
+   "code": "02",
+   "name": "Judiciária",
+   "subfunctions": [
+    {
+     "code": "061",
+     "name": "Ação Judiciária"
+    },
+    {
+     "code": "062",
+     "name": "Defesa do Interesse Público no Processo Judiciário"
+    }
+   ]
+  },
+  {
+   "code": "03",
+   "name": "Essencial à Justiça",
+   "subfunctions": [
+    {
+     "code": "091",
+     "name": "Defesa da Ordem Jurídica"
+    },
+    {
+     "code": "092",
+     "name": "Representação Judicial e Extrajudicial"
+    }
+   ]
+  },
+  {
+   "code": "04",
+   "name": "Administração",
+   "subfunctions": [
+    {
+     "code": "121",
+     "name": "Planejamento e Orçamento"
+    },
+    {
+     "code": "122",
+     "name": "Administração Geral"
+    },
+    {
+     "code": "123",
+     "name": "Administração Financeira"
+    },
+    {
+     "code": "124",
+     "name": "Controle Interno"
+    },
+    {
+     "code": "125",
+     "name": "Normatização e Fiscalização"
+    },
+    {
+     "code": "126",
+     "name": "Tecnologia da Informação"
+    },
+    {
+     "code": "127",
+     "name": "Ordenamento Territorial"
+    },
+    {
+     "code": "128",
+     "name": "Formação de Recursos Humanos"
+    },
+    {
+     "code": "129",
+     "name": "Administração de Receitas"
+    },
+    {
+     "code": "130",
+     "name": "Administração de Concessões"
+    },
+    {
+     "code": "131",
+     "name": "Comunicação Social"
+    }
+   ]
+  },
+  {
+   "code": "05",
+   "name": "Defesa Nacional",
+   "subfunctions": [
+    {
+     "code": "151",
+     "name": "Defesa Aérea"
+    },
+    {
+     "code": "152",
+     "name": "Defesa Naval"
+    },
+    {
+     "code": "153",
+     "name": "Defesa Terrestre"
+    }
+   ]
+  },
+  {
+   "code": "06",
+   "name": "Segurança Pública",
+   "subfunctions": [
+    {
+     "code": "181",
+     "name": "Policiamento"
+    },
+    {
+     "code": "182",
+     "name": "Defesa Civil"
+    },
+    {
+     "code": "183",
+     "name": "Informação e Inteligência"
+    }
+   ]
+  },
+  {
+   "code": "07",
+   "name": "Relações Exteriores",
+   "subfunctions": [
+    {
+     "code": "211",
+     "name": "Relações Diplomáticas"
+    },
+    {
+     "code": "212",
+     "name": "Cooperação Internacional"
+    }
+   ]
+  },
+  {
+   "code": "08",
+   "name": "Assistência Social",
+   "subfunctions": [
+    {
+     "code": "241",
+     "name": "Assistência ao Idoso"
+    },
+    {
+     "code": "242",
+     "name": "Assistência ao Portador de Deficiência"
+    },
+    {
+     "code": "243",
+     "name": "Assistência à Criança e ao Adolescente"
+    },
+    {
+     "code": "244",
+     "name": "Assistência Comunitária"
+    }
+   ]
+  },
+  {
+   "code": "09",
+   "name": "Previdência Social",
+   "subfunctions": [
+    {
+     "code": "271",
+     "name": "Previdência Básica"
+    },
+    {
+     "code": "272",
+     "name": "Previdência do Regime Estatutário"
+    },
+    {
+     "code": "273",
+     "name": "Previdência Complementar"
+    },
+    {
+     "code": "274",
+     "name": "Previdência Especial"
+    }
+   ]
+  },
+  {
+   "code": "10",
+   "name": "Saúde",
+   "subfunctions": [
+    {
+     "code": "301",
+     "name": "Atenção Básica"
+    },
+    {
+     "code": "302",
+     "name": "Assistência Hospitalar e Ambulatorial"
+    },
+    {
+     "code": "303",
+     "name": "Suporte Profilático e Terapêutico"
+    },
+    {
+     "code": "304",
+     "name": "Vigilância Sanitária"
+    },
+    {
+     "code": "305",
+     "name": "Vigilância Epidemiológica"
+    },
+    {
+     "code": "306",
+     "name": "Alimentação e Nutrição"
+    }
+   ]
+  },
+  {
+   "code": "11",
+   "name": "Trabalho",
+   "subfunctions": [
+    {
+     "code": "331",
+     "name": "Proteção e Benefícios ao Trabalhador"
+    },
+    {
+     "code": "332",
+     "name": "Relações de Trabalho"
+    },
+    {
+     "code": "333",
+     "name": "Empregabilidade"
+    },
+    {
+     "code": "334",
+     "name": "Fomento ao Trabalho"
+    }
+   ]
+  },
+  {
+   "code": "12",
+   "name": "Educação",
+   "subfunctions": [
+    {
+     "code": "361",
+     "name": "Ensino Fundamental"
+    },
+    {
+     "code": "362",
+     "name": "Ensino Médio"
+    },
+    {
+     "code": "363",
+     "name": "Ensino Profissional"
+    },
+    {
+     "code": "364",
+     "name": "Ensino Superior"
+    },
+    {
+     "code": "365",
+     "name": "Educação Infantil"
+    },
+    {
+     "code": "366",
+     "name": "Educação de Jovens e Adultos"
+    },
+    {
+     "code": "367",
+     "name": "Educação Especial"
+    },
+    {
+     "code": "368",
+     "name": "Educação Básica",
+     "note": "included by footnote 3"
+    }
+   ]
+  },
+  {
+   "code": "13",
+   "name": "Cultura",
+   "subfunctions": [
+    {
+     "code": "391",
+     "name": "Patrimônio Histórico, Artístico e Arqueológico"
+    },
+    {
+     "code": "392",
+     "name": "Difusão Cultural"
+    }
+   ]
+  },
+  {
+   "code": "14",
+   "name": "Direitos da Cidadania",
+   "subfunctions": [
+    {
+     "code": "421",
+     "name": "Custódia e Reintegração Social"
+    },
+    {
+     "code": "422",
+     "name": "Direitos Individuais, Coletivos e Difusos"
+    },
+    {
+     "code": "423",
+     "name": "Assistência aos Povos Indígenas"
+    }
+   ]
+  },
+  {
+   "code": "15",
+   "name": "Urbanismo",
+   "subfunctions": [
+    {
+     "code": "451",
+     "name": "Infra-Estrutura Urbana"
+    },
+    {
+     "code": "452",
+     "name": "Serviços Urbanos"
+    },
+    {
+     "code": "453",
+     "name": "Transportes Coletivos Urbanos"
+    }
+   ]
+  },
+  {
+   "code": "16",
+   "name": "Habitação",
+   "subfunctions": [
+    {
+     "code": "481",
+     "name": "Habitação Rural"
+    },
+    {
+     "code": "482",
+     "name": "Habitação Urbana"
+    }
+   ]
+  },
+  {
+   "code": "17",
+   "name": "Saneamento",
+   "subfunctions": [
+    {
+     "code": "511",
+     "name": "Saneamento Básico Rural"
+    },
+    {
+     "code": "512",
+     "name": "Saneamento Básico Urbano"
+    }
+   ]
+  },
+  {
+   "code": "18",
+   "name": "Gestão Ambiental",
+   "subfunctions": [
+    {
+     "code": "541",
+     "name": "Preservação e Conservação Ambiental"
+    },
+    {
+     "code": "542",
+     "name": "Controle Ambiental"
+    },
+    {
+     "code": "543",
+     "name": "Recuperação de Áreas Degradadas"
+    },
+    {
+     "code": "544",
+     "name": "Recursos Hídricos"
+    },
+    {
+     "code": "545",
+     "name": "Meteorologia"
+    }
+   ]
+  },
+  {
+   "code": "19",
+   "name": "Ciência e Tecnologia",
+   "subfunctions": [
+    {
+     "code": "571",
+     "name": "Desenvolvimento Científico"
+    },
+    {
+     "code": "572",
+     "name": "Desenvolvimento Tecnológico e Engenharia"
+    },
+    {
+     "code": "573",
+     "name": "Difusão do Conhecimento Científico e Tecnológico"
+    }
+   ]
+  },
+  {
+   "code": "20",
+   "name": "Agricultura",
+   "subfunctions": [
+    {
+     "code": "601",
+     "name": "Promoção da Produção Vegetal",
+     "note": "excluded by footnote 4"
+    },
+    {
+     "code": "602",
+     "name": "Promoção da Produção Animal",
+     "note": "excluded by footnote 4"
+    },
+    {
+     "code": "603",
+     "name": "Defesa Sanitária Vegetal",
+     "note": "excluded by footnote 4"
+    },
+    {
+     "code": "604",
+     "name": "Defesa Sanitária Animal",
+     "note": "excluded by footnote 4"
+    },
+    {
+     "code": "605",
+     "name": "Abastecimento"
+    },
+    {
+     "code": "606",
+     "name": "Extensão Rural"
+    },
+    {
+     "code": "607",
+     "name": "Irrigação"
+    },
+    {
+     "code": "608",
+     "name": "Promoção da Produção Agropecuária",
+     "note": "included by footnote 4"
+    },
+    {
+     "code": "609",
+     "name": "Defesa Agropecuária",
+     "note": "included by footnote 4"
+    }
+   ]
+  },
+  {
+   "code": "21",
+   "name": "Organização Agrária",
+   "subfunctions": [
+    {
+     "code": "631",
+     "name": "Reforma Agrária"
+    },
+    {
+     "code": "632",
+     "name": "Colonização"
+    }
+   ]
+  },
+  {
+   "code": "22",
+   "name": "Indústria",
+   "subfunctions": [
+    {
+     "code": "661",
+     "name": "Promoção Industrial"
+    },
+    {
+     "code": "662",
+     "name": "Produção Industrial"
+    },
+    {
+     "code": "663",
+     "name": "Mineração"
+    },
+    {
+     "code": "664",
+     "name": "Propriedade Industrial"
+    },
+    {
+     "code": "665",
+     "name": "Normalização e Qualidade"
+    }
+   ]
+  },
+  {
+   "code": "23",
+   "name": "Comércio e Serviços",
+   "subfunctions": [
+    {
+     "code": "691",
+     "name": "Promoção Comercial"
+    },
+    {
+     "code": "692",
+     "name": "Comercialização"
+    },
+    {
+     "code": "693",
+     "name": "Comércio Exterior"
+    },
+    {
+     "code": "694",
+     "name": "Serviços Financeiros"
+    },
+    {
+     "code": "695",
+     "name": "Turismo"
+    }
+   ]
+  },
+  {
+   "code": "24",
+   "name": "Comunicações",
+   "subfunctions": [
+    {
+     "code": "721",
+     "name": "Comunicações Postais"
+    },
+    {
+     "code": "722",
+     "name": "Telecomunicações"
+    }
+   ]
+  },
+  {
+   "code": "25",
+   "name": "Energia",
+   "subfunctions": [
+    {
+     "code": "751",
+     "name": "Conservação de Energia"
+    },
+    {
+     "code": "752",
+     "name": "Energia Elétrica"
+    },
+    {
+     "code": "753",
+     "name": "Combustíveis Minerais",
+     "note": "altered by footnote 2"
+    },
+    {
+     "code": "754",
+     "name": "Biocombustíveis",
+     "note": "altered by footnote 2"
+    }
+   ]
+  },
+  {
+   "code": "26",
+   "name": "Transporte",
+   "subfunctions": [
+    {
+     "code": "781",
+     "name": "Transporte Aéreo"
+    },
+    {
+     "code": "782",
+     "name": "Transporte Rodoviário"
+    },
+    {
+     "code": "783",
+     "name": "Transporte Ferroviário"
+    },
+    {
+     "code": "784",
+     "name": "Transporte Hidroviário"
+    },
+    {
+     "code": "785",
+     "name": "Transportes Especiais"
+    }
+   ]
+  },
+  {
+   "code": "27",
+   "name": "Desporto e Lazer",
+   "subfunctions": [
+    {
+     "code": "811",
+     "name": "Desporto de Rendimento"
+    },
+    {
+     "code": "812",
+     "name": "Desporto Comunitário"
+    },
+    {
+     "code": "813",
+     "name": "Lazer"
+    }
+   ]
+  },
+  {
+   "code": "28",
+   "name": "Encargos Especiais",
+   "subfunctions": [
+    {
+     "code": "841",
+     "name": "Refinanciamento da Dívida Interna"
+    },
+    {
+     "code": "842",
+     "name": "Refinanciamento da Dívida Externa"
+    },
+    {
+     "code": "843",
+     "name": "Serviço da Dívida Interna"
+    },
+    {
+     "code": "844",
+     "name": "Serviço da Dívida Externa"
+    },
+    {
+     "code": "845",
+     "name": "Outras Transferências",
+     "note": "altered by footnote 1"
+    },
+    {
+     "code": "846",
+     "name": "Outros Encargos Especiais"
+    },
+    {
+     "code": "847",
+     "name": "Transferências para a Educação Básica",
+     "note": "included by footnote 1"
+    }
+   ]
+  }
+ ]
+}
