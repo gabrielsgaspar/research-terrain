@@ -1,9 +1,9 @@
 ---
 id: "0050"
 title: "Did language models write the 2024 mayoral platforms, and did they level the field?"
-status: dead
+status: parked
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 datasets:
   - tse_platforms
   - platform_docs
@@ -291,6 +291,25 @@ No number of this idea existed when the rules were written: the build
   words ("promovendo", "garantindo", "implementar"). That is post hoc.
   `explore/0050_aitext_style.py` measures it cleanly; it is not a test.
   Status left at exploring for Gabriel to decide.
+
+- 2026-12-20: **parked**, on Gabriel's instruction of 2026-12-20 to follow
+  the scout's recommendation. This replaces the "dead" the close-out
+  report of campaign 0048 wrote above: the campaign is done and its
+  verdict stands, but the idea keeps one written way back. The verdict of the rule set before the run
+  is recorded as it fell: **against** (kill criterion k7 met: the 2024
+  share is 0.006, 95% interval 0.005 to 0.007, below the bar of 0.10; run
+  50519013484). It is not marked dead, for one stated reason: the measure
+  behind that verdict was validated only on text of the same kind as its
+  reference, so the verdict says little about text by the models
+  candidates used. Two post hoc runs (50526733729, 50536215622) show a
+  shift in wording in 2024 with a clean 2016-2020 placebo: gerunds per
+  1,000 words 15.82, 15.91, 18.01; a lower bound of 0.101 (0.092 to 0.116)
+  on the share of platforms written differently, against 0.037 in the
+  placebo. Post hoc results do not override the pre-set verdict. One step
+  can reopen the idea: a matched reference (2020 exploration-half
+  platforms rewritten by 2024-era models of several providers), with its
+  own stop rule fixed before it runs. If that step fails its rule, the
+  idea is dead.
 
 ## Log
 
