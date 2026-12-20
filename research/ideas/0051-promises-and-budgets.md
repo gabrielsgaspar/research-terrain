@@ -130,6 +130,18 @@ worth a campaign only after someone reads the Le Pennec and Ferraz draft.
 - 2026-12-19: proposed. Planner's view: not yet a paper; the outside
   option (a working paper with the same corpus) is strong and the expected
   effect is small.
+- 2026-12-20: the pre-check ran (run 50568690335, exploration half, no
+  outcome after an election). Power: passed. MDE 0.074 with races of 2020
+  (739 races within 0.10), 0.053 projected with both years, limit 0.08.
+  Placebo: b -0.047 (SE 0.026), interval -0.099 to 0.004; it holds zero,
+  barely, and at bandwidth 0.20 it does not (-0.089 to -0.011). Validity:
+  **failed**. Rank correlation 0.061, minimum 0.10. Reading by the rule
+  set before the run: **stop** (second kill criterion met). The scout's
+  view, written after the run and so post hoc: the failure is of the word
+  list, which uses the official words only, not of the design. A better
+  list would be a new measure with a new rule, not a rescue of this one.
+  Front-matter status left for Gabriel, who asked on 2026-12-20 that the
+  idea not be dropped before this run.
 
 ## Log
 

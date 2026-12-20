@@ -57,13 +57,15 @@ stated priorities and away from the loser's?
 | Result the paper needs | State | Record |
 | --- | --- | --- |
 | The Le Pennec and Ferraz draft does not already do this | missing | only Gabriel can get and read it |
-| A label-free emphasis measure that tracks budgets | missing | no record |
-| Power on the placebo outcome | missing | no record |
+| A label-free emphasis measure that tracks budgets | **failed** its rule: rank correlation 0.061, minimum 0.10. Official words only; by function from -0.06 to 0.25 | `research/explore-runs/0051/50568690335.md` |
+| Power on the placebo outcome | passed: MDE 0.074 with races of 2020, 0.053 projected with both years, limit 0.08. Placebo b -0.047 (SE 0.026), interval -0.099 to 0.004 | same record |
 | The transmission estimate | missing | no record |
 
 **Planner's view.** Not yet. A working paper by senior authors uses the
 same corpus for the same question; the open ground is the causal contrast
-only, and rigid budgets make a small effect likely.
+only, and rigid budgets make a small effect likely. After the pre-check of
+2026-12-20: the design has the power, the word list does not have the
+validity. By the rule set before the run, the reading is stop.
 
 ## Log
 
@@ -73,3 +75,5 @@ only, and rigid budgets make a small effect likely.
   post hoc follow-up script.
 - 2026-12-19: two post hoc follow-ups ran (style, bound). The wording shifted in 2024
   with a clean placebo; the cause and the economics are open.
+- 2026-12-20: idea 0050 parked; its matched-reference step is written with a stop rule
+  and not run. Idea 0051's pre-check ran (50568690335): powered, validity failed, stop.

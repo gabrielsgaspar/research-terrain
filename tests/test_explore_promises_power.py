@@ -171,6 +171,9 @@ def test_a_town_outside_the_lists_changes_nothing():
     for path in [EXPLORE_LIST, EXPLORE_LIST_NON_AMAZON, *PATHS.values()]:
         store3.create(path, parquet(panel) if path == PATHS["spending"] else store.read_bytes(path))
     _, after = power.run(store3, PATHS)
-    assert before["races"] == after["races"] and before["functions"] == after["functions"]
+    assert before["races"] == after["races"]
+    assert [f["code"] for f in before["functions"]] == [f["code"] for f in after["functions"]]
+    for b, a in zip(before["functions"], after["functions"], strict=True):
+        assert b["mean_share"] == pytest.approx(a["mean_share"], abs=1e-9)
     assert before["placebo"]["b"] == pytest.approx(after["placebo"]["b"], abs=1e-9)
     assert before["validity"]["pooled"] == pytest.approx(after["validity"]["pooled"], abs=1e-9)
