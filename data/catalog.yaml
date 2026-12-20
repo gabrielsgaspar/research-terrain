@@ -3410,3 +3410,20 @@ datasets:
       reais committed by procurement-mode class (waiver, competitive, other).
       towns.parquet (2015-2019 waiver mix), labels.parquet (counts only) and
       state_year.parquet. Built by src/terrain/builds/pix_landing_panel.py.
+
+  - name: town_individual_amendments
+    source: built from cgu_amendments, municipalities and the two exploration lists, exploration half only
+    licence: "as its sources: CGU open data and IBGE; only counts and estimates are published"
+    derived: data/derived/town_individual_amendments/
+    status: planned
+    contract: data/contracts/town_individual_amendments.md
+    notes: >
+      Idea 0052. Exploration half only (both exploration lists, every state),
+      handled as pix_landing_panel: no sealed line; an owner build adds the
+      confirmation half later. Writes no name, CPF, CNPJ, author or recipient
+      code. town_year.parquet: per town and payment year 2015 to 2026 (2026
+      to June), the individual-amendment reais paid to the town government
+      and to every recipient located in the town, Pix and other apart, with
+      the payment rows behind each sum; refunds are summed, nothing floored.
+      Exists because no exploration account reads data/raw/ (decision 0011).
+      Built by src/terrain/builds/town_individual_amendments.py.
