@@ -16,6 +16,19 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-20: When the money lands: the gate read every commitment as class O, so no state was kept (idea 0049, issue #1046)
+- Tried: campaign 0047 built a town-month panel of commitments by procurement
+  mode and Pix payments, and ran a gate on the exploration half
+  (`research/explore-runs/0049/50521445343.md`).
+- Result: the gate was killed by three rules. States kept 0 (bar 4), towns
+  with a Pix month 0 (bar 600), MDE 99 (the placeholder for a fit that could
+  not be made; bar 0.08). In all 9 states the share of value by class was
+  W 0, C 0, O 1.
+- Why: probably the label map did not match the labels in the data. This is
+  a guess; no record shows it.
+- Implication: the idea is recommended `parked`. Profile the raw labels
+  against the class map before any further run. Nothing here is a finding.
+
 ## 2026-12-19: Did language models write the 2024 mayoral platforms: alpha is 0.006, far below the bar of 0.1 (idea 0050, issue #1055)
 - Tried: campaign 0048 ran a gate (`research/explore-runs/0050/50516518214.md`)
   and a main run (`research/explore-runs/0050/50519013484.md`) on the

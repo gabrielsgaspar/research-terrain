@@ -188,3 +188,7 @@ Written by the campaign tick from the close-out's categorised friction facts. No
 ## 2026-12-19: campaign 0048 (AI-written platforms: what share of the 2024 mayoral platforms did language models write, and did the gap between candidates narrow?)
 
 Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
+
+## 2026-12-20: campaign 0047 (When the money lands: is the unmonitored real spent through procurement waivers? Town-month commitments by procurement mode after Pix payments, 2020-2025)
+
+Written by the campaign tick from the close-out's categorised friction facts. No plumbing stop.
