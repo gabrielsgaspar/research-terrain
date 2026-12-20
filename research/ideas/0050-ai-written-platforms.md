@@ -295,3 +295,11 @@ No number of this idea existed when the rules were written: the build
 
 - 2026-12-19: scout run issue #1036; dossier
   `research/papers/words-ai-and-promises.md`.
+- 2026-12-20: the one step that can reopen the idea is written, not run:
+  `scripts/aitext_matched_reference.py` (local, Gabriel's keys, makes the
+  matched reference) and `explore/0050_aitext_matched.py`. The stop rule
+  is in the explore script's opening text, fixed before the reference
+  existed: three checks of the measure (truth zero at most 0.02; known
+  mixtures within 0.05; a model the fit never saw within 0.05), then
+  "reopen" only if the 95% interval of the 2024 excess lies above 0.03.
+  Anything else closes the idea for good.
