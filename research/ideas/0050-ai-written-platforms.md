@@ -1,7 +1,7 @@
 ---
 id: "0050"
 title: "Did language models write the 2024 mayoral platforms, and did they level the field?"
-status: exploring
+status: dead
 created: 2026-12-19
 updated: 2026-12-19
 datasets:
@@ -278,6 +278,7 @@ No number of this idea existed when the rules were written: the build
   the reference corpus and both explore scripts in one pull request,
   because the scout session cannot merge and cannot read data: one merge
   by Gabriel starts the build and both runs.
+- 2026-12-19: dead, the recommendation of campaign 0048's close-out report (`research/campaigns/0048-ai-written-platforms/report.md`); Gabriel accepts it by approving this pull request. The gate survived and the main run found a 2024 mixture share of 0.006 (95% interval 0.005 to 0.007), below the bar of 0.1, so k7 was met; levelling and votes read untested.
 
 - 2026-12-19: campaign 0048 ran. Gate passed (run 50516518214). Main run
   50519013484: the 2024 share is 0.006 (0.005 to 0.007), read **against**

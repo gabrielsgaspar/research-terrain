@@ -16,6 +16,20 @@ Format:
 - Implication: what changes because of it.
 ```
 
+## 2026-12-19: Did language models write the 2024 mayoral platforms: alpha is 0.006, far below the bar of 0.1 (idea 0050, issue #1055)
+- Tried: campaign 0048 ran a gate (`research/explore-runs/0050/50516518214.md`)
+  and a main run (`research/explore-runs/0050/50519013484.md`) on the
+  exploration half: the mixture share of model-written text in the platforms
+  of 2016, 2020 and 2024, against a model-written reference of 240 documents.
+- Result: the gate survived (placebo alpha 0.004, recall 1.000, largest
+  known-mixture error 0.022). The main run gave a 2024 alpha of 0.006 (95%
+  interval 0.005 to 0.007), below the bar of 0.1, so k1 killed it. Levelling
+  and votes read "untested".
+- Why: either few candidates handed their platforms to a model in 2024, or
+  they used models whose words differ from the Claude reference, which would
+  make the share a lower bound. The gate cannot tell these apart.
+- Implication: the idea is recommended `dead`. Nothing here is a finding.
+
 ## 2026-12-19: Do deputies who lost re-election stop paying their base towns in the year after the vote: b is -0.0303, the interval excludes the band (idea 0047, issue #1032)
 - Tried: campaign 0046 ran a gate (`research/explore-runs/0047/50476263114.md`)
   and a main run (`research/explore-runs/0047/50509015815.md`) on the
