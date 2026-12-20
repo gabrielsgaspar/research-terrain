@@ -1,7 +1,7 @@
 ---
 id: "0047"
 title: "When the money lands: is the unmonitored real spent through procurement waivers? Town-month commitments by procurement mode after Pix payments, 2020-2025"
-status: active  # set by the planner on 2026-12-19; decided under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07); campaign 0046 is the only other active campaign
+status: done  # set by the planner on 2026-12-19; decided under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07); campaign 0046 is the only other active campaign
 idea: "0049"
 owner: gabrielsgaspar
 created: 2026-12-19

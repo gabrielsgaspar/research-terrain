@@ -1,9 +1,9 @@
 ---
 id: "0049"
 title: "When the money lands: is the unmonitored real spent through procurement waivers? Town-month commitments by procurement mode after Pix payments, 2020-2025"
-status: exploring
+status: parked
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 datasets:
   - cgu_amendments
   - mides_commitment_counts
@@ -288,6 +288,7 @@ verified before any write-up**.
   decides. Not post hoc for the primary.
 - 2026-12-19: exploring. Campaign 0047 (`research/campaigns/0047-when-pix-lands/`)
   starts when this pull request merges.
+- 2026-12-20: parked, the recommendation of campaign 0047's close-out report (`research/campaigns/0047-when-pix-lands/report.md`); Gabriel accepts it by approving this pull request. The gate was killed: 0 states kept, 0 Pix towns and an MDE of 99, because all commitment value fell in class O in every state, which points to the label measure and not to the idea.
 
 ## Log
 
