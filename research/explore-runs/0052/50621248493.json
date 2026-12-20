@@ -1,0 +1,278 @@
+{
+  "bar": 0.04,
+  "checks": {
+    "gate_count": 2730,
+    "rows_consistent": 1,
+    "rows_gap": 0
+  },
+  "contrast": {
+    "b": 0.012844595390750356,
+    "cells_dropped": 25,
+    "ci_high": 0.03153579195730884,
+    "ci_low": -0.005846601175808125,
+    "dropped_single_kind": 41,
+    "effect_share": 0.020048413332433155,
+    "mean_never": 0.6406788995102729,
+    "n_cells": 116,
+    "n_drawn": 943,
+    "n_fit": 2689,
+    "n_known": 2730,
+    "n_never": 1746,
+    "p": 0.17801637240016782,
+    "se": 0.00953649993905933,
+    "side": "spans_zero"
+  },
+  "counts": {
+    "drawn_in_other_edition": 100,
+    "dropped_single_kind": 41,
+    "eligible": 2751,
+    "eligible_drawn": 974,
+    "eligible_never": 1777,
+    "fit": 2689,
+    "never_in_other_edition": 134,
+    "no_share_drawn": 7,
+    "no_share_never": 14,
+    "towns": 2783,
+    "with_share": 2730,
+    "with_share_drawn": 967,
+    "with_share_never": 1763
+  },
+  "design": {
+    "draws": [
+      1,
+      40
+    ],
+    "eligibility": "not a state capital and 2019 population at most 500,000 (a town with no population on file is not eligible)",
+    "eligibility_is_assumption": true,
+    "errors": "HC1",
+    "fixed_effects": "state x population class",
+    "outcome": "Pix share of individual-amendment reais paid to the town government",
+    "population_year": 2019,
+    "treatment": "drawn at least once in CGU's draws 001-040",
+    "two_sided": true,
+    "years": [
+      2020,
+      2024
+    ]
+  },
+  "estimates": {
+    "finite": true
+  },
+  "power": {
+    "bar": 0.04,
+    "margin": 0.667932931545096,
+    "mde": 0.02671731726180384,
+    "se": 0.00953649993905933
+  },
+  "reading": "against",
+  "reported": {
+    "by_year": {
+      "2020": {
+        "b": -0.0064776487472587825,
+        "cells_dropped": 25,
+        "dropped_single_kind": 36,
+        "n_cells": 114,
+        "n_drawn": 754,
+        "n_fit": 2156,
+        "n_known": 2192,
+        "n_never": 1402,
+        "p": 0.6449952641184704,
+        "se": 0.014059658074788985
+      },
+      "2021": {
+        "b": 0.020708534673855444,
+        "cells_dropped": 31,
+        "dropped_single_kind": 51,
+        "n_cells": 107,
+        "n_drawn": 724,
+        "n_fit": 2086,
+        "n_known": 2137,
+        "n_never": 1362,
+        "p": 0.27825997299662636,
+        "se": 0.019099648073795175
+      },
+      "2022": {
+        "b": 0.02023744138065528,
+        "cells_dropped": 25,
+        "dropped_single_kind": 38,
+        "n_cells": 114,
+        "n_drawn": 681,
+        "n_fit": 1952,
+        "n_known": 1990,
+        "n_never": 1271,
+        "p": 0.31933902143907783,
+        "se": 0.020322448200405335
+      },
+      "2023": {
+        "b": 0.017783980211478888,
+        "cells_dropped": 25,
+        "dropped_single_kind": 37,
+        "n_cells": 116,
+        "n_drawn": 860,
+        "n_fit": 2453,
+        "n_known": 2490,
+        "n_never": 1593,
+        "p": 0.11428979406014779,
+        "se": 0.011261373332924015
+      },
+      "2024": {
+        "b": -0.0020220725207337076,
+        "cells_dropped": 26,
+        "dropped_single_kind": 41,
+        "n_cells": 114,
+        "n_drawn": 866,
+        "n_fit": 2451,
+        "n_known": 2492,
+        "n_never": 1585,
+        "p": 0.8826314148180088,
+        "se": 0.013696499063655007
+      }
+    },
+    "dose": {
+      "cells_dropped": 25,
+      "dropped_single_kind": 41,
+      "n_cells": 116,
+      "n_fit": 2689,
+      "n_known": 2730,
+      "terms": {
+        "once": {
+          "b": 0.012437187582270633,
+          "n": 812,
+          "p": 0.20754281009718456,
+          "se": 0.009868035720407975
+        },
+        "twice_plus": {
+          "b": 0.015537814024221967,
+          "n": 131,
+          "p": 0.4925733008567289,
+          "se": 0.022642556314536624
+        }
+      }
+    },
+    "has_share": {
+      "b": 0.001616072663381127,
+      "cells_dropped": 26,
+      "dropped_single_kind": 42,
+      "n_cells": 116,
+      "n_drawn": 950,
+      "n_fit": 2709,
+      "n_known": 2751,
+      "n_never": 1759,
+      "p": 0.6728385733094326,
+      "se": 0.0038272393428359537
+    },
+    "ln_population": {
+      "b": 0.0938914210077463,
+      "cells_dropped": 0,
+      "dropped_single_kind": 0,
+      "n_cells": 26,
+      "n_drawn": 967,
+      "n_fit": 2730,
+      "n_known": 2730,
+      "n_never": 1763,
+      "p": 0.02533547848283222,
+      "se": 0.041986124789470995
+    },
+    "ln_population_all_eligible": {
+      "b": 0.09394591157681906,
+      "cells_dropped": 0,
+      "dropped_single_kind": 0,
+      "n_cells": 26,
+      "n_drawn": 974,
+      "n_fit": 2751,
+      "n_known": 2751,
+      "n_never": 1777,
+      "p": 0.024682573096838977,
+      "se": 0.04182186594033734
+    },
+    "no_other_edition": {
+      "b": 0.01630293230010823,
+      "cells_dropped": 17,
+      "dropped_single_kind": 29,
+      "n_cells": 113,
+      "n_drawn": 851,
+      "n_fit": 2467,
+      "n_known": 2496,
+      "n_never": 1616,
+      "p": 0.09846988170902629,
+      "se": 0.009866707907169064
+    },
+    "other_reais_pc": {
+      "b": -0.02458163054600007,
+      "cells_dropped": 25,
+      "dropped_single_kind": 41,
+      "n_cells": 116,
+      "n_drawn": 943,
+      "n_fit": 2689,
+      "n_known": 2730,
+      "n_never": 1746,
+      "p": 0.6512322272775596,
+      "se": 0.05437800030170485
+    },
+    "pix_reais_pc": {
+      "b": 0.02488947673132315,
+      "cells_dropped": 25,
+      "dropped_single_kind": 41,
+      "n_cells": 116,
+      "n_drawn": 943,
+      "n_fit": 2689,
+      "n_known": 2730,
+      "n_never": 1746,
+      "p": 0.6007284846197846,
+      "se": 0.04755770416374836
+    },
+    "pre_pix_reais_pc": {
+      "b": -0.04621838037216713,
+      "cells_dropped": 25,
+      "dropped_single_kind": 41,
+      "n_cells": 116,
+      "n_drawn": 943,
+      "n_fit": 2689,
+      "n_known": 2730,
+      "n_never": 1746,
+      "p": 0.3147832208134937,
+      "se": 0.045977641119706744
+    },
+    "randomisation": {
+      "b": 0.012844595390750363,
+      "n": 2689,
+      "n_extreme": 372,
+      "p": 0.18640679660169915,
+      "permutations": 2000,
+      "seed": 52
+    },
+    "share_all_recipients": {
+      "b": 0.015658867002632793,
+      "cells_dropped": 25,
+      "dropped_single_kind": 41,
+      "n_cells": 116,
+      "n_drawn": 945,
+      "n_fit": 2691,
+      "n_known": 2732,
+      "n_never": 1746,
+      "p": 0.10477023451159208,
+      "se": 0.009653128198992495
+    },
+    "timing": {
+      "cells_dropped": 25,
+      "dropped_single_kind": 41,
+      "n_cells": 116,
+      "n_fit": 2689,
+      "n_known": 2730,
+      "terms": {
+        "early": {
+          "b": 0.016440989962810834,
+          "n": 507,
+          "p": 0.18191081579969356,
+          "se": 0.012316319841833326
+        },
+        "late": {
+          "b": 0.008776999698313356,
+          "n": 436,
+          "p": 0.47027656159112835,
+          "se": 0.012156018648177612
+        }
+      }
+    }
+  }
+}
