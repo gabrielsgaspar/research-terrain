@@ -1,0 +1,177 @@
+{
+  "by_population_class": {
+    "100k_500k": {
+      "mean": 0.5359825680649082,
+      "p50": 0.5821381815723613,
+      "sd": 0.2566268437399878,
+      "share_one": 0.0,
+      "share_zero": 0.022222222222222223,
+      "towns": 136,
+      "towns_with_money": 135
+    },
+    "10k_20k": {
+      "mean": 0.6540754627720795,
+      "p50": 0.6876435223731847,
+      "sd": 0.23433171972419206,
+      "share_one": 0.06119402985074627,
+      "share_zero": 0.022388059701492536,
+      "towns": 679,
+      "towns_with_money": 670
+    },
+    "20k_50k": {
+      "mean": 0.6294271103469834,
+      "p50": 0.6585317124331712,
+      "sd": 0.2397213261865287,
+      "share_one": 0.03473491773308958,
+      "share_zero": 0.02376599634369287,
+      "towns": 548,
+      "towns_with_money": 547
+    },
+    "50k_100k": {
+      "mean": 0.6038438000653645,
+      "p50": 0.6240786556381654,
+      "sd": 0.22113422257107276,
+      "share_one": 0.024242424242424242,
+      "share_zero": 0.012121212121212121,
+      "towns": 165,
+      "towns_with_money": 165
+    },
+    "5k_10k": {
+      "mean": 0.6556174576510793,
+      "p50": 0.6916996074770735,
+      "sd": 0.241769257280666,
+      "share_one": 0.06621392190152801,
+      "share_zero": 0.027164685908319185,
+      "towns": 592,
+      "towns_with_money": 589
+    },
+    "above_500k": {
+      "mean": 0.5476351690771815,
+      "p50": 0.542848397996551,
+      "sd": 0.2016396454293083,
+      "share_one": 0.0,
+      "share_zero": 0.0,
+      "towns": 29,
+      "towns_with_money": 29
+    },
+    "to_5k": {
+      "mean": 0.6503273771505423,
+      "p50": 0.6855094079306406,
+      "sd": 0.24853212829199123,
+      "share_one": 0.07667731629392971,
+      "share_zero": 0.02875399361022364,
+      "towns": 633,
+      "towns_with_money": 626
+    },
+    "unknown": {
+      "mean": null,
+      "p50": null,
+      "sd": null,
+      "share_one": null,
+      "share_zero": null,
+      "towns": 1,
+      "towns_with_money": 0
+    }
+  },
+  "by_year": {
+    "2020": {
+      "pooled_share": 0.19386607540683343,
+      "towns_paid": 2224
+    },
+    "2021": {
+      "pooled_share": 0.5424372982740203,
+      "towns_paid": 2167
+    },
+    "2022": {
+      "pooled_share": 0.47018479914487143,
+      "towns_paid": 2019
+    },
+    "2023": {
+      "pooled_share": 0.8897471285125675,
+      "towns_paid": 2520
+    },
+    "2024": {
+      "pooled_share": 0.7334905134216997,
+      "towns_paid": 2528
+    }
+  },
+  "coverage": {
+    "other_floored": 0,
+    "payment_rows": 38899,
+    "payment_rows_not_gov": 47606,
+    "pix_floored": 0,
+    "towns": 2783,
+    "towns_no_money": 22,
+    "towns_other_any": 2610,
+    "towns_pix_any": 2694,
+    "towns_with_money": 2761
+  },
+  "design": {
+    "amendments": "individual, every author",
+    "counts_are_assumptions": true,
+    "payments_from": "town_individual_amendments",
+    "population_from": "function_spending_panel",
+    "population_year": 2019,
+    "recipients": "town government",
+    "window": [
+      202001,
+      202412
+    ]
+  },
+  "estimates": {
+    "finite": true
+  },
+  "population_error": null,
+  "power": {
+    "bar": 0.04,
+    "bar_restated": 0.05110218337334601,
+    "margin": 0.6744761531202764,
+    "margin_restated": 0.5279431199192723,
+    "mde_at_design": 0.026979046124811057,
+    "mean_share": 0.6387772921668251,
+    "n_drawn_assumed": 975,
+    "n_never_assumed": 1785,
+    "sd_share": 0.241818559834164,
+    "sd_within_state": 0.22923585820387615,
+    "sd_within_state_class": 0.22753379671612217,
+    "se_at_design": 0.00962992164235612
+  },
+  "share": {
+    "mean": 0.6387772921668251,
+    "n": 2761,
+    "p10": 0.3021359267490997,
+    "p25": 0.48468676457662435,
+    "p50": 0.6724169395509896,
+    "p75": 0.8203528785743871,
+    "p90": 0.9374535201117822,
+    "pooled_share": 0.6717264365924062,
+    "sd": 0.241818559834164,
+    "share_one": 0.054690329590728,
+    "share_zero": 0.02426657008330315
+  },
+  "share_all_recipients": {
+    "mean": 0.6111051211239676,
+    "n": 2763,
+    "other_floored": 0,
+    "p10": 0.24976706379111774,
+    "p25": 0.4463582186454522,
+    "p50": 0.64319794933057,
+    "p75": 0.8021458155153132,
+    "p90": 0.921604627342461,
+    "payment_rows": 86505,
+    "pix_floored": 0,
+    "pooled_share": 0.5670742072793177,
+    "sd": 0.24955397947992783,
+    "share_one": 0.045240680419833514,
+    "share_zero": 0.024610930148389432,
+    "towns": 2783,
+    "towns_no_money": 20,
+    "towns_other_any": 2638,
+    "towns_pix_any": 2695,
+    "towns_with_money": 2763
+  },
+  "thresholds": {
+    "margin_max": 0.8,
+    "sd_max": 0.287
+  }
+}

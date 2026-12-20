@@ -278,6 +278,7 @@ No number of this idea existed when the rules were written: the build
   the reference corpus and both explore scripts in one pull request,
   because the scout session cannot merge and cannot read data: one merge
   by Gabriel starts the build and both runs.
+- 2026-12-19: dead, the recommendation of campaign 0048's close-out report (`research/campaigns/0048-ai-written-platforms/report.md`); Gabriel accepts it by approving this pull request. The gate survived and the main run found a 2024 mixture share of 0.006 (95% interval 0.005 to 0.007), below the bar of 0.1, so k7 was met; levelling and votes read untested.
 
 - 2026-12-19: campaign 0048 ran. Gate passed (run 50516518214). Main run
   50519013484: the 2024 share is 0.006 (0.005 to 0.007), read **against**
@@ -292,7 +293,9 @@ No number of this idea existed when the rules were written: the build
   Status left at exploring for Gabriel to decide.
 
 - 2026-12-20: **parked**, on Gabriel's instruction of 2026-12-20 to follow
-  the scout's recommendation. The verdict of the rule set before the run
+  the scout's recommendation. This replaces the "dead" the close-out
+  report of campaign 0048 wrote above: the campaign is done and its
+  verdict stands, but the idea keeps one written way back. The verdict of the rule set before the run
   is recorded as it fell: **against** (kill criterion k7 met: the 2024
   share is 0.006, 95% interval 0.005 to 0.007, below the bar of 0.10; run
   50519013484). It is not marked dead, for one stated reason: the measure
@@ -312,3 +315,11 @@ No number of this idea existed when the rules were written: the build
 
 - 2026-12-19: scout run issue #1036; dossier
   `research/papers/words-ai-and-promises.md`.
+- 2026-12-20: the one step that can reopen the idea is written, not run:
+  `scripts/aitext_matched_reference.py` (local, Gabriel's keys, makes the
+  matched reference) and `explore/0050_aitext_matched.py`. The stop rule
+  is in the explore script's opening text, fixed before the reference
+  existed: three checks of the measure (truth zero at most 0.02; known
+  mixtures within 0.05; a model the fit never saw within 0.05), then
+  "reopen" only if the 95% interval of the 2024 excess lies above 0.03.
+  Anything else closes the idea for good.

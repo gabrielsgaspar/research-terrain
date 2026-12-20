@@ -1,0 +1,21 @@
+{
+  "dataset": "town_individual_amendments",
+  "stage": "build",
+  "status": "created",
+  "gcs_prefix": "data/derived/town_individual_amendments/46296f912de637d4/",
+  "created_at": "2026-12-20T01:42:04.750396+00:00",
+  "code_commit": "9b3c1dacfc733da63f956b14db0996f34ee82e25",
+  "sources": [],
+  "files": [
+    {
+      "path": "data/derived/town_individual_amendments/46296f912de637d4/town_year.parquet",
+      "sha256": "fd5afdff20aefd46a37e98e8fca6b610fec6a65be003a21d63045ef5e8a24b97",
+      "bytes": 355830
+    }
+  ],
+  "notes": "states=all, years=2015-2026 (2026 to month 06), window=2020-2024, towns=2783, rows=33396; towns_per_state=AC:11,AL:51,AM:31,AP:8,BA:208,CE:92,ES:39,GO:123,MA:109,MG:427,MS:40,MT:71,PA:72,PB:112,PE:92,PI:112,PR:199,RJ:46,RN:83,RO:26,RR:8,RS:248,SC:148,SE:36,SP:322,TO:69; exploration half only: every town count and every sum of reais below is over the exploration towns; paid_2015 (before_pix): gov_pix_brl=0.00, gov_other_brl=762422367.89, all_pix_brl=0.00, all_other_brl=1127658541.90, n_gov_pix=0, n_gov_other=2986, n_all_pix=0, n_all_other=4769; paid_2016 (before_pix): gov_pix_brl=0.00, gov_other_brl=1239358363.56, all_pix_brl=0.00, all_other_brl=1779249245.05, n_gov_pix=0, n_gov_other=5812, n_all_pix=0, n_all_other=9605; paid_2017 (before_pix): gov_pix_brl=0.00, gov_other_brl=901605586.22, all_pix_brl=0.00, all_other_brl=1508464152.17, n_gov_pix=0, n_gov_other=5428, n_all_pix=0, n_all_other=10815; paid_2018 (before_pix): gov_pix_brl=0.00, gov_other_brl=825662681.89, all_pix_brl=0.00, all_other_brl=1165144253.32, n_gov_pix=0, n_gov_other=5910, n_all_pix=0, n_all_other=12424; paid_2019 (before_pix): gov_pix_brl=0.00, gov_other_brl=932990793.73, all_pix_brl=0.00, all_other_brl=1425257642.48, n_gov_pix=0, n_gov_other=7491, n_all_pix=0, n_all_other=15834; paid_2020 (window): gov_pix_brl=301715727.00, gov_other_brl=1254594351.32, all_pix_brl=333955408.00, all_other_brl=1809617849.36, n_gov_pix=803, n_gov_other=7904, n_all_pix=819, n_all_other=17064; paid_2021 (window): gov_pix_brl=951175330.90, gov_other_brl=802345922.02, all_pix_brl=1047253311.90, all_other_brl=1339459905.16, n_gov_pix=2206, n_gov_other=3783, n_all_pix=2292, n_all_other=10133; paid_2022 (window): gov_pix_brl=785719178.00, gov_other_brl=885366700.21, all_pix_brl=859657882.50, all_other_brl=1571877435.98, n_gov_pix=1845, n_gov_other=3773, n_all_pix=1893, n_all_other=12100; paid_2023 (window): gov_pix_brl=4111358746.00, gov_other_brl=509458353.88, all_pix_brl=4468336633.50, all_other_brl=1245477554.87, n_gov_pix=7372, n_gov_other=2183, n_all_pix=7587, n_all_other=14840; paid_2024 (window): gov_pix_brl=3559970602.00, gov_other_brl=1293494489.72, all_pix_brl=4080698521.00, all_other_brl=2270984353.70, n_gov_pix=5610, n_gov_other=3420, n_all_pix=5793, n_all_other=13984; paid_2025 (after_window): gov_pix_brl=3316892680.53, gov_other_brl=6654834572.55, all_pix_brl=3645933202.89, all_other_brl=8871067204.57, n_gov_pix=4571, n_gov_other=13349, n_all_pix=4727, n_all_other=28329; paid_2026 (after_window): gov_pix_brl=2236239295.98, gov_other_brl=5384851870.86, all_pix_brl=2400996864.13, all_other_brl=6711085904.62, n_gov_pix=2905, n_gov_other=11356, n_all_pix=3030, n_all_other=19500; file_individual_rows_in_months=456542, outside_months=17384, pix_rows_before_2020-01=0; unmatched_row_share=0.003678; dropped_unmatched=2015:40,2016:169,2017:356,2018:256,2019:134,2020:111,2021:85,2022:59,2023:79,2024:75,2025:187,2026:128; dropped_no_municipality=2015:6,2016:67,2017:32,2018:44,2019:156,2020:195,2021:229,2022:279,2023:193,2024:325,2025:324,2026:1116",
+  "inputs": [
+    "data/raw/cgu/amendments/2026-11-16/_MANIFEST.json",
+    "data/derived/municipalities/03690186b97be705/_MANIFEST.json"
+  ]
+}

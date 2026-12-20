@@ -3,12 +3,14 @@ id: "0052"
 title: "Audit memory: do towns that CGU drew for a random audit in 2003-2015 later get less of their amendment money as unmonitored Pix, 2020-2024?"
 status: proposed
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 datasets:
   - cgu_amendments
   - municipalities
   - ibge_population_annual
   - transferegov_pix_plans
+  - cgu_audits
+  - audit_lottery_towns
 kill_criteria:
   - "Counts (gate, part 1; cannot run until the list of drawn towns is acquired): fewer than 900 exploration-half towns ever drawn in CGU's draws 1-40, or fewer than 1,600 exploration-half towns eligible in every draw used and never drawn. Counts only. Set 2026-12-19 from no data; decided by the planner under Gabriel's delegation of 2026-12-03 (extended 2026-12-05 and 2026-12-07)."
   - "Power (gate, part 2, R-POWER with margin): the SD of the town's 2020-2024 Pix share over all exploration-half towns with individual-amendment money, computed with no audit list in the repository, is above 0.287; equivalently the MDE at the assumed design, 2.8016 x SD x sqrt(1/975 + 1/1785), is above 0.032 (0.8 x 0.04). Set 2026-12-19 before any town-level Pix share was computed by anyone. Same delegation."
@@ -226,3 +228,11 @@ none of these is in `research/references/` yet.
   (the raw IBGE table is no longer read). Same payment rules, same
   results keys. Next: run the build (stage build, target
   `town_individual_amendments`), then the Explore run.
+- 2026-12-20: the list is acquired (`cgu_audits`, CGU's open file of audits: town names,
+  no codes, one row per report, edition `001` to `040` for the draws). Written, not yet
+  run: the owner build `audit_lottery_towns` (`data/contracts/audit_lottery_towns.md`;
+  stage build, target `audit_lottery_towns`), which matches the names to municipalities
+  and writes exploration-half towns only, and part 1 of the gate,
+  `explore/0052_lottery_gate.py`: counts only, no outcome read. Its eligibility rule (not
+  a capital, 2019 population at most 500,000) is an assumption, stated in the record; the
+  real rules by draw are still not verified. No number has been computed.
