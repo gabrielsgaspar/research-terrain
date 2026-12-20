@@ -61,8 +61,8 @@ RULES: dict[str, tuple[frozenset[str], ...]] = {
     "id_tarefa": (frozenset({"id", "tarefa"}),),
     "id_auditoria": (frozenset({"id", "auditoria"}),),
     "data_publicacao": (frozenset({"data", "publicacao"}),),
-    "uf": (frozenset({"uf"}),),
-    "municipio": (frozenset({"municipio"}),),
+    "uf": (frozenset({"uf"}), frozenset({"ufs"})),
+    "municipio": (frozenset({"municipio"}), frozenset({"municipios"})),
     "tipo_servico": (frozenset({"tipo", "servico"}),),
     "linha_acao": (frozenset({"linha", "acao"}),),
     "grupo_atividade": (frozenset({"grupo", "atividade"}),),
@@ -96,8 +96,13 @@ _YEAR = (
 
 
 def normalise(name: str) -> str:
-    """A header name without accents, case or punctuation: 'Município ' -> 'municipio'."""
+    """A header name without accents, case or punctuation: 'Município ' -> 'municipio'.
+
+    Words run together are split where a capital follows a small letter: the file's real
+    headers (first run, 2026-12-19) are 'IdTarefa', 'DataPublicacao', 'UFs', 'Municipios'.
+    """
     plain = unicodedata.normalize("NFKD", name)
+    plain = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", plain)
     plain = "".join(c for c in plain if not unicodedata.combining(c)).lower()
     return " ".join(re.findall(r"[a-z0-9]+", plain))
 
@@ -213,6 +218,7 @@ class Tally:
     wrong_width: int = 0  # records with another number of fields than the header: not written
     with_edition: int = 0
     empty_municipio: int = 0
+    many_municipio: Counter[str] = field(default_factory=Counter)  # values with , ; | or /
     empty_uf: int = 0
     digits_municipio: Counter[int] = field(default_factory=Counter)  # all-digit values, by length
     editions: Counter[str] = field(default_factory=Counter)
@@ -239,6 +245,9 @@ class Tally:
         if not municipio:
             self.empty_municipio += 1
         else:
+            for mark in ",;|/":
+                if mark in municipio:
+                    self.many_municipio[mark] += 1
             if municipio.isdigit():
                 self.digits_municipio[len(municipio)] += 1
             self.places.add((uf.upper(), municipio.upper()))
@@ -461,6 +470,8 @@ def build_notes(source: Source, layout: Layout, tally: Tally) -> str:
         "the column holds names, not codes).",
         f"Distinct (uf, municipio) pairs: {len(tally.places)}; with a non-empty edition: "
         f"{len(tally.places_with_edition)}.",
+        "Rows whose municipality holds a list mark (the header is plural, so a cell may name "
+        f"several towns): {dict(sorted(tally.many_municipio.items())) or 'none'}.",
         f"Most common tipo_servico ({TOP} at most): {_ranked(tally.tipo, TOP)}.",
         f"Most common linha_acao ({TOP} at most): {_ranked(tally.linha, TOP)}.",
         "Counts are of audit rows nationally; no outcome data. Raw data is not split by "
