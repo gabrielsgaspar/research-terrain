@@ -1,0 +1,347 @@
+{
+  "balance": {
+    "diff": 0.19241809025399625,
+    "mean_drawn": 9.54762025288073,
+    "mean_never": 9.355202162626734,
+    "n_drawn": 974,
+    "n_never": 1777,
+    "se": 0.04399740907515977,
+    "t": 4.373395940776713,
+    "variable": "ln population 2019"
+  },
+  "by_edition": {
+    "001": {
+      "all": 1,
+      "eligible": 1
+    },
+    "002": {
+      "all": 12,
+      "eligible": 12
+    },
+    "003": {
+      "all": 30,
+      "eligible": 30
+    },
+    "004": {
+      "all": 31,
+      "eligible": 31
+    },
+    "005": {
+      "all": 31,
+      "eligible": 31
+    },
+    "006": {
+      "all": 23,
+      "eligible": 23
+    },
+    "007": {
+      "all": 26,
+      "eligible": 26
+    },
+    "008": {
+      "all": 23,
+      "eligible": 23
+    },
+    "009": {
+      "all": 26,
+      "eligible": 26
+    },
+    "010": {
+      "all": 32,
+      "eligible": 32
+    },
+    "011": {
+      "all": 30,
+      "eligible": 30
+    },
+    "012": {
+      "all": 32,
+      "eligible": 32
+    },
+    "013": {
+      "all": 31,
+      "eligible": 31
+    },
+    "014": {
+      "all": 31,
+      "eligible": 31
+    },
+    "015": {
+      "all": 27,
+      "eligible": 27
+    },
+    "016": {
+      "all": 34,
+      "eligible": 34
+    },
+    "017": {
+      "all": 30,
+      "eligible": 30
+    },
+    "018": {
+      "all": 35,
+      "eligible": 35
+    },
+    "019": {
+      "all": 30,
+      "eligible": 30
+    },
+    "020": {
+      "all": 29,
+      "eligible": 27
+    },
+    "021": {
+      "all": 23,
+      "eligible": 23
+    },
+    "022": {
+      "all": 33,
+      "eligible": 33
+    },
+    "023": {
+      "all": 25,
+      "eligible": 25
+    },
+    "024": {
+      "all": 30,
+      "eligible": 30
+    },
+    "025": {
+      "all": 30,
+      "eligible": 30
+    },
+    "026": {
+      "all": 29,
+      "eligible": 29
+    },
+    "027": {
+      "all": 37,
+      "eligible": 37
+    },
+    "028": {
+      "all": 29,
+      "eligible": 28
+    },
+    "029": {
+      "all": 28,
+      "eligible": 28
+    },
+    "030": {
+      "all": 29,
+      "eligible": 29
+    },
+    "031": {
+      "all": 31,
+      "eligible": 31
+    },
+    "032": {
+      "all": 32,
+      "eligible": 32
+    },
+    "033": {
+      "all": 29,
+      "eligible": 29
+    },
+    "034": {
+      "all": 35,
+      "eligible": 35
+    },
+    "035": {
+      "all": 33,
+      "eligible": 33
+    },
+    "036": {
+      "all": 9,
+      "eligible": 9
+    },
+    "037": {
+      "all": 25,
+      "eligible": 24
+    },
+    "038": {
+      "all": 34,
+      "eligible": 34
+    },
+    "039": {
+      "all": 34,
+      "eligible": 34
+    },
+    "040": {
+      "all": 30,
+      "eligible": 30
+    }
+  },
+  "by_n_draws": {
+    "eligible": {
+      "1": 833,
+      "2": 132,
+      "3_plus": 9
+    },
+    "no_rule": {
+      "1": 835,
+      "2": 133,
+      "3_plus": 9
+    }
+  },
+  "by_state": {
+    "AC": {
+      "drawn": 7,
+      "never": 4
+    },
+    "AL": {
+      "drawn": 22,
+      "never": 29
+    },
+    "AM": {
+      "drawn": 19,
+      "never": 11
+    },
+    "AP": {
+      "drawn": 6,
+      "never": 1
+    },
+    "BA": {
+      "drawn": 75,
+      "never": 132
+    },
+    "CE": {
+      "drawn": 38,
+      "never": 53
+    },
+    "ES": {
+      "drawn": 16,
+      "never": 21
+    },
+    "GO": {
+      "drawn": 43,
+      "never": 79
+    },
+    "MA": {
+      "drawn": 36,
+      "never": 73
+    },
+    "MG": {
+      "drawn": 117,
+      "never": 307
+    },
+    "MS": {
+      "drawn": 19,
+      "never": 20
+    },
+    "MT": {
+      "drawn": 32,
+      "never": 37
+    },
+    "PA": {
+      "drawn": 40,
+      "never": 31
+    },
+    "PB": {
+      "drawn": 41,
+      "never": 70
+    },
+    "PE": {
+      "drawn": 42,
+      "never": 50
+    },
+    "PI": {
+      "drawn": 43,
+      "never": 69
+    },
+    "PR": {
+      "drawn": 51,
+      "never": 147
+    },
+    "RJ": {
+      "drawn": 28,
+      "never": 14
+    },
+    "RN": {
+      "drawn": 43,
+      "never": 39
+    },
+    "RO": {
+      "drawn": 9,
+      "never": 16
+    },
+    "RR": {
+      "drawn": 6,
+      "never": 2
+    },
+    "RS": {
+      "drawn": 73,
+      "never": 173
+    },
+    "SC": {
+      "drawn": 41,
+      "never": 106
+    },
+    "SE": {
+      "drawn": 14,
+      "never": 22
+    },
+    "SP": {
+      "drawn": 93,
+      "never": 223
+    },
+    "TO": {
+      "drawn": 20,
+      "never": 48
+    }
+  },
+  "coverage": {
+    "drawn": 974,
+    "drawn_in_other_edition": 100,
+    "eligible": 2751,
+    "never": 1777,
+    "never_in_other_edition": 135,
+    "towns": 2783
+  },
+  "design": {
+    "assumption": "eligible = not a state capital and 2019 population at most 500,000 (a town with no population on file is not eligible); the real rules changed by draw and are not verified",
+    "contrast_computed": false,
+    "drawn_from": "audit_lottery_towns",
+    "draws": [
+      1,
+      40
+    ],
+    "outcome_read": false,
+    "population_from": "function_spending_panel",
+    "population_year": 2019,
+    "treatment": "drawn at least once in CGU's draws 001-040"
+  },
+  "eligibility": {
+    "above_population_max": 29,
+    "capitals": 15,
+    "capitals_excluded": true,
+    "drawn_not_eligible": 3,
+    "is_assumption": true,
+    "not_eligible": 32,
+    "population_max": 500000,
+    "population_unknown": 1,
+    "population_year": 2019,
+    "rule": "not a state capital and 2019 population at most 500,000 (a town with no population on file is not eligible)"
+  },
+  "estimates": {
+    "finite": true
+  },
+  "no_rule": {
+    "drawn": 977,
+    "never": 1806,
+    "towns": 2783
+  },
+  "power": {
+    "bar": 0.04,
+    "margin_at_sd_0287": 0.8013972458290433,
+    "margin_max": 0.8,
+    "mde_at_sd_0287": 0.03205588983316173,
+    "n_drawn": 974,
+    "n_never": 1777,
+    "sd_assumed": 0.287,
+    "sd_max_for_margin": 0.28649961201511165
+  },
+  "thresholds": {
+    "drawn_min": 900,
+    "never_min": 1600
+  }
+}
