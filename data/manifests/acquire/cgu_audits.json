@@ -1,0 +1,26 @@
+{
+  "dataset": "cgu_audits",
+  "stage": "acquire",
+  "status": "created",
+  "gcs_prefix": "data/raw/cgu/audits/2026-12-20/",
+  "created_at": "2026-12-20T01:41:57.425448+00:00",
+  "code_commit": "9b3c1dacfc733da63f956b14db0996f34ee82e25",
+  "sources": [
+    {
+      "url": "https://dadosabertos-download.cgu.gov.br/Auditorias/Auditorias.csv",
+      "last_modified": "Tue, 01 Dec 2026 07:00:07 GMT",
+      "etag": "\"33562e32c412ba587d273be7a7ff02d0-1\"",
+      "bytes": 5016220,
+      "sha256": "176b218e215c3e132b227ef507735fbc2e312b3f266530bdacdbe0a192f2e692",
+      "rows": 17672
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/cgu/audits/2026-12-20/cgu_audits.jsonl.gz",
+      "sha256": "9ae23ecaef3231007d1837d33744dc11887ec50c7c52421d99a288ec488f9c38",
+      "bytes": 281674
+    }
+  ],
+  "notes": "CGU Auditorias.csv: 5016220 bytes, 17673 line feeds, Content-Length 5016220, source SHA-256 176b218e215c3e132b227ef507735fbc2e312b3f266530bdacdbe0a192f2e692. Encoding found: cp1252. Separator found: ';'. Raw header names (14): 'IdTarefa', 'Titulo', 'DataPublicacao', 'IdAuditoria', 'SiglasUnidadesAuditadas', 'UnidadesAuditadas', 'SiglasOrgaos', 'Orgaos', 'UFs', 'Municipios', 'TipoServico', 'LinhaAcao', 'GrupoAtividade', 'FEF'. Stored columns and their headers: id_tarefa<-'IdTarefa', id_auditoria<-'IdAuditoria', data_publicacao<-'DataPublicacao', uf<-'UFs', municipio<-'Municipios', tipo_servico<-'TipoServico', linha_acao<-'LinhaAcao', grupo_atividade<-'GrupoAtividade', edicao_sorteio_fef<-'FEF'. Stored columns with no header in the file (null in every row): none. Rows received: 17672. Rows written: 17672. Not written: 0 blank, 0 with another number of fields than the header. Distinct id_tarefa: 17672. Distinct id_auditoria: 14774. Rows with a non-empty edition: 3209. Distinct edition values (51; at most 120 listed, each cut to 60 characters): '000'=323; 'V06'=111; 'V04'=94; 'V05'=69; 'V03'=67; '003'=63; '005'=63; '004'=62; '027'=62; '034'=62; '035'=62; '040'=62; '011'=61; '038'=61; '010'=60; '012'=60; '013'=60; '014'=60; '015'=60; '016'=60; '017'=60; '018'=60; '019'=60; '020'=60; '021'=60; '022'=60; '023'=60; '024'=60; '025'=60; '026'=60; '028'=60; '029'=60; '030'=60; '031'=60; '032'=60; '033'=60; '037'=60; '039'=60; 'E02'=60; '006'=59; '007'=58; '008'=58; 'V07'=55; '009'=50; 'E01'=50; 'V01'=46; '002'=38; 'V02'=27; '036'=25; 'GM1'=11; '001'=10. Rows per publication year: 2016=8987, 2017=1183, 2018=1874, 2019=1260, 2020=687, 2021=661, 2022=540, 2023=523, 2024=601, 2025=634, 2026=722. Rows with a non-empty edition per publication year: 2016=2841, 2017=88, 2018=79, 2019=128, 2020=17, 2021=15, 2022=34, 2023=7. Rows with empty municipality: 523. Rows with empty UF: 159. Distinct UF values: 92. Non-empty municipality values made of digits only: none (none means the column holds names, not codes). Distinct (uf, municipio) pairs: 3234; with a non-empty edition: 2240. Rows whose municipality holds a list mark (the header is plural, so a cell may name several towns): {';': 167}. Most common tipo_servico (15 at most): 'Avalia\u00e7\u00e3o'=12686; 'Apura\u00e7\u00e3o'=4894; 'Consultoria'=52; '<empty>'=25; 'N\u00e3o se aplica'=15. Most common linha_acao (15 at most): 'Auditoria Interna Governamental'=17646; 'Atividades Complementares e Outras Atribui\u00e7\u00f5es Legais'=25; 'Supervis\u00e3o T\u00e9cnica'=1. Counts are of audit rows nationally; no outcome data. Raw data is not split by sample half. The report title and the audited unit's name and acronym are not stored."
+}
