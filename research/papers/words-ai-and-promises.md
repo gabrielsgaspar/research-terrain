@@ -77,3 +77,4 @@ validity. By the rule set before the run, the reading is stop.
   with a clean placebo; the cause and the economics are open.
 - 2026-12-20: idea 0050 parked; its matched-reference step is written with a stop rule
   and not run. Idea 0051's pre-check ran (50568690335): powered, validity failed, stop.
+- 2026-12-20: idea 0051 marked dead by its own validity rule, on Gabriel's go-ahead.

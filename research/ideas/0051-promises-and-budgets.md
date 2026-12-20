@@ -1,7 +1,7 @@
 ---
 id: "0051"
 title: "Do promises become budgets? The winner's platform against the loser's, in close mayoral races"
-status: proposed
+status: dead
 created: 2026-12-19
 updated: 2026-12-20
 datasets:
@@ -142,6 +142,10 @@ worth a campaign only after someone reads the Le Pennec and Ferraz draft.
   list would be a new measure with a new rule, not a rescue of this one.
   Front-matter status left for Gabriel, who asked on 2026-12-20 that the
   idea not be dropped before this run.
+- 2026-12-20: **dead**, by its own second kill criterion (validity 0.061
+  against a minimum of 0.10, run 50568690335). Gabriel, shown the result,
+  told the scout to follow its recommendation. A new word measure would be
+  a new idea with its own rule fixed in advance.
 
 ## Log
 
