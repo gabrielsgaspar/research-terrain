@@ -236,3 +236,18 @@ none of these is in `research/references/` yet.
   `explore/0052_lottery_gate.py`: counts only, no outcome read. Its eligibility rule (not
   a capital, 2019 population at most 500,000) is an assumption, stated in the record; the
   real rules by draw are still not verified. No number has been computed.
+- 2026-12-20: the gate passed, both parts. Part 2, run 50567427944
+  (`research/explore-runs/0052/50567427944.md`): share mean 0.6388, SD 0.2418 (bar at
+  most 0.287). Part 1, run 50609968404 (`research/explore-runs/0052/50609968404.md`): 974
+  drawn and 1,777 never-drawn eligible exploration towns (bars 900 and 1,600); drawn
+  towns are larger (ln 2019 population difference 0.19), which is why the main run
+  compares within state x population class. Neither run read a contrast.
+- 2026-12-20: the main run is written, not yet run: `explore/0052_audit_main.py`. Its
+  estimate and bar were fixed before any contrast was read by anyone: b on drawn in OLS
+  of the Pix share on drawn with state x 2019 population class fixed effects, HC1
+  errors, towns of single-kind cells dropped and counted; bar 0.04 in absolute value.
+  The reading is two-sided (R-READ): "supports" if the whole 95% interval is outside
+  [-0.04, 0.04] on one side, "against" if it is inside (-0.04, 0.04), "undecided"
+  otherwise. This replaces the one-sided wording of "Prediction" above (b < 0 is still
+  the idea's expected sign; the record gives the side of the interval). Everything else
+  in the script is reported, not tested.
