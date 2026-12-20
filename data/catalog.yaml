@@ -3427,3 +3427,22 @@ datasets:
       the payment rows behind each sum; refunds are summed, nothing floored.
       Exists because no exploration account reads data/raw/ (decision 0011).
       Built by src/terrain/builds/town_individual_amendments.py.
+
+  - name: audit_lottery_towns
+    source: built from cgu_audits, municipalities and the two exploration lists, exploration half only
+    licence: "as its sources: CGU open data and IBGE"
+    derived: data/derived/audit_lottery_towns/
+    status: planned
+    contract: data/contracts/audit_lottery_towns.md
+    notes: >
+      Idea 0052. Which towns CGU drew in its random audit lotteries, draws 001
+      to 040 (2003 to February 2015). Being drawn is a treatment, not an
+      outcome; the halves are handled as town_individual_amendments all the
+      same: exploration-half towns only, no sealed line. towns.parquet: one
+      row per exploration town, drawn or not (n_draws, first_draw, last_draw,
+      drawn, in_other_edition, is_capital). draws.parquet: one row per draw
+      and drawn exploration town. Cells naming several towns are split on ";";
+      names are matched by state and normalised name, and the build stops if
+      more than 5% of the pairs of draws 001-040 match nothing. The manifest
+      notes hold national counts per draw. No eligibility rule is applied.
+      Built by src/terrain/builds/audit_lottery_towns.py.
