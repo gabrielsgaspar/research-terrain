@@ -378,9 +378,13 @@ Records: `data/manifests/acquire/mides_mode_monthly.json`,
   are the years with no labels.
 - So the design of idea 0049 (does unmonitored money leave through bidding
   waivers?) has at most two states and three Pix years. Its gate requires
-  four states. The planner expects the gate to kill it on coverage. This was
-  a planner error: the label coverage should have been probed before the
-  campaign was written.
+  four states. The gate killed it: run 50521445343
+  (`research/explore-runs/0049/50521445343.md`) kept 0 states against a bar
+  of 4, and no design town. The zero overstates the data problem: the labels
+  are numeric codes and the build classed them by words, so every row fell
+  in "other". With a code table the gate would keep at most two states. Two
+  planner errors: the label coverage and the label values should have been
+  probed before the campaign was written.
 - Kept from the build: `pix_landing_panel` (1,686 towns in nine states,
   payment months 2015-01 to 2026-06). Paid by government-side authors in
   these towns: Pix 2,078 million reais against 274 million of other
@@ -389,6 +393,17 @@ Records: `data/manifests/acquire/mides_mode_monthly.json`,
 
 ### Next source for procurement
 
-PNCP (the national procurement portal) publishes municipal purchases by mode
-from 2023. A probe that stores only counts per town, week and mode is in
-PR #1054. It is not on main, so nothing is known yet about coverage.
+PNCP (the national procurement portal) was probed on 2026-12-19. The record
+is in PR #1076 and not on main, so no number is given here. In words: the
+source has almost no towns before 2024, so it has no period before Pix, and
+it is too slow to pull whole inside one run. It is parked.
+
+### The design now in work: audit memory (idea 0052)
+
+CGU drew towns at random for audit from 2003 to 2015. Idea 0052
+(`research/ideas/0052-audit-memory.md`) asks whether towns once drawn later
+get a different share of their amendment money as Pix. It is the only
+random variation in oversight found so far. Its weak points: the audits are
+5 to 21 years older than the money, and deputies, not towns, choose the
+instrument. Nothing has run: the list of drawn towns and the town-level
+table of payments are both waiting to be built.
