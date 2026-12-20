@@ -14,27 +14,40 @@ signal of politics. Labour papers show language models erase the signal in
 costly writing; nobody has measured this for political supply, and Brazil
 has a mandatory document for every candidate with a clean before.
 
+**Where it stands (2026-12-19). Not yet a paper.** Everything below is on
+the exploration half; nothing is a finding. Records are under
+`research/explore-runs/0050/`: gate `50516518214`, main `50519013484`,
+style follow-up `50526733729`, bound follow-up `50536215622`. The two
+follow-ups are post hoc: they were written after the main run was read.
+
 | Result the paper needs | State | Record |
 | --- | --- | --- |
-| The reference-based measure reads zero where the truth is zero | shown (exploration half): share 0.004, flags 0.028 | `research/explore-runs/0050/50516518214.md` |
-| It finds model text and recovers known shares | shown, but only for text like the reference (Claude, written from prompts): recall 1.000, largest mixture error 0.022 | same |
-| It finds text by the models candidates used in 2024 | **missing, and this is the weak point** | needs a reference from other model families |
-| The 2024 share against 0.10 | pre-set reading "against": 0.006 (0.005 to 0.007). Not informative about other models | `research/explore-runs/0050/50519013484.md` |
-| Excess vocabulary, no reference | tentative, post hoc: 100 words rise by more than 0.01 of chunks in 2024 against 30 in the placebo; the leaders are style words ("promovendo", "garantindo", "implementar") | same |
-| The same, measured cleanly (split by towns; style-only markers; gerund rate) | missing | `explore/0050_aitext_style.py`, not yet run |
-| Who uses it | missing (the flags of the main run are mostly drift) | |
-| Levelling | untested: MDE 0.073 against 0.059; term 0.018 (SE 0.026) | both records |
-| Sameness across towns | shown, descriptive: similarity rises every year, no break above trend in 2024 (-0.020, SE 0.002) | main record |
-| Votes | untested by design | idea 0050, "Power" |
-| Confirmation half | missing | needs a build with a sealed half and Gabriel's unblinding |
+| Platform language was stable before chat models | shown: gerunds per 1,000 words 15.82 (2016) and 15.91 (2020); 14 words confirmed as rising by more than 0.01 of chunks, led by "que", "por", "pandemia" | `50526733729` |
+| It shifted in 2024 toward the way chat models write | tentative, post hoc: gerunds 18.01 in 2024, a break of 2.01 (SE 0.19) from the earlier line; 84 words confirmed on held-out towns, led by "implementar", "promovendo", "garantindo"; largest rise 0.073 of chunks against 0.036 in the placebo | `50526733729` |
+| At least what share of platforms changed | tentative, post hoc: lower bound 0.101 (0.092 to 0.116) from gerund forms, against 0.037 (0.027 to 0.052) in the placebo; 0.317 against 0.202 from the excess-word index. It bounds "written differently", whatever the cause | `50536215622` |
+| The change is due to language models and not to templates, consultants or fashion | **missing** | needs a reference that matches what candidates used: 2020 platforms rewritten by 2024-era models of several providers |
+| A reference-based share | the pre-set reading is "against": 0.006 (0.005 to 0.007) against a bar of 0.10; with style markers only, 0.006. The reference (Claude models, written from prompts in 2026) passed its own validation (placebo 0.004, recall 1.000, mixture error 0.022) but does not match the platforms | `50516518214`, `50519013484`, `50526733729` |
+| Who uses it | tentative, post hoc: no gradient by schooling. Gerund-heavy platforms: 10.6% without a degree, 11.3% with one (term -0.007, SE 0.009); bounds 0.102 and 0.102 | `50526733729`, `50536215622` |
+| Levelling of platform length | untested: MDE 0.073 against 0.059; term 0.018 (SE 0.026); the 2016-2020 placebo is not clean (-0.056, SE 0.026) | `50516518214`, `50519013484` |
+| Sameness across towns, local content | shown, descriptive: similarity rises every year (0.387, 0.436, 0.465) with no break above trend in 2024 (-0.020, SE 0.002); town-name mentions flat | `50519013484` |
+| Votes | untested by design: the paper MDE is 0.10 against 0.02 worth knowing | idea 0050, "Power" |
+| Confirmation half | missing | needs a build with a sealed half, a registration and Gabriel's unblinding |
+
+**What a registration should fix, learned from the exploration half.** The
+gerund rule and the split excess-word count, with the 2016-2020 placebo,
+are the measures that held up. Both can be registered as written and run
+once on the confirmation half. The reference-based share should not be
+registered with the current reference.
 
 **Closest work.** Liang et al. (2025) for the measure in other texts;
-Galdin and Silbert (2025) for the economics. No paper found on platforms.
-Citations rest on abstracts and snippets; the PDFs were not opened.
+Kobak et al. (2025) for excess vocabulary; Galdin and Silbert (2025) for
+the economics. No paper found on platforms. Citations rest on abstracts
+and snippets; the PDFs were not opened.
 
-**Honest weak points.** The reference is Claude-written, so the share is a
-lower bound if candidates' models write differently. Two pre-years only.
-Adoption is chosen, so "who" and "votes" are descriptive.
+**Honest weak points.** The shift is modest and the cause is not
+identified. The economics the idea hoped for (levelling, who adopts,
+sameness) shows nothing so far, so what exists is a descriptive fact about
+language, not yet a result about political competition. Two pre-years only.
 
 ## Paper B: do promises become budgets? (idea 0051)
 
@@ -58,3 +71,5 @@ only, and rigid budgets make a small effect likely.
 - 2026-12-19: campaign 0048 ran (build, gate passed, main). Pre-set reading: against.
   The planner does not trust the measure for models other than Claude and files a
   post hoc follow-up script.
+- 2026-12-19: two post hoc follow-ups ran (style, bound). The wording shifted in 2024
+  with a clean placebo; the cause and the economics are open.
